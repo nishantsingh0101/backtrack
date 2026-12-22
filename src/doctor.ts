@@ -1,4 +1,6 @@
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { isAbsolute } from "node:path";
 import process from "node:process";
 
 export type CheckStatus = "ok" | "warn" | "fail";
@@ -21,6 +23,8 @@ interface CommandResult {
 }
 
 type CommandRunner = (command: string, args: string[]) => CommandResult;
+type FileExists = (path: string) => boolean;
+type EnvLoader = (path?: string) => void;
 
 function runCommand(command: string, args: string[]): CommandResult {
   const result = spawnSync(command, args, {
@@ -102,6 +106,32 @@ export function checkBinaryOnPath(
   };
 }
 
+export function checkTirionBinary(
+  env: NodeJS.ProcessEnv = process.env,
+  runner: CommandRunner = runCommand,
+  fileExists: FileExists = existsSync,
+): DoctorCheck {
+  const configured = env.TIRION_BIN?.trim();
+  if (configured) {
+    if (isAbsolute(configured)) {
+      if (fileExists(configured)) {
+        return {
+          name: "tirion",
+          status: "ok",
+          detail: configured,
+        };
+      }
+      return {
+        name: "tirion",
+        status: "fail",
+        detail: `${configured} (from TIRION_BIN) not found`,
+      };
+    }
+    return checkBinaryOnPath(configured, "tirion", runner);
+  }
+  return checkBinaryOnPath("tirion", "tirion", runner);
+}
+
 export function checkGhAuth(runner: CommandRunner = runCommand): DoctorCheck {
   const result = runner("gh", ["auth", "status"]);
 
@@ -151,14 +181,27 @@ export function checkSonarToken(env: NodeJS.ProcessEnv = process.env): DoctorChe
   };
 }
 
+export function loadDotEnvIfPresent(
+  envPath = ".env",
+  fileExists: FileExists = existsSync,
+  loader: EnvLoader = process.loadEnvFile.bind(process),
+): boolean {
+  if (!fileExists(envPath)) {
+    return false;
+  }
+  // Never print secret values. process.loadEnvFile populates process.env only.
+  loader(envPath);
+  return true;
+}
+
 export function collectDoctorChecks(
   env: NodeJS.ProcessEnv = process.env,
   runner: CommandRunner = runCommand,
+  fileExists: FileExists = existsSync,
 ): DoctorCheck[] {
-  const tirionBin = env.TIRION_BIN?.trim() || "tirion";
   return [
     checkNodeVersion(process.version),
-    checkBinaryOnPath(tirionBin, "tirion", runner),
+    checkTirionBinary(env, runner, fileExists),
     checkGhAuth(runner),
     checkSonarToken(env),
   ];
@@ -196,12 +239,17 @@ export async function doctor(
   out: Writable = process.stdout,
   env: NodeJS.ProcessEnv = process.env,
   runner: CommandRunner = runCommand,
+  fileExists: FileExists = existsSync,
 ): Promise<number> {
-  const checks = collectDoctorChecks(env, runner);
+  if (env === process.env) {
+    // Load ./.env at startup when present so doctor sees local config.
+    // Never print secret values.
+    loadDotEnvIfPresent(".env", fileExists);
+  }
+  const checks = collectDoctorChecks(env, runner, fileExists);
   out.write(formatDoctorTable(checks) + "\n");
 
   // Print the table as the primary output. Exit 0 so the command succeeds
   // as a diagnostic report even when some tools are not installed yet.
-  void checks;
   return 0;
 }
