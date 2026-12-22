@@ -7,6 +7,8 @@ export interface GrowthPoint {
   ms: TimeAttackResult;
 }
 
+type VulnerableDiagnostic = Extract<Diagnostics, { status: "vulnerable" }>;
+
 /**
  * Extracts the pump string from a recheck vulnerable diagnostic.
  * For polynomial/exponential attacks we use the first pump's pump string.
@@ -28,27 +30,34 @@ export function extractPump(attack: Diagnostics): string | null {
  * the pump segment. The prefix/suffix come from the recheck attack pattern.
  */
 export function buildAttackString(
-  diagnostic: Extract<Diagnostics, { status: "vulnerable" }>,
+  diagnostic: VulnerableDiagnostic,
   targetLen: number,
 ): string {
-  const prefix = diagnostic.attack.prefix;
-  const suffix = diagnostic.attack.suffix;
   const pumps = diagnostic.attack.pumps;
+  const suffix = diagnostic.attack.suffix;
 
   if (pumps.length === 0) {
-    // Fallback: just repeat prefix to fill.
-    const base = prefix || "a";
+    // Fallback: just repeat a fixed char to fill.
+    const base = suffix || "a";
     return base.repeat(Math.ceil(targetLen / base.length)).slice(0, targetLen);
   }
 
+  // The first pump's prefix is the fixed prefix before the repeating region.
+  const prefix = pumps[0].prefix;
   // For multi-pump patterns, distribute the remaining budget across pumps evenly.
-  const fixed = prefix.length + suffix.length + pumps.reduce((n, p) => n + (p.prefix.length), 0);
+  const fixed =
+    prefix.length +
+    suffix.length +
+    pumps.slice(1).reduce((n, p) => n + p.prefix.length, 0);
   const remaining = Math.max(0, targetLen - fixed);
   const pumpBudget = Math.floor(remaining / pumps.length);
 
   let body = prefix;
-  for (const pump of pumps) {
-    body += pump.prefix;
+  for (let i = 0; i < pumps.length; i += 1) {
+    const pump = pumps[i];
+    if (i > 0) {
+      body += pump.prefix;
+    }
     const pumpStr = pump.pump || "a";
     const repeats = Math.max(0, Math.ceil(pumpBudget / pumpStr.length));
     body += pumpStr.repeat(repeats).slice(0, pumpBudget);
@@ -72,7 +81,7 @@ export function buildAttackString(
  */
 export function growthCurve(
   regex: RegexLiteral,
-  diagnostic: Extract<Diagnostics, { status: "vulnerable" }>,
+  diagnostic: VulnerableDiagnostic,
   lengths: number[] = [1000, 5000, 20000, 50000],
   timeoutMs = 2000,
 ): GrowthPoint[] {
