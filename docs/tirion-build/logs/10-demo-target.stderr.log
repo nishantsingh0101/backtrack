@@ -1,0 +1,46 @@
+tirion: session sess_e58feceded95239c
+tool: read_slice, docs/tirion-prompts/10-demo-target.md
+tool: shell, Get-ChildItem -Path examples/demo-signup -Recurse | Select-Object FullName | Format-Table -AutoSize
+tool: shell, Get-ChildItem -Path examples/demo-signup -Recurse | Select-Object FullName | Format-Table -AutoSize, failed: exit 1
+tool: shell, Get-Content -Path docs/SPEC.md -TotalCount 120
+tool: shell, New-Item -ItemType Directory -Force -Path examples/demo-signup/src, examples/demo-signup/test | Out-Null; 'ok'
+tool: write_file, examples/demo-signup/package.json
+tool: write_file, examples/demo-signup/src/validate-email.mjs
+tool: write_file, examples/demo-signup/test/validate-email.test.mjs
+tool: write_file, examples/demo-signup/server.mjs
+tool: write_file, examples/demo-signup/README.md
+tool: shell, cd examples/demo-signup; node --test test/
+tool: shell, cd examples/demo-signup; node --test test/, failed: exit 1
+tool: shell, cd D:\backtrack\examples\demo-signup && node --test test\validate-email.test.mjs
+tool: shell, cd D:\backtrack\examples\demo-signup && node --test test\validate-email.test.mjs, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, cd D:\backtrack\examples\demo-signup && node --test test/validate-email.test.mjs
+tool: shell, cd D:\backtrack\examples\demo-signup && node --test test/validate-email.test.mjs, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, node --test test/validate-email.test.mjs
+permission: shell, allowed once without asking
+tool: shell, cmd /c "cd examples\demo-signup && node --test test/"
+tool: shell, cmd /c "cd examples\demo-signup && node --test test/", failed: exit 1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+tool: shell, node --version; Write-Output "---"; node --test test
+tool: shell, node --version; Write-Output "---"; node --test test, failed: exit 1
+tool: shell, node --test ./test/
+tool: shell, node --test ./test/, failed: exit 1
+tool: shell, node --test "test"
+tool: shell, node --test "test", failed: exit 1
+tool: shell, node --test test/*.test.mjs
+permission: shell, allowed once without asking
+tool: shell, Select-String -Path examples/demo-signup/*,examples/demo-signup/src/*,examples/demo-signup/test/* -Pattern ([char]0x2014) -SimpleMatch | Select-Object Path,LineNumber,Line
+tool: shell, cd examples/demo-signup; node --test test/
+tool: shell, cd examples/demo-signup; node --test test/, failed: exit 1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+tool: shell, node --test test/validate-email.test.mjs
+tool: shell, node --check server.mjs; node --check src/validate-email.mjs
+tirion: incomplete after 6m 11s, 24 tool calls, 11 failed, 11 files, cheaperinference/glyph-cluster, 379,466 input and 12,531 output tokens, $0.00, session sess_e58feceded95239c
+warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npm test` still fails, continue it in the session with `tirion --resume sess_e58feceded95239c`

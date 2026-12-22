@@ -10,7 +10,7 @@ Each fact was checked on 2026-12-22. Re-check numbers that move (advisory counts
 | Total reviewed ReDoS advisories | 445 across 8 ecosystems; 237 rated high | same |
 | Packages hit in 2026 | axios, joi, nodemailer, minimatch, picomatch, path-to-regexp, node-forge, vLLM, Open WebUI, GitPython | same |
 | SonarQube rates it CRITICAL | `javascript:S5852` "Regular expressions should not cause catastrophic backtracking" – CRITICAL (also TypeScript, Python, Java); `javascript:S8786` non-linear backtracking – MAJOR | SonarQube Cloud rules API |
-| Opening demo regex | zod CVE-2023-4316: email regex, a 34-character input took >5 s; the fixed regex 0.21 ms on the same input | Backtrack backtest (scripts in Documents/backtrack-verification) |
+| Opening demo regex | zod CVE-2023-4316 (GHSA-m95q-7qp3-xv42) email regex, measured 22 Dec: 21 chars 0.013 s, 25 chars 0.25 s, 29 chars 3.6 s, 31 chars 13.6 s, 33+ chars still running after 20 s (about 4x slower per 2 extra characters); the maintainers fixed regex answers the same input in 0.21 ms | Backtrack backtest (scripts in Documents/backtrack-verification) |
 | Still in today's code | 101 regexes that take >=100 ms on a crafted input in the latest versions of 15 of 25 popular npm packages (marked, dayjs, moment, ua-parser-js, jsdom, joi, nodemailer...) | same backtest, `volume.json` |
 | Proof is possible but not universal | of 97 real maintainer fixes, 21% provably equivalent, 44% deliberately change behaviour, 35% unprovable | same backtest |
 

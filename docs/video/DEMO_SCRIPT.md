@@ -4,13 +4,19 @@ Rules the video MUST satisfy: show Tirion building the project, the agents runni
 both tools (Tirion + Omega) and SonarQube. Upload to YouTube (public or unlisted), check it plays signed out.
 Record at 1080p, terminal font >= 18 pt, dark theme, no music over narration. Burn in captions.
 
-## 0:00–0:15  COLD OPEN: the frozen server (no logo, no intro)
-SCREEN: split terminal. Left: `backtrack-demo-signup` server running. Right: a stopwatch overlay.
-ACTION: `curl -X POST /signup -d '{"email":"<34-char attack>"}'` → the stopwatch runs. In a third pane
-`curl /health` → **it hangs too**.
-ON-SCREEN TEXT (big): "34 characters. One request. The whole server is frozen."
-NARRATION: "This is a signup form. That email address is 34 characters long. It just froze the entire server , 
-even the health check can't answer."
+## 0:00-0:15  COLD OPEN: the frozen server (no logo, no intro)
+SCREEN: three terminal panes, dark theme, large font. Left: `node examples/demo-signup/server.mjs` running.
+Middle: the request. Right: a live stopwatch (or `time`).
+ACTION (real, measured on 22 Dec):
+1. `POST /signup {"email":"AAAAAAAAAAAAAAAAAAAAA"}` (21 characters) -> answers in 0.01 s. Viewers see it is fine.
+2. Same request with 33 "A"s -> **about 6 seconds**.
+3. Same request with 37 "A"s -> the stopwatch keeps running (over a minute). In the right pane `curl /health` -> **it hangs too**.
+   Timings measured on the demo server on 22 Dec: 21 A 0.006 s, 31 A 1.6 s, 33 A 6.1 s, 33 A + "!" 13 s (about 2-4x per 2 extra characters).
+   **Re-time on the recording machine before recording** and use the real numbers on screen.
+ON-SCREEN TEXT (big, one line at a time): "21 characters: 0.006 s" / "33 characters: 6 s" / "37 characters: the whole server is frozen."
+NARRATION: "This is a signup form. Twenty-one characters: instant. Thirty-three: six seconds. Thirty-seven, and the
+whole server is frozen. Even the health check can't answer. This exact regex shipped in zod, one of the most used
+validation libraries in TypeScript. It's CVE-2023-4316."
 
 ## 0:15–0:40  WHY JUDGES SHOULD CARE (the stakes)
 SCREEN: three fast cards, each 6–7 s, with the source URL in small text at the bottom.

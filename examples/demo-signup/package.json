@@ -1,0 +1,11 @@
+{
+  "name": "demo-signup",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Intentionally vulnerable demo signup server for Backtrack",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/"
+  }
+}
