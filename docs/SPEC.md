@@ -66,3 +66,29 @@ Env (`.env.example`): `SONAR_TOKEN`, `GITHUB_TOKEN` (or gh auth), `TIRION_BIN` (
 ## Safety
 Attacks run only in child processes with timeouts and only against local clones of forks. No upstream PRs.
 No live services. The report never calls a regex "exploitable" without a reachability reason.
+
+## Report data model (`runs/<night>/report.json`, the single source for the morning report and site)
+The Reporter writes this file from the journal and events; the UI renders only from it.
+```json
+{
+  "night": "2026-12-23", "status": "success | in_progress | error | permission | empty",
+  "startedAt": "2026-12-22T19:31:00Z", "endedAt": "2026-12-23T01:35:00Z", "shiftHours": 6.1,
+  "targets": [{ "repo": "nishantsingh0101/marked", "sonarProjectKey": "nishantsingh0101_marked" }],
+  "error": { "agent": "gatekeeper", "message": "one sentence", "resumeCommand": "backtrack run --until 07:00" },
+  "permission": { "agent": "scout", "missing": "SONAR_TOKEN", "fix": "add SONAR_TOKEN to .env" },
+  "counts": { "found": 14, "confirmed": 11, "merged": 9, "needsYou": 3, "notReproduced": 3, "failed": 1 },
+  "worst": { "caseId": "3f9a1c2b7d10", "inputLength": 37, "beforeMs": 41000, "afterMs": 0.2 },
+  "cases": [{
+    "id": "3f9a1c2b7d10", "repo": "nishantsingh0101/marked", "file": "src/rules.ts", "line": 599,
+    "sonarRule": "typescript:S8786", "sonarIssueKey": "AZ...", "before": "/regex/flags", "after": "/regex/flags",
+    "attackLength": 50000, "beforeMs": 2000, "afterMs": 0.3, "growth": [{ "len": 1000, "ms": 3 }],
+    "reachability": { "label": "user-input | internal | unknown", "reason": "line that matched" },
+    "equivalence": { "verdict": "equivalent | different | unprovable", "examples": ["a@b..c"], "reason": "" },
+    "tests": "pass | fail | skipped", "gate": "OK | ERROR | NONE", "decision": "merged | needs-human | failed | not-reproduced",
+    "reasons": ["why parked"], "pr": { "number": 12, "url": "https://github.com/..." },
+    "tirionSessionId": "sess_...", "tirionAttempts": 1, "evidenceDir": "runs/2026-12-23/cases/3f9a1c2b7d10/"
+  }],
+  "events": [{ "at": "2026-12-22T20:04:11Z", "kind": "resumed | failure | retry | crash | note", "caseId": "...", "text": "RESUMED case=... at step=witness skipped=4" }],
+  "costUsd": 0.0
+}
+```
