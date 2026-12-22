@@ -1,4 +1,4 @@
-# Task 03 — SonarQube Cloud + git/GitHub clients
+# Task 03: SonarQube Cloud + git/GitHub clients
 src/sonar/client.ts (fetch, token from SONAR_TOKEN):
 - `issues(projectKey, rules[], branch?)` paginated api/issues/search (statuses OPEN,CONFIRMED,REOPENED).
 - `gate(projectKey, {branch?|pullRequest?})` api/qualitygates/project_status -> OK|ERROR|NONE.

@@ -1,4 +1,4 @@
-# Task 06 — Fixer: hand every change to Tirion
+# Task 06: Fixer: hand every change to Tirion
 src/fixer/tirion.ts using `SubagentSupervisor`, `createShellSubagentProfile`, `FileSubagentSessionStore`,
 `LocalSandbox` (inheritEnv false; pass only TIRION/model vars it needs).
 - Write a task file per case: the regex, file:line, the attack (truncated preview + file path), the growth curve,

@@ -1,4 +1,4 @@
-# Task 07 — gatekeeper + nightly runner
+# Task 07: gatekeeper + nightly runner
 - src/gate/decide.ts: merge iff attackFixed && equivalence==equivalent && testsPass && gate==OK; else park with a
   reason list. Pure function + tests for every combination.
 - PR body template: before/after regex, attack length, timings table, growth curve, equivalence verdict + example

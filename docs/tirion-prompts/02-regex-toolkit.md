@@ -1,4 +1,4 @@
-# Task 02 — regex toolkit (the heart of the Witness)
+# Task 02: regex toolkit (the heart of the Witness)
 Create src/regex/ with tests. Pure functions, no network.
 1. `parseLiteral(s)` "/src/flags" -> {source, flags} | null; validates with new RegExp.
 2. `checkRegex({source, flags})` -> recheck result {status: safe|vulnerable|unknown, complexity, attack}.
@@ -7,7 +7,7 @@ Create src/regex/ with tests. Pure functions, no network.
    Only a real timeout counts as "timeout"; a spawn error is an error, not a hang.
 4. `growthCurve(regex, attack, lengths=[1000,5000,20000,50000])` -> [{len, ms}] (trim/repeat the pump part).
 5. `equivalence(a, b)` -> {verdict: equivalent|different|unprovable, examples: string[] (<=5), reason}.
-   Use refa: model JS test() search semantics — keep a top-level leading `^` / trailing `$` as anchors, otherwise
+   Use refa: model JS test() search semantics, keep a top-level leading `^` / trailing `$` as anchors, otherwise
    wrap as `[\s\S]*(?:src)[\s\S]*`; multiline flag with anchors, inner anchors, lookarounds -> unprovable.
    **Backreferences (\1..\9, \k<name>) MUST return unprovable** (refa can silently mis-model them).
    DFA via `DFA.fromFA(nfa, new DFA.LimitedNodeFactory(20000))`, `minimize()`, `structurallyEqual()`.

@@ -16,4 +16,5 @@ Ignore `docs/video/`, `docs/submission/` and `README.md`: the team maintains tho
 - Keep SonarQube clean: no new issues on the code you touch. Do not weaken or change the quality gate.
 - No secrets in code. Read tokens from environment variables listed in `.env.example`.
 - Small functions (< 50 lines), clear names, explicit error handling, no silent `catch {}`.
+- Never use the em dash character (U+2014) anywhere: code, comments, UI text, reports, logs or docs. Use a comma, colon or hyphen instead.
 - When a task is done, print a short summary: files changed, tests added, anything you could not do.

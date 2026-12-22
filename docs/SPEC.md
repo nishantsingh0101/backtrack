@@ -1,4 +1,4 @@
-# Backtrack — specification
+# Backtrack: specification
 
 **One line:** a security night shift that stops one input from freezing your server.
 

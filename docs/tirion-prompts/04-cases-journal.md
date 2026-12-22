@@ -1,4 +1,4 @@
-# Task 04 — cases, durable journal, logs
+# Task 04: cases, durable journal, logs
 - src/cases/model.ts: Case {id, repo, file, line, pattern, flags, sonarIssueKey?, source: sonar|scan}, caseId().
 - src/run/journal.ts: wrap Omega `runOmegaDurableTaskEpoch` with `FileOmegaDurableTaskJournalStore` at
   runs/<night>/journal. Steps: prosecute, fix, witness, pr, gate, decide, (merge|park). Activity steps pass

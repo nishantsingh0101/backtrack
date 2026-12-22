@@ -1,4 +1,4 @@
-# Task 05 — Omega agents and handoffs
+# Task 05: Omega agents and handoffs
 src/agents/: define with `agent({...})` and `createOmega` from @future-agi/omega-core:
 scout, prosecutor, fixer-desk, witness, gatekeeper, reporter. Each has one job, tools for its job, and `handoffs`
 to the next role. Tools wrap Task 02/03 functions. The model only writes: (a) prosecutor "why it matters" in 2
