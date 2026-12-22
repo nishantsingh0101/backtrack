@@ -1,0 +1,7 @@
+tirion: session sess_cb44538b43333a6b
+tool: read_slice, src/run/journal.test.ts
+tool: apply_patch, src/run/journal.test.ts
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 9s, 2 tool calls, 1 file, gemini-2.5-flash, 26,751 input and 371 output tokens, $0.01, session sess_cb44538b43333a6b
+error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.
+  next: retry it in the session with `tirion --resume sess_cb44538b43333a6b`

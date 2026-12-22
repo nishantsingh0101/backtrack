@@ -1,0 +1,46 @@
+tirion: session sess_350c8885778f8731
+tool: read_slice, docs/tirion-prompts/04-cases-journal.md
+tool: read_slice, docs/SPEC.md
+tool: glob, node_modules/@future-agi/omega-core/**/*.d.ts
+tool: glob, node_modules/@future-agi/**/*
+tool: glob, src/**/*
+tirion: provider retry 1, rate limited, retrying in 12s, You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. * Quota exceeded for metric: generativelanguage.goog…
+tool: shell, node --eval "console.log(Object.keys(await import('@future-agi/omega-core')))"
+tool: shell, node --eval "console.log(Object.keys(await import('@future-agi/omega-core')))", failed: exit 1
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; console.log(Object.keys(m))"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const keys = Object.keys(m).filter(k => k.toLowerCase().includes('durable') || k.toLowerCase().includes('journal') || k.toLowerCase().includes('epoch') || k.toLowerCase().includes('recovery') || k.toLowerCase().includes('replay')); console.log(keys)"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const names = ['runOmegaDurableTaskEpoch', 'FileOmegaDurableTaskJournalStore', 'planOmegaDurableTaskRecovery', 'replayOmegaDurableTaskEpoch']; for (const name of names) { console.log(name, typeof m[name], m[name] ? m[name].toString().substring(0, 150) : 'missing'); }"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const names = ['runOmegaDurableTaskEpoch', 'FileOmegaDurableTaskJournalStore', 'planOmegaDurableTaskRecovery', 'replayOmegaDurableTaskEpoch']; for (const name of names) { console.log('=== ' + name + ' ==='); console.log(m[name].toString()); }"
+tirion: provider retry 1, rate limited, retrying in 52s, You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. * Quota exceeded for metric: generativelanguage.goog…
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; console.log('planOmegaDurableTaskRecovery:', m.planOmegaDurableTaskRecovery.toString())"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; console.log('FileOmegaDurableTaskJournalStore constructor/methods:', Object.getOwnPropertyNames(m.FileOmegaDurableTaskJournalStore.prototype))"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const store = new m.FileOmegaDurableTaskJournalStore({ filePath: 'runs/test-journal.jsonl' }); console.log(Object.getOwnPropertyNames(store), store.filePath);"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const store = new m.FileOmegaDurableTaskJournalStore({ filePath: 'runs/test-journal.jsonl' }); console.log(store.save.toString())"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const store = new m.FileOmegaDurableTaskJournalStore({ filePath: 'runs/test-journal.jsonl' }); console.log(store.get.toString(), store.list.toString())"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; console.log('runOmegaDurableTaskEpoch signature/code excerpt:', m.runOmegaDurableTaskEpoch.toString().substring(0, 1000))"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const code = m.runOmegaDurableTaskEpoch.toString(); console.log(code.substring(code.indexOf('for (let index = 0'), code.indexOf('for (let index = 0') + 2500))"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const code = m.runOmegaDurableTaskEpoch.toString(); console.log(code.substring(code.indexOf('if (existing?.status === \"succeeded\"'), code.indexOf('if (existing?.status === \"succeeded\"') + 4000))"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const code = m.runOmegaDurableTaskEpoch.toString(); console.log(code.substring(code.indexOf('if (existing?.status === \"succeeded\"'), code.indexOf('if (existing?.status === \"succeeded\"') + 4000))", failed: exit 1
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const code = m.runOmegaDurableTaskEpoch.toString(); console.log(code.substring(code.indexOf('succeeded'), code.indexOf('succeeded') + 3000))"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const code = m.runOmegaDurableTaskEpoch.toString(); console.log(code.substring(code.indexOf('if (existing?.status'), code.indexOf('if (existing?.status') + 3000))"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const code = m.runOmegaDurableTaskEpoch.toString(); console.log(code.substring(code.indexOf('memory_write'), code.indexOf('memory_write') + 4000))"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const code = m.runOmegaDurableTaskEpoch.toString(); console.log(code.substring(code.indexOf('if (stepKind === \"compute\")'), code.indexOf('if (stepKind === \"compute\")') + 3500))"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const code = m.runOmegaDurableTaskEpoch.toString(); console.log(code.substring(code.indexOf('if (stepKind === \"compute\")'), code.indexOf('if (stepKind === \"compute\")') + 3500))", failed: exit 1
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const code = m.runOmegaDurableTaskEpoch.toString(); console.log(code.substring(code.indexOf('compute'), code.indexOf('compute') + 3000))"
+tool: shell, node --input-type=module --eval "import * as m from '@future-agi/omega-core'; const code = m.runOmegaDurableTaskEpoch.toString(); console.log(code.substring(code.indexOf('stepReceiptFromJour'), code.indexOf('stepReceiptFromJour') + 1500))"
+tool: write_file, src/cases/model.ts
+tool: write_file, src/cases/model.test.ts
+tool: shell, node --import tsx --test src/cases/model.test.ts
+tool: write_file, src/run/log.ts
+tool: write_file, src/run/log.test.ts
+tool: shell, node --import tsx --test src/run/log.test.ts
+tool: write_file, src/run/journal.ts
+tool: write_file, src/run/journal.test.ts
+tirion: provider retry 1, rate limited, retrying in 7s, You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. * Quota exceeded for metric: generativelanguage.goog…
+tool: shell, node --import tsx --test src/cases/*.test.ts src/run/*.test.ts
+tool: shell, node --import tsx --test src/cases/*.test.ts src/run/*.test.ts, failed: exit 1
+tool: apply_patch, src/run/journal.ts
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 8m 24s, 34 tool calls, 4 failed, 14 files, gemini-2.5-flash, 749,914 input and 4,689 output tokens, $0.07, session sess_350c8885778f8731
+error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 68. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.
+  next: retry it in the session with `tirion --resume sess_350c8885778f8731`
