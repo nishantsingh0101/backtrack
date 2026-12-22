@@ -1,0 +1,34 @@
+tirion: session sess_891507828e1e6033
+tool: list_dir, D:\backtrack
+tool: shell
+tool: shell, failed: EOF while parsing a string at line 1 column 60763
+tool: read_slice, D:\backtrack\package.json
+tool: shell
+tool: shell, failed: invalid tool arguments: stopped while streaming after 8000 bytes, because the last 2048 bytes repeated the same 228-byte text
+tool: shell
+tool: shell, failed: invalid tool arguments: stopped while streaming after 2432 bytes, because the last 2048 bytes repeated the same 35-byte text
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm run build
+tool: shell
+tool: shell, failed: invalid tool arguments: stopped while streaming after 2176 bytes, because the last 2048 bytes repeated the same 6-byte text
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, denied once: the one-time approval expired before it could be used, so the request was denied; run it again to request permission; the permission was applied
+tool: shell, npm test && node dist/cli.js doctor
+tool: shell, npm test && node dist/cli.js doctor, denied: The run's permission mode refused running this command outside the OS sandbox: the exact command reaches the network, which requires an explicit egress posture. The command was not run.
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+tool: read_slice, D:\backtrack\src\doctor.test.ts
+tool: read_slice, D:\backtrack\src\doctor.ts
+tool: read_slice, D:\backtrack\src\doctor.ts
+tool: apply_patch, D:\backtrack\src\doctor.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test && node dist/cli.js doctor
+tirion: completed in 14m 52s, 14 tool calls, 5 incomplete, 4 files, cheaperinference/glyph-cluster, 213,220 input and 23,040 output tokens, $0.00, session sess_891507828e1e6033

@@ -1,0 +1,14 @@
+{
+  "targets": [
+    {
+      "repo": "owner/fork",
+      "branch": "main",
+      "sonarProjectKey": "owner_fork",
+      "testCmd": "npm test"
+    }
+  ],
+  "attackTimeoutMs": 2000,
+  "slowMs": 100,
+  "fixedMs": 10,
+  "fuzzCount": 20000
+}
