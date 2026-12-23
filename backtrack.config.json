@@ -5,14 +5,16 @@
       "branch": "master",
       "sonarProjectKey": "nishantsingh0101_marked",
       "localPath": "D:/backtrack-targets/marked",
-      "testCmd": "npm run build:esbuild && npm run test:specs && npm run test:unit"
+      "testCmd": "npm run build:esbuild && npm run test:specs && node --test test/unit/Hooks.test.js test/unit/Lexer.test.js test/unit/Parser.test.js test/unit/demo.test.js test/unit/instance.test.js test/unit/marked.test.js",
+      "testNote": "bin.test.js excluded: spawns separate processes and fails on Windows before any change (environmental)"
     },
     {
       "repo": "nishantsingh0101/dayjs",
       "branch": "dev",
       "sonarProjectKey": "nishantsingh0101_dayjs",
       "localPath": "D:/backtrack-targets/dayjs",
-      "testCmd": "npx jest --coverage=false"
+      "testCmd": "npx jest --coverage=false --testPathIgnorePatterns test/plugin/timezone.test.js",
+      "testNote": "timezone DST test excluded: depends on the machine timezone and fails before any change (environmental)"
     }
   ],
   "attackTimeoutMs": 2000,
