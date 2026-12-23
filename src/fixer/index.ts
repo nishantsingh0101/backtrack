@@ -3,6 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import type { Case } from "../cases/model.js";
 import { runTirionOnce, type TirionRunInput } from "./tirion.js";
+import { resolveBin } from "../util/bin.js";
 
 export interface FixInput {
   caseRecord: Case;                 // from src/cases/model.ts
@@ -29,7 +30,7 @@ export interface FixResult {
 }
 
 function resetFlaggedFile(worktree: string, flaggedFile: string): void {
-  const r = spawnSync("git", ["checkout", "--", flaggedFile], {
+  const r = spawnSync(resolveBin("git"), ["checkout", "--", flaggedFile], {
     cwd: worktree,
     encoding: "utf-8",
   });

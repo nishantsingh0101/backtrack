@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
+import { resolveBin } from "../util/bin.js";
 import {
   SubagentSupervisor,
   createShellSubagentProfile,
@@ -269,7 +270,7 @@ export function detectChangedFiles(
   stdout: string,
 ): string[] {
   try {
-    const r = spawnSync("git", ["status", "--porcelain"], {
+    const r = spawnSync(resolveBin("git"), ["status", "--porcelain"], {
       cwd: worktree,
       encoding: "utf-8",
     });

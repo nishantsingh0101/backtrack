@@ -7,6 +7,7 @@ import test from "node:test";
 import { fixWithTirion } from "./index.js";
 import { buildTaskMarkdown, parseTirionStdout, isAllowedChange, detectChangedFiles, pickEnv } from "./tirion.js";
 import type { Case } from "../cases/model.js";
+import { resolveBin } from "../util/bin.js";
 
 function makeCase(): Case {
   return {
@@ -35,11 +36,12 @@ function makeWorktree(): { dir: string; cleanup: () => void } {
     ].join("\n"),
     "utf-8",
   );
-  spawnSync("git", ["init"], { cwd: dir, encoding: "utf-8" });
-  spawnSync("git", ["config", "user.email", "test@example.com"], { cwd: dir, encoding: "utf-8" });
-  spawnSync("git", ["config", "user.name", "Test"], { cwd: dir, encoding: "utf-8" });
-  spawnSync("git", ["add", "."], { cwd: dir, encoding: "utf-8" });
-  spawnSync("git", ["commit", "-m", "init"], { cwd: dir, encoding: "utf-8" });
+  const git = resolveBin("git");
+  spawnSync(git, ["init"], { cwd: dir, encoding: "utf-8" });
+  spawnSync(git, ["config", "user.email", "test@example.com"], { cwd: dir, encoding: "utf-8" });
+  spawnSync(git, ["config", "user.name", "Test"], { cwd: dir, encoding: "utf-8" });
+  spawnSync(git, ["add", "."], { cwd: dir, encoding: "utf-8" });
+  spawnSync(git, ["commit", "-m", "init"], { cwd: dir, encoding: "utf-8" });
   return {
     dir,
     cleanup: () => {
@@ -122,7 +124,7 @@ test("isAllowedChange accepts the flagged file only", () => {
 test("detectChangedFiles returns no changes when git status is clean", () => {
   const wt = fs.mkdtempSync(path.join(os.tmpdir(), "backtrack-fixer-detect-"));
   try {
-    spawnSync("git", ["init"], { cwd: wt, encoding: "utf-8" });
+    spawnSync(resolveBin("git"), ["init"], { cwd: wt, encoding: "utf-8" });
     const files = detectChangedFiles(wt, "src/target.ts", "no changes");
     assert.deepEqual(files, []);
   } finally {

@@ -1,7 +1,8 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { isAbsolute } from "node:path";
+import path, { isAbsolute } from "node:path";
 import process from "node:process";
+import { resolveBin } from "./util/bin.js";
 
 export type CheckStatus = "ok" | "warn" | "fail";
 
@@ -87,7 +88,10 @@ export function checkBinaryOnPath(
   displayName: string,
   runner: CommandRunner = runCommand,
 ): DoctorCheck {
-  const probe = process.platform === "win32" ? "where" : "which";
+  const systemRoot = process.env.SystemRoot || "C:\\Windows";
+  const probe = process.platform === "win32"
+    ? path.join(systemRoot, "System32", "where.exe")
+    : "/usr/bin/which";
   const result = runner(probe, [binary]);
 
   if (result.error || result.status !== 0) {
@@ -133,7 +137,18 @@ export function checkTirionBinary(
 }
 
 export function checkGhAuth(runner: CommandRunner = runCommand): DoctorCheck {
-  const result = runner("gh", ["auth", "status"]);
+  let ghBin: string;
+  try {
+    ghBin = resolveBin("gh");
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return {
+      name: "gh auth",
+      status: "fail",
+      detail: `gh not available: ${message}`,
+    };
+  }
+  const result = runner(ghBin, ["auth", "status"]);
 
   if (result.error) {
     return {

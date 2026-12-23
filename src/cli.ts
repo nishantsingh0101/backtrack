@@ -6,6 +6,7 @@ import { spawn } from "node:child_process";
 import { doctor } from "./doctor.js";
 import { runNight } from "./run/night.js";
 import { writeSite, writeMorningReport } from "./report/site.js";
+import { resolveBin } from "./util/bin.js";
 
 const COMMANDS = ["run", "drill", "backtest", "report", "site", "doctor"] as const;
 export type Command = (typeof COMMANDS)[number];
@@ -108,7 +109,7 @@ function sleep(ms: number): Promise<void> {
 function killProcessTree(pid: number | undefined): void {
   if (!pid) return;
   if (process.platform === "win32") {
-    spawn("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
+    spawn(resolveBin("taskkill"), ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
     return;
   }
   try {
@@ -152,7 +153,7 @@ function loadCasePrInfo(nightDir: string, caseId: string): { number: number; url
 
 async function countOpenPrsForBranch(branch: string, cwd: string): Promise<number | null> {
   return await new Promise((resolve) => {
-    const child = spawn("gh", ["pr", "list", "--head", branch, "--state", "open", "--json", "number"], {
+    const child = spawn(resolveBin("gh"), ["pr", "list", "--head", branch, "--state", "open", "--json", "number"], {
       cwd,
       stdio: ["ignore", "pipe", "pipe"],
       shell: process.platform === "win32",
