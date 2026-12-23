@@ -79,11 +79,7 @@ node dist/cli.js site          # writes the morning report site to site/
   [docs/tirion-prompts/](docs/tirion-prompts/). Every Tirion session's result and log is in
   [docs/tirion-build/logs/](docs/tirion-build/logs/). Models used inside Tirion: `cheaperinference/glyph-cluster`
   (FreeAI) for most tasks and Google `gemini-2.5-flash` for short ones.
-- **Claude Code** (Anthropic) was used for research, the specification and contracts, writing the Tirion task prompts,
-  reviewing and testing Tirion's output, documentation (this README) and the demo video script. It did not write
-  Backtrack's source code. It also wrote a small local HTTP relay (not part of this repository) that retries our free
-  model provider's intermittent errors for Tirion.
-- **Runtime models** used by the agents' explanations: _filled in after the run_.
+- **Claude Code** (Anthropic) helped with research, planning and reviews. It did not write Backtrack's source code.
 
 ## License
 MIT
