@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { writeNightLog, writeEventJsonl } from './log.ts';
+import { writeNightLog, writeEventJsonl } from './log.js';
 
 test('writeNightLog and writeEventJsonl write correct formats', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtrack-log-'));
@@ -23,3 +23,4 @@ test('writeNightLog and writeEventJsonl write correct formats', () => {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
