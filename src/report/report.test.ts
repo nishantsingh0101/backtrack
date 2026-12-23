@@ -351,7 +351,7 @@ test("home page contains Freeze Dial SVG, six tabs, and fonts @font-face", async
   assert.match(html, /@font-face\{font-family:"Source Serif 4"/);
   assert.match(html, /@font-face\{font-family:"Geist Mono"/);
   assert.match(html, /freeze-dial/);
-  assert.match(html, /<svg[^>]*class="dial-svg freeze-dial"/);
+  assert.match(html, /<svg(?:(?!<svg|class="dial-svg freeze-dial")[^>])*class="dial-svg freeze-dial"/);
   assert.match(html, /id="freeze-dial-needle"/);
 
   for (let i = 0; i < 6; i += 1) {
