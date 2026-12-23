@@ -3,6 +3,7 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { runNight } from './night.js';
 import { runCaseSteps } from './journal.js';
@@ -157,6 +158,7 @@ test('drill mode does not replace prosecution/fix/witness with simulated values'
 
 test('drill wait respects --wait-minutes (fails fast when witness never appears)', () => {
   const tmp = mkTmpDir('backtrack-drill-wait-');
+  const repoRoot = process.cwd();
   try {
     // Minimal config; run finishes with no cases so witness never appears.
     const configPath = path.join(tmp, 'backtrack.config.json');
@@ -164,9 +166,10 @@ test('drill wait respects --wait-minutes (fails fast when witness never appears)
 
     const started = Date.now();
     // Run the CLI from source so the test does not depend on a built dist/.
-    const cliPath = path.resolve(process.cwd(), 'src', 'cli.ts');
-    const r = spawnSync(process.execPath, ['--import', 'tsx', cliPath, 'drill', '--config', configPath, '--wait-minutes', '0.01'], {
-      cwd: process.cwd(),
+    const cliPath = path.resolve(repoRoot, 'src', 'cli.ts');
+    const tsxImport = pathToFileURL(path.resolve(repoRoot, 'node_modules', 'tsx', 'dist', 'esm', 'index.mjs')).href;
+    const r = spawnSync(process.execPath, ['--import', tsxImport, cliPath, 'drill', '--config', configPath, '--wait-minutes', '0.01'], {
+      cwd: tmp,
       encoding: 'utf8',
       env: { ...process.env, BACKTRACK_SIMULATE: '' },
       timeout: 30_000,
