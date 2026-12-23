@@ -9,6 +9,7 @@ import {
   LocalSandbox,
 } from "@future-agi/omega-core";
 import type { Case } from "../cases/model.js";
+import { extractRegexLiteralFromSource } from "../agents/index.js";
 
 export interface FixResultShape {
   ok: boolean;
@@ -397,49 +398,53 @@ export function readRegexFromFile(
   } catch (err) {
     return { error: `Could not read flagged file: ${String(err)}` };
   }
-  const lines = content.split(/\r?\n/);
+
+  const totalLines = content.split(/\r?\n/).length;
   const idx = Math.max(0, line - 1);
+  if (totalLines === 0) {
+    return { error: "Tirion did not change the flagged regex" };
+  }
+
+  // Look at the flagged line first, then at most 3 lines above and below (Tirion may reformat).
+  // The flagged line is authoritative: if it still contains the original regex unchanged, treat
+  // the case as unchanged even if another line in the window has a different regex.
+  const flaggedLineNo = idx + 1;
+  const flaggedFound = extractRegexLiteralFromSource(content, flaggedLineNo, undefined, abs);
+  if (flaggedFound) {
+    if (flaggedFound.pattern !== originalSource) {
+      return { newSource: flaggedFound.pattern, newFlags: flaggedFound.flags };
+    }
+    return { error: "Tirion did not change the flagged regex" };
+  }
+
   const ordered: number[] = [];
-  if (idx < lines.length) {
-    ordered.push(idx);
-  }
-  for (let i = 0; i < lines.length; i += 1) {
-    if (!ordered.includes(i)) {
-      ordered.push(i);
-    }
-  }
-
-  const literalRe = /\/((?:\\.|[^/\\\n])+)\/([dgimsuvy]*)/g;
-  for (const i of ordered) {
-    const lineText = lines[i];
-    literalRe.lastIndex = 0;
-    let m: RegExpExecArray | null;
-    while ((m = literalRe.exec(lineText)) !== null) {
-      const src = m[1];
-      const fl = m[2];
-      if (src !== originalSource && i === idx) {
-        return { newSource: src, newFlags: fl };
-      }
-    }
+  const push = (i: number): void => {
+    if (i < 0 || i >= totalLines) return;
+    if (i === idx) return;
+    if (!ordered.includes(i)) ordered.push(i);
+  };
+  for (let d = 1; d <= 3; d += 1) {
+    push(idx - d);
+    push(idx + d);
   }
 
+  let sawRegexInWindow = false;
   for (const i of ordered) {
-    if (i === idx) {
+    const lineNo = i + 1;
+    const found = extractRegexLiteralFromSource(content, lineNo, undefined, abs);
+    if (!found) {
       continue;
     }
-    const lineText = lines[i];
-    literalRe.lastIndex = 0;
-    let m: RegExpExecArray | null;
-    while ((m = literalRe.exec(lineText)) !== null) {
-      const src = m[1];
-      const fl = m[2];
-      if (src !== originalSource) {
-        return { newSource: src, newFlags: fl };
-      }
+    sawRegexInWindow = true;
+    if (found.pattern !== originalSource) {
+      return { newSource: found.pattern, newFlags: found.flags };
     }
   }
 
-  return { error: "Could not locate a changed regex literal in the flagged file" };
+  if (sawRegexInWindow) {
+    return { error: "Tirion did not change the flagged regex" };
+  }
+  return { error: "Tirion did not change the flagged regex" };
 }
 
 function readFileOrNull(filePath: string): string | null {

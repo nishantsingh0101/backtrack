@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
+import { readFileSync } from "node:fs";
 import { GitClient } from "./client.js";
 
 test("GitClient openPr is idempotent when PR already exists", () => {
@@ -56,6 +57,7 @@ test("GitClient comment is idempotent by marker", () => {
 
 test("GitClient comment adds comment when marker does not exist", () => {
   const calls: Array<{ cmd: string; args: string[] }> = [];
+  let commentBody = "";
   const fakeExec = (cmd: string, args: string[]) => {
     calls.push({ cmd, args });
     if (args.includes("view")) {
@@ -69,6 +71,12 @@ test("GitClient comment adds comment when marker does not exist", () => {
         stderr: "",
       };
     }
+    if (args.includes("comment")) {
+      const bodyFileIdx = args.indexOf("--body-file");
+      if (bodyFileIdx !== -1) {
+        commentBody = readFileSync(args[bodyFileIdx + 1], "utf8");
+      }
+    }
     return { status: 0, stdout: "", stderr: "" };
   };
 
@@ -77,5 +85,7 @@ test("GitClient comment adds comment when marker does not exist", () => {
 
   const commentCalls = calls.filter((c) => c.args.includes("comment"));
   assert.strictEqual(commentCalls.length, 1);
-  assert.ok(commentCalls[0].args.some((arg) => arg.includes("<!-- backtrack:case-123 -->")));
+  assert.ok(commentCalls[0].args.includes("--body-file"));
+  assert.ok(commentBody.includes("<!-- backtrack:case-123 -->"));
+  assert.ok(commentBody.includes("Evidence body"));
 });
