@@ -131,7 +131,8 @@ function prBody(c: Case, prosecution: any, witnessResult: any, gate: string, ses
     '',
     `Case: \`${c.id}\``,
     `File: \`${c.file}:${c.line}\``,
-    `Sonar rule: \`${c.sonarIssueKey ?? 'n/a'}\``,
+    `Sonar rule: \`${c.sonarRule ?? 'n/a'}\``,
+    `Sonar issue: \`${c.sonarIssueKey ?? 'n/a'}\``,
     '',
     '### Before / After',
     `- Before: \`${c.pattern}\``,
@@ -202,11 +203,35 @@ function ensureTargetRepoReady(target: TargetConfig, nightDir: string): GitClien
   return git;
 }
 
-function ensureCaseWorktree(targetGit: GitClient, config: Config, target: TargetConfig, caseId: string): string {
+export function ensureWorktreeDependencies(targetLocalPath: string, worktreeDir: string, nightDir: string, caseId: string): void {
+  const targetNodeModules = path.join(targetLocalPath, 'node_modules');
+  const worktreeNodeModules = path.join(worktreeDir, 'node_modules');
+  if (!fs.existsSync(targetNodeModules)) return;
+  if (fs.existsSync(worktreeNodeModules)) return;
+  try {
+    const stat = fs.lstatSync(targetNodeModules);
+    // Use a junction for directories on Windows; also fine for dir symlinks elsewhere.
+    const type = stat.isDirectory() ? 'junction' : 'file';
+    fs.symlinkSync(targetNodeModules, worktreeNodeModules, type);
+    writeNightLog(nightDir, `WORKTREE_DEPS case=${caseId} linked=node_modules`);
+  } catch (err) {
+    // Best-effort: tests may still pass without deps (e.g. no deps needed) or fail later with a clear error.
+    const msg = err instanceof Error ? err.message : String(err);
+    writeNightLog(nightDir, `WORKTREE_DEPS_WARN case=${caseId} error=${msg}`);
+  }
+}
+
+function ensureCaseWorktree(targetGit: GitClient, config: Config, target: TargetConfig, caseId: string, nightDir: string): string {
   const worktreeDir = computeWorktreeDir(config, target, caseId);
   const branch = `backtrack/${caseId}`;
   const base = `origin/${target.branch ?? 'main'}`;
+  const existed = fs.existsSync(worktreeDir);
   targetGit.worktreeAdd(worktreeDir, branch, base);
+  const targetLocalPath = resolveTargetLocalPath(target);
+  ensureWorktreeDependencies(targetLocalPath, worktreeDir, nightDir, caseId);
+  if (!existed) {
+    writeNightLog(nightDir, `WORKTREE_READY case=${caseId} path=${worktreeDir}`);
+  }
   return worktreeDir;
 }
 
@@ -329,7 +354,7 @@ export async function runNight(opts: {
         repo: c.repo,
         file: c.file,
         line: c.line,
-        sonarRule: c.sonarIssueKey ?? 'S5852/S8786',
+        sonarRule: c.sonarRule ?? 'S5852/S8786',
         sonarIssueKey: c.sonarIssueKey ?? '',
         before: c.pattern,
         after: c.pattern,
@@ -421,9 +446,8 @@ export async function runNight(opts: {
                 upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
                 return { result: fixResult };
               }
-              const wt = ensureCaseWorktree(targetGit, config, target, c.id);
+              const wt = ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
               worktreePrepared = true;
-              writeNightLog(nightDir, `WORKTREE_READY case=${c.id} path=${wt}`);
               const fixResult = await fixWithTirion({
                 caseRecord: c,
                 worktree: wt,
@@ -431,6 +455,8 @@ export async function runNight(opts: {
                 attackLength: state.prosecution?.attackLength ?? 0,
                 growth: state.prosecution?.growth ?? [],
                 memoryHints: [],
+                sonarRule: c.sonarRule ?? 'S5852/S8786',
+                sonarIssueKey: c.sonarIssueKey ?? '',
               });
               state.fix = fixResult;
               fs.writeFileSync(path.join(caseDirAbs, 'tirion-result.json'), JSON.stringify(fixResult, null, 2));
@@ -463,7 +489,7 @@ export async function runNight(opts: {
                 return { result: witnessResult };
               }
               if (!worktreePrepared) {
-                ensureCaseWorktree(targetGit, config, target, c.id);
+                ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
                 worktreePrepared = true;
               }
               const wt = computeWorktreeDir(config, target, c.id);
@@ -492,7 +518,7 @@ export async function runNight(opts: {
                 return { result: { skipped: true, reason: 'witness-not-passed' } };
               }
               const branch = `backtrack/${c.id}`;
-              const wt = ensureCaseWorktree(targetGit, config, target, c.id);
+              const wt = ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
               worktreePrepared = true;
               const worktreeGit = targetGit.forCwd(wt);
 

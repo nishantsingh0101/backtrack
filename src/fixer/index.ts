@@ -11,6 +11,8 @@ export interface FixInput {
   growth: { len: number; ms: number | "timeout" }[];
   memoryHints: string[];            // rewrite patterns that passed before (may be empty)
   retryFacts?: string;              // set on the single retry: what failed last time
+  sonarRule?: string;               // e.g. typescript:S8786
+  sonarIssueKey?: string;           // the Sonar issue key
 }
 
 export interface FixResult {
@@ -102,6 +104,8 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
     memoryHints: input.memoryHints,
     retryFacts: input.retryFacts,
     caseDir: caseDirFor(input, 1),
+    sonarRule: input.sonarRule,
+    sonarIssueKey: input.sonarIssueKey,
   };
 
   const first = await runTirionOnce(firstInput);

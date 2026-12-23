@@ -6,6 +6,13 @@ export interface SonarClientOptions {
   fetchFn?: typeof globalThis.fetch;
 }
 
+export interface SonarTextRange {
+  startLine: number;
+  endLine: number;
+  startOffset: number;
+  endOffset: number;
+}
+
 export interface SonarIssue {
   key: string;
   rule: string;
@@ -14,6 +21,7 @@ export interface SonarIssue {
   message: string;
   component: string;
   line?: number;
+  textRange?: SonarTextRange;
 }
 
 export type QualityGateStatus = "OK" | "ERROR" | "NONE";

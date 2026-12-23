@@ -8,6 +8,7 @@ export interface Case {
   pattern: string;
   flags: string;
   sonarIssueKey?: string;
+  sonarRule?: string;
   source: 'sonar' | 'scan';
 }
 

@@ -34,6 +34,9 @@ export interface TirionRunInput {
   memoryHints: string[];
   retryFacts?: string;
   caseDir: string;
+  sonarRule?: string;
+  sonarIssueKey?: string;
+  sourceLineText?: string;
 }
 
 export interface TirionRunOutput {
@@ -59,7 +62,7 @@ function ensureStoreKey(): void {
   process.env.OMEGA_STORE_KEY = crypto.randomBytes(32).toString("base64");
 }
 
-function pickEnv(env: NodeJS.ProcessEnv): Record<string, string> {
+export function pickEnv(env: NodeJS.ProcessEnv): Record<string, string> {
   const allowPrefixes = ["TIRION_"];
   const allowExact = new Set([
     "OPENAI_API_KEY",
@@ -91,6 +94,8 @@ function pickEnv(env: NodeJS.ProcessEnv): Record<string, string> {
     "Path",
     "HOME",
     "USERPROFILE",
+    "APPDATA",
+    "LOCALAPPDATA",
     "HOMEDRIVE",
     "HOMEPATH",
     "TMP",
@@ -110,6 +115,18 @@ function pickEnv(env: NodeJS.ProcessEnv): Record<string, string> {
   return out;
 }
 
+function extractSourceLineText(worktree: string, file: string, line: number): string {
+  const abs = path.isAbsolute(file) ? file : path.join(worktree, file);
+  try {
+    const content = fs.readFileSync(abs, 'utf-8');
+    const lines = content.split(/\r?\n/);
+    const idx = Math.max(0, line - 1);
+    return lines[idx] ?? '';
+  } catch {
+    return '';
+  }
+}
+
 export function buildTaskMarkdown(input: TirionRunInput): string {
   const preview = input.attackPreview.slice(0, TASK_PREVIEW_LIMIT);
   const growthLines = input.growth
@@ -123,6 +140,11 @@ export function buildTaskMarkdown(input: TirionRunInput): string {
   const retryBlock = input.retryFacts
     ? `\n## Retry facts (previous attempt failed)\n${input.retryFacts}\n`
     : "";
+  const sourceLine = input.sourceLineText ?? extractSourceLineText(input.worktree, input.caseRecord.file, input.caseRecord.line);
+  const sourceLineBlock = sourceLine.length > 0 ? sourceLine : '(unavailable)';
+
+  const sonarRule = input.sonarRule ?? (input.caseRecord as { sonarRule?: string }).sonarRule ?? 'n/a';
+  const sonarIssueKey = input.sonarIssueKey ?? (input.caseRecord as { sonarIssueKey?: string }).sonarIssueKey ?? 'n/a';
 
   return `# Fix catastrophic regex backtracking
 
@@ -130,8 +152,10 @@ export function buildTaskMarkdown(input: TirionRunInput): string {
 - caseId: ${input.caseRecord.id}
 - file: ${input.caseRecord.file}
 - line: ${input.caseRecord.line}
-- regex source: ${input.caseRecord.pattern}
-- regex flags: ${input.caseRecord.flags}
+- sonarRule: ${sonarRule}
+- sonarIssueKey: ${sonarIssueKey}
+- exact source line (${input.caseRecord.line}): ${sourceLineBlock}
+- full regex literal to replace: /${input.caseRecord.pattern}/${input.caseRecord.flags}
 
 ## Attack evidence
 - attack preview (first ${TASK_PREVIEW_LIMIT} chars): ${JSON.stringify(preview)}
@@ -141,6 +165,7 @@ ${growthLines || "- (no growth data)"}
 
 ## Constraints
 - Rewrite ONLY this regex so it runs in linear time and matches exactly the same strings.
+- Change only that regex literal (same location in the flagged file).
 - Prefer possessive-free JS-compatible patterns.
 - Do not add a semver-major dependency.
 - Keep the public API the same.
@@ -151,7 +176,7 @@ ${retryBlock}
 ${hintsBlock}
 
 ## Output
-Edit the flagged regex in the target file only. When done, print a short summary of what changed.
+Edit the flagged regex in the target file only. Replace the full regex literal shown above with the safe equivalent. When done, print a short summary of what changed.
 `;
 }
 

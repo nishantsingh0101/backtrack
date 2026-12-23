@@ -5,7 +5,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 import { fixWithTirion } from "./index.js";
-import { buildTaskMarkdown, parseTirionStdout, isAllowedChange, detectChangedFiles } from "./tirion.js";
+import { buildTaskMarkdown, parseTirionStdout, isAllowedChange, detectChangedFiles, pickEnv } from "./tirion.js";
 import type { Case } from "../cases/model.js";
 
 function makeCase(): Case {

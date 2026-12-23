@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { detectReachability, scout, prosecute, witness, createCrew } from './index.js';
+import { detectReachability, scout, prosecute, witness, createCrew, extractRegexLiteralFromSource } from './index.js';
 import type { Case } from '../cases/model.js';
 
 function makeCase(overrides: Partial<Case> = {}): Case {
@@ -151,7 +151,62 @@ test('scout uses sonar issues and falls back to local scan, deduped', async () =
     const sonarCase = cases.find((c) => c.source === 'sonar');
     assert.ok(sonarCase);
     assert.strictEqual(sonarCase?.sonarIssueKey, 'ISSUE1');
+    assert.strictEqual(sonarCase?.sonarRule, 'typescript:S5852');
     assert.strictEqual(sonarCase?.pattern, '(a+)+$');
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('extractRegexLiteralFromSource picks the full literal when textRange covers only a fragment', () => {
+  const src = "const re = /\\.?0+$/;\n";
+  // Sonar highlights only "0+$" inside the literal. On line 1, "/\.?0+$/" starts at col 11 (0-based).
+  // The "0+$" fragment starts at offset 15 within the line (0-based) and ends at 18.
+  const result = extractRegexLiteralFromSource(src, 1, { startLine: 1, endLine: 1, startOffset: 15, endOffset: 18 });
+  assert.ok(result);
+  assert.strictEqual(result?.pattern, '\\.?0+$');
+  assert.strictEqual(result?.flags, '');
+});
+
+test('scout extracts full regex literal when Sonar textRange covers only a fragment', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'bt-scout-range-'));
+  try {
+    const file = path.join(dir, 'freeze-meter.ts');
+    // line 52 (1-based) in our constructed file will contain the pattern.
+    const lines: string[] = [];
+    for (let i = 0; i < 51; i += 1) lines.push(`// pad ${i + 1}`);
+    lines.push("  const bad = /\\.?0+$/; // trailing zeros");
+    await fs.writeFile(file, lines.join('\n') + '\n', 'utf8');
+
+    // textRange points at "0+$" fragment on line 52. Compute offsets from the actual line.
+    const targetLine = lines[51];
+    const fragment = '0+$';
+    const startOffset = targetLine.indexOf(fragment);
+    assert.ok(startOffset >= 0);
+
+    const sonar = {
+      async issues() {
+        return [
+          {
+            key: 'ISSUE-FRAG',
+            rule: 'typescript:S5852',
+            severity: 'CRITICAL',
+            status: 'OPEN',
+            message: 'Fix this regex',
+            component: 'proj:freeze-meter.ts',
+            line: 52,
+            textRange: { startLine: 52, endLine: 52, startOffset, endOffset: startOffset + fragment.length },
+          },
+        ];
+      },
+    } as unknown as import('../sonar/client.ts').SonarClient;
+
+    const cases = await scout(sonar, { repo: 'owner/repo', sonarProjectKey: 'proj', localPath: dir });
+    assert.strictEqual(cases.length, 1);
+    assert.strictEqual(cases[0].pattern, '\\.?0+$');
+    assert.strictEqual(cases[0].flags, '');
+    assert.strictEqual(cases[0].sonarRule, 'typescript:S5852');
+    assert.strictEqual(cases[0].sonarIssueKey, 'ISSUE-FRAG');
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
   }
