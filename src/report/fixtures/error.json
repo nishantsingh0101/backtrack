@@ -1,0 +1,51 @@
+{
+  "night": "2026-12-23",
+  "status": "error",
+  "startedAt": "2026-12-22T19:33:00Z",
+  "endedAt": "2026-12-22T20:10:00Z",
+  "shiftHours": 0.6,
+  "targets": [
+    { "repo": "nishantsingh0101/marked", "sonarProjectKey": "nishantsingh0101_marked" }
+  ],
+  "error": {
+    "agent": "gatekeeper",
+    "message": "SonarQube quality gate request timed out after 120 seconds.",
+    "resumeCommand": "backtrack run --until 07:00"
+  },
+  "counts": { "found": 4, "confirmed": 2, "merged": 1, "needsYou": 0, "notReproduced": 1, "failed": 1 },
+  "cases": [
+    {
+      "id": "3f9a1c2b7d10",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 599,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AZmarked001",
+      "before": "/^([a-zA-Z0-9_\\-+]+)*@([a-zA-Z0-9_\\-.]+)*\\.([a-zA-Z]{2,})$/",
+      "after": "/^[a-zA-Z0-9_\\-+]+@(?:[a-zA-Z0-9_\\-]+\\.)+[a-zA-Z]{2,}$/",
+      "attackLength": 50000,
+      "beforeMs": 41000,
+      "afterMs": 0.2,
+      "growth": [
+        { "len": 1000, "ms": 3 },
+        { "len": 5000, "ms": 85 },
+        { "len": 20000, "ms": 4200 },
+        { "len": 50000, "ms": 41000 }
+      ],
+      "reachability": { "label": "user-input", "reason": "matches the href value read from markdown link input" },
+      "equivalence": { "verdict": "equivalent", "examples": [], "reason": "" },
+      "tests": "pass",
+      "gate": "OK",
+      "decision": "merged",
+      "reasons": [],
+      "pr": { "number": 12, "url": "https://github.com/nishantsingh0101/marked/pull/12" },
+      "tirionSessionId": "sess_01JMARKED001",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs/2026-12-23/cases/3f9a1c2b7d10/"
+    }
+  ],
+  "events": [
+    { "at": "2026-12-22T20:10:00Z", "kind": "failure", "caseId": "3f9a1c2b7d10", "text": "Gatekeeper stopped: SonarQube quality gate request timed out after 120 seconds." }
+  ],
+  "costUsd": 0.31
+}

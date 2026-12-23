@@ -1,0 +1,20 @@
+{
+  "night": "2026-12-23",
+  "status": "permission",
+  "startedAt": "2026-12-22T19:33:00Z",
+  "shiftHours": 0.0,
+  "targets": [
+    { "repo": "nishantsingh0101/marked", "sonarProjectKey": "nishantsingh0101_marked" }
+  ],
+  "permission": {
+    "agent": "scout",
+    "missing": "SONAR_TOKEN",
+    "fix": "add SONAR_TOKEN to .env (a SonarCloud user token with issue read access)"
+  },
+  "counts": { "found": 0, "confirmed": 0, "merged": 0, "needsYou": 0, "notReproduced": 0, "failed": 0 },
+  "cases": [],
+  "events": [
+    { "at": "2026-12-22T19:33:00Z", "kind": "failure", "caseId": "", "text": "Scout could not start: SONAR_TOKEN is missing." }
+  ],
+  "costUsd": 0.0
+}

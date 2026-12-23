@@ -1,0 +1,18 @@
+{
+  "night": "2026-12-23",
+  "status": "empty",
+  "startedAt": "2026-12-22T19:33:00Z",
+  "endedAt": "2026-12-22T19:35:12Z",
+  "shiftHours": 0.04,
+  "targets": [
+    { "repo": "nishantsingh0101/marked", "sonarProjectKey": "nishantsingh0101_marked" },
+    { "repo": "iamkun/dayjs", "sonarProjectKey": "iamkun_dayjs" }
+  ],
+  "counts": { "found": 0, "confirmed": 0, "merged": 0, "needsYou": 0, "notReproduced": 0, "failed": 0 },
+  "cases": [],
+  "events": [
+    { "at": "2026-12-22T19:33:00Z", "kind": "note", "caseId": "", "text": "Night shift started for 2 targets." },
+    { "at": "2026-12-22T19:35:12Z", "kind": "note", "caseId": "", "text": "Scout finished: no new S5852 or S8786 issues found." }
+  ],
+  "costUsd": 0.03
+}

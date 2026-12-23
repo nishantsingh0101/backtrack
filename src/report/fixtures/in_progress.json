@@ -1,0 +1,69 @@
+{
+  "night": "2026-12-23",
+  "status": "in_progress",
+  "startedAt": "2026-12-22T19:33:00Z",
+  "shiftHours": 1.5,
+  "targets": [
+    { "repo": "nishantsingh0101/marked", "sonarProjectKey": "nishantsingh0101_marked" }
+  ],
+  "counts": { "found": 6, "confirmed": 3, "merged": 1, "needsYou": 0, "notReproduced": 1, "failed": 0 },
+  "worst": { "caseId": "3f9a1c2b7d10", "inputLength": 37, "beforeMs": 41000, "afterMs": 0.2 },
+  "cases": [
+    {
+      "id": "3f9a1c2b7d10",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 599,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AZmarked001",
+      "before": "/^([a-zA-Z0-9_\\-+]+)*@([a-zA-Z0-9_\\-.]+)*\\.([a-zA-Z]{2,})$/",
+      "after": "/^[a-zA-Z0-9_\\-+]+@(?:[a-zA-Z0-9_\\-]+\\.)+[a-zA-Z]{2,}$/",
+      "attackLength": 50000,
+      "beforeMs": 41000,
+      "afterMs": 0.2,
+      "growth": [
+        { "len": 1000, "ms": 3 },
+        { "len": 5000, "ms": 85 },
+        { "len": 20000, "ms": 4200 },
+        { "len": 50000, "ms": 41000 }
+      ],
+      "reachability": { "label": "user-input", "reason": "matches the href value read from markdown link input" },
+      "equivalence": { "verdict": "equivalent", "examples": [], "reason": "" },
+      "tests": "pass",
+      "gate": "OK",
+      "decision": "merged",
+      "reasons": [],
+      "pr": { "number": 12, "url": "https://github.com/nishantsingh0101/marked/pull/12" },
+      "tirionSessionId": "sess_01JMARKED001",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs/2026-12-23/cases/3f9a1c2b7d10/"
+    },
+    {
+      "id": "pending002",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 210,
+      "sonarRule": "typescript:S5852",
+      "sonarIssueKey": "AZmarked003",
+      "before": "/^( +|\\t)(.*\\n?)*/",
+      "after": "",
+      "attackLength": 0,
+      "beforeMs": 0,
+      "afterMs": 0,
+      "growth": [],
+      "reachability": { "label": "unknown", "reason": "pending analysis" },
+      "equivalence": { "verdict": "unprovable", "examples": [], "reason": "not checked yet" },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "needs-human",
+      "reasons": ["pending: prosecutor has not finished"],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs/2026-12-23/cases/pending002/"
+    }
+  ],
+  "events": [
+    { "at": "2026-12-22T19:33:00Z", "kind": "note", "caseId": "", "text": "Night shift started for 1 target." }
+  ],
+  "costUsd": 0.12
+}
