@@ -172,6 +172,13 @@ ${growthLines || "- (no growth data)"}
 - Do not touch other code.
 - Keep tests passing.
 ${retryBlock}
+## Tools
+- You may run \`node\` to time the old and new regex on the attack string.
+- You must not run \`npm install\`.
+- You must not use the network.
+- You must not commit.
+- Finish with a one-line summary of what changed.
+
 ## Rewrite patterns that passed before (memory hints)
 ${hintsBlock}
 
@@ -482,7 +489,9 @@ export async function runTirionOnce(input: TirionRunInput): Promise<TirionRunOut
     "--format",
     "result-json",
     "--prompt-permission-mode",
-    "fail-on-ask",
+    "allow-and-record",
+    "--access",
+    "workspace",
     "--timeout",
     "900",
     "--cd",
@@ -594,7 +603,28 @@ export async function runTirionOnce(input: TirionRunInput): Promise<TirionRunOut
   }
 
   const ok = statusOk && lineEdit.ok && !validationError;
-  const finalError = error ?? validationError;
+  let finalError = error ?? validationError;
+  // When Tirion exited unsuccessfully and produced no valid edit, prefer the real
+  // process outcome over the generic "no detectable file changes" message so the
+  // caller can report why Tirion failed (permission denial, timeout, etc.).
+  if (!ok && !error && !statusOk) {
+    const detailParts: string[] = [];
+    if (outcome && outcome !== "ok" && outcome !== "failed") {
+      detailParts.push('outcome=' + String(outcome));
+    }
+    if (stderr.trim().length > 0) {
+      const stderrTail = stderr.trim().replace(/\s+/g, " ").slice(-500);
+      detailParts.push(stderrTail);
+    }
+    if (validationError && validationError !== "Tirion made no detectable file changes") {
+      detailParts.push(validationError);
+    }
+    if (detailParts.length > 0) {
+      finalError = detailParts.join("; ");
+    } else if (validationError) {
+      finalError = validationError;
+    }
+  }
 
   const result: FixResultShape = {
     ok,

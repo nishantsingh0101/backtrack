@@ -256,6 +256,24 @@ function isSimulateMode(): boolean {
   return process.env.BACKTRACK_SIMULATE === '1';
 }
 
+function describeFixFailure(fix: { outcome: string; error?: string; exitCode: number }): string {
+  const hay = `${fix.outcome} ${fix.error ?? ''}`.toLowerCase();
+  if (hay.includes('permission') && (hay.includes('denied') || hay.includes('cancel'))) {
+    return 'Tirion did not produce a fix (cancelled after a permission request)';
+  }
+  if (hay.includes('timeout') || fix.exitCode === 143) {
+    return 'Tirion did not produce a fix (timeout)';
+  }
+  if (fix.error && fix.error.trim().length > 0) {
+    const detail = fix.error.trim().replace(/\s+/g, ' ').slice(0, 200);
+    return `Tirion did not produce a fix (${detail})`;
+  }
+  if (fix.outcome && fix.outcome.trim().length > 0 && fix.outcome !== 'ok') {
+    return `Tirion did not produce a fix (${fix.outcome.trim()})`;
+  }
+  return 'Tirion did not produce a fix';
+}
+
 async function maybeSleepForDrill(stepId: string, sleep: (ms: number) => Promise<void> = defaultSleep): Promise<void> {
   if (!isDrillMode()) return;
   if (stepId === 'witness') {
@@ -378,7 +396,12 @@ export async function runNight(opts: {
     const caseDirAbs = path.join(nightDir, 'cases', c.id);
     fs.mkdirSync(caseDirAbs, { recursive: true });
     const caseEntry = ensureCaseEntry(c);
-    if (caseEntry.decision === 'failed') {
+    const fixNotOkOnResume =
+      caseEntry.decision === 'failed' &&
+      caseEntry.tirionAttempts > 0 &&
+      caseEntry.after === caseEntry.before &&
+      caseEntry.reasons.some((r) => r.startsWith('Tirion did not produce a fix'));
+    if (caseEntry.decision === 'failed' && !fixNotOkOnResume) {
       caseEntry.decision = 'needs-human';
       caseEntry.reasons = [];
       upsertCase(report, caseEntry);
@@ -407,6 +430,19 @@ export async function runNight(opts: {
         attackLength: caseEntry.attackLength,
         growth: caseEntry.growth,
         reachability: caseEntry.reachability,
+      } as any;
+    }
+    if (caseEntry.tirionAttempts > 0 && caseEntry.after === caseEntry.before && caseEntry.decision === 'failed') {
+      state.fix = {
+        ok: false,
+        newSource: undefined,
+        newFlags: undefined,
+        sessionId: caseEntry.tirionSessionId,
+        outcome: 'failed',
+        exitCode: 1,
+        attempts: caseEntry.tirionAttempts,
+        changedFiles: [],
+        error: caseEntry.reasons[0] ?? 'Tirion did not produce a fix',
       } as any;
     }
     if (caseEntry.afterMs > 0 || caseEntry.tests !== 'skipped' || caseEntry.equivalence.verdict !== 'unprovable') {
@@ -493,10 +529,29 @@ export async function runNight(opts: {
               sonarIssueKey: c.sonarIssueKey ?? '',
             }), retryOpts());
             state.fix = fixResult;
-            fs.writeFileSync(path.join(caseDirAbs, 'tirion-result.json'), JSON.stringify(fixResult, null, 2));
             caseEntry.tirionSessionId = fixResult.sessionId ?? '';
             caseEntry.tirionAttempts = fixResult.attempts;
             if (fixResult.ok && fixResult.newSource) caseEntry.after = fixResult.newSource;
+            if (!fixResult.ok) {
+              // Do not run Witness on an unchanged/half-edited worktree. Reset the
+              // flagged file so no stray edit is left behind, then fail with the
+              // real Tirion reason.
+              try {
+                targetGit.forCwd(wt).runGit(['checkout', '--', c.file]);
+              } catch {
+                // best effort: the worktree is throwaway and will be removed later
+              }
+              const reason = describeFixFailure(fixResult);
+              caseEntry.decision = 'failed';
+              caseEntry.reasons = [reason];
+              caseEntry.tests = 'skipped';
+              caseEntry.gate = 'NONE';
+              upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+              writeNightLog(nightDir, `FIX_FAILED case=${c.id} attempts=${fixResult.attempts} reason=${reason}`);
+              addEvent(report, { at: new Date().toISOString(), kind: 'failure', caseId: c.id, text: reason });
+              await saveAndRender();
+              return { result: { ...fixResult, error: reason }, terminal: { kind: 'failed', reason } };
+            }
             upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
             return { result: fixResult };
           },
@@ -505,6 +560,7 @@ export async function runNight(opts: {
           stepId: 'witness',
           handler: async () => {
             if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
+            if (state.fix && !state.fix.ok) return { result: { skipped: true, reason: 'fix-not-ok' } };
             writeNightLog(nightDir, `WITNESS_START case=${c.id}`);
             await maybeSleepForDrill('witness', sleepFn);
             if (isSimulateMode()) {
@@ -531,7 +587,8 @@ export async function runNight(opts: {
             const newFlags = state.fix?.newFlags ?? c.flags;
             const witnessResult = await witnessFn(c, newSource, newFlags, state.prosecution!, { worktree: wt, testCmd: target?.testCmd });
             state.witness = witnessResult;
-            fs.writeFileSync(path.join(caseDirAbs, 'witness.json'), JSON.stringify(witnessResult, null, 2));
+            fs.mkdirSync(caseDirAbs, { recursive: true });
+            fs.writeFileSync(path.join(caseDirAbs, 'witness.json'), JSON.stringify(witnessResult, null, 2) + '\n');
             caseEntry.afterMs = witnessResult.afterMs === 'timeout' ? config.attackTimeoutMs : witnessResult.afterMs;
             caseEntry.equivalence = witnessResult.equivalence;
             caseEntry.tests = witnessResult.testsPass === null ? 'skipped' : witnessResult.testsPass ? 'pass' : 'fail';
@@ -576,6 +633,7 @@ export async function runNight(opts: {
         {
           stepId: 'gate',
           handler: async () => {
+            if (state.fix && !state.fix.ok) return { result: { skipped: true, reason: 'fix-not-ok' } };
             if (dryRun || isSimulateMode()) {
               state.gate = 'NONE';
               caseEntry.gate = 'NONE';
@@ -595,6 +653,13 @@ export async function runNight(opts: {
         {
           stepId: 'decide',
           handler: async () => {
+            if (state.fix && !state.fix.ok) {
+              const decisionResult = { decision: 'failed' as const, reasons: caseEntry.reasons.length > 0 ? caseEntry.reasons : ['Tirion did not produce a fix'] };
+              caseEntry.decision = 'failed';
+              caseEntry.reasons = decisionResult.reasons;
+              upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+              return { result: decisionResult, terminal: { kind: 'failed', reason: decisionResult.reasons[0] } };
+            }
             if (state.prosecution && !state.prosecution.confirmed) {
               const decisionResult = { decision: 'not-reproduced' as const, reasons: ['attack not reproduced'] };
               caseEntry.decision = 'not-reproduced';

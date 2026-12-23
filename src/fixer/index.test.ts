@@ -295,3 +295,123 @@ test("fixWithTirion retries once when first attempt fails with retryable exit co
     fs.rmSync(fakeDir, { recursive: true, force: true });
   }
 });
+
+test("fixWithTirion invokes tirion with allow-and-record permission mode and workspace access", async () => {
+  const wt = makeWorktree();
+  const fakeDir = fs.mkdtempSync(path.join(os.tmpdir(), "backtrack-fake-tirion-args-"));
+  const prev = process.env.TIRION_BIN;
+  try {
+    const argsPath = path.join(fakeDir, "args.json");
+    const fake = writeFakeTirion(
+      fakeDir,
+      "fake-tirion-args.js",
+      [
+        "const fs = require('fs');",
+        "const path = require('path');",
+        "const args = process.argv.slice(2);",
+        `fs.writeFileSync(${JSON.stringify(argsPath.replace(/\\/g, "/"))}, JSON.stringify(args), 'utf-8');`,
+        "const cdIdx = args.indexOf('--cd');",
+        "const cwd = cdIdx >= 0 ? args[cdIdx + 1] : process.cwd();",
+        "const target = path.join(cwd, 'src', 'target.ts');",
+        "const content = fs.readFileSync(target, 'utf-8');",
+        "fs.writeFileSync(target, content.replace('/(a+)+$/', '/(a+)$/'), 'utf-8');",
+        "console.log(JSON.stringify({ final_text: 'fixed', outcome: 'ok', session_id: 'sess_args_1' }));",
+        "process.exit(0);",
+      ].join("\n") + "\n",
+    );
+    process.env.TIRION_BIN = fake;
+
+    const result = await fixWithTirion({
+      caseRecord: makeCase(),
+      worktree: wt.dir,
+      attackPreview: "aaa!",
+      attackLength: 10,
+      growth: [],
+      memoryHints: [],
+    });
+
+    assert.equal(result.ok, true);
+    const seen = JSON.parse(fs.readFileSync(argsPath, "utf-8")) as string[];
+    const modeIdx = seen.indexOf("--prompt-permission-mode");
+    assert.notEqual(modeIdx, -1);
+    assert.equal(seen[modeIdx + 1], "allow-and-record");
+    const accessIdx = seen.indexOf("--access");
+    assert.notEqual(accessIdx, -1);
+    assert.equal(seen[accessIdx + 1], "workspace");
+  } finally {
+    if (prev === undefined) {
+      delete process.env.TIRION_BIN;
+    } else {
+      process.env.TIRION_BIN = prev;
+    }
+    wt.cleanup();
+    fs.rmSync(fakeDir, { recursive: true, force: true });
+  }
+});
+
+test("fixWithTirion after two failed attempts reports real Tirion reason and attempt count", async () => {
+  const wt = makeWorktree();
+  const fakeDir = fs.mkdtempSync(path.join(os.tmpdir(), "backtrack-fake-tirion-fail2-"));
+  const prev = process.env.TIRION_BIN;
+  try {
+    const fake = writeFakeTirion(
+      fakeDir,
+      "fake-tirion-fail2.js",
+      [
+        "console.log(JSON.stringify({ final_text: 'denied', outcome: 'cancelled', session_id: 'sess_fail' }));",
+        "console.error('permission request denied by mode');",
+        "process.exit(1);",
+      ].join("\n") + "\n",
+    );
+    process.env.TIRION_BIN = fake;
+
+    const result = await fixWithTirion({
+      caseRecord: makeCase(),
+      worktree: wt.dir,
+      attackPreview: "aaa!",
+      attackLength: 10,
+      growth: [],
+      memoryHints: [],
+    });
+
+    assert.equal(result.ok, false);
+    assert.equal(result.attempts, 2);
+    assert.equal(result.outcome, "cancelled");
+    assert.match(String(result.error ?? ""), /permission|denied|cancel/i);
+
+    const stable = JSON.parse(
+      fs.readFileSync(path.join(wt.dir, ".backtrack", "cases", "abc123def456", "tirion-result.json"), "utf-8"),
+    ) as { attempts: number; attemptRecords: Array<{ attempt: number; outcome: string; stdout: string; stderr: string; exitCode: number }> };
+    assert.equal(stable.attempts, 2);
+    assert.equal(stable.attemptRecords.length, 2);
+    assert.equal(stable.attemptRecords[0].attempt, 1);
+    assert.equal(stable.attemptRecords[1].attempt, 2);
+    assert.match(stable.attemptRecords[0].stderr, /permission request denied/);
+  } finally {
+    if (prev === undefined) {
+      delete process.env.TIRION_BIN;
+    } else {
+      process.env.TIRION_BIN = prev;
+    }
+    wt.cleanup();
+    fs.rmSync(fakeDir, { recursive: true, force: true });
+  }
+});
+
+test("buildTaskMarkdown includes Tools section with required guidance", () => {
+  const md = buildTaskMarkdown({
+    caseRecord: makeCase(),
+    worktree: "/tmp/wt",
+    attackPreview: "aaaaaaaaaaaaaaaaaaaa!",
+    attackLength: 50000,
+    growth: [{ len: 1000, ms: 5 }],
+    memoryHints: [],
+    caseDir: "/tmp/case",
+  });
+  assert.match(md, /## Tools/);
+  assert.match(md, /run `node` to time/);
+  assert.match(md, /must not run `npm install`/);
+  assert.match(md, /must not use the network/);
+  assert.match(md, /must not commit/);
+  assert.match(md, /one-line summary/);
+});

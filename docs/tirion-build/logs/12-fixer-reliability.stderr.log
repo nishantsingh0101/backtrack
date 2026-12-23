@@ -1,0 +1,97 @@
+tirion: session sess_9aa914289635ecab
+tool: read_slice, docs/tirion-prompts/12-fixer-reliability.md
+tool: read_slice, docs/SPEC.md
+tool: read_slice, src/fixer/tirion.ts
+tool: read_slice, src/fixer/index.ts
+tool: read_slice, src/agents/index.ts
+tool: read_slice, src/run/night.ts
+tool: shell
+tool: shell, failed: invalid tool arguments: stopped while streaming after 2304 bytes, because the last 2048 bytes repeated the same 3-byte text
+tool: shell, Get-Content -Path "D:\backtrack-wt\t12\src\fixer\tirion.ts" -TotalCount 320 | Select-Object -Skip 258
+tool: shell, Get-Content -Path "D:\backtrack-wt\t12\src\run\night.ts" -TotalCount 520 | Select-Object -Skip 320
+tool: shell, Get-Content -Path "D:\backtrack-wt\t12\src\fixer\tirion.ts" -TotalCount 520 | Select-Object -Skip 320
+tool: shell, Get-Content -Path "D:\backtrack-wt\t12\src\fixer\tirion.ts" -TotalCount 620 | Select-Object -Skip 420
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.ts"; $idx = 0; for($i=0;$i -lt $lines.Length;$i++){ if($lines[$i] -match "stepId: 'witness'"){ $idx=$i; break } }; $start=[Math]::Max(0,$idx-5); $end=[Math]::Min($lines.Length-1,$idx+170); for($j=$start;$j -le $end;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\tirion.ts"; $idx = 0; for($i=0;$i -lt $lines.Length;$i++){ if($lines[$i] -match "export async function runTirionOnce"){ $idx=$i; break } }; $start=[Math]::Max(0,$idx); $end=[Math]::Min($lines.Length-1,$idx+220); for($j=$start;$j -le $end;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\tirion.ts"; for($j=510;$j -lt 575;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.ts"; for($j=380;$j -lt 510;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, Get-ChildItem -Path "D:\backtrack-wt\t12\src\fixer" -File | Select-Object Name; Write-Output "---"; Get-ChildItem -Path "D:\backtrack-wt\t12\src\run" -File | Select-Object Name
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\tirion.ts"; for($j=575;$j -lt $640;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.ts"; for($j=540;$j -lt 640;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, Get-Content -Path "D:\backtrack-wt\t12\src\fixer\index.test.ts"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\index.test.ts"; $out = @(); for($j=120;$j -lt $lines.Length;$j++){ $out += ("{0,4}: {1}" -f ($j+1), $lines[$j]) }; $out | Select-Object -First 220
+tool: shell, Select-String -Path "D:\backtrack-wt\t12\src\run\night.test.ts" -Pattern "witness.json|tirion-result|fix-not-ok|Tirion did not produce|attempts" | Select-Object -First 40 | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() }
+tool: shell, Get-Content -Path "D:\backtrack-wt\t12\src\agents\index.ts" -TotalCount 120 | Select-Object -Skip 0
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\index.ts"; $txt = $lines -join "`n"; # show whole file is small (135 lines) - already seen. Write-Output "ok"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\agents\index.ts"; for($j=520;$j -lt 700;$j++){ if($j -ge $lines.Length){break}; "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, Select-String -Path "D:\backtrack-wt\t12\src\agents\index.ts" -Pattern "export async function witness|export const witness|testsOutput|test command" | Select-Object -First 20 | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\agents\index.ts"; for($j=527;$j -lt 590;$j++){ if($j -ge $lines.Length){break}; "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.ts"; for($j=340;$j -lt 385;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.ts"; for($j=635;$j -lt 700;$j++){ if($j -ge $lines.Length){break}; "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, Select-String -Path "D:\backtrack-wt\t12\src\agents\index.ts" -Pattern "function runCommand|testsOutput|exitCode" | Select-Object -First 20 | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\agents\index.ts"; for($j=480;$j -lt 530;$j++){ if($j -ge $lines.Length){break}; "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.test.ts"; for($j=1;$j -lt 120;$j++){ "{0,4}: {1}" -f $j, $lines[$j-1] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\tirion.ts"; for($j=479;$j -lt 492;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\tirion.ts"; for($j=479;$j -lt 492;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\tirion.ts"; for($j=479;$j -lt 492;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: apply_patch
+tool: shell, echo "tirionArgs permission mode updated"
+tool: shell, echo "tirionArgs permission mode updated", failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, failed: invalid tool arguments: `operations` arrived as JSON text that breaks at line 1 column 58, after `…replace", "path": "D:\backtrack-wt\t12\s`, so nothing was applied. Send `operations` as a native JSON array of operation objects, not a quoted string
+tool: apply_patch, D:\backtrack-wt\t12\src\fixer\tirion.ts
+tool: apply_patch, D:\backtrack-wt\t12\src\fixer\tirion.ts
+tool: apply_patch, D:\backtrack-wt\t12\src\fixer\index.ts
+tool: apply_patch, D:\backtrack-wt\t12\src\fixer\index.ts
+tool: apply_patch, D:\backtrack-wt\t12\src\fixer\index.ts
+tool: apply_patch, D:\backtrack-wt\t12\src\fixer\index.ts
+tool: apply_patch, D:\backtrack-wt\t12\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t12\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t12\src\run\night.ts
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.ts"; for($j=520;$j -lt 555;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\agents\index.ts"; for($j=512;$j -lt 576;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, Select-String -Path "D:\backtrack-wt\t12\src\agents\index.ts" -Pattern "runCommand\(" | Select-Object -First 10 | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() }
+tool: apply_patch, D:\backtrack-wt\t12\src\agents\index.ts
+tool: apply_patch, D:\backtrack-wt\t12\src\agents\index.ts
+tool: apply_patch, D:\backtrack-wt\t12\src\agents\index.ts
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.ts"; for($j=540;$j -lt 575;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.ts"; for($j=540;$j -lt 575;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.ts"; for($j=555;$j -lt 585;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, cd D:\backtrack-wt\t12 && npm test 2>&1 | head -200
+tool: shell, cd D:\backtrack-wt\t12 && npm test 2>&1 | head -200, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test 2>&1 | Select-Object -Last 120
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.test.ts"; for($j=120;$j -lt 220;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\index.test.ts"; $lines.Length
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\index.test.ts"; for($j=296;$j -lt $lines.Length;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\index.test.ts"; for($j=0;$j -lt 70;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\index.test.ts"; $lines[200..297] | Out-String | Write-Output
+tool: shell, Get-Content -Path "D:\backtrack-wt\t12\docs\CONTRACTS.md" -TotalCount 120
+tool: shell, cd D:\backtrack-wt\t12 && npx tsc --noEmit 2>&1 | head -50
+tool: shell, cd D:\backtrack-wt\t12 && npx tsc --noEmit 2>&1 | head -50, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, cd D:\backtrack-wt\t12 && npx tsc --noEmit 2>&1 | head -80
+tool: shell, cd D:\backtrack-wt\t12 && npx tsc --noEmit 2>&1 | head -80, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit 2>&1 | Select-Object -First 40
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\run\night.test.ts"; for($j=220;$j -lt 300;$j++){ "{0,4}: {1}" -f ($j+1), $lines[$j] }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\index.test.ts"; $lines.Count
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t12\src\fixer\index.test.ts"; $lines[0..20] | Out-String | Write-Output
+tool: shell, @' test("fixWithTirion invokes tirion with allow-and-record permission mode and workspace access", async () => { const wt = makeWorktree(); const fakeDir = fs.mkdtempSync(path.join(os.tmpdir(), "backtrack-fake-tirion-args-")); const prev = process.env.TIRION_BIN; try { const argsPath = path.join(fakeDir, "args.json"); const fake = writeFakeTirion( fakeDir, "fake-tirion-args.js", [ "const fs = require('fs');", "const path = require('path');", "const args = process.argv.slice(2);", `fs.writeFileSync(${JSON.stringify(argsPath.replace(/\\/g, "/"))}, JSON.stringify(args), 'utf-8');`, "const cdIdx = args.indexOf('--cd');", "const cwd = cdIdx >= 0 ? args[cdIdx + 1] : process.cwd();", "const target = path.join(cwd, 'src', 'target.ts');", "const content = fs.readFileSync(target, 'utf-8');",  …[cut]
+permission: shell, allowed once without asking
+tool: shell, @' test('runNight skips witness and records Tirion failure reason when fix is not ok', async () => { const tmp = mkTmpDir('backtrack-fixfail-'); const prevCwd = process.cwd(); const prevNight = process.env.BACKTRACK_NIGHT; delete process.env.BACKTRACK_SIMULATE; delete process.env.BACKTRACK_DRILL; process.env.BACKTRACK_NIGHT = 'night-fixfail'; process.chdir(tmp); try { const configPath = writeConfig(tmp, { watchIntervalMinutes: 15 }); let nowMs = Date.parse('2026-01-01T00:00:00Z'); const sleep = async (ms: number) => { nowMs += ms; }; const now = () => new Date(nowMs); const scoutFn = async () => [makeCase('caseFixFail')]; let witnessCalls = 0; const witnessFn = async () => { witnessCalls++; return { safe: true, attackFixed: true, afterMs: 0.2, equivalence: { verdict: 'equivalent' as …[cut]
+permission: shell, @' test('runNight skips witness and records Tirion failure reason when fix is not ok', async () => { const tmp = mkTmpDir('backtrack-fixfail-'); const prevCwd = process.cwd(); const prevNight = process.env.BACKTRACK_NIGHT; delete process.env.BACKTRACK_SIMULATE; delete process.env.BACKTRACK_DRILL; process.env.BACKTRACK_NIGHT = 'night-fixfail'; process.chdir(tmp); try { const configPath = writeConfig(tmp, { watchIntervalMinutes: 15 }); let nowMs = Date.parse('2026-01-01T00:00:00Z'); const sleep = async (ms: number) => { nowMs += ms; }; const now = () => new Date(nowMs); const scoutFn = async () => [makeCase('caseFixFail')]; let witnessCalls = 0; const witnessFn = async () => { witnessCalls++; return { safe: true, attackFixed: true, afterMs: 0.2, equivalence: { verdict: 'equivalent' as …[cut], allowed once without asking
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit 2>&1 | Select-Object -First 60
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test 2>&1 | Select-Object -Last 40
+tool: shell, npm test 2>&1 | Select-Object -Last 40, failed: exit 1
+tirion: failed after 18m 56s, 70 tool calls, 8 failed, 10 files, cheaperinference/glyph-cluster, 2,621,680 input and 27,594 output tokens, $0.00, session sess_9aa914289635ecab
+error: provider request failed: vLLM 400 Bad Request: The model rejected this request. Check the request fields and try again. (type=request_rejected, code=request_rejected)
+  next: retry it in the session with `tirion --resume sess_9aa914289635ecab`

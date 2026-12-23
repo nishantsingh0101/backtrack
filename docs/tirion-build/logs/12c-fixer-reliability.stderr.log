@@ -1,0 +1,72 @@
+tirion: session sess_7a53f080c01627ad
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/run/night.test.ts
+tool: read_slice, src/run/journal.ts
+tool: read_slice, src/run/decide.ts
+tool: read_slice, src/run/decide.ts, failed: path does not exist or is inaccessible: src/run/decide.ts (did you mean: src/gate/decide.ts?)
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/gate/decide.ts
+tool: read_slice, src/run/night.ts
+tool: grep, runNight skips witness and records Tirion failure reason when fix is not ok
+tool: read_slice, src/run/night.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, denied once: the one-time approval expired before it could be used, so the request was denied; run it again to request permission; the permission was applied
+tool: shell, cd D:\backtrack-wt\t12 && npm test 2>&1 | head -100
+tool: shell, cd D:\backtrack-wt\t12 && npm test 2>&1 | head -100, denied: The run's permission mode refused running this command outside the OS sandbox: the exact command reaches the network, which requires an explicit egress posture. The command was not run.
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, denied once: the one-time approval expired before it could be used, so the request was denied; run it again to request permission; the permission was applied
+tool: shell, cd D:\backtrack-wt\t12 && npx tsc --noEmit 2>&1 | head -50
+tool: shell, cd D:\backtrack-wt\t12 && npx tsc --noEmit 2>&1 | head -50, denied: The run's permission mode refused running this command outside the OS sandbox: the exact command reaches the network, which requires an explicit egress posture. The command was not run.
+tool: shell, cd D:\backtrack-wt\t12 && node --version && ls node_modules/.bin/ | head -10
+tool: shell, cd D:\backtrack-wt\t12 && node --version && ls node_modules/.bin/ | head -10, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t12 && node --test src/run/night.test.ts 2>&1 | tail -60
+tool: shell, cd D:\backtrack-wt\t12 && node --test src/run/night.test.ts 2>&1 | tail -60, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t12 && node_modules\.bin\tsc --noEmit 2>&1 | tail -20
+tool: shell, cd D:\backtrack-wt\t12 && node_modules\.bin\tsc --noEmit 2>&1 | tail -20, failed: exit 1
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: shell, cd D:\backtrack-wt\t12 && node --test --test-name-pattern="skips witness and records Tirion failure reason when fix is not ok" src/run/night.test.ts 2>&1 | tail -40
+tool: shell, cd D:\backtrack-wt\t12 && node --test --test-name-pattern="skips witness and records Tirion failure reason when fix is not ok" src/run/night.test.ts 2>&1 | tail -40, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t12 && type package.json | findstr /C:"\"test\"" | head -5
+tool: shell, cd D:\backtrack-wt\t12 && type package.json | findstr /C:"\"test\"" | head -5, failed: exit 1
+tool: shell, Get-Content D:\backtrack-wt\t12\package.json | Select-String '"test"' | Select-Object -First 5
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test --test-name-pattern="skips witness and records Tirion failure reason when fix is not ok" src/run/night.test.ts 2>&1 | Select-Object -Last 60
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test src/run/night.test.ts 2>&1 | Select-Object -Last 30
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test src/run/night.test.ts 2>&1 | Select-Object -Last 30, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test src/run/night.test.ts 2>&1 | grep -E "(pass|fail|cancel|✔|✖)" | head -20
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test src/run/night.test.ts 2>&1 | grep -E "(pass|fail|cancel|✔|✖)" | head -20, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test --test-name-pattern="runNight skips witness and records Tirion failure reason when fix is not ok" src/run/night.test.ts 2>&1
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test --test-name-pattern="runNight skips witness and records Tirion failure reason when fix is not ok" src/run/night.test.ts 2>&1, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test "src/**/*.test.ts" 2>&1 | Select-Object -Last 15
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test "src/**/*.test.ts" 2>&1 | Select-Object -Last 15, failed: exit 1
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t12; Get-Content src/run/night.test.ts | Select-Object -Index (40..65)
+tool: shell, cd D:\backtrack-wt\t12; & .\node_modules\.bin\tsc.cmd --noEmit 2>&1 | Select-Object -Last 20
+tool: shell, cd D:\backtrack-wt\t12; & .\node_modules\.bin\tsc.cmd --noEmit 2>&1 | Select-Object -Last 20, failed: exit 1
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t12; Get-Content src/run/night.ts | Select-Object -Index (420..445)
+tool: shell, cd D:\backtrack-wt\t12; grep -n "decision" src/cases/model.ts | head -20
+tool: shell, cd D:\backtrack-wt\t12; grep -n "decision" src/cases/model.ts | head -20, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path D:\backtrack-wt\t12\src\report\types.ts -Pattern "decision" | Select-Object -First 10
+tool: shell, Select-String -Path D:\backtrack-wt\t12\src\run\night.ts -Pattern "tirionAttempts > 0 && caseEntry.after === caseEntry.before" | Select-Object -First 5
+tool: shell, Select-String -Path D:\backtrack-wt\t12\src\run\night.ts -Pattern "tirionAttempts > 0 && caseEntry.after === caseEntry.before" | Select-Object -First 5, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: grep, tirionAttempts > 0 && caseEntry.after === caseEntry.before
+tool: shell, Select-String -Path D:\backtrack-wt\t12\src\run\night.ts -Pattern "tirionAttempts > 0" | Select-Object -First 5
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t12; Get-Content src/run/night.ts | Select-Object -Index (388..415)
+tool: apply_patch, src/run/night.ts
+tool: shell, cd D:\backtrack-wt\t12; & .\node_modules\.bin\tsc.cmd --noEmit 2>&1 | Select-Object -Last 20
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test "src/**/*.test.ts" 2>&1 | tail -30
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test "src/**/*.test.ts" 2>&1 | tail -30, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test "src/**/*.test.ts" 2>&1 | Select-Object -Last 12
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test "src/**/*.test.ts" 2>&1 | Select-Object -Last 12, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test --test-name-pattern="junctions target node_modules into worktree" src/run/night.test.ts 2>&1 | Select-Object -Last 20
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test --test-name-pattern="junctions target node_modules into worktree" src/run/night.test.ts 2>&1 | Select-Object -Last 20, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t12; node --import tsx --test --test-name-pattern="skips witness and records Tirion failure reason when fix is not ok" src/run/night.test.ts
+tool: shell, cd D:\backtrack-wt\t12; & .\node_modules\.bin\tsc.cmd --noEmit
+tool: shell, cd D:\backtrack-wt\t12; & .\node_modules\.bin\tsc.cmd --noEmit, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, cd D:\backtrack-wt\t12; & .\node_modules\.bin\tsc.cmd --noEmit
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 13m 30s, 41 tool calls, 19 incomplete, 4 files, cheaperinference/glyph-cluster, 1,280,101 input and 22,898 output tokens, $0.00, session sess_7a53f080c01627ad
