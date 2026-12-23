@@ -17,3 +17,9 @@ Log things as they happen during the build; the form asks "what worked, what bro
 ## Omega
 | When (IST) | Worked / Broke / Missing | Note |
 |---|---|---|
+| 22 Dec | Worked | `runOmegaDurableTaskEpoch` with `FileOmegaDurableTaskJournalStore` gave us crash-safe cases in a few lines: each step is journaled, and after a hard kill (`taskkill /T /F`) the next run skips completed steps and repeats no side effects. |
+| 22 Dec | Worked | `planOmegaDurableTaskRecovery` made the resume decision explicit and testable, which let our tests assert the side-effect count stays the same after a crash. |
+| 22 Dec | Broke | Our build agent first called `new FileOmegaDurableTaskJournalStore({ filePath })`; the constructor takes a plain string path, and the mistake only surfaced at runtime. An options-object overload or a runtime type check with a clear message would help. |
+| 22 Dec | Missing | The package scope is easy to mix up: the real packages are `@future-agi/*`, and the unrelated `@omega` scope on npm is a trap. A warning in the README would save new users time. |
+| 22 Dec | Worked | `agent({ handoffs })` mapped cleanly onto our six-agent pipeline, so the handoff order in code matches the diagram in our README. |
+| 22 Dec | Missing | A small example of driving a CLI coding agent (like Tirion) as a supervised subagent with timeouts and retries would have saved us an afternoon. |
