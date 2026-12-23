@@ -1,6 +1,14 @@
 {
   "targets": [
     {
+      "repo": "nishantsingh0101/backtrack",
+      "branch": "main",
+      "sonarProjectKey": "nishantsingh0101_backtrack",
+      "localPath": "D:/backtrack-targets/backtrack-self",
+      "testCmd": "npm test",
+      "testNote": "Backtrack fixes its own SonarQube regex issues; examples/demo-signup holds the intentionally vulnerable zod regex for the demo"
+    },
+    {
       "repo": "nishantsingh0101/marked",
       "branch": "master",
       "sonarProjectKey": "nishantsingh0101_marked",
