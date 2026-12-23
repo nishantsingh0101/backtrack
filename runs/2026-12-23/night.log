@@ -1,0 +1,36 @@
+2026-12-23T11:59:51.157Z NIGHT_START night=2026-12-23 dryRun=false
+2026-12-23T12:00:54.186Z TARGET_READY repo=nishantsingh0101/backtrack path=D:\backtrack-targets\backtrack-self branch=main
+2026-12-23T12:00:59.003Z WORKTREE_DEPS case=a6f781f734b9 linked=node_modules
+2026-12-23T12:00:59.003Z WORKTREE_READY case=a6f781f734b9 path=D:\backtrack-targets\.worktrees\backtrack\a6f781f734b9
+2026-12-23T12:31:06.498Z FIX_FAILED case=a6f781f734b9 attempts=2 reason=Tirion did not produce a fix (timeout)
+2026-12-23T12:31:06.633Z WORKTREE_REMOVED case=a6f781f734b9 path=D:\backtrack-targets\.worktrees\backtrack\a6f781f734b9
+2026-12-23T12:31:11.322Z WORKTREE_DEPS case=da24b398d13b linked=node_modules
+2026-12-23T12:43:55.163Z WITNESS_START case=da24b398d13b
+2026-12-23T12:44:19.991Z WORKTREE_REMOVED case=da24b398d13b path=D:\backtrack-targets\.worktrees\backtrack\da24b398d13b
+2026-12-23T12:44:31.038Z WORKTREE_DEPS case=3fe91c408996 linked=node_modules
+2026-12-23T12:44:31.039Z WORKTREE_READY case=3fe91c408996 path=D:\backtrack-targets\.worktrees\backtrack\3fe91c408996
+2026-12-23T13:05:06.851Z FIX_FAILED case=3fe91c408996 attempts=2 reason=Tirion did not produce a fix (timeout)
+2026-12-23T13:05:06.962Z WORKTREE_REMOVED case=3fe91c408996 path=D:\backtrack-targets\.worktrees\backtrack\3fe91c408996
+2026-12-23T13:05:11.908Z WORKTREE_DEPS case=b3a7b95ccdb6 linked=node_modules
+2026-12-23T13:05:11.909Z WORKTREE_READY case=b3a7b95ccdb6 path=D:\backtrack-targets\.worktrees\backtrack\b3a7b95ccdb6
+2026-12-23T13:32:23.482Z WITNESS_START case=b3a7b95ccdb6
+2026-12-23T13:32:51.016Z WORKTREE_REMOVED case=b3a7b95ccdb6 path=D:\backtrack-targets\.worktrees\backtrack\b3a7b95ccdb6
+2026-12-23T13:32:53.600Z WORKTREE_DEPS case=9c762ab0eee0 linked=node_modules
+2026-12-23T13:32:53.600Z WORKTREE_READY case=9c762ab0eee0 path=D:\backtrack-targets\.worktrees\backtrack\9c762ab0eee0
+2026-12-23T13:44:26.352Z FIX_FAILED case=9c762ab0eee0 attempts=2 reason=Tirion did not produce a fix (Tirion made no detectable file changes)
+2026-12-23T13:44:26.458Z WORKTREE_REMOVED case=9c762ab0eee0 path=D:\backtrack-targets\.worktrees\backtrack\9c762ab0eee0
+2026-12-23T13:44:28.847Z WORKTREE_DEPS case=eb72f942f31b linked=node_modules
+2026-12-23T13:44:28.848Z WORKTREE_READY case=eb72f942f31b path=D:\backtrack-targets\.worktrees\backtrack\eb72f942f31b
+2026-12-23T13:49:03.113Z FIX_FAILED case=eb72f942f31b attempts=2 reason=Tirion did not produce a fix (t tirion: incomplete after 2m 43s, 31 tool calls, 5 failed, 3 files, gemini-2.5-flash, 614,597 input and 2,253 output tokens, $0.06, session sess_040e75d997303824 warning: stopped early because the mo)
+2026-12-23T13:49:03.218Z WORKTREE_REMOVED case=eb72f942f31b path=D:\backtrack-targets\.worktrees\backtrack\eb72f942f31b
+2026-12-23T13:49:10.509Z WORKTREE_DEPS case=805369881faa linked=node_modules
+2026-12-23T13:49:10.509Z WORKTREE_READY case=805369881faa path=D:\backtrack-targets\.worktrees\backtrack\805369881faa
+2026-12-23T13:57:48.931Z FIX_FAILED case=805369881faa attempts=2 reason=Tirion did not produce a fix (n tirion: incomplete after 5m 16s, 33 tool calls, 8 failed, 3 files, gemini-2.5-flash, 818,830 input and 1,757 output tokens, $0.07, session sess_3a9dc740a5bdef55 warning: stopped early because the mo)
+2026-12-23T13:57:49.048Z WORKTREE_REMOVED case=805369881faa path=D:\backtrack-targets\.worktrees\backtrack\805369881faa
+2026-12-23T13:57:55.538Z WORKTREE_DEPS case=2b045b49022c linked=node_modules
+2026-12-23T13:57:55.538Z WORKTREE_READY case=2b045b49022c path=D:\backtrack-targets\.worktrees\backtrack\2b045b49022c
+2026-12-23T13:59:14.660Z WITNESS_START case=2b045b49022c
+2026-12-23T14:33:58.699Z NIGHT_START night=2026-12-23 dryRun=false
+2026-12-23T14:35:16.309Z TARGET_READY repo=nishantsingh0101/backtrack path=D:\backtrack-targets\backtrack-self branch=main
+2026-12-23T14:35:22.006Z WORKTREE_DEPS case=1d22cd784aeb linked=node_modules
+2026-12-23T14:35:22.006Z WORKTREE_READY case=1d22cd784aeb path=D:\backtrack-targets\.worktrees\backtrack\1d22cd784aeb

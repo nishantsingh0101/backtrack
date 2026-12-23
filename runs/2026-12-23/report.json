@@ -1,0 +1,505 @@
+{
+  "night": "2026-12-23",
+  "status": "in_progress",
+  "startedAt": "2026-12-23T11:59:51.155Z",
+  "shiftHours": 0,
+  "targets": [
+    {
+      "repo": "nishantsingh0101/backtrack",
+      "sonarProjectKey": "nishantsingh0101_backtrack"
+    },
+    {
+      "repo": "nishantsingh0101/marked",
+      "sonarProjectKey": "nishantsingh0101_marked"
+    },
+    {
+      "repo": "nishantsingh0101/dayjs",
+      "sonarProjectKey": "nishantsingh0101_dayjs"
+    }
+  ],
+  "counts": {
+    "found": 9,
+    "confirmed": 9,
+    "merged": 0,
+    "needsYou": 2,
+    "notReproduced": 0,
+    "failed": 7
+  },
+  "cases": [
+    {
+      "id": "a6f781f734b9",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/freeze-meter.ts",
+      "line": 52,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhL7Oq9ugyNcdahVz3",
+      "before": "0+$",
+      "after": "0+$",
+      "attackLength": 50000,
+      "beforeMs": 1879.9333000000001,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.6966999999999999
+        },
+        {
+          "len": 5000,
+          "ms": 16.524800000000003
+        },
+        {
+          "len": 20000,
+          "ms": 297.4495
+        },
+        {
+          "len": 50000,
+          "ms": 1817.7564000000002
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_b37a8dddc038fbe9",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\a6f781f734b9"
+    },
+    {
+      "id": "da24b398d13b",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/growth-curve.ts",
+      "line": 34,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhL7Pp9ugyNcdahVz4",
+      "before": "0+$",
+      "after": "(?=(0+))\\1$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.6716000000000015
+        },
+        {
+          "len": 5000,
+          "ms": 21.0445
+        },
+        {
+          "len": 20000,
+          "ms": 345.07370000000003
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "backreferences are not supported for equivalence (refa can mis-model them)"
+      },
+      "tests": "fail",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "equivalence verdict is unprovable",
+        "tests failed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_80f640849c27916a",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\da24b398d13b"
+    },
+    {
+      "id": "3fe91c408996",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "examples/demo-signup/src/validate-email.mjs",
+      "line": 3,
+      "sonarRule": "javascript:S5852",
+      "sonarIssueKey": "AaKdJn3WFasSVWSFIUrs",
+      "before": "^([A-Z0-9_+-]+\\.?)*[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\\-]*\\.)+[A-Z]{2,}$",
+      "after": "^([A-Z0-9_+-]+\\.?)*[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\\-]*\\.)+[A-Z]{2,}$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2000
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_285eb749568d88d2",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\3fe91c408996"
+    },
+    {
+      "id": "b3a7b95ccdb6",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/render.ts",
+      "line": 81,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "0+$",
+      "after": "(?=(0+$))\\1",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.0573000000000015
+        },
+        {
+          "len": 5000,
+          "ms": 25.7798
+        },
+        {
+          "len": 20000,
+          "ms": 371.6313
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 237 matches body: body: string;"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "backreferences are not supported for equivalence (refa can mis-model them)"
+      },
+      "tests": "pass",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "equivalence verdict is unprovable",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_ae7072feb06bca58",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\b3a7b95ccdb6"
+    },
+    {
+      "id": "9c762ab0eee0",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 53,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "<svg[^>]*class=\"freeze-meter\"",
+      "after": "<svg[^>]*class=\"freeze-meter\"",
+      "attackLength": 50000,
+      "beforeMs": 783.3431999999999,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.4372000000000007
+        },
+        {
+          "len": 5000,
+          "ms": 9.998199999999997
+        },
+        {
+          "len": 20000,
+          "ms": 110.1772
+        },
+        {
+          "len": 50000,
+          "ms": 666.9347
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 22 matches readFile: const raw = await fs.readFile(file, \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (Tirion made no detectable file changes)"
+      ],
+      "tirionSessionId": "sess_8f19e28f57d710f1",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\9c762ab0eee0"
+    },
+    {
+      "id": "eb72f942f31b",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 71,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "<svg[^>]*class=\"growth-curve\"",
+      "after": "<svg[^>]*class=\"growth-curve\"",
+      "attackLength": 50000,
+      "beforeMs": 573.4575,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.3866000000000014
+        },
+        {
+          "len": 5000,
+          "ms": 5.458699999999997
+        },
+        {
+          "len": 20000,
+          "ms": 99.6943
+        },
+        {
+          "len": 50000,
+          "ms": 715.8575
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 22 matches readFile: const raw = await fs.readFile(file, \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (t tirion: incomplete after 2m 43s, 31 tool calls, 5 failed, 3 files, gemini-2.5-flash, 614,597 input and 2,253 output tokens, $0.06, session sess_040e75d997303824 warning: stopped early because the mo)"
+      ],
+      "tirionSessionId": "sess_040e75d997303824",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\eb72f942f31b"
+    },
+    {
+      "id": "805369881faa",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 221,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "id=\"what-went-wrong\">[\\s\\S]*?<\\/div>\\s*<ul class=\"log-list\">([\\s\\S]*?)<\\/ul>",
+      "after": "id=\"what-went-wrong\">[\\s\\S]*?<\\/div>\\s*<ul class=\"log-list\">([\\s\\S]*?)<\\/ul>",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.13509999999999778
+        },
+        {
+          "len": 5000,
+          "ms": 7.5234999999999985
+        },
+        {
+          "len": 20000,
+          "ms": 491.6385
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 239 matches body: assert.match(html, /log-row[\\s\\S]*?log-time[\\s\\S]*?log-kind-wrap[\\s\\S]*?log-body/);"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (n tirion: incomplete after 5m 16s, 33 tool calls, 8 failed, 3 files, gemini-2.5-flash, 818,830 input and 1,757 output tokens, $0.07, session sess_3a9dc740a5bdef55 warning: stopped early because the mo)"
+      ],
+      "tirionSessionId": "sess_3a9dc740a5bdef55",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\805369881faa"
+    },
+    {
+      "id": "2b045b49022c",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 222,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "id=\"crash-resume\">[\\s\\S]*?<\\/div>\\s*<ul class=\"log-list\">([\\s\\S]*?)<\\/ul>",
+      "after": "id=\"what-went-wrong\">[^]*?<\\/div>\\s*<ul class=\"log-list\">([^]*?)<\\/ul>",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.07929999999999993
+        },
+        {
+          "len": 5000,
+          "ms": 3.244399999999999
+        },
+        {
+          "len": 20000,
+          "ms": 200.78930000000003
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 239 matches body: assert.match(html, /log-row[\\s\\S]*?log-time[\\s\\S]*?log-kind-wrap[\\s\\S]*?log-body/);"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "needs-human",
+      "reasons": [],
+      "tirionSessionId": "sess_f8bdf1ab3ef876ed",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-23\\cases\\2b045b49022c"
+    },
+    {
+      "id": "1d22cd784aeb",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.ts",
+      "line": 230,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhSZ-VdgmZkAIaV97Y",
+      "before": "(?:modified|changed|edited|updated|wrote)\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)",
+      "after": "(?:modified|changed|edited|updated|wrote)\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.064499999999999
+        },
+        {
+          "len": 5000,
+          "ms": 23.355199999999996
+        },
+        {
+          "len": 20000,
+          "ms": 342.56500000000005
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 122 matches readFileSync: const content = fs.readFileSync(abs, 'utf-8');"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "needs-human",
+      "reasons": [],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-23\\cases\\1d22cd784aeb"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-23T12:31:06.498Z",
+      "kind": "failure",
+      "caseId": "a6f781f734b9",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-23T13:05:06.851Z",
+      "kind": "failure",
+      "caseId": "3fe91c408996",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-23T13:44:26.352Z",
+      "kind": "failure",
+      "caseId": "9c762ab0eee0",
+      "text": "Tirion did not produce a fix (Tirion made no detectable file changes)"
+    },
+    {
+      "at": "2026-12-23T13:49:03.114Z",
+      "kind": "failure",
+      "caseId": "eb72f942f31b",
+      "text": "Tirion did not produce a fix (t tirion: incomplete after 2m 43s, 31 tool calls, 5 failed, 3 files, gemini-2.5-flash, 614,597 input and 2,253 output tokens, $0.06, session sess_040e75d997303824 warning: stopped early because the mo)"
+    },
+    {
+      "at": "2026-12-23T13:57:48.931Z",
+      "kind": "failure",
+      "caseId": "805369881faa",
+      "text": "Tirion did not produce a fix (n tirion: incomplete after 5m 16s, 33 tool calls, 8 failed, 3 files, gemini-2.5-flash, 818,830 input and 1,757 output tokens, $0.07, session sess_3a9dc740a5bdef55 warning: stopped early because the mo)"
+    }
+  ],
+  "costUsd": 0
+}
