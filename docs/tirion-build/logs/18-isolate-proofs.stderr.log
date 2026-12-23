@@ -1,0 +1,93 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+tirion: session sess_815d7cbb38876b85
+tool: read_slice, docs/SPEC.md
+tool: read_slice, docs/tirion-prompts/18-isolate-proofs.md
+tool: read_slice, src/regex/timeAttack.ts
+tool: read_slice, src/regex/equivalence.ts
+tool: read_slice, src/regex/differential.ts
+tool: read_slice, src/agents/index.ts
+tool: read_slice, src/agents/index.ts
+tool: read_slice, src/regex/equivalence.ts
+tool: shell, Get-ChildItem -Recurse -File src | Where-Object { $_.Name -match 'equivalence|differential|timeAttack|witness|agents.*test' } | Select-Object FullName | Format-Table -AutoSize
+tool: shell, Get-ChildItem -Recurse -File src | Where-Object { $_.Name -match 'equivalence|differential|timeAttack|witness|agents.*test' } | Select-Object FullName | Format-Table -AutoSize, failed: invalid tool arguments: `workdir` path does not exist or is inaccessible: The system cannot find the file specified. (os error 2); requested path: \\?\D:\backtrack-wt\t18\. . The command did not run because `workdir` is missing, inaccessible, or not a directory. Check it with `glob` or `ls`, or omit `workdir` to use the Session's execution directory, then try again. Permissions and sandbox settings cannot make a missing directory exist.
+tool: shell, Get-ChildItem -Recurse -File src/regex | Select-Object Name | Format-Table -AutoSize
+tool: shell, Get-Content -Raw src/regex/equivalence.test.ts
+tool: shell, Get-Content -Raw src/regex/equivalence.test.ts, failed: exit 1
+tool: shell, Get-Content -Raw src/regex/differential.test.ts
+tool: shell, Get-Content -Raw src/regex/differential.test.ts, failed: exit 1
+tool: shell, Get-Content -Raw src/regex/timeAttack.test.ts
+tool: shell, Get-Content -Raw src/regex/timeAttack.test.ts, failed: exit 1
+tool: shell, Get-Content -Raw src/agents/index.test.ts
+tool: glob, src/**/*.test.ts
+tool: shell, Select-String -Path src\**\*.ts -Pattern "differential\(" | Select-Object -First 20 Path,LineNumber,Line | Format-Table -AutoSize
+tool: shell, Select-String -Path src\**\*.ts -Pattern "equivalence\(" | Select-Object -First 40 Path,LineNumber,Line | Format-Table -AutoSize
+tool: shell, Select-String -Path src\regex\regex.test.ts -Pattern "describe\|test\(" | Select-Object -First 60 Path,LineNumber,Line | Format-Table -AutoSize
+tool: shell, Select-String -Path src\regex\regex.test.ts -Pattern "describe\|test\(" | Select-Object -First 60 Path,LineNumber,Line | Format-Table -AutoSize, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path src\regex\regex.test.ts -Pattern "describe\|test\(" | Select-Object -First 60 Path,LineNumber,Line | Format-Table -AutoSize
+tool: shell, Select-String -Path src\regex\regex.test.ts -Pattern "describe\|test\(" | Select-Object -First 60 Path,LineNumber,Line | Format-Table -AutoSize, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path src\regex\regex.test.ts -Pattern "test\(" | Select-Object -First 60 LineNumber,Line
+tool: shell, Select-String -Path src\**\*.ts -Pattern "from '../regex/differential|from \"../regex/differential|differential\(" | Select-Object Path,LineNumber,Line | Format-Table -AutoSize
+tool: shell, Select-String -Path src\**\*.ts -Pattern "from '../regex/differential|from \"../regex/differential|differential\(" | Select-Object Path,LineNumber,Line | Format-Table -AutoSize, failed: exit 1
+tool: shell, Select-String -Path src\**\*.ts -Pattern "from '../regex/equivalence|from \"../regex/equivalence|equivalence\(" | Select-Object Path,LineNumber,Line | Format-Table -AutoSize
+tool: shell, Select-String -Path src\**\*.ts -Pattern "from '../regex/equivalence|from \"../regex/equivalence|equivalence\(" | Select-Object Path,LineNumber,Line | Format-Table -AutoSize, failed: exit 1
+tool: shell, Get-ChildItem -Recurse -File src | ForEach-Object { $p=$_.FullName; $m = Select-String -Path $p -Pattern "equivalence" -SimpleMatch -ErrorAction SilentlyContinue; if($m){$m | Select-Object -First 5 Path,LineNumber,Line } } | Format-Table -AutoSize
+tool: shell, Get-Content -Raw package.json
+tool: write_file, src/regex/equivalenceIsolated.ts
+tool: write_file, src/regex/equivalenceIsolated.ts, failed: invalid tool arguments: unknown field `limit`, expected one of `path`, `content`, `expected_sha256`, `allow_literal_redaction_marker`, `then_run`
+tool: write_file, src/regex/equivalenceIsolated.ts
+tool: write_file, src/regex/differentialIsolated.ts
+tool: apply_patch, src/regex/equivalence.ts
+tool: apply_patch, src/agents/index.ts
+tool: shell, Select-String -Path src\run\night.ts -Pattern "equivalence|differential" | Select-Object LineNumber,Line
+tool: apply_patch, src/agents/index.ts
+tool: apply_patch, src/regex/differential.ts
+tool: apply_patch, src/regex/equivalenceIsolated.ts
+tool: apply_patch, src/regex/differential.ts
+tool: shell, cd D:\backtrack-wt\t18 && npx tsc --noEmit 2>&1 | head -50
+tool: shell, cd D:\backtrack-wt\t18 && npx tsc --noEmit 2>&1 | head -50, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit 2>&1 | Select-Object -First 60
+tool: shell, $ErrorActionPreference='Continue'; & node_modules\.bin\tsc --noEmit; Write-Output "TSC_EXIT=$LASTEXITCODE"
+tool: shell, Get-Content -Raw src/regex/regex.test.ts | Select-Object -Last 40
+tool: shell, Get-Content -Raw src/regex/regex.test.ts | Select-String -Pattern "equivalenceIsolated|differentialIsolated" -Context 0,0
+tool: shell, Get-Content -Raw docs/tirion-prompts/18-isolate-proofs.md
+tool: shell, @' import assert from "node:assert/strict"; import test from "node:test"; import { parseLiteral } from "./parseLiteral.js"; import { checkRegex } from "./checkRegex.js"; import { timeAttack } from "./timeAttack.js"; import { growthCurve } from "./growthCurve.js"; import { equivalence, equivalenceIsolated } from "./equivalence.js"; import { differential } from "./differential.js"; '@ | Out-Null; Write-Output "ok"
+tool: apply_patch, src/regex/regex.test.ts
+tool: apply_patch, src/regex/regex.test.ts, failed: expected_sha256 not provided and no read_slice snapshot found; the lines around the match are under current_text, and an edit within them needs no read
+tool: apply_patch, src/regex/regex.test.ts
+tool: shell, Select-String -Path src\regex\regex.test.ts -Pattern 'test\("equivalence: \\^\\^(a+)+\\$ vs \\^a+\\$ -> equivalent' | Select-Object -First 1 LineNumber
+tool: shell, Select-String -Path src\regex\regex.test.ts -Pattern 'test\("equivalence: \\^\\^(a+)+\\$ vs \\^a+\\$ -> equivalent' | Select-Object -First 1 LineNumber, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, (Select-String -Path src\regex\regex.test.ts -Pattern 'test\("equivalence: \^\(a\+\)\+\$ vs \^a\+\$' | Select-Object -First 1).LineNumber
+tool: shell, Add-Content -Path src\regex\regex.test.ts -Value @' test("equivalenceIsolated: returns same verdict as in-process for ^(a+)+$ vs ^a+$", () => { const a = { source: "^(a+)+$", flags: "" }; const b = { source: "^a+$", flags: "" }; const inProcess = equivalence(a, b); const isolated = equivalenceIsolated(a, b); assert.equal(isolated.verdict, inProcess.verdict); assert.equal(isolated.verdict, "equivalent"); }); test("equivalenceIsolated: returns unprovable with timeout reason when child exceeds time limit", () => { // Use a fake worker module that sleeps forever to force a timeout. const dir = mkdtempSync(join(tmpdir(), "backtrack-fake-equiv-")); const fakeWorker = join(dir, "fake.mjs"); writeFileSync(fakeWorker, "setTimeout(() => {}, 100000);\n", "utf8"); const fakeUrl = pathToFileURL( …[cut]
+tool: shell, cd D:\backtrack-wt\t18 && npx tsx --test src/regex/regex.test.ts 2>&1 | head -80
+tool: shell, cd D:\backtrack-wt\t18 && npx tsx --test src/regex/regex.test.ts 2>&1 | head -80, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsx --test src/regex/regex.test.ts 2>&1 | Select-Object -First 120
+tool: shell, npx tsx --test src/regex/regex.test.ts 2>&1 | Select-Object -First 120, failed: exit 1
+tool: shell, @' import assert from "node:assert/strict"; import test from "node:test"; import { parseLiteral } from "./parseLiteral.js"; import { checkRegex } from "./checkRegex.js"; import { timeAttack } from "./timeAttack.js"; import { growthCurve } from "./growthCurve.js"; import { equivalence, equivalenceIsolated } from "./equivalence.js"; import { differential } from "./differential.js"; import { mkdtempSync, rmSync, writeFileSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path"; import { pathToFileURL } from "node:url"; test("parseLiteral parses a simple literal", () => { const lit = parseLiteral("/ab+c/gi"); assert.deepEqual(lit, { source: "ab+c", flags: "gi" }); }); test("parseLiteral returns null for invalid input", () => { assert.equal(parseLiteral(" …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsx --test src/regex/regex.test.ts 2>&1 | Select-Object -Last 40
+tool: shell, @' import { test } from 'node:test'; import assert from 'node:assert'; import fs from 'node:fs/promises'; import path from 'node:path'; import os from 'node:os'; import { detectReachability, scout, prosecute, witness, createCrew, extractRegexLiteralFromSource } from './index.js'; import type { Case } from '../cases/model.js'; test('witness keeps going when equivalence proof is unprovable (backreference)', async () => { const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'bt-witness-')); const c: Case = { id: 'case-unprovable', repo: 'owner/repo', file: 'src/foo.ts', line: 1, pattern: '(a)\\1$', flags: '', source: 'scan', }; const prosecution = { confirmed: true, beforeMs: 2000, attack: 'aaaaaaaaaaaaaaaa!', attackLength: 17, growth: [{ len: 10, ms: 1 }], reachability: { label: 'inter …[cut]
+tool: shell, @' test('witness keeps going when equivalence proof is unprovable (backreference)', async () => { const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'bt-witness-')); const c: Case = { id: 'case-unprovable', repo: 'owner/repo', file: 'src/foo.ts', line: 1, pattern: '(a)\\1$', flags: '', source: 'scan', }; const prosecution = { confirmed: true, beforeMs: 2000, attack: 'aaaaaaaaaaaaaaaa!', attackLength: 17, growth: [{ len: 10, ms: 1 }], reachability: { label: 'internal' as const, reason: 'test' }, }; const w = await witness(c, 'aa$', '', prosecution, { worktree: dir, testCmd: process.platform === 'win32' ? 'cmd /c exit 0' : 'true', }); assert.strictEqual(w.safe, true); assert.strictEqual(w.attackFixed, true); assert.strictEqual(w.equivalence.verdict, 'unprovable'); assert.match(w.equi …[cut]
+tool: shell, npx tsx --test src/regex/regex.test.ts 2>&1 | tail -15
+tool: shell, npx tsx --test src/regex/regex.test.ts 2>&1 | tail -15, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, npx tsx --test src/regex/regex.test.ts 2>&1 | tail -15
+tool: shell, npx tsx --test src/regex/regex.test.ts 2>&1 | tail -15, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, npx tsx --test src/regex/regex.test.ts 2>&1 | tail -20
+tool: shell, npx tsx --test src/regex/regex.test.ts 2>&1 | tail -20, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsx --test src/regex/regex.test.ts 2>&1 | Select-Object -Last 20
+tool: shell, node --import tsx --test "src/**/*.test.ts" 2>&1 | Select-Object -Last 25
+tool: shell, node --import tsx --test "src/**/*.test.ts" 2>&1 | Select-Object -Last 25, failed: exit 1
+tool: shell, node --import tsx --test "src/regex/regex.test.ts" "src/regex/regex.test.ts" 2>&1 | tail -10
+tool: shell, node --import tsx --test "src/regex/regex.test.ts" "src/regex/regex.test.ts" 2>&1 | tail -10, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, node --import tsx --test src/regex/regex.test.ts
+tirion: completed in 18m 10s, 59 tool calls, 16 failed, 11 files, cheaperinference/glyph-cluster, 2,083,723 input and 39,532 output tokens, $0.00, session sess_815d7cbb38876b85

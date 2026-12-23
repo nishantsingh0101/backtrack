@@ -406,3 +406,5 @@ export const _internal = {
   hasLookaround,
   normalizeForJSSemantics,
 };
+
+export { equivalenceIsolated } from "./equivalenceIsolated.js";

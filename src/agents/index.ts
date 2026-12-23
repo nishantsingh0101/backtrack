@@ -10,7 +10,7 @@ import { parseLiteral } from '../regex/parseLiteral.js';
 import { checkRegex } from '../regex/checkRegex.js';
 import { timeAttack } from '../regex/timeAttack.js';
 import { growthCurve, buildAttackString } from '../regex/growthCurve.js';
-import { equivalence } from '../regex/equivalence.js';
+import { equivalenceIsolated } from '../regex/equivalence.js';
 
 export interface Prosecution {
   [key: string]: unknown;
@@ -557,10 +557,10 @@ export async function witness(
 
   let equiv: Witness['equivalence'];
   try {
-    equiv = equivalence(oldLiteral, newLiteral);
+    equiv = equivalenceIsolated(oldLiteral, newLiteral);
   } catch (err) {
     const reason = err instanceof Error ? err.message : String(err);
-    equiv = { verdict: 'unprovable', examples: [], reason: `equivalence threw: ${reason}` };
+    equiv = { verdict: 'unprovable', examples: [], reason: `equivalence proof stopped: error: ${reason}` };
   }
 
   let testsPass: boolean | null = null;

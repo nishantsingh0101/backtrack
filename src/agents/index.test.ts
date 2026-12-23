@@ -300,3 +300,33 @@ test('extractRegexLiteralFromSource: parses .ts file with generics', () => {
   assert.strictEqual(result?.pattern, "^(a+)+$");
   assert.strictEqual(result?.flags, "gim");
 });
+
+test('witness keeps going when equivalence proof is unprovable (backreference)', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'bt-witness-'));
+  const c: Case = {
+    id: 'case-unprovable',
+    repo: 'owner/repo',
+    file: 'src/foo.ts',
+    line: 1,
+    pattern: '(a)\\1$',
+    flags: '',
+    source: 'scan',
+  };
+  const prosecution = {
+    confirmed: true,
+    beforeMs: 2000,
+    attack: 'aaaaaaaaaaaaaaaa!',
+    attackLength: 17,
+    growth: [{ len: 10, ms: 1 }],
+    reachability: { label: 'internal' as const, reason: 'test' },
+  };
+  const w = await witness(c, 'aa$', '', prosecution, {
+    worktree: dir,
+    testCmd: process.platform === 'win32' ? 'cmd /c exit 0' : 'true',
+  });
+  assert.strictEqual(w.safe, true);
+  assert.strictEqual(w.attackFixed, true);
+  assert.strictEqual(w.equivalence.verdict, 'unprovable');
+  assert.match(w.equivalence.reason, /backreference|equivalence/);
+  assert.strictEqual(w.testsPass, true);
+});

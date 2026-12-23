@@ -10,6 +10,8 @@ export interface DifferentialResult {
  * generate n short strings (<=24 chars) from both regexes' alphabets
  * + random edits; compare test(); return mismatches.
  */
+export { differentialIsolated } from "./differentialIsolated.js";
+
 export function differential(
   a: RegexLiteral,
   b: RegexLiteral,

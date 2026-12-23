@@ -4,8 +4,12 @@ import { parseLiteral } from "./parseLiteral.js";
 import { checkRegex } from "./checkRegex.js";
 import { timeAttack } from "./timeAttack.js";
 import { growthCurve } from "./growthCurve.js";
-import { equivalence } from "./equivalence.js";
+import { equivalence, equivalenceIsolated } from "./equivalence.js";
 import { differential } from "./differential.js";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 test("parseLiteral parses a simple literal", () => {
   const lit = parseLiteral("/ab+c/gi");
@@ -59,18 +63,18 @@ test("equivalence: a vs ab gives examples, every example is made only of printab
   assert.ok(result.examples.length > 0, "expected at least one counterexample");
   // Filter or check that every example in examples (or all printable examples) satisfies the conditions
   const printableExamples = result.examples.filter((example) => /^[\x20-\x7E]*$/.test(example));
-  assert.ok(printableExamples.length > 0, `expected at least one printable example, got ${JSON.stringify(result.examples)}`);
+  assert.ok(printableExamples.length > 0, "expected at least one printable ASCII counterexample");
   for (const example of printableExamples) {
-    assert.ok(
-      /^[\x20-\x7E]*$/.test(example),
-      `expected example to be made only of printable ASCII characters (32 to 126), got ${JSON.stringify(example)}`,
+    assert.match(
+      example,
+      /^[\x20-\x7E]*$/,
+      `expected example ${JSON.stringify(example)} to be printable ASCII only`,
     );
     const m1 = new RegExp(r1.source, r1.flags).test(example);
     const m2 = new RegExp(r2.source, r2.flags).test(example);
     assert.notEqual(m1, m2, `expected example ${JSON.stringify(example)} to be matched by exactly one of the two regexes`);
   }
 });
-
 
 test("equivalence: ^[a-z]+$/i vs ^[A-Za-z]+$ -> equivalent", () => {
   const result = equivalence(
@@ -128,4 +132,33 @@ test("growthCurve returns points for a vulnerable pattern", () => {
       assert.ok(p.ms === "timeout" || typeof p.ms === "number");
     }
   }
+});
+
+test("equivalenceIsolated: returns same verdict as in-process for ^(a+)+$ vs ^a+$", () => {
+  const a = { source: "^(a+)+$", flags: "" };
+  const b = { source: "^a+$", flags: "" };
+  const inProcess = equivalence(a, b);
+  const isolated = equivalenceIsolated(a, b);
+  assert.equal(isolated.verdict, inProcess.verdict);
+  assert.equal(isolated.verdict, "equivalent");
+});
+
+test("equivalenceIsolated: returns unprovable with timeout reason when child exceeds time limit", () => {
+  // Use a fake worker module that exports an equivalence function that never returns.
+  const dir = mkdtempSync(join(tmpdir(), "backtrack-fake-equiv-"));
+  const fakeWorker = join(dir, "fake.mjs");
+  writeFileSync(
+    fakeWorker,
+    "export function equivalence() { while (true) {} }\n",
+    "utf8",
+  );
+  const fakeUrl = pathToFileURL(fakeWorker).href;
+  const result = equivalenceIsolated(
+    { source: "^(a+)+$", flags: "" },
+    { source: "^a+$", flags: "" },
+    { timeoutMs: 200, workerModuleUrl: fakeUrl },
+  );
+  rmSync(dir, { recursive: true, force: true });
+  assert.equal(result.verdict, "unprovable");
+  assert.match(result.reason, /equivalence proof stopped: timeout/);
 });
