@@ -1,0 +1,1627 @@
+{
+ "source": "GitHub Advisory Database, npm advisories with CWE-1333 and a linked fix commit; regex pairs extracted from the fix commit diffs and measured on 2026-12-22",
+ "count": 108,
+ "advisories": 73,
+ "items": [
+  {
+   "ghsa": "GHSA-9wmg-23wv-h297",
+   "cve": "CVE-2026-140010",
+   "package": "html-minifier-next",
+   "repo": "j9t/html-minifier-next",
+   "file": "src/htmlminifier.js",
+   "vulnerable": "/[\\s\\S]*<(\\/?[a-zA-Z][\\w:-]*)/",
+   "maintainerFix": "/<(\\/?[a-zA-Z][\\w:-]*)/y",
+   "measured": {
+    "vulnerableMs": 2288.9487,
+    "fixOnSameAttackMs": 0.0814,
+    "attackLength": 54773
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-6cv4-p8m7-4r25",
+   "cve": "CVE-2026-125333",
+   "package": "node-forge",
+   "repo": "digitalbazaar/forge",
+   "file": "lib/http.js",
+   "vulnerable": "/\\s*$/",
+   "maintainerFix": "/\\s/",
+   "measured": {
+    "vulnerableMs": 1889.1938,
+    "fixOnSameAttackMs": 0.0305,
+    "attackLength": 54774
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-4528-x5fx-h6hg",
+   "cve": "CVE-2026-118772",
+   "package": "joi",
+   "repo": "hapijs/joi",
+   "file": "lib/types/string.js",
+   "vulnerable": "/\\s*[${options.separator ? escapeRegex(options.separator) : ','}]\\s*/",
+   "maintainerFix": "/(?:(?<!\\s)\\s+)?[${options.separator ? escapeRegex(options.separator) : ','}]\\s*/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.6434,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-8494-f6mr-cjpv",
+   "cve": "CVE-2026-119202",
+   "package": "@hapi/content",
+   "repo": "hapijs/content",
+   "file": "lib/index.js",
+   "vulnerable": "/([^\\=\\*\\s]+)(\\*)?\\s*\\=\\s*(?:([^;'\"\\s]+\\'[\\w-]*\\'[^;\\s]+)|(?:\\\"([^\"]*)\\\")|([^;\\s]*))/g",
+   "maintainerFix": "/([^\\=\\*\\s]+)(\\*)?\\s*\\=\\s*(?:([^;'\"\\s]+\\'[\\w-]*\\'[^;\\s]+)|(?:\\\"([^\"]*)\\\")|([^;\\s]*))|[^\\=\\*\\s]+/g",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.3369,
+    "attackLength": 54774
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-7wch-p9px-956x",
+   "cve": "CVE-2026-118779",
+   "package": "node-forge",
+   "repo": "digitalbazaar/forge",
+   "file": "lib/pem.js",
+   "vulnerable": "/\\s*-----BEGIN ([A-Z0-9- ]+)-----\\r?\\n?([\\x21-\\x7e\\s]+?(?:\\r?\\n\\r?\\n))?([:A-Za-z0-9+\\/=\\s]+?)-----END \\1-----/g",
+   "maintainerFix": "/(?:^|[^\\x21-\\x7e])([\\x21-\\x7e]+):\\s*([\\x21-\\x7e\\s^:]+)/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.1095,
+    "attackLength": 19663
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-7wch-p9px-956x",
+   "cve": "CVE-2026-118779",
+   "package": "node-forge",
+   "repo": "digitalbazaar/forge",
+   "file": "lib/pem.js",
+   "vulnerable": "/([\\x21-\\x7e]+):\\s*([\\x21-\\x7e\\s^:]+)/",
+   "maintainerFix": "/\\s/",
+   "measured": {
+    "vulnerableMs": 2086.5509,
+    "fixOnSameAttackMs": 0.0525,
+    "attackLength": 54774
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-7wch-p9px-956x",
+   "cve": "CVE-2026-118779",
+   "package": "node-forge",
+   "repo": "digitalbazaar/forge",
+   "file": "lib/pem.js",
+   "vulnerable": "/\\s+$/",
+   "maintainerFix": "/[:A-Za-z0-9+\\/=\\s]/",
+   "measured": {
+    "vulnerableMs": 1905.5608,
+    "fixOnSameAttackMs": 0.0266,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-x8rm-f576-gq67",
+   "cve": "CVE-2026-115887",
+   "package": "graphql-scalars",
+   "repo": "graphql-hive/graphql-scalars",
+   "file": "src/scalars/PhoneNumber.ts",
+   "vulnerable": "/^\\+?\\d{1,3}(\\-|\\x20)?\\(?\\d+\\)?((\\-|\\x20)?\\d+)+$/",
+   "maintainerFix": "/^\\+?\\d{1,3}[- ]?\\(?\\d(?:\\d*\\))?(?:[- ]?\\d)+$/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.1366,
+    "attackLength": 39
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-4ffr-jq9g-5ffx",
+   "cve": null,
+   "package": "nodemailer",
+   "repo": "nodemailer/nodemailer",
+   "file": "src/smtp-connection/index.ts",
+   "vulnerable": "/[ -]AUTH(?:(\\s+|=)[^\\n]*\\s+|\\s+|=)PLAIN/i",
+   "maintainerFix": "/^AUTH[\\s=](.*)/i",
+   "measured": {
+    "vulnerableMs": 4617.5453,
+    "fixOnSameAttackMs": 0.0447,
+    "attackLength": 3321
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-4ffr-jq9g-5ffx",
+   "cve": null,
+   "package": "nodemailer",
+   "repo": "nodemailer/nodemailer",
+   "file": "src/smtp-connection/index.ts",
+   "vulnerable": "/[ -]AUTH(?:(\\s+|=)[^\\n]*\\s+|\\s+|=)LOGIN/i",
+   "maintainerFix": "/[\\s=]+/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.0333,
+    "attackLength": 3321
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-524c-h47v-m3h8",
+   "cve": "CVE-2026-104150",
+   "package": "@adonisjs/http-server",
+   "repo": "adonisjs/http-server",
+   "file": "src/router/matchers.ts",
+   "vulnerable": "/^[^\\s-_](?!.*?[-_]{2,})([a-z0-9-\\\\]{1,})[^\\s]*[^-_\\s]$/",
+   "maintainerFix": "/^[^\\s_-](?=[a-z0-9\\\\-])(?=.{2})(?:[^\\s_-]|[-_][^\\s_-])+$/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.915,
+    "attackLength": 77462
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-68jq-fhch-4xq4",
+   "cve": "CVE-2026-106104",
+   "package": "quasar",
+   "repo": "quasarframework/quasar",
+   "file": "ui/src/plugins/platform/Platform.js",
+   "vulnerable": "/(version)(applewebkit)[\\/]([\\w.]+).*(safari)[\\/]([\\w.]+)/",
+   "maintainerFix": "/(?:^|\\s)version\\/([\\w.]+)/",
+   "measured": {
+    "vulnerableMs": 2065.8973,
+    "fixOnSameAttackMs": 0.0509,
+    "attackLength": 54794
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-68jq-fhch-4xq4",
+   "cve": "CVE-2026-106104",
+   "package": "quasar",
+   "repo": "quasarframework/quasar",
+   "file": "ui/src/plugins/platform/Platform.js",
+   "vulnerable": "/(webkit)[\\/]([\\w.]+).*(version)[\\/]([\\w.]+).*(safari)[\\/]([\\w.]+)/",
+   "maintainerFix": "/(?:^|\\s)applewebkit\\/[\\w.]+/",
+   "measured": {
+    "vulnerableMs": 2891.8155,
+    "fixOnSameAttackMs": 0.047,
+    "attackLength": 3354
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-68jq-fhch-4xq4",
+   "cve": "CVE-2026-106104",
+   "package": "quasar",
+   "repo": "quasarframework/quasar",
+   "file": "ui/src/plugins/platform/Platform.js",
+   "vulnerable": "/(opera)(?:.*version|)[\\/]([\\w.]+)/",
+   "maintainerFix": "/(?:^|\\s)safari\\/[\\w.]+/",
+   "measured": {
+    "vulnerableMs": 2108.1827,
+    "fixOnSameAttackMs": 0.0743,
+    "attackLength": 144914
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-mghh-pgcx-3jjj",
+   "cve": "CVE-2026-101906",
+   "package": "axios",
+   "repo": "axios/axios",
+   "file": "lib/helpers/fromDataURI.js",
+   "vulnerable": "/^([^,;]+\\/[^,;]+)?((?:;[^,;=]+=[^,;]+)*)(;base64)?,([\\s\\S]*)$/",
+   "maintainerFix": "/^([^,;/]+\\/[^,;/]+)?((?:;[^,;=]+=[^,;]+)*)(;base64)?,([\\s\\S]*)$/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.0585,
+    "attackLength": 77461
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-mghh-pgcx-3jjj",
+   "cve": "CVE-2026-101906",
+   "package": "axios",
+   "repo": "axios/axios",
+   "file": "lib/helpers/shouldBypassProxy.js",
+   "vulnerable": "/\\.+$/",
+   "maintainerFix": "/^(?:::|(?:0{1,4}:){1,4}:|(?:0{1,4}:){5})ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/i",
+   "measured": {
+    "vulnerableMs": 1961.7997,
+    "fixOnSameAttackMs": 0.1794,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-mghh-pgcx-3jjj",
+   "cve": "CVE-2026-101906",
+   "package": "axios",
+   "repo": "axios/axios",
+   "file": "lib/helpers/shouldBypassProxy.js",
+   "vulnerable": "/\\.+$/",
+   "maintainerFix": "/^(?:0|[1-9]\\d{0,2})$/",
+   "measured": {
+    "vulnerableMs": 1997.7247,
+    "fixOnSameAttackMs": 0.0331,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-v53p-9fqp-m79j",
+   "cve": null,
+   "package": "nodemailer",
+   "repo": "nodemailer/nodemailer",
+   "file": "src/addressparser/index.ts",
+   "vulnerable": "/\\s*\\b[^@\\s]+@[^\\s]+\\b\\s*/",
+   "maintainerFix": "/\\s*\\b[^@\\s]+@[^\\s]+\\b\\s*/y",
+   "measured": {
+    "vulnerableMs": 2280.9536,
+    "fixOnSameAttackMs": 2273.1276,
+    "attackLength": 54778
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-6h2x-m376-mqjq",
+   "cve": "CVE-2026-92599",
+   "package": "joi",
+   "repo": "hapijs/joi",
+   "file": "lib/types/string.js",
+   "vulnerable": "/.*T.*[+-]\\d\\d$/",
+   "maintainerFix": "/T.*[+-]\\d\\d$/",
+   "measured": {
+    "vulnerableMs": 4450.943,
+    "fixOnSameAttackMs": 2.0707,
+    "attackLength": 3303
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-j95f-988m-3j2f",
+   "cve": null,
+   "package": "@tiptap/core",
+   "repo": "ueberdosis/tiptap",
+   "file": "packages/extension-mention/src/mention.ts",
+   "vulnerable": "/(\\w+)=(?:\"([^\"]*)\"|'([^']*)')/g",
+   "maintainerFix": "/(?:^|\\s)(\\w+)=(?:\"([^\"]*)\"|'([^']*)')/g",
+   "measured": {
+    "vulnerableMs": 2352.379,
+    "fixOnSameAttackMs": 0.1336,
+    "attackLength": 54773
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-x4fp-j954-r2f4",
+   "cve": "CVE-2026-83619",
+   "package": "@xmldom/xmldom",
+   "repo": "xmldom/xmldom",
+   "file": "lib/sax.js",
+   "vulnerable": "/[ \\t\\n\\r]+$/g",
+   "maintainerFix": "/^([\\s\\S]*?[^ \\t\\n\\r])?[ \\t\\n\\r]*$/",
+   "measured": {
+    "vulnerableMs": 2319.2253,
+    "fixOnSameAttackMs": 0.0873,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-2wm5-q62r-hmrv",
+   "cve": "CVE-2026-85062",
+   "package": "colord",
+   "repo": "omgovich/colord",
+   "file": "src/colorModels/cmykString.ts",
+   "vulnerable": "/^device-cmyk\\(\\s*([+-]?\\d*\\.?\\d+)(%)?\\s+([+-]?\\d*\\.?\\d+)(%)?\\s+([+-]?\\d*\\.?\\d+)(%)?\\s+([+-]?\\d*\\.?\\d+)(%)?\\s*(?:\\/\\s*([+-]?\\d*\\.?\\d+)(%)?\\s*)?\\)$/i",
+   "maintainerFix": "/^device-cmyk\\(\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s+([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s+([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s+([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*(?:\\/\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*)?\\)$/i",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.2731,
+    "attackLength": 412
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-2wm5-q62r-hmrv",
+   "cve": "CVE-2026-85062",
+   "package": "colord",
+   "repo": "omgovich/colord",
+   "file": "src/colorModels/hslString.ts",
+   "vulnerable": "/^hsla?\\(\\s*([+-]?\\d*\\.?\\d+)(deg|rad|grad|turn)?\\s*,\\s*([+-]?\\d*\\.?\\d+)%\\s*,\\s*([+-]?\\d*\\.?\\d+)%\\s*(?:,\\s*([+-]?\\d*\\.?\\d+)(%)?\\s*)?\\)$/i",
+   "maintainerFix": "/^hsla?\\(\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(deg|rad|grad|turn)?\\s*,\\s*([+-]?(?:\\d*\\.\\d+|\\d+))%\\s*,\\s*([+-]?(?:\\d*\\.\\d+|\\d+))%\\s*(?:,\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*)?\\)$/i",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.2545,
+    "attackLength": 565
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-2wm5-q62r-hmrv",
+   "cve": "CVE-2026-85062",
+   "package": "colord",
+   "repo": "omgovich/colord",
+   "file": "src/colorModels/hslString.ts",
+   "vulnerable": "/^hsla?\\(\\s*([+-]?\\d*\\.?\\d+)(deg|rad|grad|turn)?\\s+([+-]?\\d*\\.?\\d+)%\\s+([+-]?\\d*\\.?\\d+)%\\s*(?:\\/\\s*([+-]?\\d*\\.?\\d+)(%)?\\s*)?\\)$/i",
+   "maintainerFix": "/^hsla?\\(\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(deg|rad|grad|turn)?\\s+([+-]?(?:\\d*\\.\\d+|\\d+))%\\s+([+-]?(?:\\d*\\.\\d+|\\d+))%\\s*(?:\\/\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*)?\\)$/i",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.2483,
+    "attackLength": 564
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-2wm5-q62r-hmrv",
+   "cve": "CVE-2026-85062",
+   "package": "colord",
+   "repo": "omgovich/colord",
+   "file": "src/colorModels/hwbString.ts",
+   "vulnerable": "/^hwb\\(\\s*([+-]?\\d*\\.?\\d+)(deg|rad|grad|turn)?\\s+([+-]?\\d*\\.?\\d+)%\\s+([+-]?\\d*\\.?\\d+)%\\s*(?:\\/\\s*([+-]?\\d*\\.?\\d+)(%)?\\s*)?\\)$/i",
+   "maintainerFix": "/^hwb\\(\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(deg|rad|grad|turn)?\\s+([+-]?(?:\\d*\\.\\d+|\\d+))%\\s+([+-]?(?:\\d*\\.\\d+|\\d+))%\\s*(?:\\/\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*)?\\)$/i",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.393,
+    "attackLength": 563
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-2wm5-q62r-hmrv",
+   "cve": "CVE-2026-85062",
+   "package": "colord",
+   "repo": "omgovich/colord",
+   "file": "src/colorModels/lchString.ts",
+   "vulnerable": "/^lch\\(\\s*([+-]?\\d*\\.?\\d+)%\\s+([+-]?\\d*\\.?\\d+)\\s+([+-]?\\d*\\.?\\d+)(deg|rad|grad|turn)?\\s*(?:\\/\\s*([+-]?\\d*\\.?\\d+)(%)?\\s*)?\\)$/i",
+   "maintainerFix": "/^lch\\(\\s*([+-]?(?:\\d*\\.\\d+|\\d+))%\\s+([+-]?(?:\\d*\\.\\d+|\\d+))\\s+([+-]?(?:\\d*\\.\\d+|\\d+))(deg|rad|grad|turn)?\\s*(?:\\/\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*)?\\)$/i",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.2479,
+    "attackLength": 560
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-2wm5-q62r-hmrv",
+   "cve": "CVE-2026-85062",
+   "package": "colord",
+   "repo": "omgovich/colord",
+   "file": "src/colorModels/rgbString.ts",
+   "vulnerable": "/^rgba?\\(\\s*([+-]?\\d*\\.?\\d+)(%)?\\s*,\\s*([+-]?\\d*\\.?\\d+)(%)?\\s*,\\s*([+-]?\\d*\\.?\\d+)(%)?\\s*(?:,\\s*([+-]?\\d*\\.?\\d+)(%)?\\s*)?\\)$/i",
+   "maintainerFix": "/^rgba?\\(\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*,\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*,\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*(?:,\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*)?\\)$/i",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.2408,
+    "attackLength": 562
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-2wm5-q62r-hmrv",
+   "cve": "CVE-2026-85062",
+   "package": "colord",
+   "repo": "omgovich/colord",
+   "file": "src/colorModels/rgbString.ts",
+   "vulnerable": "/^rgba?\\(\\s*([+-]?\\d*\\.?\\d+)(%)?\\s+([+-]?\\d*\\.?\\d+)(%)?\\s+([+-]?\\d*\\.?\\d+)(%)?\\s*(?:\\/\\s*([+-]?\\d*\\.?\\d+)(%)?\\s*)?\\)$/i",
+   "maintainerFix": "/^rgba?\\(\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s+([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s+([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*(?:\\/\\s*([+-]?(?:\\d*\\.\\d+|\\d+))(%)?\\s*)?\\)$/i",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.2431,
+    "attackLength": 562
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-29g2-3rmr-qm68",
+   "cve": "CVE-2026-66062",
+   "package": "@sveltejs/kit",
+   "repo": "sveltejs/kit",
+   "file": "packages/kit/src/utils/http.js",
+   "vulnerable": "/([^/ \\t]+)\\/([^; \\t]+)[ \\t]*(?:;[ \\t]*q=([0-9.]+))?/",
+   "maintainerFix": "/^[ \\t]*([^/ \\t]+)\\/([^; \\t]+)[ \\t]*(?:;[ \\t]*q=([0-9.]+))?/",
+   "measured": {
+    "vulnerableMs": 2651.6148,
+    "fixOnSameAttackMs": 0.2178,
+    "attackLength": 54774
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-73rr-hh4g-fpgx",
+   "cve": "CVE-2026-24001",
+   "package": "diff",
+   "repo": "kpdecker/jsdiff",
+   "file": "src/patch/parse.ts",
+   "vulnerable": "/^(---|\\+\\+\\+)\\s+(.*)\\r?$/",
+   "maintainerFix": "/^(---|\\+\\+\\+)\\s+/",
+   "measured": {
+    "vulnerableMs": 2264.8385,
+    "fixOnSameAttackMs": 0.0627,
+    "attackLength": 54779
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-q5f6-qxm2-mcqm",
+   "cve": "CVE-2026-22809",
+   "package": "tarteaucitronjs",
+   "repo": "AmauriC/tarteaucitron.js",
+   "file": "tarteaucitron.services.js",
+   "vulnerable": "/[^\\.]*\\.[^.]*$/",
+   "maintainerFix": "/^\\d+\\/\\d+$/",
+   "measured": {
+    "vulnerableMs": 2090.9246,
+    "fixOnSameAttackMs": 0.0387,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-rchf-xwx2-hm93",
+   "cve": "CVE-2025-68475",
+   "package": "@fedify/fedify",
+   "repo": "fedify-dev/fedify",
+   "file": "fedify/runtime/docloader.ts",
+   "vulnerable": "/<(a|link)((\\s+[a-z][a-z:_-]*=(\"[^\"]*\"|'[^']*'|[^\\s>]+))+)\\s*\\/?>/ig",
+   "maintainerFix": "/<(a|link)\\s+([^>]*?)\\s*\\/?>/gi",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.1264,
+    "attackLength": 894
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-rchf-xwx2-hm93",
+   "cve": "CVE-2025-68475",
+   "package": "@fedify/fedify",
+   "repo": "fedify-dev/fedify",
+   "file": "fedify/runtime/docloader.ts",
+   "vulnerable": "/\\s+([a-z][a-z:_-]*)=(\"([^\"]*)\"|'([^']*)'|([^\\s>]+))/ig",
+   "maintainerFix": "/([a-z][a-z:_-]*)=(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))/gi",
+   "measured": {
+    "vulnerableMs": 1957.3421,
+    "fixOnSameAttackMs": 0.1106,
+    "attackLength": 54773
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-vqpr-j7v3-hqw9",
+   "cve": "CVE-2025-66020",
+   "package": "valibot",
+   "repo": "open-circle/valibot",
+   "file": "library/src/regex.ts",
+   "vulnerable": "/^(?:[\\u{1F1E6}-\\u{1F1FF}]{2}|\\u{1F3F4}[\\u{E0061}-\\u{E007A}]{2}[\\u{E0030}-\\u{E0039}\\u{E0061}-\\u{E007A}]{1,3}\\u{E007F}|(?:\\p{Emoji}\\uFE0F\\u20E3?|\\p{Emoji_Modifier_Base}\\p{Emoji_Modifier}?|\\p{Emoji_Presentation})(?:\\u200D(?:\\p{Emoji}\\uFE0F\\u20E3?|\\p{Emoji_Modifier_Base}\\p{Emoji_Modifier}?|\\p{Emoji_Presentation}))*)+$/u",
+   "maintainerFix": "/^(?:[\\u{1F1E6}-\\u{1F1FF}]{2}|\\u{1F3F4}[\\u{E0061}-\\u{E007A}]{2}[\\u{E0030}-\\u{E0039}\\u{E0061}-\\u{E007A}]{1,3}\\u{E007F}|(?:\\p{Emoji}\\uFE0F\\u20E3?|\\p{Emoji_Modifier_Base}\\p{Emoji_Modifier}?|(?![\\p{Emoji_Modifier_Base}\\u{1F1E6}-\\u{1F1FF}])\\p{Emoji_Presentation})(?:\\u200D(?:\\p{Emoji}\\uFE0F\\u20E3?|\\p{Emoji_Modifier_Base}\\p{Emoji_Modifier}?|(?![\\p{Emoji_Modifier_Base}\\u{1F1E6}-\\u{1F1FF}])\\p{Emoji_Presentation}))*)+$/u",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 5000,
+    "attackLength": 92
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-xffm-g5w8-qvg7",
+   "cve": null,
+   "package": "@eslint/plugin-kit",
+   "repo": "eslint/rewrite",
+   "file": "packages/plugin-kit/src/config-comment-parser.js",
+   "vulnerable": "/([-a-zA-Z0-9/]+):/gu",
+   "maintainerFix": "/(?<![-a-zA-Z0-9/])([-a-zA-Z0-9/]+):/gu",
+   "measured": {
+    "vulnerableMs": 2660.4006,
+    "fixOnSameAttackMs": 0.4574,
+    "attackLength": 54776
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-f5xg-cfpj-2mw6",
+   "cve": "CVE-2025-5896",
+   "package": "taro-css-to-react-native",
+   "repo": "NervJS/taro",
+   "file": "packages/css-to-react-native/src/index.js",
+   "vulnerable": "/(\\d+)px/",
+   "maintainerFix": "/(?<!\\d)(\\d+)px/",
+   "measured": {
+    "vulnerableMs": 2098.2016,
+    "fixOnSameAttackMs": 0.3128,
+    "attackLength": 54777
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-f5xg-cfpj-2mw6",
+   "cve": "CVE-2025-5896",
+   "package": "taro-css-to-react-native",
+   "repo": "NervJS/taro",
+   "file": "packages/css-to-react-native/src/index.js",
+   "vulnerable": "/(\\d+)px/g",
+   "maintainerFix": "/(?<!\\d)(\\d+)px/g",
+   "measured": {
+    "vulnerableMs": 2168.4291,
+    "fixOnSameAttackMs": 0.3911,
+    "attackLength": 54777
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-f5xg-cfpj-2mw6",
+   "cve": "CVE-2025-5896",
+   "package": "taro-css-to-react-native",
+   "repo": "NervJS/taro",
+   "file": "packages/css-to-react-native/src/transforms/rem.js",
+   "vulnerable": "/(\\d*\\.?\\d+)rem/g",
+   "maintainerFix": "/(?<!\\d)((?:\\d*\\.\\d+)|\\d+)rem/g",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.075,
+    "attackLength": 3302
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-x5gf-qvw8-r2rm",
+   "cve": "CVE-2025-5891",
+   "package": "pm2",
+   "repo": "Unitech/pm2",
+   "file": "lib/tools/Config.js",
+   "vulnerable": "/([\\w\\-]+\\=\"[^\"]*\")|([\\w\\-]+\\='[^']*')|\"([^\"]*)\"|'([^']*)'|\\s/",
+   "maintainerFix": "/[^\\s\"'=]+=\"[^\"]*\"|[^\\s\"'=]+='[^']*'|\"([^\"]*)\"|'([^']*)'|\\S+/g",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.2744,
+    "attackLength": 54773
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-p9wx-2529-fp83",
+   "cve": "CVE-2018-25110",
+   "package": "marked",
+   "repo": "markedjs/marked",
+   "file": "lib/marked.js",
+   "vulnerable": "/<tag(?:\"[^\"]*\"|'[^']*'|\\s[^'\"\\/>]*)*?\\/?>/",
+   "maintainerFix": "/<tag(?:\"[^\"]*\"|'[^']*'|\\s[^'\"\\/>\\s]*)*?\\/?>/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.0555,
+    "attackLength": 38
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-p9wx-2529-fp83",
+   "cve": "CVE-2018-25110",
+   "package": "marked",
+   "repo": "markedjs/marked",
+   "file": "lib/marked.js",
+   "vulnerable": "/^<!--[\\s\\S]*?-->|^<\\/?[a-zA-Z0-9\\-]+(?:\"[^\"]*\"|'[^']*'|\\s[^<'\">\\/]*)*?\\/?>/",
+   "maintainerFix": "/^<!--[\\s\\S]*?-->|^<\\/?[a-zA-Z0-9\\-]+(?:\"[^\"]*\"|'[^']*'|\\s[^<'\">\\/\\s]*)*?\\/?>/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.0846,
+    "attackLength": 36
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-p9wx-2529-fp83",
+   "cve": "CVE-2018-25110",
+   "package": "marked",
+   "repo": "markedjs/marked",
+   "file": "lib/marked.js",
+   "vulnerable": "/^!?\\[((?:\\[[^\\]]*\\]|\\\\[\\[\\]]|[^\\[\\]])*)\\]/",
+   "maintainerFix": "/^!?\\[((?:\\[[^\\[\\]]*\\]|\\\\[\\[\\]]|[^\\[\\]])*)\\]/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.04,
+    "attackLength": 226
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-p9wx-2529-fp83",
+   "cve": "CVE-2018-25110",
+   "package": "marked",
+   "repo": "markedjs/marked",
+   "file": "lib/marked.js",
+   "vulnerable": "/(?:\\[[^\\]]*\\]|\\\\[\\[\\]]|[^\\[\\]]|\\](?=[^\\[]*\\]))*/",
+   "maintainerFix": "/(?:\\[[^\\[\\]]*\\]|\\\\[\\[\\]]|[^\\[\\]]|\\](?=[^\\[]*\\]))*/",
+   "measured": {
+    "vulnerableMs": 566.2475,
+    "fixOnSameAttackMs": 570.3814,
+    "attackLength": 94870
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-3rw8-4xrq-3f7p",
+   "cve": null,
+   "package": "uptime-kuma",
+   "repo": "louislam/uptime-kuma",
+   "file": "server/notification-providers/pushdeer.js",
+   "vulnerable": "/\\/*$/",
+   "maintainerFix": "/([^/])\\/+$/",
+   "measured": {
+    "vulnerableMs": 2080.3061,
+    "fixOnSameAttackMs": 0.0875,
+    "attackLength": 54774
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-3rw8-4xrq-3f7p",
+   "cve": null,
+   "package": "uptime-kuma",
+   "repo": "louislam/uptime-kuma",
+   "file": "server/notification-providers/whapi.js",
+   "vulnerable": "/\\/+$/",
+   "maintainerFix": "/([^/])\\/+$/",
+   "measured": {
+    "vulnerableMs": 1878.0404,
+    "fixOnSameAttackMs": 0.1027,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-3p6v-hrg8-8qj7",
+   "cve": "CVE-2025-2792",
+   "package": "@mozilla/readability",
+   "repo": "mozilla/readability",
+   "file": "Readability.js",
+   "vulnerable": "/(.*)[\\|\\-\\\\\\/>\u00bb] .*/gi",
+   "maintainerFix": "/ [\\|\\-\\\\\\/>\u00bb] /gi",
+   "measured": {
+    "vulnerableMs": 2052.9167,
+    "fixOnSameAttackMs": 0.0652,
+    "attackLength": 54774
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-3p6v-hrg8-8qj7",
+   "cve": "CVE-2025-2792",
+   "package": "@mozilla/readability",
+   "repo": "mozilla/readability",
+   "file": "Readability.js",
+   "vulnerable": "/[^\\|\\-\\\\\\/>\u00bb]*[\\|\\-\\\\\\/>\u00bb](.*)/gi",
+   "maintainerFix": "/^[^\\|\\-\\\\\\/>\u00bb]*[\\|\\-\\\\\\/>\u00bb]/gi",
+   "measured": {
+    "vulnerableMs": 3014.3771,
+    "fixOnSameAttackMs": 0.1808,
+    "attackLength": 54773
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-968p-4wvh-cqc8",
+   "cve": "CVE-2025-27789",
+   "package": "@babel/helpers",
+   "repo": "babel/babel",
+   "file": "packages/babel-runtime-corejs3/helpers/esm/wrapRegExp.js",
+   "vulnerable": "/\\$<([^>]+)>/g",
+   "maintainerFix": "/\\$<([^>]+)(>|$)/g",
+   "measured": {
+    "vulnerableMs": 1906.1177,
+    "fixOnSameAttackMs": 0.0645,
+    "attackLength": 94869
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-rmvr-2pp2-xj38",
+   "cve": "CVE-2025-25290",
+   "package": "@octokit/request",
+   "repo": "octokit/request.js",
+   "file": "src/fetch-wrapper.ts",
+   "vulnerable": "/<([^>]+)>; rel=\"deprecation\"/",
+   "maintainerFix": "/<([^<>]+)>; rel=\"deprecation\"/",
+   "measured": {
+    "vulnerableMs": 1893.1737,
+    "fixOnSameAttackMs": 0.4771,
+    "attackLength": 251055
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-xx4v-prfh-6cgc",
+   "cve": "CVE-2025-25289",
+   "package": "@octokit/request-error",
+   "repo": "octokit/request-error.js",
+   "file": "src/index.ts",
+   "vulnerable": "/ .*$/",
+   "maintainerFix": "/(?<! ) .*$/",
+   "measured": {
+    "vulnerableMs": 1920.8448,
+    "fixOnSameAttackMs": 0.3911,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-h5c3-5r3r-rr8q",
+   "cve": "CVE-2025-25288",
+   "package": "@octokit/plugin-paginate-rest",
+   "repo": "octokit/plugin-paginate-rest.js",
+   "file": "src/iterator.ts",
+   "vulnerable": "/<([^>]+)>;\\s*rel=\"next\"/",
+   "maintainerFix": "/<([^<>]+)>;\\s*rel=\"next\"/",
+   "measured": {
+    "vulnerableMs": 1891.7359,
+    "fixOnSameAttackMs": 0.2284,
+    "attackLength": 77460
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-x4c5-c7rf-jjgv",
+   "cve": "CVE-2025-25285",
+   "package": "@octokit/endpoint",
+   "repo": "octokit/endpoint.js",
+   "file": "src/parse.ts",
+   "vulnerable": "/[\\w-]+(?=-preview)/g",
+   "maintainerFix": "/(?<![\\w-])[\\w-]+(?=-preview)/g",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.9399,
+    "attackLength": 77461
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-x4c5-c7rf-jjgv",
+   "cve": "CVE-2025-25285",
+   "package": "@octokit/endpoint",
+   "repo": "octokit/endpoint.js",
+   "file": "src/util/extract-url-variable-names.ts",
+   "vulnerable": "/\\{[^}]+\\}/g",
+   "maintainerFix": "/\\{[^{}}]+\\}/g",
+   "measured": {
+    "vulnerableMs": 1889.6453,
+    "fixOnSameAttackMs": 0.2328,
+    "attackLength": 77460
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-x4c5-c7rf-jjgv",
+   "cve": "CVE-2025-25285",
+   "package": "@octokit/endpoint",
+   "repo": "octokit/endpoint.js",
+   "file": "src/util/extract-url-variable-names.ts",
+   "vulnerable": "/^\\W+|\\W+$/g",
+   "maintainerFix": "/(?:^\\W+)|(?:(?<!\\W)\\W+$)/g",
+   "measured": {
+    "vulnerableMs": 3040.6319,
+    "fixOnSameAttackMs": 0.3554,
+    "attackLength": 54776
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-7q7g-4xm8-89cq",
+   "cve": "CVE-2024-21539",
+   "package": "@eslint/plugin-kit",
+   "repo": "eslint/rewrite",
+   "file": "packages/plugin-kit/src/config-comment-parser.js",
+   "vulnerable": "/\\s*([:,])\\s*/gu",
+   "maintainerFix": "/(?<!\\s)\\s*([:,])\\s*/gu",
+   "measured": {
+    "vulnerableMs": 2260.6323,
+    "fixOnSameAttackMs": 0.3656,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-3xgq-45jj-v275",
+   "cve": "CVE-2024-21538",
+   "package": "cross-spawn",
+   "repo": "moxystudio/node-cross-spawn",
+   "file": "lib/util/escape.js",
+   "vulnerable": "/(\\\\*)\"/g",
+   "maintainerFix": "/(?=\\\\*?)\"/g",
+   "measured": {
+    "vulnerableMs": 2306.1599,
+    "fixOnSameAttackMs": 0.2263,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-3xgq-45jj-v275",
+   "cve": "CVE-2024-21538",
+   "package": "cross-spawn",
+   "repo": "moxystudio/node-cross-spawn",
+   "file": "lib/util/escape.js",
+   "vulnerable": "/(\\\\*)$/",
+   "maintainerFix": "/(?=\\\\*?)$/",
+   "measured": {
+    "vulnerableMs": 2076.176,
+    "fixOnSameAttackMs": 0.033,
+    "attackLength": 54774
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-3phv-83cj-p8p7",
+   "cve": "CVE-2020-26309",
+   "package": "nope-validator",
+   "repo": "ftonato/nope-validator",
+   "file": "src/consts.ts",
+   "vulnerable": "/^(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)\\])$/i",
+   "maintainerFix": "/^(([^<>()[\\]\\.,;:\\s@\\\"]+(\\.[^<>()[\\]\\.,;:\\s@\\\"]+)*)|(\\\".+\\\"))@(([^<>()[\\]\\.,;:\\s@\\\"]+\\.)+[^<>()[\\]\\.,;:\\s@\\\"]{2,})$/i",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.1014,
+    "attackLength": 134
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-3phv-83cj-p8p7",
+   "cve": "CVE-2020-26309",
+   "package": "nope-validator",
+   "repo": "ftonato/nope-validator",
+   "file": "src/consts.ts",
+   "vulnerable": "/^((https?|ftp):)?\\/\\/(((([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(%[\\da-f]{2})|[!\\$&'\\(\\)\\*\\+,;=]|:)*@)?(((\\d|[1-9]\\d|1\\d\\d|2[0-4]\\d|25[0-5])\\.(\\d|[1-9]\\d|1\\d\\d|2[0-4]\\d|25[0-5])\\.(\\d|[1-9]\\d|1\\d\\d|2[0-4]\\d|25[0-5])\\.(\\d|[1-9]\\d|1\\d\\d|2[0-4]\\d|25[0-5]))|((([a-z]|\\d|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(([a-z]|\\d|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])*([a-z]|\\d|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])))\\.)+(([a-z]|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(([a-z]|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])*([a-z]|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])))\\.?)(:\\d*)?)(\\/((([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(%[\\da-f]{2})|[!\\$&'\\(\\)\\*\\+,;=]|:|@)+(\\/(([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(%[\\da-f]{2})|[!\\$&'\\(\\)\\*\\+,;=]|:|@)*)*)?)?(\\?((([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(%[\\da-f]{2})|[!\\$&'\\(\\)\\*\\+,;=]|:|@)|[\\uE000-\\uF8FF]|\\/|\\?)*)?(\\#((([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(%[\\da-f]{2})|[!\\$&'\\(\\)\\*\\+,;=]|:|@)|\\/|\\?)*)?$/i",
+   "maintainerFix": "/^(?:(?:(?:https?|ftp):)?\\/\\/)(?:\\S+(?::\\S*)?@)?(?:(?!(?:10|127)(?:\\.\\d{1,3}){3})(?!(?:169\\.254|192\\.168)(?:\\.\\d{1,3}){2})(?!172\\.(?:1[6-9]|2\\d|3[0-1])(?:\\.\\d{1,3}){2})(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z\\u00a1-\\uffff0-9]-*)*[a-z\\u00a1-\\uffff0-9]+)(?:\\.(?:[a-z\\u00a1-\\uffff0-9]-*)*[a-z\\u00a1-\\uffff0-9]+)*(?:\\.(?:[a-z\\u00a1-\\uffff]{2,})))(?::\\d{2,5})?(?:[/?#]\\S*)?$/i",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 1.1851,
+    "attackLength": 65
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-68qg-g787-3rp5",
+   "cve": "CVE-2020-26306",
+   "package": "knwl.js",
+   "repo": "benhmoore/Knwl",
+   "file": "default_plugins/links.js",
+   "vulnerable": "/^(https?|ftp):\\/\\/(-\\.)?([^\\s\\/?\\.#-]+\\.?)+(\\/[^\\s]*)?$/i",
+   "maintainerFix": "/https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)/gi",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.2289,
+    "attackLength": 39
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-9wv6-86v2-598j",
+   "cve": "CVE-2024-45296",
+   "package": "path-to-regexp",
+   "repo": "pillarjs/path-to-regexp",
+   "file": "index.js",
+   "vulnerable": "/\\((?:\\?<(.*?)>)?(?!\\?)/g",
+   "maintainerFix": "/\\\\.|\\((?:\\?<(.*?)>)?(?!\\?)/g",
+   "measured": {
+    "vulnerableMs": 749.3743,
+    "fixOnSameAttackMs": 752.348,
+    "attackLength": 109549
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-9h6g-pr28-7cqp",
+   "cve": null,
+   "package": "nodemailer",
+   "repo": "nodemailer/nodemailer",
+   "file": "lib/mail-composer/index.js",
+   "vulnerable": "/^data:((?:[^;]*;)*(?:[^,]*)),(.*)$/i",
+   "maintainerFix": "/^data:((?:[^;]*;){0,20}(?:[^,]*)),(.*)$/i",
+   "measured": {
+    "vulnerableMs": 1522.9805,
+    "fixOnSameAttackMs": 2.18,
+    "attackLength": 77466
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-9h6g-pr28-7cqp",
+   "cve": null,
+   "package": "nodemailer",
+   "repo": "nodemailer/nodemailer",
+   "file": "lib/mailer/index.js",
+   "vulnerable": "/(<img\\b[^>]* src\\s*=[\\s\"']*)(data:([^;]+);[^\"'>\\s]+)/gi",
+   "maintainerFix": "/(<img\\b[^<>]{0,1024} src\\s{0,20}=[\\s\"']{0,20})(data:([^;]+);[^\"'>\\s]+)/gi",
+   "measured": {
+    "vulnerableMs": 2621.2391,
+    "fixOnSameAttackMs": 1.461,
+    "attackLength": 18752
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-prr3-c3m5-p7q2",
+   "cve": "CVE-2023-48631",
+   "package": "@adobe/css-tools",
+   "repo": "adobe/css-tools",
+   "file": "src/parse/index.ts",
+   "vulnerable": "/(\"|')(?:\\\\\\1|.)*?\\1|\\(.*?\\)/g",
+   "maintainerFix": "/(\"|')(?:\\\\\\1|.)*?\\1|\\(.*?(\\(.*?\\))*\\)/g",
+   "measured": {
+    "vulnerableMs": 764.288,
+    "fixOnSameAttackMs": 5000,
+    "attackLength": 77461
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-prr3-c3m5-p7q2",
+   "cve": "CVE-2023-48631",
+   "package": "@adobe/css-tools",
+   "repo": "adobe/css-tools",
+   "file": "src/parse/index.ts",
+   "vulnerable": "/^@custom-media\\s+(--[^\\s]+)\\s*([^{;]+);/",
+   "maintainerFix": "/,/g",
+   "measured": {
+    "vulnerableMs": 2281.8867,
+    "fixOnSameAttackMs": 0.0069,
+    "attackLength": 54797
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-m95q-7qp3-xv42",
+   "cve": "CVE-2023-4316",
+   "package": "zod",
+   "repo": "colinhacks/zod",
+   "file": "src/types.ts",
+   "vulnerable": "/^([A-Z0-9_+-]+\\.?)*[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\\-]*\\.)+[A-Z]{2,}$/i",
+   "maintainerFix": "/^(?!\\.)(?!.*\\.\\.)([A-Z0-9_+-\\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\\-]*\\.)+[A-Z]{2,}$/i",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.2141,
+    "attackLength": 34
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-hpx4-r86g-5jrg",
+   "cve": "CVE-2023-26364",
+   "package": "@adobe/css-tools",
+   "repo": "adobe/css-tools",
+   "file": "src/parse/index.ts",
+   "vulnerable": "/\\/\\*[^*]*\\*+([^/*][^*]*\\*+)*\\//g",
+   "maintainerFix": "/\\/\\*[^]*?(?:\\*\\/|$)/g",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.1653,
+    "attackLength": 134166
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-r6ch-mqf9-qc9w",
+   "cve": "CVE-2023-24807",
+   "package": "undici",
+   "repo": "nodejs/undici",
+   "file": "lib/fetch/headers.js",
+   "vulnerable": "/^[\\r\\n\\t ]+|[\\r\\n\\t ]+$/g",
+   "maintainerFix": "/[\\r\\n\\t ]/",
+   "measured": {
+    "vulnerableMs": 1895.5766,
+    "fixOnSameAttackMs": 0.0303,
+    "attackLength": 54776
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-j533-2g8v-pmpg",
+   "cve": "CVE-2019-25102",
+   "package": "simple-markdown",
+   "repo": "ariabuckles/simple-markdown",
+   "file": "simple-markdown.js",
+   "vulnerable": "/^<([^ >]+:\\/[^ >]+)>/",
+   "maintainerFix": "/^<([^: >]+:\\/[^ >]+)>/",
+   "measured": {
+    "vulnerableMs": 2287.239,
+    "fixOnSameAttackMs": 0.1614,
+    "attackLength": 94871
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-gpvj-gp8c-c7p2",
+   "cve": "CVE-2019-25103",
+   "package": "simple-markdown",
+   "repo": "ariabuckles/simple-markdown",
+   "file": "simple-markdown.js",
+   "vulnerable": "/^(`+)\\s*([\\s\\S]*?[^`])\\s*\\1(?!`)/",
+   "maintainerFix": "/^ ( *` *) $|^ ( *`)|(` *) $/g",
+   "measured": {
+    "vulnerableMs": 1169.0347,
+    "fixOnSameAttackMs": 0.0638,
+    "attackLength": 54774
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-c2jc-4fpr-4vhg",
+   "cve": "CVE-2023-25166",
+   "package": "@sideway/formula",
+   "repo": "hapijs/formula",
+   "file": "lib/index.js",
+   "vulnerable": "/^(?:[0-9]*\\.?[0-9]*){1}$/",
+   "maintainerFix": "/^(?:[0-9]*(\\.[0-9]*)?){1}$/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.3879,
+    "attackLength": 54774
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-p9w8-2mpq-49h9",
+   "cve": "CVE-2018-25079",
+   "package": "is-url",
+   "repo": "segmentio/is-url",
+   "file": "index.js",
+   "vulnerable": "/^(?:\\w+:)?\\/\\/([^\\s\\.]+\\.\\S{2}|localhost[\\:?\\d]*)\\S*$/",
+   "maintainerFix": "/^(?:\\w+:)?\\/\\/(\\S+)$/",
+   "measured": {
+    "vulnerableMs": 1898.7309,
+    "fixOnSameAttackMs": 0.158,
+    "attackLength": 54785
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-rc47-6667-2j5j",
+   "cve": "CVE-2022-25881",
+   "package": "http-cache-semantics",
+   "repo": "kornelski/http-cache-semantics",
+   "file": "index.js",
+   "vulnerable": "/\\s*,\\s*/",
+   "maintainerFix": "/,/",
+   "measured": {
+    "vulnerableMs": 1881.8917,
+    "fixOnSameAttackMs": 0.0076,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-rc47-6667-2j5j",
+   "cve": "CVE-2022-25881",
+   "package": "http-cache-semantics",
+   "repo": "kornelski/http-cache-semantics",
+   "file": "index.js",
+   "vulnerable": "/\\s*=\\s*/",
+   "maintainerFix": "/=/",
+   "measured": {
+    "vulnerableMs": 1891.7487,
+    "fixOnSameAttackMs": 0.0084,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-fhg7-m89q-25r3",
+   "cve": "CVE-2022-25927",
+   "package": "ua-parser-js",
+   "repo": "faisalman/ua-parser-js",
+   "file": "src/ua-parser.js",
+   "vulnerable": "/\\s\\s*$/",
+   "maintainerFix": "/^\\s\\s*/",
+   "measured": {
+    "vulnerableMs": 1900.937,
+    "fixOnSameAttackMs": 0.0529,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-qjm7-55vv-3c5f",
+   "cve": "CVE-2018-25077",
+   "package": "mel-spintax",
+   "repo": "melnaron/mel-spintax",
+   "file": "lib/spintax.js",
+   "vulnerable": "/{.*(\\|.*)+}/",
+   "maintainerFix": "/\\{[^}]*\\|*[^}]*\\}/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.0422,
+    "attackLength": 37
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-qjm7-55vv-3c5f",
+   "cve": "CVE-2018-25077",
+   "package": "mel-spintax",
+   "repo": "melnaron/mel-spintax",
+   "file": "lib/spintax.js",
+   "vulnerable": "/({[^}]*\\|)|(\\|[^{]*})/",
+   "maintainerFix": "/(\\{[^}]*\\|)|(\\|[^{]*\\})/",
+   "measured": {
+    "vulnerableMs": 1956.3533,
+    "fixOnSameAttackMs": 1897.8092,
+    "attackLength": 54773
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-qv66-f876-vjvr",
+   "cve": "CVE-2018-25074",
+   "package": "skeemas",
+   "repo": "Prestaul/skeemas",
+   "file": "validators/base.js",
+   "vulnerable": "/^(?:([a-z0-9+.-]+:\\/\\/)((?:(?:[a-z0-9-._~!$&'()*+,;=:]|%[0-9A-F]{2})*)@)?((?:[a-z0-9-._~!$&'()*+,;=]|%[0-9A-F]{2})*)(:(?:\\d*))?(\\/(?:[a-z0-9-._~!$&'()*+,;=:@\\/]|%[0-9A-F]{2})*)?|([a-z0-9+.-]+:)(\\/?(?:[a-z0-9-._~!$&'()*+,;=:@]|%[0-9A-F]{2})+(?:[a-z0-9-._~!$&'()*+,;=:@\\/]|%[0-9A-F]{2})*)?)(\\?(?:[a-z0-9-._~!$&'()*+,;=:\\/?@]|%[0-9A-F]{2})*)?(#(?:[a-z0-9-._~!$&'()*+,;=:\\/?@]|%[0-9A-F]{2})*)?$/i",
+   "maintainerFix": "/^(?:([a-z0-9+.-]+:\\/\\/)((?:(?:[a-z0-9-._~!$&'()*+,;=:]|%[0-9A-F]{2})*)@)?((?:[a-z0-9-._~!$&'()*+,;=]|%[0-9A-F]{2})*)(:(?:\\d*))?(\\/(?:[a-z0-9-._~!$&'()*+,;=:@\\/]|%[0-9A-F]{2})*)?|([a-z0-9+.-]+:)(\\/?(?:[a-z0-9-._~!$&'()*+,;=:@]|%[0-9A-F]{2})(?:[a-z0-9-._~!$&'()*+,;=:@\\/]|%[0-9A-F]{2})*)?)(\\?(?:[a-z0-9-._~!$&'()*+,;=:\\/?@]|%[0-9A-F]{2})*)?(#(?:[a-z0-9-._~!$&'()*+,;=:\\/?@]|%[0-9A-F]{2})*)?$/i",
+   "measured": {
+    "vulnerableMs": 4548.9032,
+    "fixOnSameAttackMs": 0.7542,
+    "attackLength": 94874
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-798h-g4j5-5537",
+   "cve": null,
+   "package": "papaparse",
+   "repo": "mholt/PapaParse",
+   "file": "papaparse.js",
+   "vulnerable": "/^\\s*-?(\\d*\\.?\\d+|\\d+\\.?\\d*)(e[-+]?\\d+)?\\s*$/i",
+   "maintainerFix": "/^\\s*-?(\\d+\\.?|\\.\\d+|\\d+\\.\\d+)(e[-+]?\\d+)?\\s*$/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.4248,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-wc69-rhjr-hc9g",
+   "cve": "CVE-2022-31129",
+   "package": "moment",
+   "repo": "moment/moment",
+   "file": "src/lib/create/from-string.js",
+   "vulnerable": "/\\([^)]*\\)|[\\n\\t]/g",
+   "maintainerFix": "/\\([^()]*\\)|[\\n\\t]/g",
+   "measured": {
+    "vulnerableMs": 1903.9284,
+    "fixOnSameAttackMs": 0.2068,
+    "attackLength": 54774
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-7599-fqgm-v84p",
+   "cve": "CVE-2018-25061",
+   "package": "rgb2hex",
+   "repo": "christian-bromann/rgb2hex",
+   "file": "rgb2hex.js",
+   "vulnerable": "/rgba?\\((\\d+),(\\d+),(\\d+)(,(\\d+)?\\.?(\\d+))?\\);?/",
+   "maintainerFix": "/(.*?)rgb(a)??\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3})(,[01]??\\.([0-9]{0,3}))??\\)/",
+   "measured": {
+    "vulnerableMs": 2103.9592,
+    "fixOnSameAttackMs": 754.3637,
+    "attackLength": 54787
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-q22g-8fr4-qpj4",
+   "cve": "CVE-2019-12041",
+   "package": "remarkable",
+   "repo": "jonschlinkert/remarkable",
+   "file": "lib/common/html_re.js",
+   "vulnerable": "/<!\\[CDATA\\[([^\\]]+|\\][^\\]]|\\]\\][^>])*\\]\\]>/",
+   "maintainerFix": "/<!\\[CDATA\\[[\\s\\S]*?\\]\\]>/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.0384,
+    "attackLength": 70
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-f8q6-p94x-37v3",
+   "cve": "CVE-2022-3517",
+   "package": "minimatch",
+   "repo": "isaacs/minimatch",
+   "file": "minimatch.js",
+   "vulnerable": "/\\{.*\\}/",
+   "maintainerFix": "/\\/+/",
+   "measured": {
+    "vulnerableMs": 1712.0634,
+    "fixOnSameAttackMs": 0.0542,
+    "attackLength": 54776
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-hhq3-ff78-jv3g",
+   "cve": "CVE-2022-37599",
+   "package": "loader-utils",
+   "repo": "webpack/loader-utils",
+   "file": "lib/interpolateName.js",
+   "vulnerable": "/\\[(?:([^:\\]]+):)?(?:hash|contenthash)(?::([a-z]+\\d*))?(?::(\\d+))?\\]/gi",
+   "maintainerFix": "/\\[(?:([^[:\\]]+):)?(?:hash|contenthash)(?::([a-z]+\\d*))?(?::(\\d+))?\\]/gi",
+   "measured": {
+    "vulnerableMs": 2463.2088,
+    "fixOnSameAttackMs": 0.5079,
+    "attackLength": 77466
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-p28h-cc7q-c4fg",
+   "cve": "CVE-2022-21222",
+   "package": "css-what",
+   "repo": "fb55/css-what",
+   "file": "index.js",
+   "vulnerable": "/^\\s*((?:\\\\.|[\\w\\u00c0-\\uFFFF\\-])+)\\s*(?:(\\S?)=\\s*(?:(['\"])([^]*?)\\3|(#?(?:\\\\.|[\\w\\u00c0-\\uFFFF\\-])*)|)|)\\s*(i)?\\]/",
+   "maintainerFix": "/^\\s*((?:\\\\.|[\\w\\u00b0-\\uFFFF\\-])+)\\s*(?:(\\S?)=\\s*(?:(['\"])([^]*?)\\3|(#?(?:\\\\.|[\\w\\u00b0-\\uFFFF\\-])*)|)|)\\s*(i)?\\]/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 5000,
+    "attackLength": 109550
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-chw2-6c7r-37p7",
+   "cve": "CVE-2021-43309",
+   "package": "uri-template-lite",
+   "repo": "litejs/uri-template-lite",
+   "file": "index.js",
+   "vulnerable": "/\\{([#&+.\\/;?]?)((?:[-\\w%.]+(\\*|:\\d+)?,?)+)\\}/g",
+   "maintainerFix": "/\\{([#&+./;?]?)((?:[-\\w%.]+(\\*|:\\d+)?(?:,|(?=})))+)\\}/g",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.0749,
+    "attackLength": 36
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-cj88-88mr-972w",
+   "cve": "CVE-2021-35065",
+   "package": "glob-parent",
+   "repo": "gulpjs/glob-parent",
+   "file": "index.js",
+   "vulnerable": "/[{[].*[}\\]]$/",
+   "maintainerFix": "/[{[].*\\/.*[}\\]]$/",
+   "measured": {
+    "vulnerableMs": 2116.8406,
+    "fixOnSameAttackMs": 2503.3166,
+    "attackLength": 54776
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-ffmh-x56j-9rc3",
+   "cve": "CVE-2022-31147",
+   "package": "jquery-validation",
+   "repo": "jquery-validation/jquery-validation",
+   "file": "src/additional/url2.js",
+   "vulnerable": "/^(?:(?:(?:https?|ftp):)?\\/\\/)(?:\\S+(?::\\S*)?@)?(?:(?!(?:10|127)(?:\\.\\d{1,3}){3})(?!(?:169\\.254|192\\.168)(?:\\.\\d{1,3}){2})(?!172\\.(?:1[6-9]|2\\d|3[0-1])(?:\\.\\d{1,3}){2})(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z0-9\\u00a1-\\uffff][a-z0-9\\u00a1-\\uffff_-]{0,62})?[a-z0-9\\u00a1-\\uffff]\\.?)+(?:[a-z\\u00a1-\\uffff]{2,}\\.?))(?::\\d{2,5})?(?:[/?#]\\S*)?$/i",
+   "maintainerFix": "/^(?:(?:(?:https?|ftp):)?\\/\\/)(?:(?:[^\\]\\[?\\/<~#`!@$^&*()+=}|:\";',>{ ]|%[0-9A-Fa-f]{2})+(?::(?:[^\\]\\[?\\/<~#`!@$^&*()+=}|:\";',>{ ]|%[0-9A-Fa-f]{2})*)?@)?(?:(?!(?:10|127)(?:\\.\\d{1,3}){3})(?!(?:169\\.254|192\\.168)(?:\\.\\d{1,3}){2})(?!172\\.(?:1[6-9]|2\\d|3[0-1])(?:\\.\\d{1,3}){2})(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z0-9\\u00a1-\\uffff][a-z0-9\\u00a1-\\uffff_-]{0,62})?[a-z0-9\\u00a1-\\uffff]\\.)+(?:[a-z\\u00a1-\\uffff]{2,}\\.?)|(?:(?:[a-z0-9\\u00a1-\\uffff][a-z0-9\\u00a1-\\uffff_-]{0,62})?[a-z0-9\\u00a1-\\uffff])|(?:(?:[a-z0-9\\u00a1-\\uffff][a-z0-9\\u00a1-\\uffff_-]{0,62}\\.)))(?::\\d{2,5})?(?:[/?#]\\S*)?$/i",
+   "measured": {
+    "vulnerableMs": 2277.4229,
+    "fixOnSameAttackMs": 1.0356,
+    "attackLength": 173222
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-ffmh-x56j-9rc3",
+   "cve": "CVE-2022-31147",
+   "package": "jquery-validation",
+   "repo": "jquery-validation/jquery-validation",
+   "file": "src/core.js",
+   "vulnerable": "/^(?:(?:(?:https?|ftp):)?\\/\\/)(?:\\S+(?::\\S*)?@)?(?:(?!(?:10|127)(?:\\.\\d{1,3}){3})(?!(?:169\\.254|192\\.168)(?:\\.\\d{1,3}){2})(?!172\\.(?:1[6-9]|2\\d|3[0-1])(?:\\.\\d{1,3}){2})(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z0-9\\u00a1-\\uffff][a-z0-9\\u00a1-\\uffff_-]{0,62})?[a-z0-9\\u00a1-\\uffff]\\.)+(?:[a-z\\u00a1-\\uffff]{2,}\\.?))(?::\\d{2,5})?(?:[/?#]\\S*)?$/i",
+   "maintainerFix": "/^(?:(?:(?:https?|ftp):)?\\/\\/)(?:(?:[^\\]\\[?\\/<~#`!@$^&*()+=}|:\";',>{ ]|%[0-9A-Fa-f]{2})+(?::(?:[^\\]\\[?\\/<~#`!@$^&*()+=}|:\";',>{ ]|%[0-9A-Fa-f]{2})*)?@)?(?:(?!(?:10|127)(?:\\.\\d{1,3}){3})(?!(?:169\\.254|192\\.168)(?:\\.\\d{1,3}){2})(?!172\\.(?:1[6-9]|2\\d|3[0-1])(?:\\.\\d{1,3}){2})(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z0-9\\u00a1-\\uffff][a-z0-9\\u00a1-\\uffff_-]{0,62})?[a-z0-9\\u00a1-\\uffff]\\.)+(?:[a-z\\u00a1-\\uffff]{2,}\\.?))(?::\\d{2,5})?(?:[/?#]\\S*)?$/i",
+   "measured": {
+    "vulnerableMs": 2022.9519,
+    "fixOnSameAttackMs": 0.8793,
+    "attackLength": 173225
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-7mwh-4pqv-wmr8",
+   "cve": "CVE-2022-25758",
+   "package": "scss-tokenizer",
+   "repo": "sasstools/scss-tokenizer",
+   "file": "src/previous-map.js",
+   "vulnerable": "/\\/\\*\\s*# sourceMappingURL=(.*)\\s*\\*\\//",
+   "maintainerFix": "/\\/\\*\\s*# sourceMappingURL=((?:(?!sourceMappingURL=).)*)\\s*\\*\\//",
+   "measured": {
+    "vulnerableMs": 322.7661,
+    "fixOnSameAttackMs": 0.6222,
+    "attackLength": 16880
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-j9m2-h2pv-wvph",
+   "cve": "CVE-2021-43306",
+   "package": "jquery-validation",
+   "repo": "jquery-validation/jquery-validation",
+   "file": "src/additional/url2.js",
+   "vulnerable": "/^(https?|ftp):\\/\\/(((([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(%[\\da-f]{2})|[!\\$&'\\(\\)\\*\\+,;=]|:)*@)?(((\\d|[1-9]\\d|1\\d\\d|2[0-4]\\d|25[0-5])\\.(\\d|[1-9]\\d|1\\d\\d|2[0-4]\\d|25[0-5])\\.(\\d|[1-9]\\d|1\\d\\d|2[0-4]\\d|25[0-5])\\.(\\d|[1-9]\\d|1\\d\\d|2[0-4]\\d|25[0-5]))|((([a-z]|\\d|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(([a-z]|\\d|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])*([a-z]|\\d|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])))\\.)*(([a-z]|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(([a-z]|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])*([a-z]|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])))\\.?)(:\\d*)?)(\\/((([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(%[\\da-f]{2})|[!\\$&'\\(\\)\\*\\+,;=]|:|@)+(\\/(([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(%[\\da-f]{2})|[!\\$&'\\(\\)\\*\\+,;=]|:|@)*)*)?)?(\\?((([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(%[\\da-f]{2})|[!\\$&'\\(\\)\\*\\+,;=]|:|@)|[\\uE000-\\uF8FF]|\\/|\\?)*)?(#((([a-z]|\\d|-|\\.|_|~|[\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF])|(%[\\da-f]{2})|[!\\$&'\\(\\)\\*\\+,;=]|:|@)|\\/|\\?)*)?$/i",
+   "maintainerFix": "/^(?:(?:(?:https?|ftp):)?\\/\\/)(?:\\S+(?::\\S*)?@)?(?:(?!(?:10|127)(?:\\.\\d{1,3}){3})(?!(?:169\\.254|192\\.168)(?:\\.\\d{1,3}){2})(?!172\\.(?:1[6-9]|2\\d|3[0-1])(?:\\.\\d{1,3}){2})(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z0-9\\u00a1-\\uffff][a-z0-9\\u00a1-\\uffff_-]{0,62})?[a-z0-9\\u00a1-\\uffff]\\.?)+(?:[a-z\\u00a1-\\uffff]{2,}\\.?))(?::\\d{2,5})?(?:[/?#]\\S*)?$/i",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 1.204,
+    "attackLength": 125
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-rrrm-qjm4-v8hf",
+   "cve": "CVE-2022-21680",
+   "package": "marked",
+   "repo": "markedjs/marked",
+   "file": "src/rules.js",
+   "vulnerable": "/^ {0,3}\\[(label)\\]: *\\n? *<?([^\\s>]+)>?(?:(?: +\\n? *| *\\n *)(title))? *(?:\\n+|$)/",
+   "maintainerFix": "/^ {0,3}\\[(label)\\]: *(?:\\n *)?<?([^\\s>]+)>?(?:(?: +(?:\\n *)?| *\\n *)(title))? *(?:\\n+|$)/",
+   "measured": {
+    "vulnerableMs": 3376.4539,
+    "fixOnSameAttackMs": 0.1618,
+    "attackLength": 3314
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-29mw-wpgm-hmr9",
+   "cve": "CVE-2020-28500",
+   "package": "lodash",
+   "repo": "lodash/lodash",
+   "file": "lodash.js",
+   "vulnerable": "/^\\s+|\\s+$/g",
+   "maintainerFix": "/^\\s+/",
+   "measured": {
+    "vulnerableMs": 1886.5845,
+    "fixOnSameAttackMs": 0.0407,
+    "attackLength": 54776
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-29mw-wpgm-hmr9",
+   "cve": "CVE-2020-28500",
+   "package": "lodash",
+   "repo": "lodash/lodash",
+   "file": "lodash.js",
+   "vulnerable": "/\\s+$/",
+   "maintainerFix": "/\\s/",
+   "measured": {
+    "vulnerableMs": 1906.6536,
+    "fixOnSameAttackMs": 0.0256,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-55xv-f85c-248q",
+   "cve": "CVE-2021-43838",
+   "package": "jsx-slack",
+   "repo": "yhatt/jsx-slack",
+   "file": "src/mrkdwn/escape.ts",
+   "vulnerable": "/^((?:<.*?>)*)(&gt;)/gm",
+   "maintainerFix": "/^((?:<.*?>)*)(.{4})/gm",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.0377,
+    "attackLength": 118
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-qgmg-gppg-76g5",
+   "cve": "CVE-2021-3765",
+   "package": "validator",
+   "repo": "validatorjs/validator.js",
+   "file": "src/lib/rtrim.js",
+   "vulnerable": "/(\\s)+$/g",
+   "maintainerFix": "/[.*+?^${}()|[\\]\\\\]/g",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.0722,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-hhfg-6hfc-rvxm",
+   "cve": "CVE-2021-3822",
+   "package": "jsoneditor",
+   "repo": "josdejong/jsoneditor",
+   "file": "src/js/util.js",
+   "vulnerable": "/\\s*\\n\\s*/g",
+   "maintainerFix": "/(\\b|^)\\s*\\n\\s*(\\b|$)/g",
+   "measured": {
+    "vulnerableMs": 1895.2085,
+    "fixOnSameAttackMs": 0.2945,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-x55w-vjjp-222r",
+   "cve": "CVE-2021-3820",
+   "package": "i",
+   "repo": "pksunkara/inflect",
+   "file": "lib/methods.js",
+   "vulnerable": "/([A-Z]+)([A-Z][a-z])/",
+   "maintainerFix": "/([A-Z])([A-Z][a-z])/",
+   "measured": {
+    "vulnerableMs": 2104.1576,
+    "fixOnSameAttackMs": 0.101,
+    "attackLength": 54777
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-x55w-vjjp-222r",
+   "cve": "CVE-2021-3820",
+   "package": "i",
+   "repo": "pksunkara/inflect",
+   "file": "lib/methods.js",
+   "vulnerable": "/.*\\./",
+   "maintainerFix": "/^.*\\./",
+   "measured": {
+    "vulnerableMs": 2074.5211,
+    "fixOnSameAttackMs": 0.0972,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-44c6-4v22-4mhx",
+   "cve": "CVE-2021-3795",
+   "package": "semver-regex",
+   "repo": "sindresorhus/semver-regex",
+   "file": "index.js",
+   "vulnerable": "/(?<=^v?|\\sv?)(?:(?:0|[1-9]\\d*)\\.){2}(?:0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|[\\da-z-]*[a-z-][\\da-z-]*)(?:\\.(?:0|[1-9]\\d*|[\\da-z-]*[a-z-][\\da-z-]*))*)?(?:\\+[\\da-z-]+(?:\\.[\\da-z-]+)*)?\\b/gi",
+   "maintainerFix": "/(?:(?<=^v?|\\sv?)(?:(?:0|[1-9]\\d{0,9})\\.){2}(?:0|[1-9]\\d{0,9})(?:-(?:0|[1-9]\\d*?|[\\da-z-]*?[a-z-][\\da-z-]*?){0,100}(?:\\.(?:0|[1-9]\\d*?|[\\da-z-]*?[a-z-][\\da-z-]*?))*?){0,100}(?:\\+[\\da-z-]+?(?:\\.[\\da-z-]+?)*?){0,100}\\b){1,200}/gi",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.3804,
+    "attackLength": 96
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-vvf2-ppj9-pp49",
+   "cve": "CVE-2021-3794",
+   "package": "@vuelidate/validators",
+   "repo": "vuelidate/vuelidate",
+   "file": "packages/validators/src/raw/url.js",
+   "vulnerable": "/^(?:(?:https?|ftp):\\/\\/)(?:\\S+(?::\\S*)?@)?(?:(?!(?:10|127)(?:\\.\\d{1,3}){3})(?!(?:169\\.254|192\\.168)(?:\\.\\d{1,3}){2})(?!172\\.(?:1[6-9]|2\\d|3[0-1])(?:\\.\\d{1,3}){2})(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z\\u00a1-\\uffff0-9]-*)*[a-z\\u00a1-\\uffff0-9]+)(?:\\.(?:[a-z\\u00a1-\\uffff0-9]-*)*[a-z\\u00a1-\\uffff0-9]+)*(?:\\.(?:[a-z\\u00a1-\\uffff]{2,})))(?::\\d{2,5})?(?:[/?#]\\S*)?$/i",
+   "maintainerFix": "/^(?:(?:(?:https?|ftp):)?\\/\\/)(?:\\S+(?::\\S*)?@)?(?:(?!(?:10|127)(?:\\.\\d{1,3}){3})(?!(?:169\\.254|192\\.168)(?:\\.\\d{1,3}){2})(?!172\\.(?:1[6-9]|2\\d|3[0-1])(?:\\.\\d{1,3}){2})(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z0-9\\u00a1-\\uffff][a-z0-9\\u00a1-\\uffff_-]{0,62})?[a-z0-9\\u00a1-\\uffff]\\.)+(?:[a-z\\u00a1-\\uffff]{2,}\\.?))(?::\\d{2,5})?(?:[/?#]\\S*)?$/i",
+   "measured": {
+    "vulnerableMs": 2290.4229,
+    "fixOnSameAttackMs": 2067.0903,
+    "attackLength": 189761
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-468q-v4jj-485h",
+   "cve": "CVE-2021-3804",
+   "package": "@tarojs/helper",
+   "repo": "nervjs/taro",
+   "file": "packages/taro-helper/src/constants.ts",
+   "vulnerable": "/^(?:(?:(?:https?|ftp):)?\\/\\/)(?:\\S+(?::\\S*)?@)?(?:(?!(?:10|127)(?:\\.\\d{1,3}){3})(?!(?:169\\.254|192\\.168)(?:\\.\\d{1,3}){2})(?!172\\.(?:1[6-9]|2\\d|3[0-1])(?:\\.\\d{1,3}){2})(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z\\u00a1-\\uffff0-9]-*)*[a-z\\u00a1-\\uffff0-9]+)(?:\\.(?:[a-z\\u00a1-\\uffff0-9]-*)*[a-z\\u00a1-\\uffff0-9]+)*(?:\\.(?:[a-z\\u00a1-\\uffff]{2,}))\\.?)(?::\\d{2,5})?(?:[/?#]\\S*)?$/i",
+   "maintainerFix": "/^(?:(?:(?:https?|ftp):)?\\/\\/)(?:\\S+(?::\\S*)?@)?(?:(?!(?:10|127)(?:\\.\\d{1,3}){3})(?!(?:169\\.254|192\\.168)(?:\\.\\d{1,3}){2})(?!172\\.(?:1[6-9]|2\\d|3[0-1])(?:\\.\\d{1,3}){2})(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z0-9\\u00a1-\\uffff][a-z0-9\\u00a1-\\uffff_-]{0,62})?[a-z0-9\\u00a1-\\uffff]\\.)+(?:[a-z\\u00a1-\\uffff]{2,}\\.?))(?::\\d{2,5})?(?:[/?#]\\S*)?$/i",
+   "measured": {
+    "vulnerableMs": 2441.3209,
+    "fixOnSameAttackMs": 2048.8083,
+    "attackLength": 164328
+   },
+   "maintainerFixEquivalence": "unprovable"
+  },
+  {
+   "ghsa": "GHSA-w8qv-6jwh-64r5",
+   "cve": "CVE-2021-23364",
+   "package": "browserslist",
+   "repo": "browserslist/browserslist",
+   "file": "index.js",
+   "vulnerable": "/^cover\\s+(\\d*\\.?\\d+)%(\\s+in\\s+(my\\s+stats|(alt-)?\\w\\w))?$/",
+   "maintainerFix": "/^since (\\d+)$/i",
+   "measured": {
+    "vulnerableMs": 2136.2097,
+    "fixOnSameAttackMs": 0.0525,
+    "attackLength": 54781
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-w8qv-6jwh-64r5",
+   "cve": "CVE-2021-23364",
+   "package": "browserslist",
+   "repo": "browserslist/browserslist",
+   "file": "index.js",
+   "vulnerable": "/\\s+in\\s+((alt-)?\\w\\w)/",
+   "maintainerFix": "/^since (\\d+)-(\\d+)-(\\d+)$/i",
+   "measured": {
+    "vulnerableMs": 1893.1196,
+    "fixOnSameAttackMs": 0.0677,
+    "attackLength": 54782
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-q22g-8fr4-qpj4",
+   "cve": "CVE-2019-12041",
+   "package": "remarkable",
+   "repo": "jonschlinkert/remarkable",
+   "file": "lib/common/html_re.js",
+   "vulnerable": "/<!--([^-]+|[-][^-]+)*-->/",
+   "maintainerFix": "/<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->/",
+   "measured": {
+    "vulnerableMs": 5000,
+    "fixOnSameAttackMs": 0.0538,
+    "attackLength": 121
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-wxhq-pm8v-cw75",
+   "cve": null,
+   "package": "clean-css",
+   "repo": "jakubpawlowicz/clean-css",
+   "file": "lib/optimizer/level-2/remove-unused-at-rules.js",
+   "vulnerable": "/\\s*!important$/",
+   "maintainerFix": "/\\s{0,31}!important$/",
+   "measured": {
+    "vulnerableMs": 1892.0558,
+    "fixOnSameAttackMs": 0.0469,
+    "attackLength": 54784
+   },
+   "maintainerFixEquivalence": "equivalent"
+  },
+  {
+   "ghsa": "GHSA-wxhq-pm8v-cw75",
+   "cve": null,
+   "package": "clean-css",
+   "repo": "jakubpawlowicz/clean-css",
+   "file": "lib/optimizer/validator.js",
+   "vulnerable": "/^(\\-?\\+?\\.?\\d+\\.?\\d*(s|ms))$/",
+   "maintainerFix": "/^rgb\\(\\s{0,31}[\\d]{1,3}\\s{0,31},\\s{0,31}[\\d]{1,3}\\s{0,31},\\s{0,31}[\\d]{1,3}\\s{0,31}\\)|rgba\\(\\s{0,31}[\\d]{1,3}\\s{0,31},\\s{0,31}[\\d]{1,3}\\s{0,31},\\s{0,31}[\\d]{1,3}\\s{0,31},\\s{0,31}[\\.\\d]+\\s{0,31}\\)$/",
+   "measured": {
+    "vulnerableMs": 1945.9657,
+    "fixOnSameAttackMs": 0.1834,
+    "attackLength": 54775
+   },
+   "maintainerFixEquivalence": "different"
+  },
+  {
+   "ghsa": "GHSA-f522-ffg8-j8r6",
+   "cve": "CVE-2016-2537",
+   "package": "is-my-json-valid",
+   "repo": "mafintosh/is-my-json-valid",
+   "file": "formats.js",
+   "vulnerable": "/^\\S+@\\S+$/",
+   "maintainerFix": "/^[a-zA-Z0-9.-]+$/",
+   "measured": {
+    "vulnerableMs": 2672.77,
+    "fixOnSameAttackMs": 0.0269,
+    "attackLength": 77462
+   },
+   "maintainerFixEquivalence": "different"
+  }
+ ]
+}
