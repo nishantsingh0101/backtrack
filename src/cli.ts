@@ -25,12 +25,12 @@ export function usage(): string {
     "Usage: backtrack <command> [args]",
     "",
     "Commands:",
-    "  run [--until HH:MM] [--max-cases N] [--dry-run] [--config path]   Run the night shift",
-    "  drill [--config path]                                            Pull-the-plug demo (kill during witness, resume)",
-    "  backtest                                                         Replay real advisories (not yet implemented)",
-    "  report <night>                                                   Render morning report for a night",
-    "  site [--runs dir] [--out dir]                                    Build static site from runs",
-    "  doctor                                                           Check local environment",
+    "  run [--until HH:MM] [--max-cases N] [--dry-run] [--config path] [--simulate]   Run the night shift",
+    "  drill [--config path] [--simulate]                                              Pull-the-plug demo (kill during witness, resume)",
+    "  backtest                                                                        Replay real advisories (not yet implemented)",
+    "  report <night>                                                                  Render morning report for a night",
+    "  site [--runs dir] [--out dir]                                                   Build static site from runs",
+    "  doctor                                                                          Check local environment",
   ].join("\n");
 }
 
@@ -74,6 +74,8 @@ async function runCommand(argv: string[]): Promise<number> {
   const maxCasesRaw = getArg(argv, "--max-cases");
   const maxCases = maxCasesRaw ? Number(maxCasesRaw) : undefined;
   const dryRun = hasFlag(argv, "--dry-run");
+  const simulate = hasFlag(argv, "--simulate");
+  if (simulate) process.env.BACKTRACK_SIMULATE = "1";
   await runNight({ configPath, until, maxCases, dryRun });
   return 0;
 }
@@ -99,76 +101,154 @@ async function siteCommand(argv: string[]): Promise<number> {
   return 0;
 }
 
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function killProcessTree(pid: number | undefined): void {
+  if (!pid) return;
+  if (process.platform === "win32") {
+    spawn("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
+    return;
+  }
+  try {
+    process.kill(pid, "SIGKILL");
+  } catch {
+    // ignore
+  }
+}
+
+function readTextIfExists(filePath: string): string {
+  try {
+    return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+  } catch {
+    return "";
+  }
+}
+
+function findFirstCaseId(nightDir: string): string | undefined {
+  const casesDir = path.join(nightDir, "cases");
+  if (!fs.existsSync(casesDir)) return undefined;
+  const entries = fs.readdirSync(casesDir, { withFileTypes: true }).filter((e) => e.isDirectory());
+  if (entries.length === 0) return undefined;
+  entries.sort((a, b) => a.name.localeCompare(b.name));
+  return entries[0]?.name;
+}
+
+function loadCasePrInfo(nightDir: string, caseId: string): { number: number; url: string } | null {
+  const prPath = path.join(nightDir, "cases", caseId, "pr.json");
+  const raw = readTextIfExists(prPath);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as { number?: number; url?: string };
+    if (typeof parsed.number === "number" && typeof parsed.url === "string") {
+      return { number: parsed.number, url: parsed.url };
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+async function countOpenPrsForBranch(branch: string, cwd: string): Promise<number | null> {
+  return await new Promise((resolve) => {
+    const child = spawn("gh", ["pr", "list", "--head", branch, "--state", "open", "--json", "number"], {
+      cwd,
+      stdio: ["ignore", "pipe", "pipe"],
+      shell: process.platform === "win32",
+    });
+    let out = "";
+    child.stdout.on("data", (d) => { out += String(d); });
+    child.on("error", () => resolve(null));
+    child.on("exit", (code) => {
+      if (code !== 0) {
+        resolve(null);
+        return;
+      }
+      try {
+        const arr = JSON.parse(out) as Array<{ number: number }>;
+        resolve(Array.isArray(arr) ? arr.length : null);
+      } catch {
+        resolve(null);
+      }
+    });
+  });
+}
+
+async function runNodeCli(args: string[], env: NodeJS.ProcessEnv): Promise<{ exitCode: number; stdout: string; stderr: string }> {
+  const node = process.execPath;
+  const cliEntrypoint = process.argv[1] ?? path.resolve("dist/cli.js");
+  const child = spawn(node, [cliEntrypoint, ...args], {
+    cwd: process.cwd(),
+    env,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  let stdout = "";
+  let stderr = "";
+  child.stdout.on("data", (d) => { stdout += String(d); });
+  child.stderr.on("data", (d) => { stderr += String(d); });
+  const exitCode: number = await new Promise((resolve) => {
+    child.on("exit", (code) => resolve(code ?? 1));
+  });
+  return { exitCode, stdout, stderr };
+}
+
 async function drillCommand(argv: string[]): Promise<number> {
   const configPath = getArg(argv, "--config") ?? "backtrack.config.json";
+  const simulate = hasFlag(argv, "--simulate");
   const night = `drill-${Date.now()}`;
   const nightDir = path.resolve(process.cwd(), "runs", night);
   const logPath = path.join(nightDir, "night.log");
 
   const node = process.execPath;
   const cliEntrypoint = process.argv[1] ?? path.resolve("dist/cli.js");
-  const args = [cliEntrypoint, "run", "--config", configPath, "--dry-run", "--max-cases", "1"];
+  const args = [cliEntrypoint, "run", "--config", configPath, "--max-cases", "1"];
+  if (simulate) args.push("--simulate");
 
+  // First run: real pipeline (or simulate only when explicitly requested). Kill during witness.
   const child = spawn(node, args, {
     cwd: process.cwd(),
     env: { ...process.env, BACKTRACK_DRILL: "1", BACKTRACK_NIGHT: night },
     stdio: ["ignore", "pipe", "pipe"],
   });
 
-  let stdout = "";
   let stderr = "";
-  child.stdout.on("data", (d) => { stdout += String(d); });
   child.stderr.on("data", (d) => { stderr += String(d); });
 
   // Wait until witness step is observed in log.
-  const deadline = Date.now() + 30_000;
+  const deadline = Date.now() + 60_000;
   let sawWitness = false;
   while (Date.now() < deadline) {
-    if (fs.existsSync(logPath)) {
-      const log = fs.readFileSync(logPath, "utf8");
-      if (log.includes("DRILL_IN_WITNESS")) {
-        sawWitness = true;
-        break;
-      }
+    const log = readTextIfExists(logPath);
+    if (log.includes("WITNESS_START case=") || log.includes("DRILL_IN_WITNESS")) {
+      sawWitness = true;
+      break;
     }
-    await new Promise((r) => setTimeout(r, 100));
+    await sleep(100);
   }
 
   if (!sawWitness) {
-    // Try to kill anyway; report what we saw.
-    try { child.kill("SIGKILL"); } catch { /* ignore */ }
+    killProcessTree(child.pid);
     console.error("drill: did not observe witness step in time");
-    if (stderr) console.error(stderr.trim());
+    if (stderr.trim()) console.error(stderr.trim());
     return 1;
   }
 
-  // Pull the plug.
-  if (process.platform === "win32") {
-    spawn("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
-  } else {
-    try { child.kill("SIGKILL"); } catch { /* ignore */ }
-  }
-
+  // Pull the plug hard.
+  killProcessTree(child.pid);
   await new Promise<void>((resolve) => {
     child.on("exit", () => resolve());
     setTimeout(() => resolve(), 5000);
   });
 
-  // Restart.
-  const child2 = spawn(node, args, {
-    cwd: process.cwd(),
-    env: { ...process.env, BACKTRACK_DRILL: "0", BACKTRACK_NIGHT: night },
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-  let stdout2 = "";
-  let stderr2 = "";
-  child2.stdout.on("data", (d) => { stdout2 += String(d); });
-  child2.stderr.on("data", (d) => { stderr2 += String(d); });
-  const exitCode2: number = await new Promise((resolve) => {
-    child2.on("exit", (code) => resolve(code ?? 1));
+  // Restart the same command.
+  const resumed = await runNodeCli(["run", "--config", configPath, "--max-cases", "1", ...(simulate ? ["--simulate"] : [])], {
+    ...process.env,
+    BACKTRACK_DRILL: "0",
+    BACKTRACK_NIGHT: night,
   });
 
-  const log = fs.existsSync(logPath) ? fs.readFileSync(logPath, "utf8") : "";
+  const log = readTextIfExists(logPath);
   const resumedLine = log.split(/\r?\n/).find((l) => l.includes("RESUMED case=")) ?? "";
   if (resumedLine) {
     console.log(resumedLine.trim());
@@ -176,16 +256,28 @@ async function drillCommand(argv: string[]): Promise<number> {
     console.log("RESUMED line not found in night log");
   }
 
-  // Proof no PR was duplicated: drill runs in dry-run and never calls PR creation.
-  // Also show the journal has no duplicate side effects by counting RESUMED/skipped info.
-  const prMentions = (log.match(/PR_CREATED|gh pr create/gi) ?? []).length;
-  console.log(`PR creations observed: ${prMentions} (expected 0 in dry-run drill)`);
-  if (exitCode2 !== 0) {
-    if (stderr2) console.error(stderr2.trim());
-    return exitCode2;
+  // Print number of open PRs for that case branch (must be at most 1).
+  const caseId = findFirstCaseId(nightDir);
+  if (caseId) {
+    const branch = `backtrack/${caseId}`;
+    const prInfo = loadCasePrInfo(nightDir, caseId);
+    const count = await countOpenPrsForBranch(branch, process.cwd());
+    if (count === null) {
+      console.log(`Open PRs for ${branch}: unknown (gh unavailable); pr.json=${prInfo ? `#${prInfo.number}` : "missing"}`);
+    } else {
+      console.log(`Open PRs for ${branch}: ${count}`);
+    }
+  } else {
+    console.log("Open PRs: unknown (no case found)");
   }
-  if (stderr2 && stderr2.trim()) console.error(stderr2.trim());
-  if (stdout2 && stdout2.trim()) console.log(stdout2.trim());
+
+  if (resumed.exitCode !== 0) {
+    if (resumed.stderr.trim()) console.error(resumed.stderr.trim());
+    if (resumed.stdout.trim()) console.log(resumed.stdout.trim());
+    return resumed.exitCode;
+  }
+  if (resumed.stderr.trim()) console.error(resumed.stderr.trim());
+  if (resumed.stdout.trim()) console.log(resumed.stdout.trim());
   return 0;
 }
 

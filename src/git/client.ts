@@ -23,6 +23,14 @@ export class GitClient {
     this.execFn = options.execFn ?? spawnSync;
   }
 
+  forCwd(cwd: string): GitClient {
+    return new GitClient({ cwd, execFn: this.execFn });
+  }
+
+  getCwd(): string {
+    return this.cwd;
+  }
+
   private run(args: string[], options: { cwd?: string } = {}): { status: number; stdout: string; stderr: string } {
     const res = this.execFn(args[0], args.slice(1), {
       cwd: options.cwd ?? this.cwd,
@@ -39,40 +47,94 @@ export class GitClient {
     };
   }
 
-  fetch(remote = "origin"): void {
-    const res = this.run(["git", "fetch", remote]);
-    if (res.status !== 0) {
-      throw new Error(`git fetch failed: ${res.stderr || res.stdout}`);
+  runGit(args: string[], options: { cwd?: string; allowFailure?: boolean } = {}): { status: number; stdout: string; stderr: string } {
+    const res = this.run(["git", ...args], { cwd: options.cwd });
+    if (res.status !== 0 && !options.allowFailure) {
+      throw new Error(`git ${args.join(" ")} failed: ${res.stderr || res.stdout}`);
     }
+    return res;
+  }
+
+  fetch(remote = "origin"): void {
+    this.runGit(["fetch", remote]);
   }
 
   clone(repoUrl: string, targetDir: string): void {
-    const res = this.run(["git", "clone", repoUrl, targetDir]);
+    this.runGit(["clone", repoUrl, targetDir]);
+  }
+
+  checkout(branch: string): void {
+    this.runGit(["checkout", branch]);
+  }
+
+  worktreeAdd(worktreeDir: string, branchName: string, baseRef: string): string {
+    // Idempotent: if worktree already exists at path, reuse it.
+    const listRes = this.run(["git", "worktree", "list", "--porcelain"]);
+    if (listRes.status === 0 && this.worktreeListIncludes(listRes.stdout, worktreeDir)) {
+      return worktreeDir;
+    }
+
+    // Ensure parent dir exists for cleanliness.
+    mkdirSync(join(worktreeDir, ".."), { recursive: true });
+
+    // If branch already exists, add worktree using it; else create it from baseRef.
+    const hasBranch = this.run(["git", "show-ref", "--verify", "--quiet", `refs/heads/${branchName}`], {});
+    if (hasBranch.status === 0) {
+      const res = this.run(["git", "worktree", "add", worktreeDir, branchName]);
+      if (res.status !== 0) {
+        // If it's already checked out in that worktree, treat as success.
+        const listRes2 = this.run(["git", "worktree", "list", "--porcelain"]);
+        if (listRes2.status === 0 && this.worktreeListIncludes(listRes2.stdout, worktreeDir)) {
+          return worktreeDir;
+        }
+        throw new Error(`git worktree add failed: ${res.stderr || res.stdout}`);
+      }
+      return worktreeDir;
+    }
+
+    let res = this.run(["git", "worktree", "add", "-B", branchName, worktreeDir, baseRef]);
     if (res.status !== 0) {
-      throw new Error(`git clone failed: ${res.stderr || res.stdout}`);
+      // Fallback: try without -B (branch may have been created concurrently).
+      res = this.run(["git", "worktree", "add", worktreeDir, branchName]);
+      if (res.status !== 0) {
+        const listRes2 = this.run(["git", "worktree", "list", "--porcelain"]);
+        if (listRes2.status === 0 && this.worktreeListIncludes(listRes2.stdout, worktreeDir)) {
+          return worktreeDir;
+        }
+        throw new Error(`git worktree add failed: ${res.stderr || res.stdout}`);
+      }
+    }
+    return worktreeDir;
+  }
+
+  private worktreeListIncludes(porcelain: string, worktreeDir: string): boolean {
+    const needle = worktreeDir.replace(/\\/g, "/").toLowerCase();
+    const lines = porcelain.split(/\r?\n/);
+    for (const line of lines) {
+      if (line.startsWith("worktree ")) {
+        const value = line.slice("worktree ".length).trim().replace(/\\/g, "/").toLowerCase();
+        if (value === needle) return true;
+      }
+    }
+    return false;
+  }
+
+  worktreeRemove(worktreeDir: string): void {
+    const res = this.run(["git", "worktree", "remove", "--force", worktreeDir]);
+    if (res.status !== 0) {
+      // If it's already gone, that's fine.
+      const listRes = this.run(["git", "worktree", "list", "--porcelain"]);
+      if (listRes.status === 0 && !this.worktreeListIncludes(listRes.stdout, worktreeDir)) {
+        return;
+      }
+      throw new Error(`git worktree remove failed: ${res.stderr || res.stdout}`);
     }
   }
 
   worktree(caseId: string, branchName?: string, targetDir?: string): string {
     const bName = branchName ?? `backtrack/${caseId}`;
     const wDir = targetDir ?? join(this.cwd, "..", `worktree-${caseId}`);
-    
-    // Check if worktree already exists
-    const listRes = this.run(["git", "worktree", "list", "--porcelain"]);
-    if (listRes.stdout.includes(wDir)) {
-      return wDir;
-    }
-
-    // Try adding worktree with new branch, or existing branch if it exists
-    let res = this.run(["git", "worktree", "add", "-b", bName, wDir]);
-    if (res.status !== 0) {
-      // Branch might already exist
-      res = this.run(["git", "worktree", "add", wDir, bName]);
-      if (res.status !== 0) {
-        throw new Error(`git worktree add failed: ${res.stderr || res.stdout}`);
-      }
-    }
-    return wDir;
+    return this.worktreeAdd(wDir, bName, "HEAD");
   }
 
   commit(paths: string[], message: string): void {
@@ -101,29 +163,36 @@ export class GitClient {
     return res.stdout || "main";
   }
 
-  openPr(head: string, title: string, body: string, base = "main"): PrInfo {
+  openPr(head: string, title: string, body: string, base = "main", idempotencyKey?: string): PrInfo {
+    const marker = idempotencyKey ? `<!-- backtrack:idempotency=${idempotencyKey} -->` : "";
+    const bodyWithMarker = marker && !body.includes(marker) ? `${body}\n\n${marker}` : body;
+
     // Idempotent: check if PR for head exists first via `gh pr list`
-    const listRes = this.run(["gh", "pr", "list", "--head", head, "--json", "number,url,headRefName,title"]);
+    const listRes = this.run(["gh", "pr", "list", "--head", head, "--json", "number,url,headRefName,title,body"]);
     if (listRes.status === 0 && listRes.stdout) {
       try {
-        const prs = JSON.parse(listRes.stdout) as PrInfo[];
-        if (prs.length > 0) {
-          return prs[0];
+        const prs = JSON.parse(listRes.stdout) as Array<PrInfo & { body?: string }>;
+        const byKey = idempotencyKey ? prs.find((p) => (p.body ?? "").includes(marker)) : undefined;
+        const found = byKey ?? prs[0];
+        if (found) {
+          return { number: found.number, url: found.url, headRefName: found.headRefName, title: found.title };
         }
       } catch {
         // ignore parse error and proceed to create
       }
     }
 
-    const res = this.run(["gh", "pr", "create", "--head", head, "--base", base, "--title", title, "--body", body]);
+    const res = this.run(["gh", "pr", "create", "--head", head, "--base", base, "--title", title, "--body", bodyWithMarker]);
     if (res.status !== 0) {
       // Maybe PR already exists or created concurrently, check list again
-      const retryList = this.run(["gh", "pr", "list", "--head", head, "--json", "number,url,headRefName,title"]);
+      const retryList = this.run(["gh", "pr", "list", "--head", head, "--json", "number,url,headRefName,title,body"]);
       if (retryList.status === 0 && retryList.stdout) {
         try {
-          const prs = JSON.parse(retryList.stdout) as PrInfo[];
-          if (prs.length > 0) {
-            return prs[0];
+          const prs = JSON.parse(retryList.stdout) as Array<PrInfo & { body?: string }>;
+          const byKey = idempotencyKey ? prs.find((p) => (p.body ?? "").includes(marker)) : undefined;
+          const found = byKey ?? prs[0];
+          if (found) {
+            return { number: found.number, url: found.url, headRefName: found.headRefName, title: found.title };
           }
         } catch {}
       }

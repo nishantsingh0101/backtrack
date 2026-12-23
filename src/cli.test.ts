@@ -25,6 +25,11 @@ test("getCommandOutcome returns doctor for doctor command", () => {
   assert.deepEqual(outcome, { kind: "doctor", exitCode: 0 });
 });
 
+test("getCommandOutcome returns drill for drill command", () => {
+  const outcome = getCommandOutcome(["node", "backtrack", "drill"]);
+  assert.deepEqual(outcome, { kind: "drill", exitCode: 0 });
+});
+
 test("getCommandOutcome returns unknown for bad command", () => {
   const outcome = getCommandOutcome(["node", "backtrack", "nope"]);
   assert.equal(outcome.kind, "unknown");

@@ -19,6 +19,7 @@ type Config = {
   slowMs: number;
   fixedMs: number;
   fuzzCount: number;
+  worktreesRoot?: string;
 };
 
 export function loadConfig(configPath: string): Config {
@@ -29,6 +30,7 @@ export function loadConfig(configPath: string): Config {
     slowMs: raw.slowMs ?? 100,
     fixedMs: raw.fixedMs ?? 10,
     fuzzCount: raw.fuzzCount ?? 20000,
+    worktreesRoot: typeof raw.worktreesRoot === 'string' && raw.worktreesRoot.trim() ? raw.worktreesRoot : undefined,
   };
 }
 
@@ -161,8 +163,67 @@ function prBody(c: Case, prosecution: any, witnessResult: any, gate: string, ses
   ].join('\n');
 }
 
+function repoNameFromRepo(repo: string): string {
+  const parts = repo.replace(/\\/g, '/').split('/').filter(Boolean);
+  return parts[parts.length - 1] ?? repo.replace(/[^a-zA-Z0-9._-]/g, '_');
+}
+
+function resolveTargetLocalPath(target: TargetConfig): string {
+  const p = target.localPath ?? process.cwd();
+  return path.resolve(p);
+}
+
+function resolveWorktreesRoot(config: Config, target: TargetConfig): string {
+  if (config.worktreesRoot && config.worktreesRoot.trim()) {
+    return path.resolve(config.worktreesRoot);
+  }
+  const local = resolveTargetLocalPath(target);
+  return path.join(path.dirname(local), '.worktrees');
+}
+
+function computeWorktreeDir(config: Config, target: TargetConfig, caseId: string): string {
+  const root = resolveWorktreesRoot(config, target);
+  return path.join(root, repoNameFromRepo(target.repo), caseId);
+}
+
+function ensureTargetRepoReady(target: TargetConfig, nightDir: string): GitClient {
+  const localPath = resolveTargetLocalPath(target);
+  const git = new GitClient({ cwd: localPath });
+  const branch = target.branch ?? 'main';
+  git.fetch('origin');
+  try {
+    git.checkout(branch);
+  } catch {
+    // If checkout fails (e.g. detached or missing local branch), try creating/resetting from origin.
+    git.runGit(['checkout', '-B', branch, `origin/${branch}`]);
+  }
+  git.runGit(['reset', '--hard', `origin/${branch}`]);
+  writeNightLog(nightDir, `TARGET_READY repo=${target.repo} path=${localPath} branch=${branch}`);
+  return git;
+}
+
+function ensureCaseWorktree(targetGit: GitClient, config: Config, target: TargetConfig, caseId: string): string {
+  const worktreeDir = computeWorktreeDir(config, target, caseId);
+  const branch = `backtrack/${caseId}`;
+  const base = `origin/${target.branch ?? 'main'}`;
+  targetGit.worktreeAdd(worktreeDir, branch, base);
+  return worktreeDir;
+}
+
+function cleanupWorktree(targetGit: GitClient, worktreeDir: string): void {
+  try {
+    targetGit.worktreeRemove(worktreeDir);
+  } catch {
+    // Best-effort cleanup; keep branch as required.
+  }
+}
+
 function isDrillMode(): boolean {
   return process.env.BACKTRACK_DRILL === '1';
+}
+
+function isSimulateMode(): boolean {
+  return process.env.BACKTRACK_SIMULATE === '1';
 }
 
 async function maybeSleepForDrill(stepId: string): Promise<void> {
@@ -196,13 +257,24 @@ export async function runNight(opts: {
 
   const deadline = untilDeadline(opts.until, new Date(startedAt));
   const sonar = new SonarClient({ token: process.env.SONAR_TOKEN });
-  const git = new GitClient({ cwd: process.cwd() });
+  const targetGitClients = new Map<string, GitClient>();
   let processed = 0;
+
+  const getTargetGit = (target: TargetConfig): GitClient => {
+    const key = resolveTargetLocalPath(target);
+    const existing = targetGitClients.get(key);
+    if (existing) return existing;
+    const created = isDrillMode()
+      ? new GitClient({ cwd: process.cwd() })
+      : ensureTargetRepoReady(target, nightDir);
+    targetGitClients.set(key, created);
+    return created;
+  };
 
   try {
     let allCases: Case[] = [];
-    if (isDrillMode()) {
-      // Deterministic fake case for the pull-the-plug drill.
+    if (isSimulateMode()) {
+      // Deterministic fake case for unit tests only (never used by drill default).
       allCases = [{
         id: 'drillcase0001',
         repo: config.targets[0]?.repo ?? 'local/drill',
@@ -219,7 +291,7 @@ export async function runNight(opts: {
           const cases = await scout(sonar, {
             repo: target.repo,
             sonarProjectKey: target.sonarProjectKey,
-            localPath: target.localPath ?? process.cwd(),
+            localPath: resolveTargetLocalPath(target),
           });
           allCases.push(...cases);
         } catch (err) {
@@ -290,7 +362,11 @@ export async function runNight(opts: {
       } = {};
 
       const target = config.targets.find((t) => t.repo === c.repo) ?? config.targets[0];
-      const worktreeDir = path.resolve(process.cwd(), '..', `worktree-${c.id}`);
+      const targetGit = getTargetGit(target);
+      const worktreeDir = isDrillMode()
+        ? path.resolve(process.cwd(), '..', `worktree-${c.id}`)
+        : computeWorktreeDir(config, target, c.id);
+      let worktreePrepared = false;
 
       try {
         await runCaseSteps(nightDir, c.id, [
@@ -335,8 +411,8 @@ export async function runNight(opts: {
             stepId: 'fix',
             handler: async () => {
               if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
-              if (isDrillMode()) {
-                const fixResult = { ok: true, newSource: '(a)+$', newFlags: '', sessionId: 'drill-session', outcome: 'fixed', exitCode: 0, attempts: 1, changedFiles: [c.file] };
+              if (isSimulateMode()) {
+                const fixResult = { ok: true, newSource: '(a)+$', newFlags: '', sessionId: 'sim-session', outcome: 'fixed', exitCode: 0, attempts: 1, changedFiles: [c.file] };
                 state.fix = fixResult;
                 fs.writeFileSync(path.join(caseDirAbs, 'tirion-result.json'), JSON.stringify(fixResult, null, 2));
                 caseEntry.tirionSessionId = fixResult.sessionId;
@@ -345,9 +421,12 @@ export async function runNight(opts: {
                 upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
                 return { result: fixResult };
               }
+              const wt = ensureCaseWorktree(targetGit, config, target, c.id);
+              worktreePrepared = true;
+              writeNightLog(nightDir, `WORKTREE_READY case=${c.id} path=${wt}`);
               const fixResult = await fixWithTirion({
                 caseRecord: c,
-                worktree: worktreeDir,
+                worktree: wt,
                 attackPreview: (state.prosecution?.attack ?? '').slice(0, 120),
                 attackLength: state.prosecution?.attackLength ?? 0,
                 growth: state.prosecution?.growth ?? [],
@@ -366,8 +445,9 @@ export async function runNight(opts: {
             stepId: 'witness',
             handler: async () => {
               if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
+              writeNightLog(nightDir, `WITNESS_START case=${c.id}`);
               await maybeSleepForDrill('witness');
-              if (isDrillMode()) {
+              if (isSimulateMode()) {
                 const witnessResult = {
                   safe: true, attackFixed: true, afterMs: 0.2 as number | 'timeout',
                   equivalence: { verdict: 'equivalent' as const, examples: [] as string[], reason: '' },
@@ -382,9 +462,14 @@ export async function runNight(opts: {
                 upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
                 return { result: witnessResult };
               }
+              if (!worktreePrepared) {
+                ensureCaseWorktree(targetGit, config, target, c.id);
+                worktreePrepared = true;
+              }
+              const wt = computeWorktreeDir(config, target, c.id);
               const newSource = state.fix?.newSource ?? c.pattern;
               const newFlags = state.fix?.newFlags ?? c.flags;
-              const witnessResult = await witness(c, newSource, newFlags, state.prosecution!, { worktree: worktreeDir, testCmd: target?.testCmd });
+              const witnessResult = await witness(c, newSource, newFlags, state.prosecution!, { worktree: wt, testCmd: target?.testCmd });
               state.witness = witnessResult;
               fs.writeFileSync(path.join(caseDirAbs, 'witness.json'), JSON.stringify(witnessResult, null, 2));
               caseEntry.afterMs = witnessResult.afterMs === 'timeout' ? config.attackTimeoutMs : witnessResult.afterMs;
@@ -398,30 +483,52 @@ export async function runNight(opts: {
             stepId: 'pr',
             handler: async () => {
               if (dryRun) return { result: { skipped: true, reason: 'dry-run' } };
+              if (isSimulateMode()) return { result: { skipped: true, reason: 'simulate' } };
               if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
               if (!state.fix?.ok) return { result: { skipped: true, reason: 'fix-not-ok' } };
+              // Only open PR after witness passes (safety + attack fixed + tests pass decision happens later,
+              // but the spec requires "after the witness step passes, commit... push... and open the PR").
+              if (!state.witness?.safe || !state.witness?.attackFixed) {
+                return { result: { skipped: true, reason: 'witness-not-passed' } };
+              }
               const branch = `backtrack/${c.id}`;
-              git.push(branch, 'origin');
-              const pr = git.openPr(
+              const wt = ensureCaseWorktree(targetGit, config, target, c.id);
+              worktreePrepared = true;
+              const worktreeGit = targetGit.forCwd(wt);
+
+              // Commit the change in the worktree (idempotent: if nothing to commit, commit() is a no-op).
+              const changed = Array.isArray(state.fix.changedFiles) && state.fix.changedFiles.length > 0
+                ? state.fix.changedFiles
+                : [c.file];
+              worktreeGit.commit(changed, `Fix ReDoS in ${c.file}:${c.line} (Backtrack case ${c.id})`);
+
+              // Push branch to origin of that target.
+              worktreeGit.push(branch, 'origin');
+
+              // Open PR against target.branch with evidence and idempotency marker.
+              const pr = targetGit.openPr(
                 branch,
                 `fix(regex): harden ${c.file}:${c.line} against ReDoS`,
                 prBody(c, state.prosecution, state.witness, state.gate ?? 'NONE', state.fix?.sessionId),
                 target?.branch ?? 'main',
+                `${c.id}:pr`,
               );
               state.pr = { number: pr.number, url: pr.url };
               caseEntry.pr = state.pr;
+              fs.writeFileSync(path.join(caseDirAbs, 'pr.json'), JSON.stringify(state.pr, null, 2));
               upsertCase(report, caseEntry); saveReport(nightDir, report);
-              return { result: pr };
+              writeNightLog(nightDir, `PR_READY case=${c.id} pr=${state.pr.number} url=${state.pr.url}`);
+              return { result: state.pr };
             },
           },
           {
             stepId: 'gate',
             handler: async () => {
-              if (dryRun || isDrillMode()) {
+              if (dryRun || isSimulateMode()) {
                 state.gate = 'NONE';
                 caseEntry.gate = 'NONE';
                 upsertCase(report, caseEntry); saveReport(nightDir, report);
-                return { result: { status: 'NONE', skipped: true, reason: dryRun ? 'dry-run' : 'drill' } };
+                return { result: { status: 'NONE', skipped: true, reason: dryRun ? 'dry-run' : 'simulate' } };
               }
               if (!state.pr) {
                 state.gate = 'NONE'; caseEntry.gate = 'NONE';
@@ -456,12 +563,12 @@ export async function runNight(opts: {
 
               if (!dryRun && state.pr) {
                 if (decisionResult.decision === 'merged') {
-                  git.merge(state.pr.number, 'squash');
+                  targetGit.merge(state.pr.number, 'squash');
                   writeNightLog(nightDir, `MERGED case=${c.id} pr=${state.pr.number}`);
                   addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: c.id, text: `Merged PR #${state.pr.number}` });
                 } else {
-                  git.label(state.pr.number, 'needs-human');
-                  git.comment(state.pr.number, `Backtrack parked this case: ${decisionResult.reasons.join('; ')}`, `parked:${c.id}`);
+                  targetGit.label(state.pr.number, 'needs-human');
+                  targetGit.comment(state.pr.number, `Backtrack parked this case: ${decisionResult.reasons.join('; ')}`, `parked:${c.id}`);
                   writeNightLog(nightDir, `PARKED case=${c.id} pr=${state.pr.number} reasons=${decisionResult.reasons.join('|')}`);
                   addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: c.id, text: `Parked PR #${state.pr.number}: ${decisionResult.reasons.join('; ')}` });
                 }
@@ -484,6 +591,13 @@ export async function runNight(opts: {
         await writeMorningReport(nightDir).catch(() => undefined);
         writeNightLog(nightDir, `CASE_FAILED case=${c.id} error=${msg}`);
         // continue with next case
+      } finally {
+        // After a case is finished (merged, parked or failed), remove the worktree but keep the branch.
+        if (worktreePrepared && !isDrillMode() && !isSimulateMode()) {
+          const wt = computeWorktreeDir(config, target, c.id);
+          cleanupWorktree(targetGit, wt);
+          writeNightLog(nightDir, `WORKTREE_REMOVED case=${c.id} path=${wt}`);
+        }
       }
 
       processed++;
