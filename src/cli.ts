@@ -196,17 +196,24 @@ async function runNodeCli(args: string[], env: NodeJS.ProcessEnv): Promise<{ exi
 async function drillCommand(argv: string[]): Promise<number> {
   const configPath = getArg(argv, "--config") ?? "backtrack.config.json";
   const simulate = hasFlag(argv, "--simulate");
+  const waitMinutesRaw = getArg(argv, "--wait-minutes");
+  const waitMinutes = waitMinutesRaw ? Number(waitMinutesRaw) : 30;
+  if (!Number.isFinite(waitMinutes) || waitMinutes <= 0) {
+    console.error("drill: --wait-minutes must be a positive number");
+    return 1;
+  }
+
   const night = `drill-${Date.now()}`;
   const nightDir = path.resolve(process.cwd(), "runs", night);
   const logPath = path.join(nightDir, "night.log");
 
   const node = process.execPath;
   const cliEntrypoint = process.argv[1] ?? path.resolve("dist/cli.js");
-  const args = [cliEntrypoint, "run", "--config", configPath, "--max-cases", "1"];
-  if (simulate) args.push("--simulate");
+  const runArgs = [cliEntrypoint, "run", "--config", configPath, "--max-cases", "1"];
+  if (simulate) runArgs.push("--simulate");
 
-  // First run: real pipeline (or simulate only when explicitly requested). Kill during witness.
-  const child = spawn(node, args, {
+  // First run: real pipeline (simulate only when explicitly requested). Kill during witness.
+  const child = spawn(node, runArgs, {
     cwd: process.cwd(),
     env: { ...process.env, BACKTRACK_DRILL: "1", BACKTRACK_NIGHT: night },
     stdio: ["ignore", "pipe", "pipe"],
@@ -216,12 +223,27 @@ async function drillCommand(argv: string[]): Promise<number> {
   child.stderr.on("data", (d) => { stderr += String(d); });
 
   // Wait until witness step is observed in log.
-  const deadline = Date.now() + 60_000;
+  const deadline = Date.now() + waitMinutes * 60_000;
   let sawWitness = false;
+  let sawDrillMarker = false;
   while (Date.now() < deadline) {
     const log = readTextIfExists(logPath);
-    if (log.includes("WITNESS_START case=") || log.includes("DRILL_IN_WITNESS")) {
+    if (log.includes("DRILL_IN_WITNESS")) {
       sawWitness = true;
+      sawDrillMarker = true;
+      break;
+    }
+    if (log.includes("WITNESS_START case=")) {
+      sawWitness = true;
+      // Prefer the explicit drill marker, but do not wait forever if missing.
+    }
+    if (sawWitness) {
+      // Give the marker a short grace period to land on disk.
+      await sleep(250);
+      const log2 = readTextIfExists(logPath);
+      if (log2.includes("DRILL_IN_WITNESS")) {
+        sawDrillMarker = true;
+      }
       break;
     }
     await sleep(100);
@@ -229,7 +251,7 @@ async function drillCommand(argv: string[]): Promise<number> {
 
   if (!sawWitness) {
     killProcessTree(child.pid);
-    console.error("drill: did not observe witness step in time");
+    console.error(`drill: did not observe witness step within ${waitMinutes} minute(s)`);
     if (stderr.trim()) console.error(stderr.trim());
     return 1;
   }
@@ -242,7 +264,7 @@ async function drillCommand(argv: string[]): Promise<number> {
   });
 
   // Restart the same command.
-  const resumed = await runNodeCli(["run", "--config", configPath, "--max-cases", "1", ...(simulate ? ["--simulate"] : [])], {
+  const resumed = await runNodeCli(runArgs, {
     ...process.env,
     BACKTRACK_DRILL: "0",
     BACKTRACK_NIGHT: night,
@@ -250,35 +272,53 @@ async function drillCommand(argv: string[]): Promise<number> {
 
   const log = readTextIfExists(logPath);
   const resumedLine = log.split(/\r?\n/).find((l) => l.includes("RESUMED case=")) ?? "";
-  if (resumedLine) {
-    console.log(resumedLine.trim());
-  } else {
-    console.log("RESUMED line not found in night log");
-  }
-
-  // Print number of open PRs for that case branch (must be at most 1).
   const caseId = findFirstCaseId(nightDir);
+  const fixStartCount = caseId
+    ? (log.match(new RegExp(String.raw`FIX_START case=${caseId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "g")) ?? []).length
+    : 0;
+  // A resumed run should not execute fix again: the journal records it as succeeded/replayed.
+  // We infer "did not run fix again" by checking the log has no second FIX_START after resume marker
+  // and that the resumed line reports a skipped fix step when present.
+  const resumedIndex = log.indexOf("RESUMED case=");
+  const fixStartsAfterResume = resumedIndex >= 0
+    ? (log.slice(resumedIndex).match(/FIX_START case=/g) ?? []).length
+    : fixStartCount;
+  const fixReran = fixStartsAfterResume > 0;
+  const resumedSkippedFix = /RESUMED case=\S+ at step=\S+ skipped=\d+/.test(resumedLine) && !fixReran;
+
+  let openPrCount: number | null = null;
+  let prNumber: number | null = null;
   if (caseId) {
     const branch = `backtrack/${caseId}`;
     const prInfo = loadCasePrInfo(nightDir, caseId);
-    const count = await countOpenPrsForBranch(branch, process.cwd());
-    if (count === null) {
-      console.log(`Open PRs for ${branch}: unknown (gh unavailable); pr.json=${prInfo ? `#${prInfo.number}` : "missing"}`);
-    } else {
-      console.log(`Open PRs for ${branch}: ${count}`);
-    }
-  } else {
-    console.log("Open PRs: unknown (no case found)");
+    prNumber = prInfo?.number ?? null;
+    openPrCount = await countOpenPrsForBranch(branch, process.cwd());
   }
 
-  if (resumed.exitCode !== 0) {
-    if (resumed.stderr.trim()) console.error(resumed.stderr.trim());
-    if (resumed.stdout.trim()) console.log(resumed.stdout.trim());
-    return resumed.exitCode;
+  const checks: Array<{ name: string; pass: boolean; detail: string }> = [
+    { name: "witness observed", pass: sawWitness, detail: sawDrillMarker ? "DRILL_IN_WITNESS" : "WITNESS_START" },
+    { name: "resumed", pass: resumedLine.length > 0, detail: resumedLine.trim() || "missing RESUMED line" },
+    { name: "fix not rerun", pass: !fixReran, detail: fixReran ? `FIX_START seen ${fixStartsAfterResume} time(s) after resume` : "no FIX_START after resume" },
+    { name: "single PR", pass: openPrCount === null ? prNumber !== null : openPrCount <= 1, detail: openPrCount === null ? (prNumber !== null ? `pr.json #${prNumber} (gh unavailable)` : "no PR evidence") : `${openPrCount} open` },
+    { name: "resumed run exit", pass: resumed.exitCode === 0, detail: `exit ${resumed.exitCode}` },
+  ];
+
+  const pass = checks.every((c) => c.pass);
+  console.log(`drill: ${pass ? "PASS" : "FAIL"}`);
+  for (const c of checks) {
+    console.log(`- ${c.pass ? "ok" : "fail"}: ${c.name} (${c.detail})`);
   }
+  if (caseId) {
+    console.log(`- case: ${caseId}`);
+  }
+  if (resumedLine.trim()) {
+    console.log(`- ${resumedLine.trim()}`);
+  }
+
   if (resumed.stderr.trim()) console.error(resumed.stderr.trim());
   if (resumed.stdout.trim()) console.log(resumed.stdout.trim());
-  return 0;
+  if (stderr.trim() && !pass) console.error(stderr.trim());
+  return pass ? 0 : 1;
 }
 
 async function main(argv: string[]): Promise<void> {

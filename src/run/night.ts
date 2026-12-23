@@ -352,7 +352,7 @@ async function maybeSleepForDrill(stepId: string, sleep: (ms: number) => Promise
   if (stepId === 'witness') {
     // Signal that we are inside witness, then wait to be killed.
     writeNightLog(process.env.BACKTRACK_DRILL_NIGHT_DIR ?? process.cwd(), 'DRILL_IN_WITNESS');
-    await sleep(30_000);
+    await sleep(3000);
   }
 }
 
@@ -415,9 +415,7 @@ export async function runNight(opts: {
     const key = resolveTargetLocalPath(target);
     const existing = targetGitClients.get(key);
     if (existing) return existing;
-    const created = isDrillMode()
-      ? (deps.createGit ? deps.createGit({ cwd: process.cwd() }) : new GitClient({ cwd: process.cwd() }))
-      : await withNetworkRetry(() => ensureTargetRepoReady(target, nightDir, deps.createGit), retryOptsBase);
+    const created = await withNetworkRetry(() => ensureTargetRepoReady(target, nightDir, deps.createGit), retryOptsBase);
     targetGitClients.set(key, created);
     return created;
   };
@@ -531,35 +529,14 @@ export async function runNight(opts: {
 
     const target = config.targets.find((t) => t.repo === c.repo) ?? config.targets[0];
     const targetGit = await getTargetGit(target);
-    const worktreeDir = isDrillMode()
-      ? path.resolve(process.cwd(), '..', `worktree-${c.id}`)
-      : computeWorktreeDir(config, target, c.id);
-    let worktreePrepared = fs.existsSync(worktreeDir) && !isDrillMode();
+    const worktreeDir = computeWorktreeDir(config, target, c.id);
+    let worktreePrepared = fs.existsSync(worktreeDir);
 
     try {
       await runCaseSteps(nightDir, c.id, [
         {
           stepId: 'prosecute',
           handler: async () => {
-            if (isDrillMode()) {
-              const prosecutionResult = {
-                confirmed: true,
-                beforeMs: 2000 as number | 'timeout',
-                attack: 'a'.repeat(50) + '!',
-                attackLength: 51,
-                growth: [{ len: 10, ms: 1 as number | 'timeout' }, { len: 20, ms: 50 as number | 'timeout' }],
-                reachability: { label: 'internal' as const, reason: 'drill simulated case' },
-              };
-              state.prosecution = prosecutionResult;
-              fs.writeFileSync(path.join(caseDirAbs, 'attack.json'), JSON.stringify(prosecutionResult, null, 2));
-              fs.writeFileSync(path.join(caseDirAbs, 'timings.json'), JSON.stringify({ beforeMs: prosecutionResult.beforeMs, growth: prosecutionResult.growth }, null, 2));
-              caseEntry.attackLength = prosecutionResult.attackLength;
-              caseEntry.beforeMs = 2000;
-              caseEntry.growth = [{ len: 10, ms: 1 }, { len: 20, ms: 50 }];
-              caseEntry.reachability = prosecutionResult.reachability;
-              upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
-              return { result: prosecutionResult };
-            }
             const prosecutionResult = await prosecuteFn(c, { timeoutMs: config.attackTimeoutMs, slowMs: config.slowMs });
             state.prosecution = prosecutionResult;
             fs.writeFileSync(path.join(caseDirAbs, 'attack.json'), JSON.stringify({
@@ -589,7 +566,7 @@ export async function runNight(opts: {
               upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
               return { result: fixResult };
             }
-            const wt = isDrillMode() ? worktreeDir : ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
+            const wt = ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
             worktreePrepared = true;
             const fixResult = await withNetworkRetry(() => fixFn({
               caseRecord: c,
@@ -806,7 +783,7 @@ export async function runNight(opts: {
       // continue with next case
       return 'done';
     } finally {
-      if (worktreePrepared && !isDrillMode() && !isSimulateMode()) {
+      if (worktreePrepared && !isSimulateMode()) {
         const wt = computeWorktreeDir(config, target, c.id);
         cleanupWorktree(targetGit, wt);
         writeNightLog(nightDir, `WORKTREE_REMOVED case=${c.id} path=${wt}`);
