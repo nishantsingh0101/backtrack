@@ -74,6 +74,20 @@ node dist/cli.js site          # writes the morning report site to site/
 [runs/](runs/): one folder per night with `night.log`, `events.jsonl`, the Omega journal, evidence per case,
 `report.json` and the morning report.
 
+### The official run, told straight
+- **Attempts 1 and 2 (13:11 and 14:43 IST)** found real bugs in our own pipeline: a permission mode that cancelled
+  every Tirion fix, a missing dependency setup, a regex read-back that cut fixes short, and a Windows cleanup that
+  deleted shared packages through a junction. We stopped both, fixed the bugs with Tirion (tasks 12, 14, 15) and kept
+  their logs in [docs/run-history/](docs/run-history/).
+- **The official run started at 17:29:51 IST** ([runs/2026-12-23/night.log](runs/2026-12-23/night.log)).
+- **19:00 IST, model change:** the first Tirion model (`cheaperinference/glyph-cluster`) timed out on every fix, so we
+  switched Tirion's build role to `gemini-2.5-flash` in Tirion's own settings. No code changed and the run kept going.
+- **19:30 IST, a real crash:** the runner died with `JavaScript heap out of memory` inside the equivalence proof for
+  one long regex (the error log is in [docs/run-history/official-run-crash-1930.err.log](docs/run-history/official-run-crash-1930.err.log)).
+  Tirion moved the proof into a memory-capped child process (task 18), and we started the run again at 20:03 IST on
+  the same night. Omega's journal resumed it without redoing finished work: see the `RESUMED` lines in the log.
+- So the night covers 17:29 to 23:55 IST, with one documented crash and restart. We did not edit or trim any log.
+
 ## AI tools used
 - **Tirion** (Sonar) is the main build tool. It wrote Backtrack's code from the task prompts in
   [docs/tirion-prompts/](docs/tirion-prompts/). Every Tirion session's result and log is in

@@ -1,0 +1,23 @@
+
+<--- Last few GCs --->
+
+[32608:00000213DCA70000]  7217465 ms: Scavenge (interleaved) 4090.8 (4094.0) -> 4089.5 (4098.3) MB, pooled: 0 MB, 4.02 / 0.00 ms  (average mu = 0.108, current mu = 0.079) allocation failure; 
+[32608:00000213DCA70000]  7220015 ms: Mark-Compact (reduce) 4092.2 (4098.3) -> 4090.1 (4092.5) MB, pooled: 0 MB, 2271.48 / 0.00 ms  (+ 14.8 ms in 0 steps since start of marking, biggest step 0.0 ms, walltime since start of marking 2292 ms) (average mu = 0
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF72AFEF5FB node::SetCppgcReference+15707
+ 2: 00007FF72AF599F8 DSA_meth_get_flags+97736
+ 3: 00007FF72BC5A2E1 v8::Isolate::ReportExternalAllocationLimitReached+65
+ 4: 00007FF72BC46B26 v8::Function::Experimental_IsNopFunction+2710
+ 5: 00007FF72BA7D9B0 v8::internal::StrongRootAllocatorBase::StrongRootAllocatorBase+34016
+ 6: 00007FF72BA76CAD v8::internal::StrongRootAllocatorBase::StrongRootAllocatorBase+6109
+ 7: 00007FF72BA72BCD v8::Platform::SystemClockTimeMillis+655117
+ 8: 00007FF72B28E0BD BIO_ssl_shutdown+189
+ 9: 00007FF72BA7A544 v8::internal::StrongRootAllocatorBase::StrongRootAllocatorBase+20596
+10: 00007FF72BADF24A v8::Locker::IsLocked+7338
+11: 00007FF72B749F60 v8::internal::Version::GetString+451664
+12: 00007FF6CBCF027A 
