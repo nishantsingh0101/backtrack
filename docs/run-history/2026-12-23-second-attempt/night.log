@@ -1,0 +1,26 @@
+2026-12-23T09:13:13.147Z NIGHT_START night=2026-12-23 dryRun=false
+2026-12-23T09:14:38.645Z TARGET_READY repo=nishantsingh0101/backtrack path=D:\backtrack-targets\backtrack-self branch=main
+2026-12-23T09:14:44.304Z WORKTREE_DEPS case=eda4282d7079 linked=node_modules
+2026-12-23T09:14:44.305Z WORKTREE_READY case=eda4282d7079 path=D:\backtrack-targets\.worktrees\backtrack\eda4282d7079
+2026-12-23T09:19:00.360Z WITNESS_START case=eda4282d7079
+2026-12-23T09:19:01.352Z WORKTREE_REMOVED case=eda4282d7079 path=D:\backtrack-targets\.worktrees\backtrack\eda4282d7079
+2026-12-23T09:19:06.372Z WORKTREE_DEPS case=38648345add7 linked=node_modules
+2026-12-23T09:19:06.373Z WORKTREE_READY case=38648345add7 path=D:\backtrack-targets\.worktrees\backtrack\38648345add7
+2026-12-23T09:42:04.895Z FIX_FAILED case=38648345add7 attempts=2 reason=Tirion did not produce a fix (on: incomplete after 10m 00s, 17 tool calls, 3 failed, 2 files, cheaperinference/glyph-cluster, 283,162 input and 25,452 output tokens, $0.00, session sess_0369eaf76c858846 warning: stopped early beca)
+2026-12-23T09:42:07.269Z WORKTREE_REMOVED case=38648345add7 path=D:\backtrack-targets\.worktrees\backtrack\38648345add7
+2026-12-23T09:42:12.487Z WORKTREE_DEPS_WARN case=ae093a5aecbb error=EPERM: operation not permitted, symlink 'D:\backtrack-targets\backtrack-self\node_modules' -> 'D:\backtrack-targets\.worktrees\backtrack\ae093a5aecbb\node_modules'
+2026-12-23T09:42:12.488Z WORKTREE_READY case=ae093a5aecbb path=D:\backtrack-targets\.worktrees\backtrack\ae093a5aecbb
+2026-12-23T09:53:35.757Z WITNESS_START case=ae093a5aecbb
+2026-12-23T09:53:57.262Z WORKTREE_DEPS_WARN case=ae093a5aecbb error=EPERM: operation not permitted, symlink 'D:\backtrack-targets\backtrack-self\node_modules' -> 'D:\backtrack-targets\.worktrees\backtrack\ae093a5aecbb\node_modules'
+2026-12-23T09:54:18.091Z CASE_FAILED case=ae093a5aecbb error=The argument 'args[9]' must be a string without null bytes. Received '<!-- backtrack:case=ae093a5aecbb -->\n' +
+  '## Backtrack: regex safety fix\n' +
+  '\n' +
+  'Case: `ae093a5aecbb`\n' +
+  'File:...
+2026-12-23T09:54:18.461Z WORKTREE_REMOVED case=ae093a5aecbb path=D:\backtrack-targets\.worktrees\backtrack\ae093a5aecbb
+2026-12-23T09:54:31.419Z WORKTREE_DEPS_WARN case=a6f781f734b9 error=EPERM: operation not permitted, symlink 'D:\backtrack-targets\backtrack-self\node_modules' -> 'D:\backtrack-targets\.worktrees\backtrack\a6f781f734b9\node_modules'
+2026-12-23T09:54:31.420Z WORKTREE_READY case=a6f781f734b9 path=D:\backtrack-targets\.worktrees\backtrack\a6f781f734b9
+2026-12-23T10:08:21.256Z WITNESS_START case=a6f781f734b9
+2026-12-23T10:08:28.498Z WORKTREE_REMOVED case=a6f781f734b9 path=D:\backtrack-targets\.worktrees\backtrack\a6f781f734b9
+2026-12-23T10:08:36.079Z WORKTREE_DEPS_WARN case=da24b398d13b error=EPERM: operation not permitted, symlink 'D:\backtrack-targets\backtrack-self\node_modules' -> 'D:\backtrack-targets\.worktrees\backtrack\da24b398d13b\node_modules'
+2026-12-23T10:08:36.080Z WORKTREE_READY case=da24b398d13b path=D:\backtrack-targets\.worktrees\backtrack\da24b398d13b

@@ -1,0 +1,305 @@
+{
+  "night": "2026-12-23",
+  "status": "error",
+  "startedAt": "2026-12-23T09:13:13.145Z",
+  "shiftHours": 0,
+  "targets": [
+    {
+      "repo": "nishantsingh0101/backtrack",
+      "sonarProjectKey": "nishantsingh0101_backtrack"
+    },
+    {
+      "repo": "nishantsingh0101/marked",
+      "sonarProjectKey": "nishantsingh0101_marked"
+    },
+    {
+      "repo": "nishantsingh0101/dayjs",
+      "sonarProjectKey": "nishantsingh0101_dayjs"
+    }
+  ],
+  "counts": {
+    "found": 5,
+    "confirmed": 5,
+    "merged": 0,
+    "needsYou": 1,
+    "notReproduced": 0,
+    "failed": 4
+  },
+  "cases": [
+    {
+      "id": "eda4282d7079",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.ts",
+      "line": 222,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhSZ-VdgmZkAIaV97Y",
+      "before": "(?:modified|changed|edited|updated|wrote)\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)",
+      "after": "(?:modified|changed|edited|updated|wrote)(?:\\s*:\\s+|\\s+)([A-Za-z0-9_.",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.1280000000000001
+        },
+        {
+          "len": 5000,
+          "ms": 26.9591
+        },
+        {
+          "len": 20000,
+          "ms": 525.7425000000001
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 121 matches readFileSync: const content = fs.readFileSync(abs, 'utf-8');"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "equivalence check failed: Invalid regular expression: /[\\s\\S]*(?:(?:modified|changed|edited|updated|wrote)(?:\\s*:\\s+|\\s+)([A-Za-z0-9_.)[\\s\\S]*/: Unterminated group"
+      },
+      "tests": "fail",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "equivalence verdict is unprovable",
+        "tests failed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_094c8058c71e43b1",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-23\\cases\\eda4282d7079"
+    },
+    {
+      "id": "38648345add7",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.ts",
+      "line": 223,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhSZ-VdgmZkAIaV97Z",
+      "before": "file\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)",
+      "after": "file\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.7158999999999978
+        },
+        {
+          "len": 5000,
+          "ms": 29.842000000000002
+        },
+        {
+          "len": 20000,
+          "ms": 459.80319999999995
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 121 matches readFileSync: const content = fs.readFileSync(abs, 'utf-8');"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (on: incomplete after 10m 00s, 17 tool calls, 3 failed, 2 files, cheaperinference/glyph-cluster, 283,162 input and 25,452 output tokens, $0.00, session sess_0369eaf76c858846 warning: stopped early beca)"
+      ],
+      "tirionSessionId": "sess_0369eaf76c858846",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\38648345add7"
+    },
+    {
+      "id": "ae093a5aecbb",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.ts",
+      "line": 237,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhSZ-VdgmZkAIaV97a",
+      "before": "\\/+$",
+      "after": "\\\\",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0.04860000000002174,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.9536999999999978
+        },
+        {
+          "len": 5000,
+          "ms": 34.3758
+        },
+        {
+          "len": 20000,
+          "ms": 408.8891
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 121 matches readFileSync: const content = fs.readFileSync(abs, 'utf-8');"
+      },
+      "equivalence": {
+        "verdict": "different",
+        "examples": [
+          "/",
+          "\u0000/",
+          "\u0001/",
+          "\u0002/",
+          "\u0003/"
+        ],
+        "reason": "minimized DFAs differ; counterexample(s) from symmetric difference"
+      },
+      "tests": "fail",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "The argument 'args[9]' must be a string without null bytes. Received '<!-- backtrack:case=ae093a5aecbb -->\\n' +\n  '## Backtrack: regex safety fix\\n' +\n  '\\n' +\n  'Case: `ae093a5aecbb`\\n' +\n  'File:..."
+      ],
+      "tirionSessionId": "sess_7a361fac8e7dd6c2",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-23\\cases\\ae093a5aecbb"
+    },
+    {
+      "id": "a6f781f734b9",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/freeze-meter.ts",
+      "line": 52,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhL7Oq9ugyNcdahVz3",
+      "before": "0+$",
+      "after": "(?=(0+$))\\1",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 4.0009000000000015
+        },
+        {
+          "len": 5000,
+          "ms": 340.41659999999996
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "backreferences are not supported for equivalence (refa can mis-model them)"
+      },
+      "tests": "fail",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "equivalence verdict is unprovable",
+        "tests failed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_461d0fb4551e2883",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-23\\cases\\a6f781f734b9"
+    },
+    {
+      "id": "da24b398d13b",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/growth-curve.ts",
+      "line": 34,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhL7Pp9ugyNcdahVz4",
+      "before": "0+$",
+      "after": "0+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 3.860599999999991
+        },
+        {
+          "len": 5000,
+          "ms": 89.79769999999999
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "needs-human",
+      "reasons": [],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-23\\cases\\da24b398d13b"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-23T09:42:04.896Z",
+      "kind": "failure",
+      "caseId": "38648345add7",
+      "text": "Tirion did not produce a fix (on: incomplete after 10m 00s, 17 tool calls, 3 failed, 2 files, cheaperinference/glyph-cluster, 283,162 input and 25,452 output tokens, $0.00, session sess_0369eaf76c858846 warning: stopped early beca)"
+    },
+    {
+      "at": "2026-12-23T09:54:17.958Z",
+      "kind": "failure",
+      "caseId": "ae093a5aecbb",
+      "text": "The argument 'args[9]' must be a string without null bytes. Received '<!-- backtrack:case=ae093a5aecbb -->\\n' +\n  '## Backtrack: regex safety fix\\n' +\n  '\\n' +\n  'Case: `ae093a5aecbb`\\n' +\n  'File:..."
+    }
+  ],
+  "costUsd": 0,
+  "error": {
+    "agent": "runner",
+    "message": "The argument 'args[9]' must be a string without null bytes. Received '<!-- backtrack:case=ae093a5aecbb -->\\n' +\n  '## Backtrack: regex safety fix\\n' +\n  '\\n' +\n  'Case: `ae093a5aecbb`\\n' +\n  'File:...",
+    "resumeCommand": "backtrack run --until 07:00"
+  }
+}
