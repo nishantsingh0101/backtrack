@@ -5,6 +5,7 @@ both tools (Tirion + Omega) and SonarQube. Upload to YouTube (public or unlisted
 Record at 1080p, terminal font >= 18 pt, dark theme, no music over narration. Burn in captions.
 
 ## 0:00-0:15  COLD OPEN: the frozen server (no logo, no intro)
+SETUP: `git worktree add ../demo-before demo-vulnerable` (the tagged commit before Backtrack fixed the regex), run the server from there.
 SCREEN: three terminal panes, dark theme, large font. Left: `node examples/demo-signup/server.mjs` running.
 Middle: the request. Right: a live stopwatch (or `time`).
 ACTION (real, measured on 22 Dec):
