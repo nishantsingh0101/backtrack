@@ -6,9 +6,9 @@ Built with **Tirion**, runs on **Omega**, gated by **SonarQube Cloud**. WeMakeDe
 
 | | |
 |---|---|
-| Demo video | _link added at submission_ |
+| Demo video | https://youtu.be/GhbOKkMqFXs |
 | SonarQube Cloud | https://sonarcloud.io/project/overview?id=nishantsingh0101_backtrack |
-| Official run log | _link to `runs/<night>/night.log` added after the run_ |
+| Official run log | [runs/2026-12-23/night.log](runs/2026-12-23/night.log) (17:29 to 23:55 IST, see "The official run, told straight") |
 | Morning report | _link added after the run_ |
 
 ## The problem
