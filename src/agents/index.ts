@@ -29,6 +29,8 @@ export interface Witness {
   afterMs: number | 'timeout';
   equivalence: { verdict: 'equivalent' | 'different' | 'unprovable'; examples: string[]; reason: string };
   testsPass: boolean | null;
+  testsExitCode?: number | null;
+  testsOutput?: string;
 }
 
 const DEFAULT_TIMEOUT_MS = 2000;
@@ -510,7 +512,7 @@ export async function prosecute(
   };
 }
 
-function runCommand(cmd: string, cwd: string): { ok: boolean; output: string } {
+function runCommand(cmd: string, cwd: string): { ok: boolean; output: string; exitCode: number | null } {
   const r = spawnSync(cmd, {
     cwd,
     shell: true,
@@ -520,9 +522,11 @@ function runCommand(cmd: string, cwd: string): { ok: boolean; output: string } {
   });
   const output = `${r.stdout ?? ''}${r.stderr ?? ''}`.trim();
   if (r.error) {
-    return { ok: false, output: `${r.error.message}\n${output}`.trim() };
+    const errOut = `${r.error.message}\n${output}`.trim();
+    const code = typeof r.status === 'number' ? r.status : null;
+    return { ok: false, output: errOut, exitCode: code };
   }
-  return { ok: r.status === 0, output };
+  return { ok: r.status === 0, output, exitCode: typeof r.status === 'number' ? r.status : null };
 }
 
 export async function witness(
@@ -560,9 +564,13 @@ export async function witness(
   }
 
   let testsPass: boolean | null = null;
+  let testsExitCode: number | null = null;
+  let testsOutput = '';
   if (opts.testCmd && opts.testCmd.trim().length > 0) {
     const res = runCommand(opts.testCmd, opts.worktree);
     testsPass = res.ok;
+    testsExitCode = res.exitCode;
+    testsOutput = res.output.slice(-4000);
   }
 
   return {
@@ -571,6 +579,8 @@ export async function witness(
     afterMs,
     equivalence: equiv,
     testsPass,
+    testsExitCode,
+    testsOutput,
   };
 }
 

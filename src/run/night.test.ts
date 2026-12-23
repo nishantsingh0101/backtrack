@@ -346,3 +346,133 @@ test('runNight stops cleanly at deadline during network wait (no crash)', async 
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('runNight skips witness and records Tirion failure reason when fix is not ok', async () => {
+  const tmp = mkTmpDir('backtrack-fixfail-');
+  const prevCwd = process.cwd();
+  const prevNight = process.env.BACKTRACK_NIGHT;
+  delete process.env.BACKTRACK_SIMULATE;
+  delete process.env.BACKTRACK_DRILL;
+  process.env.BACKTRACK_NIGHT = 'night-fixfail';
+  process.chdir(tmp);
+  try {
+    const configPath = writeConfig(tmp, { watchIntervalMinutes: 15 });
+    let nowMs = Date.parse('2026-01-01T00:00:00Z');
+    const sleep = async (ms: number) => { nowMs += ms; };
+    const now = () => new Date(nowMs);
+    const scoutFn = async () => [makeCase('caseFixFail')];
+
+    let witnessCalls = 0;
+    const witnessFn = async () => {
+      witnessCalls++;
+      return { safe: true, attackFixed: true, afterMs: 0.2, equivalence: { verdict: 'equivalent' as const, examples: [] as string[], reason: '' }, testsPass: true, newSource: '(a)+$' };
+    };
+    const fixWithTirion = async ({ caseRecord }: any) => ({
+      ok: false,
+      sessionId: 'sess_perm',
+      outcome: 'cancelled',
+      exitCode: 1,
+      attempts: 2,
+      changedFiles: [],
+      error: 'permission request denied by mode',
+      newSource: undefined,
+      newFlags: undefined,
+    });
+    const prosecute = async () => ({ confirmed: true, beforeMs: 1200, attack: 'aaa!', attackLength: 4, growth: [{ len: 10, ms: 1 }], reachability: { label: 'internal', reason: 'test' } });
+    const createSonar = () => ({ issues: async () => [], gate: async () => 'NONE' as const, waitForAnalysis: async () => 'NONE' as const });
+
+    const gitRuns: string[][] = [];
+    const createGit = () => ({
+      fetch() {},
+      checkout() {},
+      runGit(args: string[]) { gitRuns.push(args); return { status: 0, stdout: '', stderr: '' }; },
+      worktreeAdd(dir: string) { fs.mkdirSync(dir, { recursive: true }); return 'wt'; },
+      worktreeRemove() {},
+      forCwd() { return this; },
+      commit() {},
+      push() {},
+      openPr() { return { number: 1, url: 'u', headRefName: 'b', title: 't' }; },
+      merge() {},
+      label() {},
+      comment() {},
+    } as any);
+
+    await runNight({ configPath, dryRun: true }, {
+      now, sleep, scout: scoutFn as any, prosecute: prosecute as any, witness: witnessFn as any,
+      fixWithTirion: fixWithTirion as any, createSonar: createSonar as any, createGit: createGit as any,
+      writeMorningReport: async () => ({ htmlPath: '', mdPath: '' }) as any,
+    });
+
+    assert.strictEqual(witnessCalls, 0, 'witness must not run when fix failed');
+
+    const report = JSON.parse(fs.readFileSync(path.join(tmp, 'runs', 'night-fixfail', 'report.json'), 'utf8'));
+    const c = report.cases.find((x: any) => x.id === 'caseFixFail');
+    assert.ok(c);
+    assert.strictEqual(c.decision, 'failed');
+    assert.deepStrictEqual(c.reasons, ['Tirion did not produce a fix (cancelled after a permission request)']);
+    assert.strictEqual(c.tirionAttempts, 2);
+    assert.strictEqual(c.tests, 'skipped');
+
+    const log = fs.readFileSync(path.join(tmp, 'runs', 'night-fixfail', 'night.log'), 'utf8');
+    assert.match(log, /FIX_FAILED case=caseFixFail attempts=2 reason=Tirion did not produce a fix \(cancelled after a permission request\)/);
+    assert.doesNotMatch(log, /WITNESS_START case=caseFixFail/);
+
+    // the worktree file was reset
+    assert.ok(gitRuns.some((a) => a[0] === 'checkout' && a[1] === '--' && a[2] === 'src/a.ts'));
+  } finally {
+    process.chdir(prevCwd);
+    if (prevNight === undefined) delete process.env.BACKTRACK_NIGHT; else process.env.BACKTRACK_NIGHT = prevNight;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('runNight records witness.json with testsOutput and exit code', async () => {
+  const tmp = mkTmpDir('backtrack-witnessout-');
+  const prevCwd = process.cwd();
+  const prevNight = process.env.BACKTRACK_NIGHT;
+  delete process.env.BACKTRACK_SIMULATE;
+  delete process.env.BACKTRACK_DRILL;
+  process.env.BACKTRACK_NIGHT = 'night-witnessout';
+  process.chdir(tmp);
+  try {
+    const configPath = writeConfig(tmp, { watchIntervalMinutes: 15 });
+    let nowMs = Date.parse('2026-01-01T00:00:00Z');
+    const sleep = async (ms: number) => { nowMs += ms; };
+    const now = () => new Date(nowMs);
+    const scoutFn = async () => [makeCase('caseW')];
+    const fixWithTirion = async ({ caseRecord }: any) => ({ ok: true, newSource: '(a)+$', newFlags: '', sessionId: 's1', outcome: 'fixed', exitCode: 0, attempts: 1, changedFiles: [caseRecord.file] });
+    const prosecute = async () => ({ confirmed: true, beforeMs: 1200, attack: 'aaa!', attackLength: 4, growth: [{ len: 10, ms: 1 }], reachability: { label: 'internal', reason: 'test' } });
+    const witnessFn = async () => ({
+      safe: true,
+      attackFixed: true,
+      afterMs: 0.2,
+      equivalence: { verdict: 'equivalent' as const, examples: [] as string[], reason: '' },
+      testsPass: false,
+      testsExitCode: 2,
+      testsOutput: 'FAIL src/x.test.ts\nAssertionError: nope',
+      newSource: '(a)+$',
+    });
+    const createSonar = () => ({ issues: async () => [], gate: async () => 'NONE' as const, waitForAnalysis: async () => 'NONE' as const });
+    const createGit = () => ({
+      fetch() {}, checkout() {}, runGit() { return { status: 0, stdout: '', stderr: '' }; },
+      worktreeAdd(dir: string) { fs.mkdirSync(dir, { recursive: true }); return 'wt'; }, worktreeRemove() {}, forCwd() { return this; },
+      commit() {}, push() {}, openPr() { return { number: 1, url: 'u', headRefName: 'b', title: 't' }; },
+      merge() {}, label() {}, comment() {},
+    } as any);
+
+    await runNight({ configPath, dryRun: true }, {
+      now, sleep, scout: scoutFn as any, prosecute: prosecute as any, witness: witnessFn as any,
+      fixWithTirion: fixWithTirion as any, createSonar: createSonar as any, createGit: createGit as any,
+      writeMorningReport: async () => ({ htmlPath: '', mdPath: '' }) as any,
+    });
+
+    const witnessJson = JSON.parse(fs.readFileSync(path.join(tmp, 'runs', 'night-witnessout', 'cases', 'caseW', 'witness.json'), 'utf8')) as { testsOutput?: string; testsExitCode?: number; testsPass?: boolean };
+    assert.equal(witnessJson.testsPass, false);
+    assert.equal(witnessJson.testsExitCode, 2);
+    assert.match(String(witnessJson.testsOutput), /FAIL src\/x\.test\.ts/);
+  } finally {
+    process.chdir(prevCwd);
+    if (prevNight === undefined) delete process.env.BACKTRACK_NIGHT; else process.env.BACKTRACK_NIGHT = prevNight;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

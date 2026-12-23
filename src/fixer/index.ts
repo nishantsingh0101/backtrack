@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import type { Case } from "../cases/model.js";
 import { runTirionOnce, type TirionRunInput } from "./tirion.js";
 
@@ -27,17 +28,30 @@ export interface FixResult {
   error?: string;
 }
 
+function resetFlaggedFile(worktree: string, flaggedFile: string): void {
+  const r = spawnSync("git", ["checkout", "--", flaggedFile], {
+    cwd: worktree,
+    encoding: "utf-8",
+  });
+  if (r.error) {
+    throw r.error;
+  }
+  if (r.status !== 0) {
+    const detail = String(r.stderr || r.stdout || "").trim();
+    throw new Error(`git checkout -- ${flaggedFile} failed: ${detail || `exit ${String(r.status)}`}`);
+  }
+}
+
 function isRetryable(result: FixResult): boolean {
   if (result.ok) {
     return false;
   }
-  if (result.exitCode === 75 || result.exitCode === 143) {
-    return true;
+  // Do not retry when Tirion touched disallowed files; resetting the flagged file
+  // would not undo those changes.
+  if (result.error && /disallowed file/i.test(result.error)) {
+    return false;
   }
-  if (!result.newSource && result.error && !/disallowed file/i.test(result.error)) {
-    return true;
-  }
-  return false;
+  return true;
 }
 
 function makeRetryFacts(previous: FixResult): string {
@@ -67,25 +81,75 @@ function stableCaseDir(input: FixInput): string {
   return path.join(input.worktree, ".backtrack", "cases", input.caseRecord.id);
 }
 
+type AttemptRecord = {
+  attempt: number;
+  ok: boolean;
+  outcome: string;
+  exitCode: number;
+  sessionId: string | null;
+  changedFiles: string[];
+  newSource: string | null;
+  newFlags: string | null;
+  error: string | null;
+  stdout: string;
+  stderr: string;
+};
+
+function readAttemptRecord(caseDir: string, attempt: number, fallback: FixResult): AttemptRecord {
+  const resultPath = path.join(caseDir, "tirion-result.json");
+  let parsed: Record<string, unknown> | null = null;
+  try {
+    const raw = fs.readFileSync(resultPath, "utf-8");
+    const v = JSON.parse(raw) as unknown;
+    if (v && typeof v === "object") parsed = v as Record<string, unknown>;
+  } catch {
+    parsed = null;
+  }
+  const str = (v: unknown, fb: string): string => (typeof v === "string" ? v : fb);
+  const num = (v: unknown, fb: number): number => (typeof v === "number" && Number.isFinite(v) ? v : fb);
+  const bool = (v: unknown, fb: boolean): boolean => (typeof v === "boolean" ? v : fb);
+  const strArr = (v: unknown, fb: string[]): string[] =>
+    Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : fb;
+  const strOrNull = (v: unknown, fb: string | null): string | null =>
+    typeof v === "string" ? v : v === null ? null : fb;
+
+  return {
+    attempt,
+    ok: bool(parsed?.ok, fallback.ok),
+    outcome: str(parsed?.outcome, fallback.outcome),
+    exitCode: num(parsed?.exitCode, fallback.exitCode),
+    sessionId: strOrNull(parsed?.sessionId, fallback.sessionId ?? null),
+    changedFiles: strArr(parsed?.changedFiles, fallback.changedFiles),
+    newSource: strOrNull(parsed?.newSource, fallback.newSource ?? null),
+    newFlags: strOrNull(parsed?.newFlags, fallback.newFlags ?? null),
+    error: strOrNull(parsed?.error, fallback.error ?? null),
+    stdout: str(parsed?.stdout, ""),
+    stderr: str(parsed?.stderr, ""),
+  };
+}
+
 async function persistStableResult(
   input: FixInput,
-  result: FixResult,
-  attempt: number,
+  finalResult: FixResult,
+  attempts: AttemptRecord[],
 ): Promise<void> {
   const dir = stableCaseDir(input);
   fs.mkdirSync(dir, { recursive: true });
   const payload = {
     caseId: input.caseRecord.id,
-    attempt,
-    ok: result.ok,
-    outcome: result.outcome,
-    exitCode: result.exitCode,
-    sessionId: result.sessionId ?? null,
-    attempts: result.attempts,
-    changedFiles: result.changedFiles,
-    newSource: result.newSource ?? null,
-    newFlags: result.newFlags ?? null,
-    error: result.error ?? null,
+    ok: finalResult.ok,
+    outcome: finalResult.outcome,
+    exitCode: finalResult.exitCode,
+    sessionId: finalResult.sessionId ?? null,
+    attempts: attempts.length,
+    attemptRecords: attempts,
+    changedFiles: finalResult.changedFiles,
+    newSource: finalResult.newSource ?? null,
+    newFlags: finalResult.newFlags ?? null,
+    error: finalResult.error ?? null,
+    // Convenience top-level fields mirror the last attempt for easy reading.
+    stdout: attempts.length > 0 ? attempts[attempts.length - 1].stdout : "",
+    stderr: attempts.length > 0 ? attempts[attempts.length - 1].stderr : "",
   };
   fs.writeFileSync(
     path.join(dir, "tirion-result.json"),
@@ -109,11 +173,16 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
   };
 
   const first = await runTirionOnce(firstInput);
-  await persistStableResult(input, first.result, 1);
+  const firstRecord = readAttemptRecord(firstInput.caseDir, 1, first.result);
 
   if (first.result.ok || !isRetryable(first.result) || input.retryFacts) {
-    return { ...first.result, attempts: 1 };
+    const finalResult: FixResult = { ...first.result, attempts: 1 };
+    await persistStableResult(input, finalResult, [firstRecord]);
+    return finalResult;
   }
+
+  // Reset the flagged file before retry so attempt 2 starts from a clean state.
+  resetFlaggedFile(input.worktree, input.caseRecord.file);
 
   const retryInput: TirionRunInput = {
     ...firstInput,
@@ -122,7 +191,7 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
   };
 
   const second = await runTirionOnce(retryInput);
-  await persistStableResult(input, second.result, 2);
+  const secondRecord = readAttemptRecord(retryInput.caseDir, 2, second.result);
 
   const merged: FixResult = {
     ...second.result,
@@ -131,5 +200,6 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
   if (!merged.sessionId && first.result.sessionId) {
     merged.sessionId = first.result.sessionId;
   }
+  await persistStableResult(input, merged, [firstRecord, secondRecord]);
   return merged;
 }
