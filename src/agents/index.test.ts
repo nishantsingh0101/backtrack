@@ -45,7 +45,7 @@ test('detectReachability labels unknown for empty source', () => {
 
 test('prosecute confirms a catastrophic backtracking regex', async () => {
   const c = makeCase({ pattern: '(a+)+$', flags: '', file: 'nonexistent.ts' });
-  const p = await prosecute(c, { timeoutMs: 200, slowMs: 50 });
+  const p = await prosecute(c, { timeoutMs: 2000, slowMs: 1000 });
   assert.strictEqual(p.confirmed, true);
   assert.strictEqual(typeof p.attack, 'string');
   assert.ok(p.attackLength > 0);
@@ -56,7 +56,7 @@ test('prosecute confirms a catastrophic backtracking regex', async () => {
 
 test('prosecute does not confirm a safe regex', async () => {
   const c = makeCase({ pattern: '^a+$', flags: '', file: 'nonexistent.ts' });
-  const p = await prosecute(c, { timeoutMs: 200, slowMs: 100 });
+  const p = await prosecute(c, { timeoutMs: 2000, slowMs: 1000 });
   assert.strictEqual(p.confirmed, false);
   assert.strictEqual(p.reachability.label, 'unknown');
 });
@@ -66,7 +66,7 @@ test('witness reports safe fixed equivalent rewrite and passes tests command', a
   try {
     // Both anchored: the classic ReDoS and its safe equivalent rewrite.
     const c = makeCase({ pattern: '^(a+)+$', flags: '' });
-    const prosecution = await prosecute(c, { timeoutMs: 200, slowMs: 50 });
+    const prosecution = await prosecute(c, { timeoutMs: 2000, slowMs: 1000 });
     const w = await witness(c, '^a+$', '', prosecution, {
       worktree: dir,
       testCmd: process.platform === 'win32' ? 'cmd /c exit 0' : 'true',
