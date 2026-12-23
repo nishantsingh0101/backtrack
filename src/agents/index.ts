@@ -304,6 +304,48 @@ export function extractRegexLiteralFromSource(
   return null;
 }
 
+function isSkippedDirName(name: string): boolean {
+  return (
+    name === 'node_modules' ||
+    name === '.git' ||
+    name === 'dist' ||
+    name === 'runs' ||
+    name === 'coverage' ||
+    name === '.tirion' ||
+    name === '.worktrees' ||
+    name === 'test' ||
+    name === 'tests' ||
+    name === '__tests__' ||
+    name === '__mocks__' ||
+    name === 'fixtures' ||
+    name === 'spec'
+  );
+}
+
+function isTestFileName(name: string): boolean {
+  // Matches /\.(test|spec)\.[cm]?[jt]sx?$/ without nested quantifiers.
+  return /\.(test|spec)\.[cm]?[jt]sx?$/.test(name);
+}
+
+function hasTestPathSegment(relPath: string): boolean {
+  // relPath uses forward slashes; check directory segments only (exclude the file name).
+  const parts = relPath.split('/');
+  for (let i = 0; i < parts.length - 1; i += 1) {
+    const seg = parts[i];
+    if (
+      seg === 'test' ||
+      seg === 'tests' ||
+      seg === '__tests__' ||
+      seg === '__mocks__' ||
+      seg === 'fixtures' ||
+      seg === 'spec'
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 async function scanLocalRegexes(localPath: string, repo: string): Promise<Case[]> {
   const results: Case[] = [];
   const stack: string[] = [localPath];
@@ -318,20 +360,51 @@ async function scanLocalRegexes(localPath: string, repo: string): Promise<Case[]
     for (const ent of entries) {
       const full = path.join(dir, ent.name);
       if (ent.isDirectory()) {
-        if (ent.name === 'node_modules' || ent.name === '.git' || ent.name === 'dist' || ent.name === 'runs') continue;
+        if (isSkippedDirName(ent.name)) continue;
         stack.push(full);
         continue;
       }
       if (!ent.isFile()) continue;
+      if (isTestFileName(ent.name)) continue;
       if (!/\.(?:[cm]?js|[cm]?ts|tsx|jsx)$/.test(ent.name)) continue;
+      const rel = path.relative(localPath, full).replace(/\\/g, '/');
+      if (hasTestPathSegment(rel)) continue;
       const text = await readFileSafe(full);
       if (text === null) continue;
       const lines = text.split(/\r?\n/);
+      let inBlockComment = false;
       for (let i = 0; i < lines.length; i += 1) {
         const lineText = lines[i] ?? '';
+        const trimmed = lineText.trimStart();
+        if (inBlockComment) {
+          if (lineText.indexOf('*/') !== -1) {
+            inBlockComment = false;
+          }
+          continue;
+        }
+        if (trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*')) {
+          if (trimmed.startsWith('/*')) {
+            const closeIdx = lineText.indexOf('*/', lineText.indexOf('/*') + 2);
+            if (closeIdx === -1) {
+              inBlockComment = true;
+            }
+          }
+          continue;
+        }
+        const blockStart = lineText.indexOf('/*');
+        if (blockStart !== -1) {
+          const blockEnd = lineText.indexOf('*/', blockStart + 2);
+          if (blockEnd === -1) {
+            inBlockComment = true;
+          }
+          continue;
+        }
+        const lineCommentIdx = lineText.indexOf('//');
         // literal /.../flags
         const litMatches = lineText.matchAll(/(^|[=(:\s,])\/((?:\\.|[^\/\n])+?)\/([dgimsuvy]*)/g);
         for (const lm of litMatches) {
+          const matchIndex = (lm.index ?? 0) + (lm[1] ?? '').length;
+          if (lineCommentIdx !== -1 && matchIndex > lineCommentIdx) continue;
           const pattern = lm[2] ?? '';
           const flags = lm[3] ?? '';
           if (pattern.length === 0) continue;
@@ -339,7 +412,6 @@ async function scanLocalRegexes(localPath: string, repo: string): Promise<Case[]
           if (!parsed) continue;
           const diag = checkRegex(parsed);
           if (diag.status === 'vulnerable') {
-            const rel = path.relative(localPath, full).replace(/\\/g, '/');
             results.push({
               id: makeCaseId(repo, rel, i + 1, parsed.source, parsed.flags),
               repo,
@@ -354,6 +426,10 @@ async function scanLocalRegexes(localPath: string, repo: string): Promise<Case[]
         // new RegExp("...")
         const reCtor = lineText.match(/\bnew\s+RegExp\(\s*(['"`])((?:\\.|(?!\1).)*)\1\s*(?:,\s*(['"`])([dgimsuvy]*)\3\s*)?\)/);
         if (reCtor) {
+          const ctorIndex = reCtor.index ?? 0;
+          if (lineCommentIdx !== -1 && ctorIndex > lineCommentIdx) {
+            continue;
+          }
           const raw = reCtor[2] ?? '';
           const flags = reCtor[4] ?? '';
           // Unescape basic sequences for constructor strings.
@@ -367,7 +443,6 @@ async function scanLocalRegexes(localPath: string, repo: string): Promise<Case[]
           const parsed = { source: pattern, flags };
           const diag = checkRegex(parsed);
           if (diag.status === 'vulnerable') {
-            const rel = path.relative(localPath, full).replace(/\\/g, '/');
             results.push({
               id: makeCaseId(repo, rel, i + 1, parsed.source, parsed.flags),
               repo,
