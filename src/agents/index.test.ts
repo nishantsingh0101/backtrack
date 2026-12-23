@@ -330,3 +330,39 @@ test('witness keeps going when equivalence proof is unprovable (backreference)',
   assert.match(w.equivalence.reason, /backreference|equivalence/);
   assert.strictEqual(w.testsPass, true);
 });
+
+test('scout local scan skips test files, test dirs, and comment-only regex literals', async () => {
+  // Arrange
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'bt-scout-skip-'));
+  try {
+    await fs.mkdir(path.join(dir, 'src'), { recursive: true });
+    await fs.mkdir(path.join(dir, 'test'), { recursive: true });
+
+    await fs.writeFile(path.join(dir, 'src', 'a.ts'), "const r = /^(a+)+$/;\n", 'utf8');
+    await fs.writeFile(path.join(dir, 'src', 'a.test.ts'), "const r = /^(a+)+$/;\n", 'utf8');
+    await fs.writeFile(path.join(dir, 'test', 'b.js'), "const r = /^(a+)+$/;\n", 'utf8');
+    await fs.writeFile(path.join(dir, 'src', 'c.ts'), "// old: /^(a+)+$/\nexport const ok = 1;\n", 'utf8');
+    await fs.writeFile(
+      path.join(dir, 'src', 'd.ts'),
+      ["/**", " * example /^(a+)+$/", " */", "export const ok = 1;", ""].join('\n'),
+      'utf8',
+    );
+    await fs.writeFile(path.join(dir, 'src', 'e.ts'), "const x = 1; // see /^(a+)+$/\n", 'utf8');
+
+    const sonar = {
+      async issues() {
+        return [] as unknown[];
+      },
+    } as unknown as import('../sonar/client.ts').SonarClient;
+
+    // Act
+    const cases = await scout(sonar, { repo: 'owner/repo', sonarProjectKey: 'proj', localPath: dir });
+
+    // Assert
+    assert.strictEqual(cases.length, 1);
+    assert.strictEqual(cases[0]?.file, 'src/a.ts');
+    assert.strictEqual(cases[0]?.source, 'scan');
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
