@@ -1254,7 +1254,7 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   <div class="rail-block">
     <p class="rail-label">Numbers</p>
     <ul class="rail-numbers">
-      <li><span>Found</span><span class="num">30</span></li>
+      <li><span>Found</span><span class="num">35</span></li>
       <li><span>Merged</span><span class="num">0</span></li>
       <li><span>Need you</span><span class="num">4</span></li>
       <li><span>Worst freeze</span><span class="num">n/a</span></li>
@@ -1295,7 +1295,7 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
 </div>
   <div class="kpi-band" aria-label="Key numbers">
   <div class="kpi">
-    <span class="kpi-value">30</span>
+    <span class="kpi-value">35</span>
     <span class="kpi-label">Found</span>
   </div>
   <div class="kpi">
@@ -1320,7 +1320,7 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   </div>
   <div class="error-state">
     <p><span class="signal signal-froze">STOPPED</span> Agent <code>runner</code>: gh pr edit label failed: &#39;needs-human&#39; not found</p>
-    <p>Last event: <span class="mono">2026-12-23 16:41:07.558 UTC</span> - Tirion did not produce a fix (timeout)</p>
+    <p>Last event: <span class="mono">2026-12-23 18:06:38.495 UTC</span> - Tirion did not produce a fix (Tirion did not change the flagged regex)</p>
     <p>Resume with:</p>
     <pre class="command-block"><code>backtrack run --until 07:00</code></pre>
   </div>
@@ -1422,6 +1422,31 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
   <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case a16ddde5bdca)</span></div>
 </li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T17:00:40.946Z" title="2026-12-23 17:00:40.946 UTC">2026-12-23 22:30:40 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (luster, 163,095 input and 7,532 output tokens, $0.00, session sess_52ff96de85f715f1 warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped) <span class="mono">(case 12f0f2b62370)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T17:19:12.610Z" title="2026-12-23 17:19:12.610 UTC">2026-12-23 22:49:12 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (rinference/glyph-cluster, 216,698 input and 14,801 output tokens, $0.00, session sess_6af997f336d45497 warning: stopped early because the model did not produce a usable result after retrying. Completi) <span class="mono">(case 1e437ce5a230)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T17:49:25.039Z" title="2026-12-23 17:49:25.039 UTC">2026-12-23 23:19:25 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case 655ff338ba73)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T17:57:18.871Z" title="2026-12-23 17:57:18.871 UTC">2026-12-23 23:27:18 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (Tirion did not change the flagged regex) <span class="mono">(case 8ac96c7519e4)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T18:06:38.495Z" title="2026-12-23 18:06:38.495 UTC">2026-12-23 23:36:38 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (Tirion did not change the flagged regex) <span class="mono">(case e9dab8724d47)</span></div>
+</li>
   </ul>
 </div>
 <div class="section sheet-section" id="crash-resume">
@@ -1438,12 +1463,12 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   </div>
   <ul class="numbers-grid">
     <li class="number-card"><span class="number-value">0</span><span class="number-label">Shift length (hours)</span></li>
-    <li class="number-card"><span class="number-value">30</span><span class="number-label">Regexes found</span></li>
-    <li class="number-card"><span class="number-value">24</span><span class="number-label">Confirmed dangerous</span></li>
+    <li class="number-card"><span class="number-value">35</span><span class="number-label">Regexes found</span></li>
+    <li class="number-card"><span class="number-value">29</span><span class="number-label">Confirmed dangerous</span></li>
     <li class="number-card"><span class="number-value">0</span><span class="number-label">Merged with proof</span></li>
     <li class="number-card"><span class="number-value">4</span><span class="number-label">Need you</span></li>
     <li class="number-card"><span class="number-value">6</span><span class="number-label">Not reproduced</span></li>
-    <li class="number-card"><span class="number-value">20</span><span class="number-label">Failed</span></li>
+    <li class="number-card"><span class="number-value">25</span><span class="number-label">Failed</span></li>
     <li class="number-card"><span class="number-value">n/a</span><span class="number-label">Model cost (if known)</span></li>
   </ul>
 </div>

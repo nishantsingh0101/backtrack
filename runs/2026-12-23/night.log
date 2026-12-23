@@ -101,3 +101,23 @@
 2026-12-23T16:41:07.704Z WORKTREE_REMOVED case=a16ddde5bdca path=D:\backtrack-targets\.worktrees\backtrack\a16ddde5bdca
 2026-12-23T16:41:18.128Z WORKTREE_DEPS case=12f0f2b62370 linked=node_modules
 2026-12-23T16:41:18.128Z WORKTREE_READY case=12f0f2b62370 path=D:\backtrack-targets\.worktrees\backtrack\12f0f2b62370
+2026-12-23T17:00:40.946Z FIX_FAILED case=12f0f2b62370 attempts=2 reason=Tirion did not produce a fix (luster, 163,095 input and 7,532 output tokens, $0.00, session sess_52ff96de85f715f1 warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped)
+2026-12-23T17:00:41.071Z WORKTREE_REMOVED case=12f0f2b62370 path=D:\backtrack-targets\.worktrees\backtrack\12f0f2b62370
+2026-12-23T17:00:52.036Z WORKTREE_DEPS case=1e437ce5a230 linked=node_modules
+2026-12-23T17:00:52.036Z WORKTREE_READY case=1e437ce5a230 path=D:\backtrack-targets\.worktrees\backtrack\1e437ce5a230
+2026-12-23T17:19:12.610Z FIX_FAILED case=1e437ce5a230 attempts=2 reason=Tirion did not produce a fix (rinference/glyph-cluster, 216,698 input and 14,801 output tokens, $0.00, session sess_6af997f336d45497 warning: stopped early because the model did not produce a usable result after retrying. Completi)
+2026-12-23T17:19:12.738Z WORKTREE_REMOVED case=1e437ce5a230 path=D:\backtrack-targets\.worktrees\backtrack\1e437ce5a230
+2026-12-23T17:19:17.523Z WORKTREE_DEPS case=655ff338ba73 linked=node_modules
+2026-12-23T17:19:17.523Z WORKTREE_READY case=655ff338ba73 path=D:\backtrack-targets\.worktrees\backtrack\655ff338ba73
+2026-12-23T17:49:25.038Z FIX_FAILED case=655ff338ba73 attempts=2 reason=Tirion did not produce a fix (timeout)
+2026-12-23T17:49:25.159Z WORKTREE_REMOVED case=655ff338ba73 path=D:\backtrack-targets\.worktrees\backtrack\655ff338ba73
+2026-12-23T17:49:35.598Z WORKTREE_DEPS case=8ac96c7519e4 linked=node_modules
+2026-12-23T17:49:35.598Z WORKTREE_READY case=8ac96c7519e4 path=D:\backtrack-targets\.worktrees\backtrack\8ac96c7519e4
+2026-12-23T17:57:18.871Z FIX_FAILED case=8ac96c7519e4 attempts=2 reason=Tirion did not produce a fix (Tirion did not change the flagged regex)
+2026-12-23T17:57:18.999Z WORKTREE_REMOVED case=8ac96c7519e4 path=D:\backtrack-targets\.worktrees\backtrack\8ac96c7519e4
+2026-12-23T17:57:29.436Z WORKTREE_DEPS case=e9dab8724d47 linked=node_modules
+2026-12-23T17:57:29.436Z WORKTREE_READY case=e9dab8724d47 path=D:\backtrack-targets\.worktrees\backtrack\e9dab8724d47
+2026-12-23T18:06:38.495Z FIX_FAILED case=e9dab8724d47 attempts=2 reason=Tirion did not produce a fix (Tirion did not change the flagged regex)
+2026-12-23T18:06:38.616Z WORKTREE_REMOVED case=e9dab8724d47 path=D:\backtrack-targets\.worktrees\backtrack\e9dab8724d47
+2026-12-23T18:06:49.038Z WORKTREE_DEPS case=71c96a782d57 linked=node_modules
+2026-12-23T18:06:49.039Z WORKTREE_READY case=71c96a782d57 path=D:\backtrack-targets\.worktrees\backtrack\71c96a782d57

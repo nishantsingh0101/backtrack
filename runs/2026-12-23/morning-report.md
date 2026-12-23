@@ -5,7 +5,7 @@ Night shift stopped: 0 merged with proof before the error, 4 still need you.
 - Status: ERROR
 - Started: 2026-12-23 11:59:51.155 UTC
 - Shift length: 0 hours
-- Counts: found 30, confirmed 24, merged 0, need you 4, not reproduced 6, failed 20
+- Counts: found 35, confirmed 29, merged 0, need you 4, not reproduced 6, failed 25
 
 ## Error
 
@@ -45,15 +45,15 @@ Night shift stopped: 0 merged with proof before the error, 4 still need you.
 - Equivalence: unprovable (regex uses features not safely modelable for equivalence (lookaround, multiline anchors, or inner anchors))
 - Evidence: runs\2026-12-23\cases\5f7771e0d8c2
 
-### src/fixer/tirion.test.ts:50 (12f0f2b62370)
+### src/agents/index.test.ts:128 (71c96a782d57)
 
 - Repo: nishantsingh0101/backtrack
 - Decision: needs-human
 - Why: n/a
-- Before: `(b+)+$`
-- After: `(b+)+$`
+- Before: `(a+)+$`
+- After: `(a+)+$`
 - Equivalence: unprovable (not analyzed)
-- Evidence: runs\2026-12-23\cases\12f0f2b62370
+- Evidence: runs\2026-12-23\cases\71c96a782d57
 
 
 ## Failed
@@ -239,6 +239,51 @@ Night shift stopped: 0 merged with proof before the error, 4 still need you.
 - After: `(a+)+$`
 - Evidence: runs\2026-12-23\cases\a16ddde5bdca
 
+### src/fixer/tirion.test.ts:50 (12f0f2b62370)
+
+- Repo: nishantsingh0101/backtrack
+- Decision: failed
+- Why: Tirion did not produce a fix (luster, 163,095 input and 7,532 output tokens, $0.00, session sess_52ff96de85f715f1 warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped)
+- Before: `(b+)+$`
+- After: `(b+)+$`
+- Evidence: runs\2026-12-23\cases\12f0f2b62370
+
+### src/fixer/tirion.test.ts:66 (1e437ce5a230)
+
+- Repo: nishantsingh0101/backtrack
+- Decision: failed
+- Why: Tirion did not produce a fix (rinference/glyph-cluster, 216,698 input and 14,801 output tokens, $0.00, session sess_6af997f336d45497 warning: stopped early because the model did not produce a usable result after retrying. Completi)
+- Before: `(a+)+$`
+- After: `(a+)+$`
+- Evidence: runs\2026-12-23\cases\1e437ce5a230
+
+### src/fixer/tirion.test.ts:72 (655ff338ba73)
+
+- Repo: nishantsingh0101/backtrack
+- Decision: failed
+- Why: Tirion did not produce a fix (timeout)
+- Before: `(a+)$`
+- After: `(a+)$`
+- Evidence: runs\2026-12-23\cases\655ff338ba73
+
+### src/agents/index.test.ts:27 (8ac96c7519e4)
+
+- Repo: nishantsingh0101/backtrack
+- Decision: failed
+- Why: Tirion did not produce a fix (Tirion did not change the flagged regex)
+- Before: `^(a+)+$`
+- After: `^(a+)+$`
+- Evidence: runs\2026-12-23\cases\8ac96c7519e4
+
+### src/agents/index.test.ts:36 (e9dab8724d47)
+
+- Repo: nishantsingh0101/backtrack
+- Decision: failed
+- Why: Tirion did not produce a fix (Tirion did not change the flagged regex)
+- Before: `^(a+)+$`
+- After: `^(a+)+$`
+- Evidence: runs\2026-12-23\cases\e9dab8724d47
+
 
 ## Merged with proof
 
@@ -264,6 +309,11 @@ No merges this night.
 - 2026-12-23 15:45:55.493 UTC [failure] (case 14daba85515c) gh pr edit label failed: 'needs-human' not found
 - 2026-12-23 16:16:21.145 UTC [failure] (case 9ed2fded94a1) Tirion did not produce a fix (Tirion did not change the flagged regex)
 - 2026-12-23 16:41:07.558 UTC [failure] (case a16ddde5bdca) Tirion did not produce a fix (timeout)
+- 2026-12-23 17:00:40.946 UTC [failure] (case 12f0f2b62370) Tirion did not produce a fix (luster, 163,095 input and 7,532 output tokens, $0.00, session sess_52ff96de85f715f1 warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped)
+- 2026-12-23 17:19:12.610 UTC [failure] (case 1e437ce5a230) Tirion did not produce a fix (rinference/glyph-cluster, 216,698 input and 14,801 output tokens, $0.00, session sess_6af997f336d45497 warning: stopped early because the model did not produce a usable result after retrying. Completi)
+- 2026-12-23 17:49:25.039 UTC [failure] (case 655ff338ba73) Tirion did not produce a fix (timeout)
+- 2026-12-23 17:57:18.871 UTC [failure] (case 8ac96c7519e4) Tirion did not produce a fix (Tirion did not change the flagged regex)
+- 2026-12-23 18:06:38.495 UTC [failure] (case e9dab8724d47) Tirion did not produce a fix (Tirion did not change the flagged regex)
 
 ## Crash and resume
 
@@ -272,10 +322,10 @@ No crashes, no resumes.
 ## Numbers
 
 - Shift length: 0 hours
-- Cases found: 30
-- Confirmed: 24
+- Cases found: 35
+- Confirmed: 29
 - Merged: 0
 - Need you: 4
 - Not reproduced: 6
-- Failed: 20
+- Failed: 25
 - Cost: n/a

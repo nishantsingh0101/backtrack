@@ -1,0 +1,48 @@
+# Fix catastrophic regex backtracking
+
+## Case
+- caseId: 12f0f2b62370
+- file: src/fixer/tirion.test.ts
+- line: 50
+- sonarRule: S5852/S8786
+- sonarIssueKey: 
+- exact source line (50):     '  const other = /(b+)+$/;\n' +
+- full regex literal to replace: /(b+)+$/
+
+## Attack evidence
+- attack preview (first 120 chars): "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+- attack string length: 50000
+- growth curve (input length -> time):
+- len=1000 ms=timeout
+- len=5000 ms=timeout
+- len=20000 ms=timeout
+- len=50000 ms=timeout
+
+## Constraints
+- Rewrite ONLY this regex so it runs in linear time and matches exactly the same strings.
+- Change only that regex literal (same location in the flagged file).
+- Prefer possessive-free JS-compatible patterns.
+- Do not add a semver-major dependency.
+- Keep the public API the same.
+- Do not touch other code.
+- Keep tests passing.
+
+## Retry facts (previous attempt failed)
+previous outcome: failed
+previous exitCode: 143
+previous error: -test-name-pattern="readRegexFromFile returns error when the flagged line is unchanged" 2>&1 | Select-Object -Last 40 warning: --timeout elapsed; cancelling the run and finalizing the session tirion: cancelled after 15m 01s, 10 tool calls, 8 incomplete, 2 files, cheaperinference/glyph-cluster, 167,945 input and 36,375 output tokens, $0.00, session sess_d7d7a10688754e06 error: interrupted by termination signal (SIGTERM) next: continue it in the session with `tirion --resume sess_d7d7a10688754e06`
+previous changedFiles: src/fixer/tirion.test.ts
+previous attempt did not produce a detectable new regex source.
+
+## Tools
+- You may run `node` to time the old and new regex on the attack string.
+- You must not run `npm install`.
+- You must not use the network.
+- You must not commit.
+- Finish with a one-line summary of what changed.
+
+## Rewrite patterns that passed before (memory hints)
+(none)
+
+## Output
+Edit the flagged regex in the target file only. Replace the full regex literal shown above with the safe equivalent. When done, print a short summary of what changed.

@@ -18,12 +18,12 @@
     }
   ],
   "counts": {
-    "found": 30,
-    "confirmed": 30,
+    "found": 35,
+    "confirmed": 35,
     "merged": 0,
     "needsYou": 4,
     "notReproduced": 6,
-    "failed": 20
+    "failed": 25
   },
   "cases": [
     {
@@ -1493,11 +1493,256 @@
       },
       "tests": "skipped",
       "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (luster, 163,095 input and 7,532 output tokens, $0.00, session sess_52ff96de85f715f1 warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped)"
+      ],
+      "tirionSessionId": "sess_52ff96de85f715f1",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\12f0f2b62370"
+    },
+    {
+      "id": "1e437ce5a230",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.test.ts",
+      "line": 66,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "(a+)+$",
+      "after": "(a+)+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2000
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (rinference/glyph-cluster, 216,698 input and 14,801 output tokens, $0.00, session sess_6af997f336d45497 warning: stopped early because the model did not produce a usable result after retrying. Completi)"
+      ],
+      "tirionSessionId": "sess_6af997f336d45497",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\1e437ce5a230"
+    },
+    {
+      "id": "655ff338ba73",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.test.ts",
+      "line": 72,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "(a+)$",
+      "after": "(a+)$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.6753
+        },
+        {
+          "len": 5000,
+          "ms": 24.7519
+        },
+        {
+          "len": 20000,
+          "ms": 305.93149999999997
+        },
+        {
+          "len": 50000,
+          "ms": 1785.0897
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_0f16a68f1b49c427",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\655ff338ba73"
+    },
+    {
+      "id": "8ac96c7519e4",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/agents/index.test.ts",
+      "line": 27,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "^(a+)+$",
+      "after": "^(a+)+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2000
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 22 matches body: test('detectReachability labels user-input when request/body/query indicators are present', () => {"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (Tirion did not change the flagged regex)"
+      ],
+      "tirionSessionId": "sess_b953aed51efcf892",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\8ac96c7519e4"
+    },
+    {
+      "id": "e9dab8724d47",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/agents/index.test.ts",
+      "line": 36,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "^(a+)+$",
+      "after": "^(a+)+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2000
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 22 matches body: test('detectReachability labels user-input when request/body/query indicators are present', () => {"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (Tirion did not change the flagged regex)"
+      ],
+      "tirionSessionId": "sess_53f442e143116366",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\e9dab8724d47"
+    },
+    {
+      "id": "71c96a782d57",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/agents/index.test.ts",
+      "line": 128,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "(a+)+$",
+      "after": "(a+)+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2000
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 22 matches body: test('detectReachability labels user-input when request/body/query indicators are present', () => {"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
       "decision": "needs-human",
       "reasons": [],
       "tirionSessionId": "",
       "tirionAttempts": 0,
-      "evidenceDir": "runs\\2026-12-23\\cases\\12f0f2b62370"
+      "evidenceDir": "runs\\2026-12-23\\cases\\71c96a782d57"
     }
   ],
   "events": [
@@ -1608,6 +1853,36 @@
       "kind": "failure",
       "caseId": "a16ddde5bdca",
       "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-23T17:00:40.946Z",
+      "kind": "failure",
+      "caseId": "12f0f2b62370",
+      "text": "Tirion did not produce a fix (luster, 163,095 input and 7,532 output tokens, $0.00, session sess_52ff96de85f715f1 warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped)"
+    },
+    {
+      "at": "2026-12-23T17:19:12.610Z",
+      "kind": "failure",
+      "caseId": "1e437ce5a230",
+      "text": "Tirion did not produce a fix (rinference/glyph-cluster, 216,698 input and 14,801 output tokens, $0.00, session sess_6af997f336d45497 warning: stopped early because the model did not produce a usable result after retrying. Completi)"
+    },
+    {
+      "at": "2026-12-23T17:49:25.039Z",
+      "kind": "failure",
+      "caseId": "655ff338ba73",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-23T17:57:18.871Z",
+      "kind": "failure",
+      "caseId": "8ac96c7519e4",
+      "text": "Tirion did not produce a fix (Tirion did not change the flagged regex)"
+    },
+    {
+      "at": "2026-12-23T18:06:38.495Z",
+      "kind": "failure",
+      "caseId": "e9dab8724d47",
+      "text": "Tirion did not produce a fix (Tirion did not change the flagged regex)"
     }
   ],
   "costUsd": 0,
