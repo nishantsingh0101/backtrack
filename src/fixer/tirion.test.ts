@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { readRegexFromFile } from './tirion.js';
+import { extractChangedFilesFromText, readRegexFromFile } from './tirion.js';
 
 function makeTempFile(content: string, fileName = 'target.ts'): { dir: string; file: string } {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'backtrack-tirion-'));
@@ -80,5 +80,83 @@ test('readRegexFromFile finds the new regex when Tirion moved it one line down',
     assert.equal(result.newFlags, '');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+const OLD_CHANGE_RE = /(?:modified|changed|edited|updated|wrote)\s*:?\s+([A-Za-z0-9_./\\-]+\.[A-Za-z0-9]+)/gi;
+const OLD_FILE_RE = /file\s*:?\s+([A-Za-z0-9_./\\-]+\.[A-Za-z0-9]+)/gi;
+
+function oldExtractChangedFilesFromText(text: string): string[] {
+  const files = new Set<string>();
+  const patterns = [OLD_CHANGE_RE, OLD_FILE_RE];
+  for (const re of patterns) {
+    re.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(text)) !== null) {
+      const raw = m[1].replace(/\\/g, "/");
+      files.add(raw);
+    }
+  }
+  return [...files];
+}
+
+function mulberry32(seed: number): () => number {
+  let t = seed >>> 0;
+  return () => {
+    t += 0x6d2b79f5;
+    let r = Math.imul(t ^ (t >>> 15), t | 1);
+    r ^= r + Math.imul(r ^ (r >>> 7), r | 61);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+test('extractChangedFilesFromText explicit cases', () => {
+  const cases = [
+    '',
+    'modified: src/a.ts and file   b.js',
+    'edited  src\\foo\\bar.ts',
+    'WROTE: README.md',
+    'file:foo.ts',
+    'file   :   deep/nested/file.test.ts',
+    'modified: a.ts changed: b.ts updated c.ts wrote d.ts edited: e.ts',
+    'file x.ts file y.js modified z.ts',
+    'no matches here',
+    'modified: .hidden',
+    'changed: a.b.c',
+    'file: a/b/c.d.e',
+  ];
+  for (const input of cases) {
+    assert.deepEqual(
+      extractChangedFilesFromText(input),
+      oldExtractChangedFilesFromText(input),
+      `input=${JSON.stringify(input)}`,
+    );
+  }
+});
+
+test('extractChangedFilesFromText differential random (5000)', () => {
+  const rand = mulberry32(0xc0ffee);
+  const keywords = ['modified', 'changed', 'edited', 'updated', 'wrote', 'file', 'MODIFIED', 'File'];
+  const alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789./\\-: \t_";
+  for (let i = 0; i < 5000; i += 1) {
+    const parts: string[] = [];
+    const chunks = Math.floor(rand() * 6);
+    for (let c = 0; c < chunks; c += 1) {
+      if (rand() < 0.3) {
+        parts.push(keywords[Math.floor(rand() * keywords.length)]);
+        if (rand() < 0.5) parts.push(':');
+        const spaces = 1 + Math.floor(rand() * 3);
+        for (let s = 0; s < spaces; s += 1) parts.push(rand() < 0.2 ? '\t' : ' ');
+      }
+      const len = Math.floor(rand() * 20);
+      for (let j = 0; j < len; j += 1) {
+        parts.push(alphabet[Math.floor(rand() * alphabet.length)]);
+      }
+      if (rand() < 0.2) parts.push(' ');
+    }
+    const input = parts.join('');
+    const expected = oldExtractChangedFilesFromText(input);
+    const actual = extractChangedFilesFromText(input);
+    assert.deepEqual(actual, expected, `iter=${i} input=${JSON.stringify(input)}`);
   }
 });

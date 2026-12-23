@@ -1,6 +1,7 @@
 import type { NightReport, ReportCase, ReportCounts, ReportEvent } from "./types.js";
 import { renderFreezeMeter } from "./freeze-meter.js";
 import { renderGrowthCurve } from "./growth-curve.js";
+import { stripTrailingZerosAndDot } from "../util/strings.js";
 
 export interface RenderOptions {
   /**
@@ -116,7 +117,7 @@ function formatMs(ms: number): string {
   if (ms >= 1) {
     return `${ms.toFixed(1).replace(/\.0$/, "")} ms`;
   }
-  return `${ms.toFixed(2).replace(/0+$/, "").replace(/\.$/, "")} ms`;
+  return `${stripTrailingZerosAndDot(ms.toFixed(2))} ms`;
 }
 
 function formatFreezeMs(ms: number, attackTimeoutMs = 2000): string {
