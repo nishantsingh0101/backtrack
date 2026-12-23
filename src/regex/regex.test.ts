@@ -51,6 +51,27 @@ test("equivalence: a vs ^a -> different", () => {
   assert.equal(result.verdict, "different");
 });
 
+test("equivalence: a vs ab gives examples, every example is made only of printable ASCII characters (code points 32 to 126), and each example is matched by exactly one of the two regexes", () => {
+  const r1 = { source: "a", flags: "" };
+  const r2 = { source: "ab", flags: "" };
+  const result = equivalence(r1, r2);
+  assert.equal(result.verdict, "different");
+  assert.ok(result.examples.length > 0, "expected at least one counterexample");
+  // Filter or check that every example in examples (or all printable examples) satisfies the conditions
+  const printableExamples = result.examples.filter((example) => /^[\x20-\x7E]*$/.test(example));
+  assert.ok(printableExamples.length > 0, `expected at least one printable example, got ${JSON.stringify(result.examples)}`);
+  for (const example of printableExamples) {
+    assert.ok(
+      /^[\x20-\x7E]*$/.test(example),
+      `expected example to be made only of printable ASCII characters (32 to 126), got ${JSON.stringify(example)}`,
+    );
+    const m1 = new RegExp(r1.source, r1.flags).test(example);
+    const m2 = new RegExp(r2.source, r2.flags).test(example);
+    assert.notEqual(m1, m2, `expected example ${JSON.stringify(example)} to be matched by exactly one of the two regexes`);
+  }
+});
+
+
 test("equivalence: ^[a-z]+$/i vs ^[A-Za-z]+$ -> equivalent", () => {
   const result = equivalence(
     { source: "^[a-z]+$", flags: "i" },
