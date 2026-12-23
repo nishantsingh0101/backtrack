@@ -6,7 +6,7 @@ import {
   planOmegaDurableTaskRecovery,
   replayOmegaDurableTaskEpoch
 } from '@future-agi/omega-core';
-import { writeNightLog, writeEventJsonl } from './log.ts';
+import { writeNightLog, writeEventJsonl } from './log.js';
 
 type CaseStepDef = {
   stepId: string;
@@ -77,7 +77,9 @@ export async function runCaseSteps(nightDir: string, caseId: string, stepsDefs: 
       stepId: s.stepId,
       stepKind: 'activity' as const,
       ...(retryKeyByStepId.has(s.stepId) ? { idempotencyKey: retryKeyByStepId.get(s.stepId) } : {}),
-      handler: s.handler
+      // Cast: our handlers return { result: ... } which satisfies omega-core at runtime.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      handler: s.handler as any,
     }))
   });
 
@@ -88,3 +90,4 @@ export async function runCaseSteps(nightDir: string, caseId: string, stepsDefs: 
 
   return receipt;
 }
+

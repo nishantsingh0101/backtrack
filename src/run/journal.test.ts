@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { runCaseSteps } from './journal.ts';
+import { runCaseSteps } from './journal.js';
 
 test('durable journal runs 4 steps, recovers after failure at step 2, replays 1-2 and completes 3-4', async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtrack-journal-'));
@@ -86,3 +86,4 @@ test('durable journal runs 4 steps, recovers after failure at step 2, replays 1-
 
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+

@@ -15,13 +15,9 @@ test("getCommandOutcome returns help for --help", () => {
   assert.equal(outcome.exitCode, 0);
 });
 
-test("getCommandOutcome returns not-yet for run", () => {
+test("getCommandOutcome returns run for run command", () => {
   const outcome = getCommandOutcome(["node", "backtrack", "run"]);
-  assert.deepEqual(outcome, {
-    kind: "not-yet",
-    command: "run",
-    exitCode: 0,
-  });
+  assert.deepEqual(outcome, { kind: "run", exitCode: 0 });
 });
 
 test("getCommandOutcome returns doctor for doctor command", () => {
