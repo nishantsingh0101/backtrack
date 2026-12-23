@@ -61,3 +61,46 @@ Second detail: a left **timestamp gutter** (like a ship's log) beside every even
 ## Finish gate (checked after Tirion builds it)
 Screenshots at 390x844 and 1440x900 of index, one case file, empty and error states; keyboard focus visible on every
 link; contrast AA for all text and signal colours; no horizontal scroll on 390px with a 200-character regex.
+
+## Layout v2 (readability pass; overrides the layout above where they differ)
+Goal: every screen readable in a 3-minute video at 1080p and on a phone. Judges get seconds per screen.
+
+**Type scale and contrast**
+- Base body 18px / line-height 1.6. Small text never below 15px. Monospace 16px for regexes and data.
+- Headline 44px desktop / 30px phone. Section titles 26px. Section kicker labels 13px uppercase, letter-spacing .08em.
+- Secondary text must have at least 7:1 contrast on its background (paper: #3D3A33 on #F6F3EC; night: #C9C5BB on #12141A).
+  No light grey on dark grey anywhere.
+
+**Grid (desktop >= 1100px)**: max width 1240px, two columns: a 300px left rail + main column (gap 56px).
+- **Left rail (sticky, top 32px):** night date (big), status pill, shift start/end in IST, shift length, the four key numbers
+  stacked, targets list, and an in-page nav (Needs you · Worst freeze · Freeze Meter · Merged · What went wrong ·
+  Crash and resume · Numbers). Rail entries separated by hairlines.
+- **Main column:** headline sentence, then a **KPI band**: four big tabular numbers in one row (Found · Merged with proof ·
+  Need you · Worst freeze "41 s -> 0.2 ms"), each 40px number with a 15px label under it, separated by vertical hairlines.
+- **Phone (< 1100px):** single column; the rail content becomes a compact block under the headline; KPI band becomes a
+  2x2 grid.
+
+**Case card (the most important component; one per case)**
+- Header row: `file:line` in monospace 18px bold, repo in secondary text, verdict word on the right (NEEDS YOU / PROVEN /
+  FAILED) in its signal colour with a 1px border.
+- Regex block: a bordered code panel (1px rule, 2px radius, 16px padding, subtle background tint) with two labelled lines
+  "Before" and "After"; the changed span underlined with a 2px line in the signal colour. Wraps with overflow-wrap:anywhere.
+- Fact grid under it: 3 columns desktop / 2 phone, label above value: Freeze before · After · Attack length ·
+  Equivalence · Tests · SonarQube gate · Pull request · Tirion session.
+- For NEEDS YOU: a highlighted "Why it needs you" line and the example strings as separate quoted chips.
+- Evidence links and raw paths go inside a native `<details>` "Evidence" element (no JS) to cut clutter.
+
+**Freeze Meter v2**: full main-column width, row height 36px, file labels 15px on the left, the value label
+"41 s -> 0.2 ms" on the right in monospace 15px, axis ticks 13px with gridlines at 1 ms, 100 ms, 1 s, 10 s. Before tick
+oxblood, after tick pine, hairline between them 2px. A one-line legend above it.
+
+**Event timeline** ("What went wrong", "Crash and resume"): two-column rows, left 170px timestamp (IST, monospace),
+right the event with its kind as a small bordered label; rows separated by hairlines; RESUMED lines highlighted.
+
+**About page**: the problem as an editorial page: three large facts with sources (Cloudflare 2019, Stack Overflow 2016,
+163 advisories in 2026, SonarQube S5852 CRITICAL), then the **six-agent pipeline as an HTML/CSS diagram** (six labelled
+boxes in a row with arrows, wrapping to 2x3 on phone, Tirion and SonarQube marked where they act), then "Pull the plug"
+explained with a real RESUMED log line.
+
+**Header**: product name left, nav right (Latest night · Archive · About), a thin top strip with the one-line cold-open
+fact. **Footer**: "Built with Tirion · Runs on Omega · Gated by SonarQube Cloud" and the repo link.
