@@ -1,0 +1,60 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+tirion: session sess_db8c34625cc17813
+tool: glob
+tool: glob, failed: EOF while parsing a string at line 1 column 60845
+tool: read_slice
+tool: read_slice, failed: invalid tool arguments: stopped while streaming after 4333 bytes, because `path` passed 4096 bytes, longer than any path, id or handle can be
+tool: read_slice, src/run/drill.test.ts
+tool: read_slice, docs/SPEC.md
+tool: read_slice, src/run/runNight.ts
+tool: read_slice, src/index.ts
+tool: read_slice, src/run/runNight.ts, failed: path does not exist or is inaccessible: src/run/runNight.ts (did you mean: src/run/night.ts?)
+tool: read_slice, src/index.ts, failed: path does not exist or is inaccessible: src/index.ts (did you mean: src/agents/index.ts, src/fixer/index.ts?)
+tool: glob
+tool: glob, failed: invalid tool arguments: stopped while streaming after 2112 bytes, because the last 2048 bytes repeated the same 6-byte text
+tool: grep, runNight|mkdtempSync|tmpdir|process\.cwd\(\).*runs
+tool: grep, spawnSync.*drill|spawnSync.*run|BACKTRACK_RUNS_DIR
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/run/drill.test.ts
+tool: grep, spawnSync\(process\.execPath|cliPath.*drill|runs.*night-drill|process\.cwd\(\).*configPath
+tool: shell, git status --short
+tool: grep, test\(.*runNight|await runNight|spawnSync.*cli|spawn\(|chdir\(
+tool: read_slice, src/cli.ts
+tool: grep, async function drillCommand|function drillCommand|BACKTRACK_NIGHT.*drill-|drill-\d+
+tool: read_slice, src/run/night.ts
+tool: apply_patch, src/run/drill.test.ts
+tool: shell, cd D:\backtrack-wt\t21 && git diff --stat
+tool: shell, cd D:\backtrack-wt\t21 && git diff --stat, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, git diff --stat
+tool: shell, Get-ChildItem -Path src -Recurse -Filter '*.test.ts' | ForEach-Object { $c = Get-Content $_.FullName -Raw; if ($c -match 'spawnSync|spawn\(') { $_.FullName } }
+tool: read_slice, src/cli.ts
+tool: apply_patch, src/run/drill.test.ts
+tool: grep, const nightDir = path.resolve\(process\.cwd|path.join\(process\.cwd\(\), 'runs'|runsDir.*process\.cwd
+tool: grep, nightDir|runsDir.*=|const nightDir
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test 2>&1 | Select-Object -Last 40
+tool: shell, npm test 2>&1 | Select-Object -Last 40, failed: exit 1
+tool: shell, Get-ChildItem -Path node_modules/tsx/dist/esm/index.* -ErrorAction SilentlyContinue | Select-Object -First 5 FullName
+tool: apply_patch, src/run/drill.test.ts
+tool: shell, node --import tsx --test src/run/drill.test.ts 2>&1 | Select-Object -Last 20
+tool: shell, node --import tsx --test src/run/drill.test.ts 2>&1 | Select-Object -Last 20, failed: exit 1
+tool: apply_patch, src/run/drill.test.ts
+tool: apply_patch, src/run/drill.test.ts
+tool: shell, node --import tsx --test src/run/drill.test.ts 2>&1 | Select-Object -Last 12
+tool: shell, git status --short
+tool: shell, git status --short, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, git status --short
+tool: shell, git status --short, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, git status --short
+tool: shell, git status --short, failed: invalid tool arguments: `c:\Users\RAJDEEP~1\AppData\Local\Tirion` names no grant kind and does not exist yet: send `dir:c:\Users\RAJDEEP~1\AppData\Local\Tirion` to write inside a folder made there, or `file:c:\Users\RAJDEEP~1\AppData\Local\Tirion` for that one file
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test 2>&1 | Select-Object -Last 6
+
+warning: --timeout elapsed; cancelling the run and finalizing the session
+tirion: cancelled after 25m 01s, 36 tool calls, 11 incomplete, 4 files, cheaperinference/glyph-cluster, 698,110 input and 33,340 output tokens, $0.00, session sess_db8c34625cc17813
+error: interrupted by termination signal (SIGTERM)
+  next: continue it in the session with `tirion --resume sess_db8c34625cc17813`
