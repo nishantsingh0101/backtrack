@@ -192,6 +192,31 @@ function computeWorktreeDir(config: Config, target: TargetConfig, caseId: string
   return path.join(root, repoNameFromRepo(target.repo), caseId);
 }
 
+function copyTirionArtifacts(worktreeDir: string, caseId: string, caseDirAbs: string): void {
+  const srcCaseDir = path.join(worktreeDir, '.backtrack', 'cases', caseId);
+  if (!fs.existsSync(srcCaseDir)) return;
+
+  const destResult = path.join(caseDirAbs, 'tirion-result.json');
+  const srcResult = path.join(srcCaseDir, 'tirion-result.json');
+  if (fs.existsSync(srcResult) && !fs.existsSync(destResult)) {
+    fs.copyFileSync(srcResult, destResult);
+  }
+
+  const entries = fs.readdirSync(srcCaseDir, { withFileTypes: true });
+  for (const ent of entries) {
+    if (!ent.isDirectory()) continue;
+    if (!/^attempt-\d+$/.test(ent.name)) continue;
+    const srcAttemptDir = path.join(srcCaseDir, ent.name);
+    const destAttemptDir = path.join(caseDirAbs, ent.name);
+    fs.mkdirSync(destAttemptDir, { recursive: true });
+    const taskSrc = path.join(srcAttemptDir, 'tirion-task.md');
+    const taskDest = path.join(destAttemptDir, 'tirion-task.md');
+    if (fs.existsSync(taskSrc) && !fs.existsSync(taskDest)) {
+      fs.copyFileSync(taskSrc, taskDest);
+    }
+  }
+}
+
 function ensureTargetRepoReady(target: TargetConfig, nightDir: string, createGit?: (opts: { cwd?: string }) => GitClient): GitClient {
   const localPath = resolveTargetLocalPath(target);
   const git = (createGit ?? ((opts: { cwd?: string }) => new GitClient(opts)))({ cwd: localPath });
@@ -529,6 +554,7 @@ export async function runNight(opts: {
               sonarIssueKey: c.sonarIssueKey ?? '',
             }), retryOpts());
             state.fix = fixResult;
+            copyTirionArtifacts(wt, c.id, caseDirAbs);
             caseEntry.tirionSessionId = fixResult.sessionId ?? '';
             caseEntry.tirionAttempts = fixResult.attempts;
             if (fixResult.ok && fixResult.newSource) caseEntry.after = fixResult.newSource;

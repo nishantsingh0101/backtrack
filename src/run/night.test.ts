@@ -476,3 +476,83 @@ test('runNight records witness.json with testsOutput and exit code', async () =>
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('runNight copies tirion artifacts from worktree into run case dir', async () => {
+  const tmp = mkTmpDir('backtrack-tirion-copy-');
+  const prevCwd = process.cwd();
+  const prevNight = process.env.BACKTRACK_NIGHT;
+  delete process.env.BACKTRACK_SIMULATE;
+  delete process.env.BACKTRACK_DRILL;
+  process.env.BACKTRACK_NIGHT = 'night-tirion-copy';
+  process.chdir(tmp);
+  try {
+    const configPath = writeConfig(tmp, { watchIntervalMinutes: 15 });
+    let nowMs = Date.parse('2026-01-01T00:00:00Z');
+    const sleep = async (ms: number) => { nowMs += ms; };
+    const now = () => new Date(nowMs);
+    const scoutFn = async () => [makeCase('caseCopy')];
+
+    const fixWithTirion = async ({ caseRecord, worktree }: any) => {
+      const caseDir = path.join(worktree, '.backtrack', 'cases', caseRecord.id);
+      const attemptDir = path.join(caseDir, 'attempt-1');
+      fs.mkdirSync(attemptDir, { recursive: true });
+      fs.writeFileSync(path.join(attemptDir, 'tirion-task.md'), '# task\n', 'utf-8');
+      fs.writeFileSync(path.join(caseDir, 'tirion-result.json'), JSON.stringify({
+        caseId: caseRecord.id,
+        ok: true,
+        outcome: 'ok',
+        exitCode: 0,
+        sessionId: 'sess_copy',
+        attempts: 1,
+        attemptRecords: [{ attempt: 1, ok: true, outcome: 'ok', exitCode: 0, sessionId: 'sess_copy', changedFiles: [caseRecord.file], newSource: '(a)+$', newFlags: '', error: null, stdout: '', stderr: '' }],
+        changedFiles: [caseRecord.file],
+        newSource: '(a)+$',
+        newFlags: '',
+        error: null,
+        stdout: '',
+        stderr: '',
+      }, null, 2) + '\n', 'utf-8');
+      return { ok: true, newSource: '(a)+$', newFlags: '', sessionId: 'sess_copy', outcome: 'ok', exitCode: 0, attempts: 1, changedFiles: [caseRecord.file] };
+    };
+
+    const prosecute = async () => ({ confirmed: true, beforeMs: 1200, attack: 'aaa!', attackLength: 4, growth: [{ len: 10, ms: 1 }], reachability: { label: 'internal', reason: 'test' } });
+    const witnessFn = async () => ({ safe: true, attackFixed: true, afterMs: 0.2, equivalence: { verdict: 'equivalent' as const, examples: [] as string[], reason: '' }, testsPass: true, newSource: '(a)+$' });
+    const createSonar = () => ({ issues: async () => [], gate: async () => 'NONE' as const, waitForAnalysis: async () => 'NONE' as const });
+    const createGit = () => ({
+      fetch() {},
+      checkout() {},
+      runGit() { return { status: 0, stdout: '', stderr: '' }; },
+      worktreeAdd(dir: string) { fs.mkdirSync(dir, { recursive: true }); return 'wt'; },
+      worktreeRemove() {},
+      forCwd() { return this; },
+      commit() {},
+      push() {},
+      openPr() { return { number: 1, url: 'u', headRefName: 'b', title: 't' }; },
+      merge() {},
+      label() {},
+      comment() {},
+    } as any);
+
+    await runNight({ configPath, dryRun: true }, {
+      now, sleep, scout: scoutFn as any, prosecute: prosecute as any, witness: witnessFn as any,
+      fixWithTirion: fixWithTirion as any, createSonar: createSonar as any, createGit: createGit as any,
+      writeMorningReport: async () => ({ htmlPath: '', mdPath: '' }) as any,
+    });
+
+    const caseDir = path.join(tmp, 'runs', 'night-tirion-copy', 'cases', 'caseCopy');
+    const resultPath = path.join(caseDir, 'tirion-result.json');
+    assert.ok(fs.existsSync(resultPath), 'tirion-result.json should be copied into run case dir');
+    const saved = JSON.parse(fs.readFileSync(resultPath, 'utf8'));
+    assert.equal(saved.caseId, 'caseCopy');
+    assert.equal(saved.attempts, 1);
+    assert.equal(Array.isArray(saved.attemptRecords), true);
+    const taskPath = path.join(caseDir, 'attempt-1', 'tirion-task.md');
+    assert.ok(fs.existsSync(taskPath), 'attempt-1/tirion-task.md should be copied into run case dir');
+    const task = fs.readFileSync(taskPath, 'utf8');
+    assert.match(task, /# task/);
+  } finally {
+    process.chdir(prevCwd);
+    if (prevNight === undefined) delete process.env.BACKTRACK_NIGHT; else process.env.BACKTRACK_NIGHT = prevNight;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
