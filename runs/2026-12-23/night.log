@@ -34,3 +34,70 @@
 2026-12-23T14:35:16.309Z TARGET_READY repo=nishantsingh0101/backtrack path=D:\backtrack-targets\backtrack-self branch=main
 2026-12-23T14:35:22.006Z WORKTREE_DEPS case=1d22cd784aeb linked=node_modules
 2026-12-23T14:35:22.006Z WORKTREE_READY case=1d22cd784aeb path=D:\backtrack-targets\.worktrees\backtrack\1d22cd784aeb
+2026-12-23T14:44:43.207Z FIX_FAILED case=1d22cd784aeb attempts=2 reason=Tirion did not produce a fix (Tirion touched disallowed files: src/fixer/tirion.ts, src/run/night.test.ts)
+2026-12-23T14:44:43.410Z WORKTREE_REMOVED case=1d22cd784aeb path=D:\backtrack-targets\.worktrees\backtrack\1d22cd784aeb
+2026-12-23T14:45:01.461Z WORKTREE_DEPS case=7373b9586f05 linked=node_modules
+2026-12-23T14:45:01.461Z WORKTREE_READY case=7373b9586f05 path=D:\backtrack-targets\.worktrees\backtrack\7373b9586f05
+2026-12-23T14:54:33.454Z FIX_FAILED case=7373b9586f05 attempts=2 reason=Tirion did not produce a fix (irion: incomplete after 6m 01s, 35 tool calls, 11 failed, 3 files, gemini-2.5-flash, 1,007,876 input and 2,660 output tokens, $0.08, session sess_784bf280dac4442b warning: stopped early because the mo)
+2026-12-23T14:54:33.588Z WORKTREE_REMOVED case=7373b9586f05 path=D:\backtrack-targets\.worktrees\backtrack\7373b9586f05
+2026-12-23T14:54:38.465Z WORKTREE_DEPS case=691ee2b2d8c2 linked=node_modules
+2026-12-23T14:54:38.465Z WORKTREE_READY case=691ee2b2d8c2 path=D:\backtrack-targets\.worktrees\backtrack\691ee2b2d8c2
+2026-12-23T15:07:34.280Z FIX_FAILED case=691ee2b2d8c2 attempts=2 reason=Tirion did not produce a fix (iption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h52m27.23796813s. · wait for Google's daily reset or ask Goog)
+2026-12-23T15:07:34.503Z WORKTREE_REMOVED case=691ee2b2d8c2 path=D:\backtrack-targets\.worktrees\backtrack\691ee2b2d8c2
+2026-12-23T15:07:34.547Z RESUMED case=a6f781f734b9 at step=prosecute skipped=6
+2026-12-23T15:07:34.594Z RESUMED case=da24b398d13b at step=prosecute skipped=6
+2026-12-23T15:07:40.412Z WORKTREE_DEPS case=073a255b51e7 linked=node_modules
+2026-12-23T15:07:40.412Z WORKTREE_READY case=073a255b51e7 path=D:\backtrack-targets\.worktrees\backtrack\073a255b51e7
+2026-12-23T15:08:03.580Z FIX_FAILED case=073a255b51e7 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m57.704783489s. · wait for Google's daily reset or ask Goog)
+2026-12-23T15:08:03.730Z WORKTREE_REMOVED case=073a255b51e7 path=D:\backtrack-targets\.worktrees\backtrack\073a255b51e7
+2026-12-23T15:08:03.744Z RESUMED case=3fe91c408996 at step=prosecute skipped=6
+2026-12-23T15:08:03.756Z RESUMED case=9c762ab0eee0 at step=prosecute skipped=6
+2026-12-23T15:08:03.768Z RESUMED case=eb72f942f31b at step=prosecute skipped=6
+2026-12-23T15:08:11.752Z WORKTREE_DEPS case=31b7b6519038 linked=node_modules
+2026-12-23T15:08:11.752Z WORKTREE_READY case=31b7b6519038 path=D:\backtrack-targets\.worktrees\backtrack\31b7b6519038
+2026-12-23T15:08:38.719Z FIX_FAILED case=31b7b6519038 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m37.357453852s. · wait for Google's daily reset or ask Goog)
+2026-12-23T15:08:38.852Z WORKTREE_REMOVED case=31b7b6519038 path=D:\backtrack-targets\.worktrees\backtrack\31b7b6519038
+2026-12-23T15:08:45.833Z WORKTREE_DEPS case=1455680d2ed1 linked=node_modules
+2026-12-23T15:08:45.833Z WORKTREE_READY case=1455680d2ed1 path=D:\backtrack-targets\.worktrees\backtrack\1455680d2ed1
+2026-12-23T15:08:56.959Z FIX_FAILED case=1455680d2ed1 attempts=2 reason=Tirion did not produce a fix (ription: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m4.36118043s. · wait for Google's daily reset or ask Goog)
+2026-12-23T15:08:57.131Z WORKTREE_REMOVED case=1455680d2ed1 path=D:\backtrack-targets\.worktrees\backtrack\1455680d2ed1
+2026-12-23T15:09:08.003Z WORKTREE_DEPS case=f0d2646eefda linked=node_modules
+2026-12-23T15:09:08.003Z WORKTREE_READY case=f0d2646eefda path=D:\backtrack-targets\.worktrees\backtrack\f0d2646eefda
+2026-12-23T15:09:23.935Z FIX_FAILED case=f0d2646eefda attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h50m37.687970216s. · wait for Google's daily reset or ask Goog)
+2026-12-23T15:09:24.096Z WORKTREE_REMOVED case=f0d2646eefda path=D:\backtrack-targets\.worktrees\backtrack\f0d2646eefda
+2026-12-23T15:09:40.208Z WORKTREE_DEPS case=54b7f82048e4 linked=node_modules
+2026-12-23T15:09:40.208Z WORKTREE_READY case=54b7f82048e4 path=D:\backtrack-targets\.worktrees\backtrack\54b7f82048e4
+2026-12-23T15:09:49.102Z FIX_FAILED case=54b7f82048e4 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h50m12.170727852s. · wait for Google's daily reset or ask Goog)
+2026-12-23T15:09:49.242Z WORKTREE_REMOVED case=54b7f82048e4 path=D:\backtrack-targets\.worktrees\backtrack\54b7f82048e4
+2026-12-23T15:10:00.570Z WORKTREE_DEPS case=c84c87e25af2 linked=node_modules
+2026-12-23T15:10:00.570Z WORKTREE_READY case=c84c87e25af2 path=D:\backtrack-targets\.worktrees\backtrack\c84c87e25af2
+2026-12-23T15:10:09.986Z FIX_FAILED case=c84c87e25af2 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h49m51.348722359s. · wait for Google's daily reset or ask Goog)
+2026-12-23T15:10:10.103Z WORKTREE_REMOVED case=c84c87e25af2 path=D:\backtrack-targets\.worktrees\backtrack\c84c87e25af2
+2026-12-23T15:10:27.507Z WORKTREE_DEPS case=cbac7ab12da6 linked=node_modules
+2026-12-23T15:10:27.507Z WORKTREE_READY case=cbac7ab12da6 path=D:\backtrack-targets\.worktrees\backtrack\cbac7ab12da6
+2026-12-23T15:14:24.320Z WITNESS_START case=cbac7ab12da6
+2026-12-23T15:15:32.594Z WORKTREE_REMOVED case=cbac7ab12da6 path=D:\backtrack-targets\.worktrees\backtrack\cbac7ab12da6
+2026-12-23T15:15:35.475Z WORKTREE_DEPS case=8a4c8b81d282 linked=node_modules
+2026-12-23T15:15:35.475Z WORKTREE_READY case=8a4c8b81d282 path=D:\backtrack-targets\.worktrees\backtrack\8a4c8b81d282
+2026-12-23T15:28:08.948Z FIX_FAILED case=8a4c8b81d282 attempts=2 reason=Tirion did not produce a fix (ion: incomplete after 2m 50s, 11 tool calls, 5 failed, 2 files, cheaperinference/glyph-cluster, 187,731 input and 4,168 output tokens, $0.00, session sess_3bfd90a201ecb05e warning: stopped early becau)
+2026-12-23T15:28:09.257Z WORKTREE_REMOVED case=8a4c8b81d282 path=D:\backtrack-targets\.worktrees\backtrack\8a4c8b81d282
+2026-12-23T15:28:20.466Z WORKTREE_DEPS case=5f7771e0d8c2 linked=node_modules
+2026-12-23T15:28:20.466Z WORKTREE_READY case=5f7771e0d8c2 path=D:\backtrack-targets\.worktrees\backtrack\5f7771e0d8c2
+2026-12-23T15:32:42.810Z WITNESS_START case=5f7771e0d8c2
+2026-12-23T15:33:32.983Z WORKTREE_REMOVED case=5f7771e0d8c2 path=D:\backtrack-targets\.worktrees\backtrack\5f7771e0d8c2
+2026-12-23T15:33:36.094Z WORKTREE_DEPS case=14daba85515c linked=node_modules
+2026-12-23T15:33:36.094Z WORKTREE_READY case=14daba85515c path=D:\backtrack-targets\.worktrees\backtrack\14daba85515c
+2026-12-23T15:44:16.543Z WITNESS_START case=14daba85515c
+2026-12-23T15:45:09.853Z PR_READY case=14daba85515c pr=2 url=https://github.com/nishantsingh0101/backtrack/pull/2
+2026-12-23T15:45:55.506Z CASE_FAILED case=14daba85515c error=gh pr edit label failed: 'needs-human' not found
+2026-12-23T15:45:55.690Z WORKTREE_REMOVED case=14daba85515c path=D:\backtrack-targets\.worktrees\backtrack\14daba85515c
+2026-12-23T15:46:06.610Z WORKTREE_DEPS case=9ed2fded94a1 linked=node_modules
+2026-12-23T15:46:06.610Z WORKTREE_READY case=9ed2fded94a1 path=D:\backtrack-targets\.worktrees\backtrack\9ed2fded94a1
+2026-12-23T16:16:21.145Z FIX_FAILED case=9ed2fded94a1 attempts=2 reason=Tirion did not produce a fix (Tirion did not change the flagged regex)
+2026-12-23T16:16:21.278Z WORKTREE_REMOVED case=9ed2fded94a1 path=D:\backtrack-targets\.worktrees\backtrack\9ed2fded94a1
+2026-12-23T16:16:31.736Z WORKTREE_DEPS case=a16ddde5bdca linked=node_modules
+2026-12-23T16:16:31.736Z WORKTREE_READY case=a16ddde5bdca path=D:\backtrack-targets\.worktrees\backtrack\a16ddde5bdca
+2026-12-23T16:41:07.558Z FIX_FAILED case=a16ddde5bdca attempts=2 reason=Tirion did not produce a fix (timeout)
+2026-12-23T16:41:07.704Z WORKTREE_REMOVED case=a16ddde5bdca path=D:\backtrack-targets\.worktrees\backtrack\a16ddde5bdca
+2026-12-23T16:41:18.128Z WORKTREE_DEPS case=12f0f2b62370 linked=node_modules
+2026-12-23T16:41:18.128Z WORKTREE_READY case=12f0f2b62370 path=D:\backtrack-targets\.worktrees\backtrack\12f0f2b62370

@@ -1,0 +1,21 @@
+{
+  "beforeMs": "timeout",
+  "growth": [
+    {
+      "len": 1000,
+      "ms": 6.888199999999998
+    },
+    {
+      "len": 5000,
+      "ms": "timeout"
+    },
+    {
+      "len": 20000,
+      "ms": "timeout"
+    },
+    {
+      "len": 50000,
+      "ms": "timeout"
+    }
+  ]
+}

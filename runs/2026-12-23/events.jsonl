@@ -1,2 +1,7 @@
 {"timestamp":"2026-12-23T11:59:51.158Z","event":"NIGHT_START","night":"2026-12-23","dryRun":false}
 {"timestamp":"2026-12-23T14:33:58.699Z","event":"NIGHT_START","night":"2026-12-23","dryRun":false}
+{"timestamp":"2026-12-23T15:07:34.549Z","event":"RESUMED","caseId":"a6f781f734b9","atStep":"prosecute","skipped":6}
+{"timestamp":"2026-12-23T15:07:34.595Z","event":"RESUMED","caseId":"da24b398d13b","atStep":"prosecute","skipped":6}
+{"timestamp":"2026-12-23T15:08:03.744Z","event":"RESUMED","caseId":"3fe91c408996","atStep":"prosecute","skipped":6}
+{"timestamp":"2026-12-23T15:08:03.756Z","event":"RESUMED","caseId":"9c762ab0eee0","atStep":"prosecute","skipped":6}
+{"timestamp":"2026-12-23T15:08:03.770Z","event":"RESUMED","caseId":"eb72f942f31b","atStep":"prosecute","skipped":6}

@@ -1,6 +1,6 @@
 {
   "night": "2026-12-23",
-  "status": "in_progress",
+  "status": "error",
   "startedAt": "2026-12-23T11:59:51.155Z",
   "shiftHours": 0,
   "targets": [
@@ -18,12 +18,12 @@
     }
   ],
   "counts": {
-    "found": 9,
-    "confirmed": 9,
+    "found": 30,
+    "confirmed": 30,
     "merged": 0,
-    "needsYou": 2,
-    "notReproduced": 0,
-    "failed": 7
+    "needsYou": 4,
+    "notReproduced": 6,
+    "failed": 20
   },
   "cases": [
     {
@@ -116,13 +116,8 @@
       },
       "tests": "fail",
       "gate": "NONE",
-      "decision": "failed",
-      "reasons": [
-        "attack not fixed",
-        "equivalence verdict is unprovable",
-        "tests failed",
-        "SonarQube quality gate missing"
-      ],
+      "decision": "needs-human",
+      "reasons": [],
       "tirionSessionId": "sess_80f640849c27916a",
       "tirionAttempts": 2,
       "evidenceDir": "runs\\2026-12-23\\cases\\da24b398d13b"
@@ -462,11 +457,1047 @@
       },
       "tests": "skipped",
       "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (Tirion touched disallowed files: src/fixer/tirion.ts, src/run/night.test.ts)"
+      ],
+      "tirionSessionId": "sess_41d1b7fb534eab1c",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\1d22cd784aeb"
+    },
+    {
+      "id": "7373b9586f05",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.ts",
+      "line": 231,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhSZ-VdgmZkAIaV97Z",
+      "before": "file\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)",
+      "after": "file\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2.447899999999997
+        },
+        {
+          "len": 5000,
+          "ms": 54.3168
+        },
+        {
+          "len": 20000,
+          "ms": 962.4538
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 122 matches readFileSync: const content = fs.readFileSync(abs, 'utf-8');"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (irion: incomplete after 6m 01s, 35 tool calls, 11 failed, 3 files, gemini-2.5-flash, 1,007,876 input and 2,660 output tokens, $0.08, session sess_784bf280dac4442b warning: stopped early because the mo)"
+      ],
+      "tirionSessionId": "sess_784bf280dac4442b",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\7373b9586f05"
+    },
+    {
+      "id": "691ee2b2d8c2",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.ts",
+      "line": 245,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhSZ-VdgmZkAIaV97a",
+      "before": "\\/+$",
+      "after": "\\/+$",
+      "attackLength": 50000,
+      "beforeMs": 1726.5938,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.9604999999999997
+        },
+        {
+          "len": 5000,
+          "ms": 23.336000000000002
+        },
+        {
+          "len": 20000,
+          "ms": 505.0842999999999
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 122 matches readFileSync: const content = fs.readFileSync(abs, 'utf-8');"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (iption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h52m27.23796813s. · wait for Google's daily reset or ask Goog)"
+      ],
+      "tirionSessionId": "sess_f7efb261e6171af4",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\691ee2b2d8c2"
+    },
+    {
+      "id": "073a255b51e7",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/render.ts",
+      "line": 119,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhL7P09ugyNcdahVz5",
+      "before": "0+$",
+      "after": "0+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.9453999999999994
+        },
+        {
+          "len": 5000,
+          "ms": 42.35090000000001
+        },
+        {
+          "len": 20000,
+          "ms": 723.2242
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 237 matches body: body: string;"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m57.704783489s. · wait for Google's daily reset or ask Goog)"
+      ],
+      "tirionSessionId": "sess_deccd12795c7c90c",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\073a255b51e7"
+    },
+    {
+      "id": "31b7b6519038",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 222,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "id=\"what-went-wrong\">[\\s\\S]*?<\\/div>\\s*<ul class=\"log-list\">([\\s\\S]*?)<\\/ul>",
+      "after": "id=\"what-went-wrong\">[\\s\\S]*?<\\/div>\\s*<ul class=\"log-list\">([\\s\\S]*?)<\\/ul>",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.11359999999999815
+        },
+        {
+          "len": 5000,
+          "ms": 9.400500000000005
+        },
+        {
+          "len": 20000,
+          "ms": 280.58520000000004
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 239 matches body: assert.match(html, /log-row[\\s\\S]*?log-time[\\s\\S]*?log-kind-wrap[\\s\\S]*?log-body/);"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m37.357453852s. · wait for Google's daily reset or ask Goog)"
+      ],
+      "tirionSessionId": "sess_279b2a279f6e7ce1",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\31b7b6519038"
+    },
+    {
+      "id": "1455680d2ed1",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 223,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "id=\"crash-resume\">[\\s\\S]*?<\\/div>\\s*<ul class=\"log-list\">([\\s\\S]*?)<\\/ul>",
+      "after": "id=\"crash-resume\">[\\s\\S]*?<\\/div>\\s*<ul class=\"log-list\">([\\s\\S]*?)<\\/ul>",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.10419999999999874
+        },
+        {
+          "len": 5000,
+          "ms": 3.4731999999999985
+        },
+        {
+          "len": 20000,
+          "ms": 204.8107
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 239 matches body: assert.match(html, /log-row[\\s\\S]*?log-time[\\s\\S]*?log-kind-wrap[\\s\\S]*?log-body/);"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (ription: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m4.36118043s. · wait for Google's daily reset or ask Goog)"
+      ],
+      "tirionSessionId": "sess_eff71bafa98e873b",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\1455680d2ed1"
+    },
+    {
+      "id": "f0d2646eefda",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 239,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "log-row[\\s\\S]*?log-time[\\s\\S]*?log-kind-wrap[\\s\\S]*?log-body",
+      "after": "log-row[\\s\\S]*?log-time[\\s\\S]*?log-kind-wrap[\\s\\S]*?log-body",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 6.888199999999998
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 239 matches body: assert.match(html, /log-row[\\s\\S]*?log-time[\\s\\S]*?log-kind-wrap[\\s\\S]*?log-body/);"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h50m37.687970216s. · wait for Google's daily reset or ask Goog)"
+      ],
+      "tirionSessionId": "sess_449817b972a0bc06",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\f0d2646eefda"
+    },
+    {
+      "id": "ce9df9fec62a",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 246,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "id=\"needs-you\">([\\s\\S]*?)<div class=\"section[^\"]*\" id=\"failed\">",
+      "after": "id=\"needs-you\">([\\s\\S]*?)<div class=\"section[^\"]*\" id=\"failed\">",
+      "attackLength": 50000,
+      "beforeMs": 9.295899999999996,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.06580000000000297
+        },
+        {
+          "len": 5000,
+          "ms": 0.12920000000000087
+        },
+        {
+          "len": 20000,
+          "ms": 1.2365999999999957
+        },
+        {
+          "len": 50000,
+          "ms": 9.471999999999998
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 239 matches body: assert.match(html, /log-row[\\s\\S]*?log-time[\\s\\S]*?log-kind-wrap[\\s\\S]*?log-body/);"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-23\\cases\\ce9df9fec62a"
+    },
+    {
+      "id": "3ee55c24462c",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 255,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "id=\"failed\">([\\s\\S]*?)<div class=\"section[^\"]*\" id=\"worst-freeze\">",
+      "after": "id=\"failed\">([\\s\\S]*?)<div class=\"section[^\"]*\" id=\"worst-freeze\">",
+      "attackLength": 50000,
+      "beforeMs": 29.398299999999995,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.06810000000000116
+        },
+        {
+          "len": 5000,
+          "ms": 0.4464000000000006
+        },
+        {
+          "len": 20000,
+          "ms": 5.426300000000005
+        },
+        {
+          "len": 50000,
+          "ms": 33.39990000000001
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 239 matches body: assert.match(html, /log-row[\\s\\S]*?log-time[\\s\\S]*?log-kind-wrap[\\s\\S]*?log-body/);"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-23\\cases\\3ee55c24462c"
+    },
+    {
+      "id": "d824a173e79d",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 264,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "class=\"rail-nav\">([\\s\\S]*?)<\\/ul>",
+      "after": "class=\"rail-nav\">([\\s\\S]*?)<\\/ul>",
+      "attackLength": 50000,
+      "beforeMs": 22.5967,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.048500000000000654
+        },
+        {
+          "len": 5000,
+          "ms": 0.20949999999999847
+        },
+        {
+          "len": 20000,
+          "ms": 2.250499999999999
+        },
+        {
+          "len": 50000,
+          "ms": 16.968700000000002
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 22 matches readFile: const raw = await fs.readFile(file, \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-23\\cases\\d824a173e79d"
+    },
+    {
+      "id": "592abf9bf6ab",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 304,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "<div class=\"terminal\"[\\s\\S]*?<\\/div>\\s*<\\/section>",
+      "after": "<div class=\"terminal\"[\\s\\S]*?<\\/div>\\s*<\\/section>",
+      "attackLength": 50000,
+      "beforeMs": 31.676199999999994,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.05630000000000024
+        },
+        {
+          "len": 5000,
+          "ms": 0.20540000000000092
+        },
+        {
+          "len": 20000,
+          "ms": 3.683799999999998
+        },
+        {
+          "len": 50000,
+          "ms": 31.989100000000008
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 22 matches readFile: const raw = await fs.readFile(file, \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-23\\cases\\592abf9bf6ab"
+    },
+    {
+      "id": "54b7f82048e4",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 307,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "<p class=\"terminal-line[^\"]*\">(?:<span[^>]*>.*?<\\/span>\\s*)*(?:\\[([0-9:]+)\\]\\s*)?([^<]*)<\\/p>",
+      "after": "<p class=\"terminal-line[^\"]*\">(?:<span[^>]*>.*?<\\/span>\\s*)*(?:\\[([0-9:]+)\\]\\s*)?([^<]*)<\\/p>",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2000
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 22 matches readFile: const raw = await fs.readFile(file, \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h50m12.170727852s. · wait for Google's daily reset or ask Goog)"
+      ],
+      "tirionSessionId": "sess_db83159d10427803",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\54b7f82048e4"
+    },
+    {
+      "id": "f2c55c43f740",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 339,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "@media\\s*\\(max-width:\\s*560px\\)\\s*\\{[\\s\\S]*?\\.timeline-item\\s*\\{",
+      "after": "@media\\s*\\(max-width:\\s*560px\\)\\s*\\{[\\s\\S]*?\\.timeline-item\\s*\\{",
+      "attackLength": 50000,
+      "beforeMs": 4.529900000000001,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.08309999999999818
+        },
+        {
+          "len": 5000,
+          "ms": 0.16779999999999973
+        },
+        {
+          "len": 20000,
+          "ms": 0.9373000000000005
+        },
+        {
+          "len": 50000,
+          "ms": 7.007099999999994
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 338 matches readFile: const css = await fs.readFile(path.join(import.meta.dirname, \"theme.css\"), \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-23\\cases\\f2c55c43f740"
+    },
+    {
+      "id": "ae41d649870d",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 340,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "\\.timeline-item\\s*\\{[^}]*grid-template-columns:\\s*48px\\s+12px\\s+minmax\\(0,\\s*1fr\\)",
+      "after": "\\.timeline-item\\s*\\{[^}]*grid-template-columns:\\s*48px\\s+12px\\s+minmax\\(0,\\s*1fr\\)",
+      "attackLength": 50000,
+      "beforeMs": 28.4955,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.059499999999999886
+        },
+        {
+          "len": 5000,
+          "ms": 0.3879000000000019
+        },
+        {
+          "len": 20000,
+          "ms": 4.770600000000002
+        },
+        {
+          "len": 50000,
+          "ms": 26.891999999999996
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 338 matches readFile: const css = await fs.readFile(path.join(import.meta.dirname, \"theme.css\"), \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-23\\cases\\ae41d649870d"
+    },
+    {
+      "id": "c84c87e25af2",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 341,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "\\.t-time\\s*\\{[^}]*grid-row:\\s*1;[^}]*grid-column:\\s*1;[^}]*overflow-wrap:\\s*break-word",
+      "after": "\\.t-time\\s*\\{[^}]*grid-row:\\s*1;[^}]*grid-column:\\s*1;[^}]*overflow-wrap:\\s*break-word",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.6350000000000016
+        },
+        {
+          "len": 5000,
+          "ms": 74.7998
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 338 matches readFile: const css = await fs.readFile(path.join(import.meta.dirname, \"theme.css\"), \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h49m51.348722359s. · wait for Google's daily reset or ask Goog)"
+      ],
+      "tirionSessionId": "sess_162059c270966567",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\c84c87e25af2"
+    },
+    {
+      "id": "cbac7ab12da6",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 342,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "\\.t-dot\\s*\\{[^}]*grid-row:\\s*1;[^}]*grid-column:\\s*2",
+      "after": "\\.t-dot\\s*\\{[^{}]*grid-row:\\s*1;[^{}]*grid-column:\\s*2",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 105.31779999999998,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.3767999999999958
+        },
+        {
+          "len": 5000,
+          "ms": 0.07510000000000616
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 338 matches readFile: const css = await fs.readFile(path.join(import.meta.dirname, \"theme.css\"), \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "equivalence proof stopped: out of memory"
+      },
+      "tests": "pass",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "equivalence verdict is unprovable",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_29e28b79f0055b36",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\cbac7ab12da6"
+    },
+    {
+      "id": "8a4c8b81d282",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 343,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "\\.t-text\\s*\\{[^}]*grid-row:\\s*1;[^}]*grid-column:\\s*3;[^}]*overflow-wrap:\\s*break-word",
+      "after": "\\.t-text\\s*\\{[^}]*grid-row:\\s*1;[^}]*grid-column:\\s*3;[^}]*overflow-wrap:\\s*break-word",
+      "attackLength": 50000,
+      "beforeMs": 175.31109999999998,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.23040000000000305
+        },
+        {
+          "len": 5000,
+          "ms": 3.0073000000000008
+        },
+        {
+          "len": 20000,
+          "ms": 41.0512
+        },
+        {
+          "len": 50000,
+          "ms": 251.43139999999997
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 338 matches readFile: const css = await fs.readFile(path.join(import.meta.dirname, \"theme.css\"), \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (ion: incomplete after 2m 50s, 11 tool calls, 5 failed, 2 files, cheaperinference/glyph-cluster, 187,731 input and 4,168 output tokens, $0.00, session sess_3bfd90a201ecb05e warning: stopped early becau)"
+      ],
+      "tirionSessionId": "sess_3bfd90a201ecb05e",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\8a4c8b81d282"
+    },
+    {
+      "id": "5f7771e0d8c2",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 344,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "\\.t-fact\\s*\\{[^}]*grid-row:\\s*2;[^}]*grid-column:\\s*3;[^}]*text-align:\\s*left;[^}]*white-space:\\s*normal",
+      "after": "\\.t-fact\\s*\\{(?:(?!grid-row:\\s*2;)[^}])*grid-row:\\s*2;(?:(?!grid-column:\\s*3;)[^}])*grid-column:\\s*3;(?:(?!text-align:\\s*left;)[^}])*text-align:\\s*left;(?:(?!white-space:\\s*normal)[^}])*white-space:\\s*normal",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 1.475999999999999,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 4.932399999999987
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 338 matches readFile: const css = await fs.readFile(path.join(import.meta.dirname, \"theme.css\"), \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "regex uses features not safely modelable for equivalence (lookaround, multiline anchors, or inner anchors)"
+      },
+      "tests": "pass",
+      "gate": "NONE",
+      "decision": "needs-human",
+      "reasons": [
+        "equivalence verdict is unprovable",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_443b9c2063e63487",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-23\\cases\\5f7771e0d8c2"
+    },
+    {
+      "id": "14daba85515c",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 354,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "<svg[^>]*class=\"dial-svg freeze-dial\"",
+      "after": "<svg(?:(?!<svg|class=\"dial-svg freeze-dial\")[^>])*class=\"dial-svg freeze-dial\"",
+      "attackLength": 50000,
+      "beforeMs": 240.01419999999996,
+      "afterMs": 0.8740999999999985,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.1325999999999965
+        },
+        {
+          "len": 5000,
+          "ms": 2.4728999999999957
+        },
+        {
+          "len": 20000,
+          "ms": 43.6648
+        },
+        {
+          "len": 50000,
+          "ms": 204.34950000000003
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 338 matches readFile: const css = await fs.readFile(path.join(import.meta.dirname, \"theme.css\"), \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "regex uses features not safely modelable for equivalence (lookaround, multiline anchors, or inner anchors)"
+      },
+      "tests": "pass",
+      "gate": "OK",
+      "decision": "failed",
+      "reasons": [
+        "gh pr edit label failed: 'needs-human' not found"
+      ],
+      "tirionSessionId": "sess_22358d6a030f2ff4",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-23\\cases\\14daba85515c",
+      "pr": {
+        "number": 2,
+        "url": "https://github.com/nishantsingh0101/backtrack/pull/2"
+      }
+    },
+    {
+      "id": "9ed2fded94a1",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/index.test.ts",
+      "line": 31,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "(a+)+$",
+      "after": "(a+)+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2000
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 146 matches process.argv: \"const args = process.argv.slice(2);\","
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (Tirion did not change the flagged regex)"
+      ],
+      "tirionSessionId": "sess_1da25f2b2617f115",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\9ed2fded94a1"
+    },
+    {
+      "id": "a16ddde5bdca",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.test.ts",
+      "line": 49,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "(a+)+$",
+      "after": "(a+)+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2000
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_95ab84a47b2de23c",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\a16ddde5bdca"
+    },
+    {
+      "id": "12f0f2b62370",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.test.ts",
+      "line": 50,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "(b+)+$",
+      "after": "(b+)+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2000
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
       "decision": "needs-human",
       "reasons": [],
       "tirionSessionId": "",
       "tirionAttempts": 0,
-      "evidenceDir": "runs\\2026-12-23\\cases\\1d22cd784aeb"
+      "evidenceDir": "runs\\2026-12-23\\cases\\12f0f2b62370"
     }
   ],
   "events": [
@@ -499,7 +1530,90 @@
       "kind": "failure",
       "caseId": "805369881faa",
       "text": "Tirion did not produce a fix (n tirion: incomplete after 5m 16s, 33 tool calls, 8 failed, 3 files, gemini-2.5-flash, 818,830 input and 1,757 output tokens, $0.07, session sess_3a9dc740a5bdef55 warning: stopped early because the mo)"
+    },
+    {
+      "at": "2026-12-23T14:44:43.208Z",
+      "kind": "failure",
+      "caseId": "1d22cd784aeb",
+      "text": "Tirion did not produce a fix (Tirion touched disallowed files: src/fixer/tirion.ts, src/run/night.test.ts)"
+    },
+    {
+      "at": "2026-12-23T14:54:33.454Z",
+      "kind": "failure",
+      "caseId": "7373b9586f05",
+      "text": "Tirion did not produce a fix (irion: incomplete after 6m 01s, 35 tool calls, 11 failed, 3 files, gemini-2.5-flash, 1,007,876 input and 2,660 output tokens, $0.08, session sess_784bf280dac4442b warning: stopped early because the mo)"
+    },
+    {
+      "at": "2026-12-23T15:07:34.280Z",
+      "kind": "failure",
+      "caseId": "691ee2b2d8c2",
+      "text": "Tirion did not produce a fix (iption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h52m27.23796813s. · wait for Google's daily reset or ask Goog)"
+    },
+    {
+      "at": "2026-12-23T15:08:03.581Z",
+      "kind": "failure",
+      "caseId": "073a255b51e7",
+      "text": "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m57.704783489s. · wait for Google's daily reset or ask Goog)"
+    },
+    {
+      "at": "2026-12-23T15:08:38.719Z",
+      "kind": "failure",
+      "caseId": "31b7b6519038",
+      "text": "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m37.357453852s. · wait for Google's daily reset or ask Goog)"
+    },
+    {
+      "at": "2026-12-23T15:08:56.959Z",
+      "kind": "failure",
+      "caseId": "1455680d2ed1",
+      "text": "Tirion did not produce a fix (ription: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m4.36118043s. · wait for Google's daily reset or ask Goog)"
+    },
+    {
+      "at": "2026-12-23T15:09:23.935Z",
+      "kind": "failure",
+      "caseId": "f0d2646eefda",
+      "text": "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h50m37.687970216s. · wait for Google's daily reset or ask Goog)"
+    },
+    {
+      "at": "2026-12-23T15:09:49.102Z",
+      "kind": "failure",
+      "caseId": "54b7f82048e4",
+      "text": "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h50m12.170727852s. · wait for Google's daily reset or ask Goog)"
+    },
+    {
+      "at": "2026-12-23T15:10:09.986Z",
+      "kind": "failure",
+      "caseId": "c84c87e25af2",
+      "text": "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h49m51.348722359s. · wait for Google's daily reset or ask Goog)"
+    },
+    {
+      "at": "2026-12-23T15:28:08.948Z",
+      "kind": "failure",
+      "caseId": "8a4c8b81d282",
+      "text": "Tirion did not produce a fix (ion: incomplete after 2m 50s, 11 tool calls, 5 failed, 2 files, cheaperinference/glyph-cluster, 187,731 input and 4,168 output tokens, $0.00, session sess_3bfd90a201ecb05e warning: stopped early becau)"
+    },
+    {
+      "at": "2026-12-23T15:45:55.493Z",
+      "kind": "failure",
+      "caseId": "14daba85515c",
+      "text": "gh pr edit label failed: 'needs-human' not found"
+    },
+    {
+      "at": "2026-12-23T16:16:21.145Z",
+      "kind": "failure",
+      "caseId": "9ed2fded94a1",
+      "text": "Tirion did not produce a fix (Tirion did not change the flagged regex)"
+    },
+    {
+      "at": "2026-12-23T16:41:07.558Z",
+      "kind": "failure",
+      "caseId": "a16ddde5bdca",
+      "text": "Tirion did not produce a fix (timeout)"
     }
   ],
-  "costUsd": 0
+  "costUsd": 0,
+  "error": {
+    "agent": "runner",
+    "message": "gh pr edit label failed: 'needs-human' not found",
+    "resumeCommand": "backtrack run --until 07:00"
+  }
 }
