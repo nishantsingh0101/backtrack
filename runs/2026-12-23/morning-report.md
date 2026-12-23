@@ -1,11 +1,12 @@
 # Regex Autopsy: 2026-12-23
 
-Night shift stopped: 0 merged with proof before the error, 4 still need you.
+Night shift stopped: 0 merged with proof before the error, 3 still need you.
 
 - Status: ERROR
 - Started: 2026-12-23 11:59:51.155 UTC
-- Shift length: 0 hours
-- Counts: found 35, confirmed 29, merged 0, need you 4, not reproduced 6, failed 25
+- Ended: 2026-12-23 18:26:31.128 UTC
+- Shift length: 6.4 hours
+- Counts: found 35, confirmed 29, merged 0, need you 3, not reproduced 6, failed 26
 
 ## Error
 
@@ -44,16 +45,6 @@ Night shift stopped: 0 merged with proof before the error, 4 still need you.
 - After: `\.t-fact\s*\{(?:(?!grid-row:\s*2;)[^}])*grid-row:\s*2;(?:(?!grid-column:\s*3;)[^}])*grid-column:\s*3;(?:(?!text-align:\s*left;)[^}])*text-align:\s*left;(?:(?!white-space:\s*normal)[^}])*white-space:\s*normal`
 - Equivalence: unprovable (regex uses features not safely modelable for equivalence (lookaround, multiline anchors, or inner anchors))
 - Evidence: runs\2026-12-23\cases\5f7771e0d8c2
-
-### src/agents/index.test.ts:128 (71c96a782d57)
-
-- Repo: nishantsingh0101/backtrack
-- Decision: needs-human
-- Why: n/a
-- Before: `(a+)+$`
-- After: `(a+)+$`
-- Equivalence: unprovable (not analyzed)
-- Evidence: runs\2026-12-23\cases\71c96a782d57
 
 
 ## Failed
@@ -284,6 +275,15 @@ Night shift stopped: 0 merged with proof before the error, 4 still need you.
 - After: `^(a+)+$`
 - Evidence: runs\2026-12-23\cases\e9dab8724d47
 
+### src/agents/index.test.ts:128 (71c96a782d57)
+
+- Repo: nishantsingh0101/backtrack
+- Decision: failed
+- Why: Tirion did not produce a fix (plete after 7m 14s, 20 tool calls, 8 incomplete, 1 file, cheaperinference/glyph-cluster, 322,960 input and 12,201 output tokens, $0.00, session sess_64339b88868a0f6f warning: stopped early because the)
+- Before: `(a+)+$`
+- After: `(a+)+$`
+- Evidence: runs\2026-12-23\cases\71c96a782d57
+
 
 ## Merged with proof
 
@@ -314,6 +314,7 @@ No merges this night.
 - 2026-12-23 17:49:25.039 UTC [failure] (case 655ff338ba73) Tirion did not produce a fix (timeout)
 - 2026-12-23 17:57:18.871 UTC [failure] (case 8ac96c7519e4) Tirion did not produce a fix (Tirion did not change the flagged regex)
 - 2026-12-23 18:06:38.495 UTC [failure] (case e9dab8724d47) Tirion did not produce a fix (Tirion did not change the flagged regex)
+- 2026-12-23 18:26:31.004 UTC [failure] (case 71c96a782d57) Tirion did not produce a fix (plete after 7m 14s, 20 tool calls, 8 incomplete, 1 file, cheaperinference/glyph-cluster, 322,960 input and 12,201 output tokens, $0.00, session sess_64339b88868a0f6f warning: stopped early because the)
 
 ## Crash and resume
 
@@ -321,11 +322,11 @@ No crashes, no resumes.
 
 ## Numbers
 
-- Shift length: 0 hours
+- Shift length: 6.4 hours
 - Cases found: 35
 - Confirmed: 29
 - Merged: 0
-- Need you: 4
+- Need you: 3
 - Not reproduced: 6
-- Failed: 25
+- Failed: 26
 - Cost: n/a

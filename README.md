@@ -170,13 +170,13 @@ Log: [runs/2026-12-23/night.log](runs/2026-12-23/night.log) · report: [runs/202
 | 20:03:58 | Tirion moved the proof into a memory-capped child process (task 18). The run was started again on the same night and the Omega journal resumed it: finished cases logged `RESUMED ... at step=prosecute skipped=6` and were not redone. |
 | 20:40 | Gemini's free daily quota ran out, so Tirion went back to `glyph-cluster`. |
 | 21:15 | The Gatekeeper opened [pull request #2](https://github.com/nishantsingh0101/backtrack/pull/2) with the attack evidence. |
-| 23:55 | `--until` reached; the run stops after the case it is working on. 53 headless Tirion fix attempts in total. |
+| 23:56:31 | `--until 23:55` reached; the run finished its last case and stopped (`NIGHT_END`). 55 headless Tirion fix attempts in total. |
 
-Results at 23:55 IST (the run stops after the case it is working on):
+Final results (the run stopped at 23:56:31 IST with `NIGHT_STOP reason=until` and `NIGHT_END`):
 
 | Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes rejected or failed | Pull requests opened | Merged during the night |
 |---|---|---|---|---|---|
-| 35 | 29 | 6 | 25 | 1 | 0 |
+| 35 | 29 | 6 | 26 | 1 | 0 |
 
 No fix was merged during the night, because the Witness rejected every rewrite that was still slow, could not be
 proven equivalent, or touched other files. That is the point of the Witness: a plausible fix is not merged. The

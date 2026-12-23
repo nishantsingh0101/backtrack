@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Backtrack: Regex Autopsy 2026-12-23</title>
-  <meta name="description" content="Night shift stopped: 0 merged with proof before the error, 4 still need you.">
+  <meta name="description" content="Night shift stopped: 0 merged with proof before the error, 3 still need you.">
   <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("./fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2-variations");}
 @font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url("./fonts/geist-mono-latin-wght-normal.woff2") format("woff2-variations");}
@@ -1248,15 +1248,15 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   <div class="rail-block rail-block-meta">
     <p class="rail-label">Shift (IST)</p>
     <p class="rail-value">2026-12-23 17:29:51 IST</p>
-    <p class="rail-value">to in progress</p>
-    <p class="rail-value" style="margin-top:8px; color:var(--muted); font-family:var(--mono);">Length: <span class="num">0 hours</span></p>
+    <p class="rail-value">to 2026-12-23 23:56:31 IST</p>
+    <p class="rail-value" style="margin-top:8px; color:var(--muted); font-family:var(--mono);">Length: <span class="num">6.4 hours</span></p>
   </div>
   <div class="rail-block">
     <p class="rail-label">Numbers</p>
     <ul class="rail-numbers">
       <li><span>Found</span><span class="num">35</span></li>
       <li><span>Merged</span><span class="num">0</span></li>
-      <li><span>Need you</span><span class="num">4</span></li>
+      <li><span>Need you</span><span class="num">3</span></li>
       <li><span>Worst freeze</span><span class="num">n/a</span></li>
     </ul>
   </div>
@@ -1285,13 +1285,13 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
       <div class="main-col">
         <div class="report-intro" style="padding-top:0;border-bottom:1px dashed var(--hairline);padding-bottom:24px;margin-bottom:0;">
   <p class="kicker">Regex Autopsy</p>
-  <h1>Night shift stopped: 0 merged with proof before the error, 4 still need you.</h1>
+  <h1>Night shift stopped: 0 merged with proof before the error, 3 still need you.</h1>
   <p class="lede">A night shift that finds dangerous regexes, proves the danger with a real attack, rewrites them with Tirion, and merges only what is proven.</p>
   
   <div class="status-line">
   <span class="status-badge status-error">ERROR</span>
-  <span>Started <time datetime="2026-12-23T11:59:51.155Z" title="2026-12-23 17:29:51 IST">2026-12-23 11:59:51.155 UTC</time></span>
-  <span>Shift length: <span class="num">0</span> hours</span>
+  <span>Started <time datetime="2026-12-23T11:59:51.155Z" title="2026-12-23 17:29:51 IST">2026-12-23 11:59:51.155 UTC</time> to <time datetime="2026-12-23T18:26:31.128Z" title="2026-12-23 23:56:31 IST">2026-12-23 18:26:31.128 UTC</time></span>
+  <span>Shift length: <span class="num">6.4</span> hours</span>
 </div>
   <div class="kpi-band" aria-label="Key numbers">
   <div class="kpi">
@@ -1303,7 +1303,7 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
     <span class="kpi-label">Merged with proof</span>
   </div>
   <div class="kpi">
-    <span class="kpi-value">4</span>
+    <span class="kpi-value">3</span>
     <span class="kpi-label">Need you</span>
   </div>
   <div class="kpi">
@@ -1320,7 +1320,7 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   </div>
   <div class="error-state">
     <p><span class="signal signal-froze">STOPPED</span> Agent <code>runner</code>: gh pr edit label failed: &#39;needs-human&#39; not found</p>
-    <p>Last event: <span class="mono">2026-12-23 18:06:38.495 UTC</span> - Tirion did not produce a fix (Tirion did not change the flagged regex)</p>
+    <p>Last event: <span class="mono">2026-12-23 18:26:31.004 UTC</span> - Tirion did not produce a fix (plete after 7m 14s, 20 tool calls, 8 incomplete, 1 file, cheaperinference/glyph-cluster, 322,960 input and 12,201 output tokens, $0.00, session sess_64339b88868a0f6f warning: stopped early because the)</p>
     <p>Resume with:</p>
     <pre class="command-block"><code>backtrack run --until 07:00</code></pre>
   </div>
@@ -1447,6 +1447,11 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
   <div class="log-body">Tirion did not produce a fix (Tirion did not change the flagged regex) <span class="mono">(case e9dab8724d47)</span></div>
 </li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T18:26:31.004Z" title="2026-12-23 18:26:31.004 UTC">2026-12-23 23:56:31 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (plete after 7m 14s, 20 tool calls, 8 incomplete, 1 file, cheaperinference/glyph-cluster, 322,960 input and 12,201 output tokens, $0.00, session sess_64339b88868a0f6f warning: stopped early because the) <span class="mono">(case 71c96a782d57)</span></div>
+</li>
   </ul>
 </div>
 <div class="section sheet-section" id="crash-resume">
@@ -1462,13 +1467,13 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
     <h2>The night in numbers</h2>
   </div>
   <ul class="numbers-grid">
-    <li class="number-card"><span class="number-value">0</span><span class="number-label">Shift length (hours)</span></li>
+    <li class="number-card"><span class="number-value">6.4</span><span class="number-label">Shift length (hours)</span></li>
     <li class="number-card"><span class="number-value">35</span><span class="number-label">Regexes found</span></li>
     <li class="number-card"><span class="number-value">29</span><span class="number-label">Confirmed dangerous</span></li>
     <li class="number-card"><span class="number-value">0</span><span class="number-label">Merged with proof</span></li>
-    <li class="number-card"><span class="number-value">4</span><span class="number-label">Need you</span></li>
+    <li class="number-card"><span class="number-value">3</span><span class="number-label">Need you</span></li>
     <li class="number-card"><span class="number-value">6</span><span class="number-label">Not reproduced</span></li>
-    <li class="number-card"><span class="number-value">25</span><span class="number-label">Failed</span></li>
+    <li class="number-card"><span class="number-value">26</span><span class="number-label">Failed</span></li>
     <li class="number-card"><span class="number-value">n/a</span><span class="number-label">Model cost (if known)</span></li>
   </ul>
 </div>

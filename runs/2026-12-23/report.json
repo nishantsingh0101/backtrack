@@ -2,7 +2,7 @@
   "night": "2026-12-23",
   "status": "error",
   "startedAt": "2026-12-23T11:59:51.155Z",
-  "shiftHours": 0,
+  "shiftHours": 6.4,
   "targets": [
     {
       "repo": "nishantsingh0101/backtrack",
@@ -21,9 +21,9 @@
     "found": 35,
     "confirmed": 35,
     "merged": 0,
-    "needsYou": 4,
+    "needsYou": 3,
     "notReproduced": 6,
-    "failed": 25
+    "failed": 26
   },
   "cases": [
     {
@@ -1738,10 +1738,12 @@
       },
       "tests": "skipped",
       "gate": "NONE",
-      "decision": "needs-human",
-      "reasons": [],
-      "tirionSessionId": "",
-      "tirionAttempts": 0,
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (plete after 7m 14s, 20 tool calls, 8 incomplete, 1 file, cheaperinference/glyph-cluster, 322,960 input and 12,201 output tokens, $0.00, session sess_64339b88868a0f6f warning: stopped early because the)"
+      ],
+      "tirionSessionId": "sess_64339b88868a0f6f",
+      "tirionAttempts": 2,
       "evidenceDir": "runs\\2026-12-23\\cases\\71c96a782d57"
     }
   ],
@@ -1883,6 +1885,12 @@
       "kind": "failure",
       "caseId": "e9dab8724d47",
       "text": "Tirion did not produce a fix (Tirion did not change the flagged regex)"
+    },
+    {
+      "at": "2026-12-23T18:26:31.004Z",
+      "kind": "failure",
+      "caseId": "71c96a782d57",
+      "text": "Tirion did not produce a fix (plete after 7m 14s, 20 tool calls, 8 incomplete, 1 file, cheaperinference/glyph-cluster, 322,960 input and 12,201 output tokens, $0.00, session sess_64339b88868a0f6f warning: stopped early because the)"
     }
   ],
   "costUsd": 0,
@@ -1890,5 +1898,6 @@
     "agent": "runner",
     "message": "gh pr edit label failed: 'needs-human' not found",
     "resumeCommand": "backtrack run --until 07:00"
-  }
+  },
+  "endedAt": "2026-12-23T18:26:31.128Z"
 }

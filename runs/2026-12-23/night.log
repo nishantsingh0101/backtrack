@@ -121,3 +121,7 @@
 2026-12-23T18:06:38.616Z WORKTREE_REMOVED case=e9dab8724d47 path=D:\backtrack-targets\.worktrees\backtrack\e9dab8724d47
 2026-12-23T18:06:49.038Z WORKTREE_DEPS case=71c96a782d57 linked=node_modules
 2026-12-23T18:06:49.039Z WORKTREE_READY case=71c96a782d57 path=D:\backtrack-targets\.worktrees\backtrack\71c96a782d57
+2026-12-23T18:26:31.004Z FIX_FAILED case=71c96a782d57 attempts=2 reason=Tirion did not produce a fix (plete after 7m 14s, 20 tool calls, 8 incomplete, 1 file, cheaperinference/glyph-cluster, 322,960 input and 12,201 output tokens, $0.00, session sess_64339b88868a0f6f warning: stopped early because the)
+2026-12-23T18:26:31.123Z WORKTREE_REMOVED case=71c96a782d57 path=D:\backtrack-targets\.worktrees\backtrack\71c96a782d57
+2026-12-23T18:26:31.128Z NIGHT_STOP reason=until deadline=2026-12-23T18:25:00.000Z
+2026-12-23T18:26:31.132Z NIGHT_END night=2026-12-23 status=error merged=0
