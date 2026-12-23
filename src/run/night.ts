@@ -10,6 +10,7 @@ import { GitClient } from '../git/client.js';
 import { SonarClient } from '../sonar/client.js';
 import type { Case } from '../cases/model.js';
 import type { NightReport, ReportCase, ReportEvent, ReportCounts } from '../report/types.js';
+import { withNetworkRetry, isTransientError, isNetworkError, NetworkRetryDeadlineError, type RetryOptions } from './retry.js';
 
 type TargetConfig = { repo: string; branch?: string; sonarProjectKey: string; testCmd?: string; localPath?: string };
 
@@ -20,6 +21,7 @@ type Config = {
   fixedMs: number;
   fuzzCount: number;
   worktreesRoot?: string;
+  watchIntervalMinutes?: number;
 };
 
 export function loadConfig(configPath: string): Config {
@@ -31,6 +33,9 @@ export function loadConfig(configPath: string): Config {
     fixedMs: raw.fixedMs ?? 10,
     fuzzCount: raw.fuzzCount ?? 20000,
     worktreesRoot: typeof raw.worktreesRoot === 'string' && raw.worktreesRoot.trim() ? raw.worktreesRoot : undefined,
+    watchIntervalMinutes: typeof raw.watchIntervalMinutes === 'number' && Number.isFinite(raw.watchIntervalMinutes) && raw.watchIntervalMinutes > 0
+      ? raw.watchIntervalMinutes
+      : 15,
   };
 }
 
@@ -187,9 +192,9 @@ function computeWorktreeDir(config: Config, target: TargetConfig, caseId: string
   return path.join(root, repoNameFromRepo(target.repo), caseId);
 }
 
-function ensureTargetRepoReady(target: TargetConfig, nightDir: string): GitClient {
+function ensureTargetRepoReady(target: TargetConfig, nightDir: string, createGit?: (opts: { cwd?: string }) => GitClient): GitClient {
   const localPath = resolveTargetLocalPath(target);
-  const git = new GitClient({ cwd: localPath });
+  const git = (createGit ?? ((opts: { cwd?: string }) => new GitClient(opts)))({ cwd: localPath });
   const branch = target.branch ?? 'main';
   git.fetch('origin');
   try {
@@ -251,13 +256,33 @@ function isSimulateMode(): boolean {
   return process.env.BACKTRACK_SIMULATE === '1';
 }
 
-async function maybeSleepForDrill(stepId: string): Promise<void> {
+async function maybeSleepForDrill(stepId: string, sleep: (ms: number) => Promise<void> = defaultSleep): Promise<void> {
   if (!isDrillMode()) return;
   if (stepId === 'witness') {
     // Signal that we are inside witness, then wait to be killed.
     writeNightLog(process.env.BACKTRACK_DRILL_NIGHT_DIR ?? process.cwd(), 'DRILL_IN_WITNESS');
-    await new Promise((resolve) => setTimeout(resolve, 30_000));
+    await sleep(30_000);
   }
+}
+
+function defaultSleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export type RunNightDeps = {
+  now?: () => Date;
+  sleep?: (ms: number) => Promise<void>;
+  scout?: typeof scout;
+  prosecute?: typeof prosecute;
+  witness?: typeof witness;
+  fixWithTirion?: typeof fixWithTirion;
+  createSonar?: (opts: { token?: string }) => SonarClient;
+  createGit?: (opts: { cwd?: string }) => GitClient;
+  writeMorningReport?: typeof writeMorningReport;
+};
+
+export function isTransientCaseFailure(err: unknown): boolean {
+  return isTransientError(err);
 }
 
 export async function runNight(opts: {
@@ -265,11 +290,19 @@ export async function runNight(opts: {
   until?: string;
   maxCases?: number;
   dryRun?: boolean;
-}): Promise<void> {
+}, deps: RunNightDeps = {}): Promise<void> {
   const config = loadConfig(opts.configPath);
   const dryRun = opts.dryRun ?? false;
-  const startedAt = new Date().toISOString();
-  const night = process.env.BACKTRACK_NIGHT ?? nightName(new Date(startedAt));
+  const nowFn = deps.now ?? (() => new Date());
+  const sleepFn = deps.sleep ?? defaultSleep;
+  const scoutFn = deps.scout ?? scout;
+  const prosecuteFn = deps.prosecute ?? prosecute;
+  const witnessFn = deps.witness ?? witness;
+  const fixFn = deps.fixWithTirion ?? fixWithTirion;
+  const writeReportFn = deps.writeMorningReport ?? writeMorningReport;
+  const startedAtDate = nowFn();
+  const startedAt = startedAtDate.toISOString();
+  const night = process.env.BACKTRACK_NIGHT ?? nightName(startedAtDate);
   const nightDir = path.resolve(process.cwd(), 'runs', night);
   fs.mkdirSync(nightDir, { recursive: true });
   if (isDrillMode()) process.env.BACKTRACK_DRILL_NIGHT_DIR = nightDir;
@@ -280,27 +313,371 @@ export async function runNight(opts: {
   writeNightLog(nightDir, `NIGHT_START night=${night} dryRun=${dryRun}`);
   writeEventJsonl(nightDir, { event: 'NIGHT_START', night, dryRun });
 
-  const deadline = untilDeadline(opts.until, new Date(startedAt));
-  const sonar = new SonarClient({ token: process.env.SONAR_TOKEN });
+  const deadline = untilDeadline(opts.until, startedAtDate);
+  const sonar = (deps.createSonar ?? ((o: { token?: string }) => new SonarClient(o)))({ token: process.env.SONAR_TOKEN }) as SonarClient;
   const targetGitClients = new Map<string, GitClient>();
   let processed = 0;
+  const retryOptsBase: RetryOptions = { sleep: sleepFn, now: () => nowFn().getTime(), deadline, nightDir };
+  const maxTransientRetries = 2;
 
-  const getTargetGit = (target: TargetConfig): GitClient => {
+  const getTargetGit = async (target: TargetConfig): Promise<GitClient> => {
     const key = resolveTargetLocalPath(target);
     const existing = targetGitClients.get(key);
     if (existing) return existing;
     const created = isDrillMode()
-      ? new GitClient({ cwd: process.cwd() })
-      : ensureTargetRepoReady(target, nightDir);
+      ? (deps.createGit ? deps.createGit({ cwd: process.cwd() }) : new GitClient({ cwd: process.cwd() }))
+      : await withNetworkRetry(() => ensureTargetRepoReady(target, nightDir, deps.createGit), retryOptsBase);
     targetGitClients.set(key, created);
     return created;
   };
 
-  try {
-    let allCases: Case[] = [];
+  const retryOpts = (): RetryOptions => ({ ...retryOptsBase, deadline, nightDir });
+
+  const saveAndRender = async (): Promise<void> => {
+    saveReport(nightDir, report);
+    await writeReportFn(nightDir).catch(() => undefined);
+  };
+
+  const ensureCaseEntry = (c: Case): ReportCase => {
+    const caseEvidenceDir = path.join('runs', night, 'cases', c.id);
+    const existing = report.cases.find((x) => x.id === c.id);
+    if (existing) {
+      existing.sonarRule = existing.sonarRule || c.sonarRule || 'S5852/S8786';
+      existing.sonarIssueKey = existing.sonarIssueKey || c.sonarIssueKey || '';
+      existing.evidenceDir = existing.evidenceDir || caseEvidenceDir;
+      return existing;
+    }
+    const entry: ReportCase = {
+      id: c.id, repo: c.repo, file: c.file, line: c.line,
+      sonarRule: c.sonarRule ?? 'S5852/S8786',
+      sonarIssueKey: c.sonarIssueKey ?? '',
+      before: c.pattern, after: c.pattern,
+      attackLength: 0, beforeMs: 0, afterMs: 0, growth: [],
+      reachability: { label: 'unknown', reason: 'not analyzed' },
+      equivalence: { verdict: 'unprovable', examples: [], reason: 'not analyzed' },
+      tests: 'skipped', gate: 'NONE', decision: 'needs-human', reasons: [],
+      tirionSessionId: '', tirionAttempts: 0, evidenceDir: caseEvidenceDir,
+    };
+    upsertCase(report, entry);
+    return entry;
+  };
+
+  const transientAttempts = new Map<string, number>();
+  const doneCases = new Set<string>();
+  const allKnownCases = new Map<string, Case>();
+  let tickNumber = 0;
+
+  const shouldStop = (): boolean => !!(deadline && nowFn().getTime() >= deadline.getTime());
+  const markDeadlineStop = (): void => {
+    if (deadline) writeNightLog(nightDir, `NIGHT_STOP reason=until deadline=${deadline.toISOString()}`);
+  };
+
+  const runOneCase = async (c: Case): Promise<'done' | 'transient' | 'stopped'> => {
+    if (shouldStop()) { markDeadlineStop(); return 'stopped'; }
+    const caseEvidenceDir = path.join('runs', night, 'cases', c.id);
+    const caseDirAbs = path.join(nightDir, 'cases', c.id);
+    fs.mkdirSync(caseDirAbs, { recursive: true });
+    const caseEntry = ensureCaseEntry(c);
+    if (caseEntry.decision === 'failed') {
+      caseEntry.decision = 'needs-human';
+      caseEntry.reasons = [];
+      upsertCase(report, caseEntry);
+    }
+    recomputeCounts(report);
+    await saveAndRender();
+
+    const state: {
+      prosecution?: Awaited<ReturnType<typeof prosecute>>;
+      fix?: Awaited<ReturnType<typeof fixWithTirion>>;
+      witness?: Awaited<ReturnType<typeof witness>>;
+      pr?: { number: number; url: string };
+      gate?: 'OK' | 'ERROR' | 'NONE';
+      decision?: ReturnType<typeof decide>;
+    } = {};
+    if (caseEntry.pr) state.pr = { ...caseEntry.pr };
+    if (caseEntry.gate && caseEntry.gate !== 'NONE') state.gate = caseEntry.gate;
+    if (caseEntry.after && caseEntry.after !== caseEntry.before) {
+      state.fix = { ok: true, newSource: caseEntry.after, newFlags: c.flags, sessionId: caseEntry.tirionSessionId, outcome: 'fixed', exitCode: 0, attempts: caseEntry.tirionAttempts, changedFiles: [c.file] } as any;
+    }
+    if (caseEntry.attackLength > 0) {
+      state.prosecution = {
+        confirmed: caseEntry.decision !== 'not-reproduced',
+        beforeMs: caseEntry.beforeMs,
+        attack: '',
+        attackLength: caseEntry.attackLength,
+        growth: caseEntry.growth,
+        reachability: caseEntry.reachability,
+      } as any;
+    }
+    if (caseEntry.afterMs > 0 || caseEntry.tests !== 'skipped' || caseEntry.equivalence.verdict !== 'unprovable') {
+      state.witness = {
+        safe: true,
+        attackFixed: caseEntry.afterMs > 0 || caseEntry.decision === 'merged' || caseEntry.decision === 'needs-human',
+        afterMs: caseEntry.afterMs,
+        equivalence: caseEntry.equivalence,
+        testsPass: caseEntry.tests === 'skipped' ? null : caseEntry.tests === 'pass',
+        newSource: caseEntry.after,
+      } as any;
+    }
+
+    const target = config.targets.find((t) => t.repo === c.repo) ?? config.targets[0];
+    const targetGit = await getTargetGit(target);
+    const worktreeDir = isDrillMode()
+      ? path.resolve(process.cwd(), '..', `worktree-${c.id}`)
+      : computeWorktreeDir(config, target, c.id);
+    let worktreePrepared = fs.existsSync(worktreeDir) && !isDrillMode();
+
+    try {
+      await runCaseSteps(nightDir, c.id, [
+        {
+          stepId: 'prosecute',
+          handler: async () => {
+            if (isDrillMode()) {
+              const prosecutionResult = {
+                confirmed: true,
+                beforeMs: 2000 as number | 'timeout',
+                attack: 'a'.repeat(50) + '!',
+                attackLength: 51,
+                growth: [{ len: 10, ms: 1 as number | 'timeout' }, { len: 20, ms: 50 as number | 'timeout' }],
+                reachability: { label: 'internal' as const, reason: 'drill simulated case' },
+              };
+              state.prosecution = prosecutionResult;
+              fs.writeFileSync(path.join(caseDirAbs, 'attack.json'), JSON.stringify(prosecutionResult, null, 2));
+              fs.writeFileSync(path.join(caseDirAbs, 'timings.json'), JSON.stringify({ beforeMs: prosecutionResult.beforeMs, growth: prosecutionResult.growth }, null, 2));
+              caseEntry.attackLength = prosecutionResult.attackLength;
+              caseEntry.beforeMs = 2000;
+              caseEntry.growth = [{ len: 10, ms: 1 }, { len: 20, ms: 50 }];
+              caseEntry.reachability = prosecutionResult.reachability;
+              upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+              return { result: prosecutionResult };
+            }
+            const prosecutionResult = await prosecuteFn(c, { timeoutMs: config.attackTimeoutMs, slowMs: config.slowMs });
+            state.prosecution = prosecutionResult;
+            fs.writeFileSync(path.join(caseDirAbs, 'attack.json'), JSON.stringify({
+              attack: prosecutionResult.attack, attackLength: prosecutionResult.attackLength, beforeMs: prosecutionResult.beforeMs,
+            }, null, 2));
+            fs.writeFileSync(path.join(caseDirAbs, 'timings.json'), JSON.stringify({ beforeMs: prosecutionResult.beforeMs, growth: prosecutionResult.growth }, null, 2));
+            caseEntry.attackLength = prosecutionResult.attackLength;
+            caseEntry.beforeMs = prosecutionResult.beforeMs === 'timeout' ? config.attackTimeoutMs : prosecutionResult.beforeMs;
+            caseEntry.growth = prosecutionResult.growth.map((g) => ({ len: g.len, ms: g.ms === 'timeout' ? config.attackTimeoutMs : g.ms }));
+            caseEntry.reachability = prosecutionResult.reachability;
+            if (!prosecutionResult.confirmed) { caseEntry.decision = 'not-reproduced'; caseEntry.reasons = ['attack not reproduced']; }
+            upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+            return { result: prosecutionResult };
+          },
+        },
+        {
+          stepId: 'fix',
+          handler: async () => {
+            if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
+            if (isSimulateMode()) {
+              const fixResult = { ok: true, newSource: '(a)+$', newFlags: '', sessionId: 'sim-session', outcome: 'fixed', exitCode: 0, attempts: 1, changedFiles: [c.file] };
+              state.fix = fixResult as any;
+              fs.writeFileSync(path.join(caseDirAbs, 'tirion-result.json'), JSON.stringify(fixResult, null, 2));
+              caseEntry.tirionSessionId = fixResult.sessionId;
+              caseEntry.tirionAttempts = fixResult.attempts;
+              caseEntry.after = fixResult.newSource;
+              upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+              return { result: fixResult };
+            }
+            const wt = isDrillMode() ? worktreeDir : ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
+            worktreePrepared = true;
+            const fixResult = await withNetworkRetry(() => fixFn({
+              caseRecord: c,
+              worktree: wt,
+              attackPreview: (state.prosecution?.attack ?? '').slice(0, 120),
+              attackLength: state.prosecution?.attackLength ?? 0,
+              growth: state.prosecution?.growth ?? [],
+              memoryHints: [],
+              sonarRule: c.sonarRule ?? 'S5852/S8786',
+              sonarIssueKey: c.sonarIssueKey ?? '',
+            }), retryOpts());
+            state.fix = fixResult;
+            fs.writeFileSync(path.join(caseDirAbs, 'tirion-result.json'), JSON.stringify(fixResult, null, 2));
+            caseEntry.tirionSessionId = fixResult.sessionId ?? '';
+            caseEntry.tirionAttempts = fixResult.attempts;
+            if (fixResult.ok && fixResult.newSource) caseEntry.after = fixResult.newSource;
+            upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+            return { result: fixResult };
+          },
+        },
+        {
+          stepId: 'witness',
+          handler: async () => {
+            if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
+            writeNightLog(nightDir, `WITNESS_START case=${c.id}`);
+            await maybeSleepForDrill('witness', sleepFn);
+            if (isSimulateMode()) {
+              const witnessResult = {
+                safe: true, attackFixed: true, afterMs: 0.2 as number | 'timeout',
+                equivalence: { verdict: 'equivalent' as const, examples: [] as string[], reason: '' },
+                testsPass: true as boolean | null,
+                newSource: state.fix?.newSource ?? c.pattern,
+              };
+              state.witness = { ...witnessResult } as any;
+              fs.writeFileSync(path.join(caseDirAbs, 'witness.json'), JSON.stringify(witnessResult, null, 2));
+              caseEntry.afterMs = 0.2;
+              caseEntry.equivalence = witnessResult.equivalence;
+              caseEntry.tests = 'pass';
+              upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+              return { result: witnessResult };
+            }
+            if (!worktreePrepared) {
+              ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
+              worktreePrepared = true;
+            }
+            const wt = computeWorktreeDir(config, target, c.id);
+            const newSource = state.fix?.newSource ?? c.pattern;
+            const newFlags = state.fix?.newFlags ?? c.flags;
+            const witnessResult = await witnessFn(c, newSource, newFlags, state.prosecution!, { worktree: wt, testCmd: target?.testCmd });
+            state.witness = witnessResult;
+            fs.writeFileSync(path.join(caseDirAbs, 'witness.json'), JSON.stringify(witnessResult, null, 2));
+            caseEntry.afterMs = witnessResult.afterMs === 'timeout' ? config.attackTimeoutMs : witnessResult.afterMs;
+            caseEntry.equivalence = witnessResult.equivalence;
+            caseEntry.tests = witnessResult.testsPass === null ? 'skipped' : witnessResult.testsPass ? 'pass' : 'fail';
+            upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+            return { result: witnessResult };
+          },
+        },
+        {
+          stepId: 'pr',
+          handler: async () => {
+            if (dryRun) return { result: { skipped: true, reason: 'dry-run' } };
+            if (isSimulateMode()) return { result: { skipped: true, reason: 'simulate' } };
+            if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
+            if (!state.fix?.ok) return { result: { skipped: true, reason: 'fix-not-ok' } };
+            if (!state.witness?.safe || !state.witness?.attackFixed) {
+              return { result: { skipped: true, reason: 'witness-not-passed' } };
+            }
+            const branch = `backtrack/${c.id}`;
+            const wt = ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
+            worktreePrepared = true;
+            const worktreeGit = targetGit.forCwd(wt);
+            const changed = Array.isArray(state.fix.changedFiles) && state.fix.changedFiles.length > 0
+              ? state.fix.changedFiles
+              : [c.file];
+            worktreeGit.commit(changed, `Fix ReDoS in ${c.file}:${c.line} (Backtrack case ${c.id})`);
+            await withNetworkRetry(() => { worktreeGit.push(branch, 'origin'); }, retryOpts());
+            const pr = await withNetworkRetry(() => targetGit.openPr(
+              branch,
+              `fix(regex): harden ${c.file}:${c.line} against ReDoS`,
+              prBody(c, state.prosecution, state.witness, state.gate ?? 'NONE', state.fix?.sessionId),
+              target?.branch ?? 'main',
+              `${c.id}:pr`,
+            ), retryOpts());
+            state.pr = { number: pr.number, url: pr.url };
+            caseEntry.pr = state.pr;
+            fs.writeFileSync(path.join(caseDirAbs, 'pr.json'), JSON.stringify(state.pr, null, 2));
+            upsertCase(report, caseEntry); saveReport(nightDir, report);
+            writeNightLog(nightDir, `PR_READY case=${c.id} pr=${state.pr.number} url=${state.pr.url}`);
+            return { result: state.pr };
+          },
+        },
+        {
+          stepId: 'gate',
+          handler: async () => {
+            if (dryRun || isSimulateMode()) {
+              state.gate = 'NONE';
+              caseEntry.gate = 'NONE';
+              upsertCase(report, caseEntry); saveReport(nightDir, report);
+              return { result: { status: 'NONE', skipped: true, reason: dryRun ? 'dry-run' : 'simulate' } };
+            }
+            if (!state.pr) {
+              state.gate = 'NONE'; caseEntry.gate = 'NONE';
+              return { result: { status: 'NONE', skipped: true, reason: 'no-pr' } };
+            }
+            const status = await withNetworkRetry(() => sonar.waitForAnalysis(target?.sonarProjectKey ?? c.repo, String(state.pr!.number)), retryOpts());
+            state.gate = status; caseEntry.gate = status;
+            upsertCase(report, caseEntry); saveReport(nightDir, report);
+            return { result: { status } };
+          },
+        },
+        {
+          stepId: 'decide',
+          handler: async () => {
+            if (state.prosecution && !state.prosecution.confirmed) {
+              const decisionResult = { decision: 'not-reproduced' as const, reasons: ['attack not reproduced'] };
+              caseEntry.decision = 'not-reproduced';
+              caseEntry.reasons = decisionResult.reasons;
+              upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+              return { result: decisionResult };
+            }
+            const decisionResult = decide({
+              attackFixed: state.witness?.attackFixed ?? false,
+              equivalence: state.witness?.equivalence?.verdict ?? 'unprovable',
+              testsPass: state.witness?.testsPass ?? null,
+              gate: state.gate ?? 'NONE',
+            });
+            state.decision = decisionResult;
+            caseEntry.decision = decisionResult.decision;
+            caseEntry.reasons = decisionResult.reasons;
+            upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+
+            if (!dryRun && state.pr) {
+              if (decisionResult.decision === 'merged') {
+                await withNetworkRetry(() => { targetGit.merge(state.pr!.number, 'squash'); }, retryOpts());
+                writeNightLog(nightDir, `MERGED case=${c.id} pr=${state.pr.number}`);
+                addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: c.id, text: `Merged PR #${state.pr.number}` });
+              } else {
+                await withNetworkRetry(() => { targetGit.label(state.pr!.number, 'needs-human'); }, retryOpts());
+                await withNetworkRetry(() => { targetGit.comment(state.pr!.number, `Backtrack parked this case: ${decisionResult.reasons.join('; ')}`, `parked:${c.id}`); }, retryOpts());
+                writeNightLog(nightDir, `PARKED case=${c.id} pr=${state.pr.number} reasons=${decisionResult.reasons.join('|')}`);
+                addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: c.id, text: `Parked PR #${state.pr.number}: ${decisionResult.reasons.join('; ')}` });
+              }
+            } else if (dryRun) {
+              writeNightLog(nightDir, `DRY_RUN case=${c.id} decision=${decisionResult.decision}`);
+            }
+            return { result: decisionResult };
+          },
+        },
+      ]);
+      return 'done';
+    } catch (err) {
+      if (err instanceof NetworkRetryDeadlineError) {
+        const msg = safeError(err.causeError ?? err);
+        writeNightLog(nightDir, `NETWORK_DEADLINE case=${c.id} error=${msg}`);
+        addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: c.id, text: `Stopped waiting for network (deadline): ${msg}` });
+        await saveAndRender();
+        return 'stopped';
+      }
+      const msg = safeError(err);
+      if (isTransientCaseFailure(err)) {
+        const attempts = (transientAttempts.get(c.id) ?? 0) + 1;
+        transientAttempts.set(c.id, attempts);
+        if (attempts <= maxTransientRetries) {
+          caseEntry.decision = 'needs-human';
+          caseEntry.reasons = [`transient error (will retry ${attempts}/${maxTransientRetries}): ${msg}`];
+          upsertCase(report, caseEntry); recomputeCounts(report);
+          addEvent(report, { at: new Date().toISOString(), kind: 'retry', caseId: c.id, text: msg });
+          saveReport(nightDir, report);
+          await writeReportFn(nightDir).catch(() => undefined);
+          writeNightLog(nightDir, `CASE_TRANSIENT case=${c.id} attempt=${attempts} error=${msg}`);
+          return 'transient';
+        }
+      }
+      caseEntry.decision = 'failed';
+      caseEntry.reasons = [msg];
+      upsertCase(report, caseEntry); recomputeCounts(report);
+      addEvent(report, { at: new Date().toISOString(), kind: 'failure', caseId: c.id, text: msg });
+      report.status = 'error';
+      report.error = { agent: 'runner', message: msg, resumeCommand: `backtrack run --until 07:00` };
+      saveReport(nightDir, report);
+      await writeReportFn(nightDir).catch(() => undefined);
+      writeNightLog(nightDir, `CASE_FAILED case=${c.id} error=${msg}`);
+      // continue with next case
+      return 'done';
+    } finally {
+      if (worktreePrepared && !isDrillMode() && !isSimulateMode()) {
+        const wt = computeWorktreeDir(config, target, c.id);
+        cleanupWorktree(targetGit, wt);
+        writeNightLog(nightDir, `WORKTREE_REMOVED case=${c.id} path=${wt}`);
+      }
+    }
+  };
+
+  const scoutAllTargets = async (): Promise<Case[]> => {
     if (isSimulateMode()) {
-      // Deterministic fake case for unit tests only (never used by drill default).
-      allCases = [{
+      return [{
         id: 'drillcase0001',
         repo: config.targets[0]?.repo ?? 'local/drill',
         file: 'src/target.ts',
@@ -310,329 +687,174 @@ export async function runNight(opts: {
         sonarIssueKey: 'DRILL:S5852',
         source: 'scan',
       }];
-    } else {
-      for (const target of config.targets) {
-        try {
-          const cases = await scout(sonar, {
-            repo: target.repo,
-            sonarProjectKey: target.sonarProjectKey,
-            localPath: resolveTargetLocalPath(target),
-          });
-          allCases.push(...cases);
-        } catch (err) {
-          const msg = safeError(err);
-          writeNightLog(nightDir, `SCOUT_WARN target=${target.repo} error=${msg}`);
-          addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: '', text: `Scout failed for ${target.repo}: ${msg}` });
-          saveReport(nightDir, report);
-        }
-      }
     }
-
-    const seen = new Set<string>();
-    allCases = allCases.filter((c) => {
-      if (seen.has(c.id)) return false;
-      seen.add(c.id);
-      return true;
-    });
-
-    report.counts.found = allCases.length;
-    saveReport(nightDir, report);
-
-    for (const c of allCases) {
-      if (opts.maxCases !== undefined && processed >= opts.maxCases) break;
-      if (deadline && Date.now() >= deadline.getTime()) {
-        writeNightLog(nightDir, `NIGHT_STOP reason=until deadline=${deadline.toISOString()}`);
-        break;
-      }
-
-      const caseEvidenceDir = path.join('runs', night, 'cases', c.id);
-      const caseDirAbs = path.join(nightDir, 'cases', c.id);
-      fs.mkdirSync(caseDirAbs, { recursive: true });
-
-      const caseEntry: ReportCase = {
-        id: c.id,
-        repo: c.repo,
-        file: c.file,
-        line: c.line,
-        sonarRule: c.sonarRule ?? 'S5852/S8786',
-        sonarIssueKey: c.sonarIssueKey ?? '',
-        before: c.pattern,
-        after: c.pattern,
-        attackLength: 0,
-        beforeMs: 0,
-        afterMs: 0,
-        growth: [],
-        reachability: { label: 'unknown', reason: 'not analyzed' },
-        equivalence: { verdict: 'unprovable', examples: [], reason: 'not analyzed' },
-        tests: 'skipped',
-        gate: 'NONE',
-        decision: 'needs-human',
-        reasons: [],
-        tirionSessionId: '',
-        tirionAttempts: 0,
-        evidenceDir: caseEvidenceDir,
-      };
-      upsertCase(report, caseEntry);
-      recomputeCounts(report);
-      saveReport(nightDir, report);
-      await writeMorningReport(nightDir).catch(() => undefined);
-
-      const state: {
-        prosecution?: Awaited<ReturnType<typeof prosecute>>;
-        fix?: Awaited<ReturnType<typeof fixWithTirion>>;
-        witness?: Awaited<ReturnType<typeof witness>>;
-        pr?: { number: number; url: string };
-        gate?: 'OK' | 'ERROR' | 'NONE';
-        decision?: ReturnType<typeof decide>;
-      } = {};
-
-      const target = config.targets.find((t) => t.repo === c.repo) ?? config.targets[0];
-      const targetGit = getTargetGit(target);
-      const worktreeDir = isDrillMode()
-        ? path.resolve(process.cwd(), '..', `worktree-${c.id}`)
-        : computeWorktreeDir(config, target, c.id);
-      let worktreePrepared = false;
-
+    const found: Case[] = [];
+    for (const target of config.targets) {
+      if (shouldStop()) break;
       try {
-        await runCaseSteps(nightDir, c.id, [
-          {
-            stepId: 'prosecute',
-            handler: async () => {
-              if (isDrillMode()) {
-                const prosecutionResult = {
-                  confirmed: true,
-                  beforeMs: 2000 as number | 'timeout',
-                  attack: 'a'.repeat(50) + '!',
-                  attackLength: 51,
-                  growth: [{ len: 10, ms: 1 as number | 'timeout' }, { len: 20, ms: 50 as number | 'timeout' }],
-                  reachability: { label: 'internal' as const, reason: 'drill simulated case' },
-                };
-                state.prosecution = prosecutionResult;
-                fs.writeFileSync(path.join(caseDirAbs, 'attack.json'), JSON.stringify(prosecutionResult, null, 2));
-                fs.writeFileSync(path.join(caseDirAbs, 'timings.json'), JSON.stringify({ beforeMs: prosecutionResult.beforeMs, growth: prosecutionResult.growth }, null, 2));
-                caseEntry.attackLength = prosecutionResult.attackLength;
-                caseEntry.beforeMs = 2000;
-                caseEntry.growth = [{ len: 10, ms: 1 }, { len: 20, ms: 50 }];
-                caseEntry.reachability = prosecutionResult.reachability;
-                upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
-                return { result: prosecutionResult };
-              }
-              const prosecutionResult = await prosecute(c, { timeoutMs: config.attackTimeoutMs, slowMs: config.slowMs });
-              state.prosecution = prosecutionResult;
-              fs.writeFileSync(path.join(caseDirAbs, 'attack.json'), JSON.stringify({
-                attack: prosecutionResult.attack, attackLength: prosecutionResult.attackLength, beforeMs: prosecutionResult.beforeMs,
-              }, null, 2));
-              fs.writeFileSync(path.join(caseDirAbs, 'timings.json'), JSON.stringify({ beforeMs: prosecutionResult.beforeMs, growth: prosecutionResult.growth }, null, 2));
-              caseEntry.attackLength = prosecutionResult.attackLength;
-              caseEntry.beforeMs = prosecutionResult.beforeMs === 'timeout' ? config.attackTimeoutMs : prosecutionResult.beforeMs;
-              caseEntry.growth = prosecutionResult.growth.map((g) => ({ len: g.len, ms: g.ms === 'timeout' ? config.attackTimeoutMs : g.ms }));
-              caseEntry.reachability = prosecutionResult.reachability;
-              if (!prosecutionResult.confirmed) { caseEntry.decision = 'not-reproduced'; caseEntry.reasons = ['attack not reproduced']; }
-              upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
-              return { result: prosecutionResult };
-            },
-          },
-          {
-            stepId: 'fix',
-            handler: async () => {
-              if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
-              if (isSimulateMode()) {
-                const fixResult = { ok: true, newSource: '(a)+$', newFlags: '', sessionId: 'sim-session', outcome: 'fixed', exitCode: 0, attempts: 1, changedFiles: [c.file] };
-                state.fix = fixResult;
-                fs.writeFileSync(path.join(caseDirAbs, 'tirion-result.json'), JSON.stringify(fixResult, null, 2));
-                caseEntry.tirionSessionId = fixResult.sessionId;
-                caseEntry.tirionAttempts = fixResult.attempts;
-                caseEntry.after = fixResult.newSource;
-                upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
-                return { result: fixResult };
-              }
-              const wt = ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
-              worktreePrepared = true;
-              const fixResult = await fixWithTirion({
-                caseRecord: c,
-                worktree: wt,
-                attackPreview: (state.prosecution?.attack ?? '').slice(0, 120),
-                attackLength: state.prosecution?.attackLength ?? 0,
-                growth: state.prosecution?.growth ?? [],
-                memoryHints: [],
-                sonarRule: c.sonarRule ?? 'S5852/S8786',
-                sonarIssueKey: c.sonarIssueKey ?? '',
-              });
-              state.fix = fixResult;
-              fs.writeFileSync(path.join(caseDirAbs, 'tirion-result.json'), JSON.stringify(fixResult, null, 2));
-              caseEntry.tirionSessionId = fixResult.sessionId ?? '';
-              caseEntry.tirionAttempts = fixResult.attempts;
-              if (fixResult.ok && fixResult.newSource) caseEntry.after = fixResult.newSource;
-              upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
-              return { result: fixResult };
-            },
-          },
-          {
-            stepId: 'witness',
-            handler: async () => {
-              if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
-              writeNightLog(nightDir, `WITNESS_START case=${c.id}`);
-              await maybeSleepForDrill('witness');
-              if (isSimulateMode()) {
-                const witnessResult = {
-                  safe: true, attackFixed: true, afterMs: 0.2 as number | 'timeout',
-                  equivalence: { verdict: 'equivalent' as const, examples: [] as string[], reason: '' },
-                  testsPass: true as boolean | null,
-                  newSource: state.fix?.newSource ?? c.pattern,
-                };
-                state.witness = { ...witnessResult };
-                fs.writeFileSync(path.join(caseDirAbs, 'witness.json'), JSON.stringify(witnessResult, null, 2));
-                caseEntry.afterMs = 0.2;
-                caseEntry.equivalence = witnessResult.equivalence;
-                caseEntry.tests = 'pass';
-                upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
-                return { result: witnessResult };
-              }
-              if (!worktreePrepared) {
-                ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
-                worktreePrepared = true;
-              }
-              const wt = computeWorktreeDir(config, target, c.id);
-              const newSource = state.fix?.newSource ?? c.pattern;
-              const newFlags = state.fix?.newFlags ?? c.flags;
-              const witnessResult = await witness(c, newSource, newFlags, state.prosecution!, { worktree: wt, testCmd: target?.testCmd });
-              state.witness = witnessResult;
-              fs.writeFileSync(path.join(caseDirAbs, 'witness.json'), JSON.stringify(witnessResult, null, 2));
-              caseEntry.afterMs = witnessResult.afterMs === 'timeout' ? config.attackTimeoutMs : witnessResult.afterMs;
-              caseEntry.equivalence = witnessResult.equivalence;
-              caseEntry.tests = witnessResult.testsPass === null ? 'skipped' : witnessResult.testsPass ? 'pass' : 'fail';
-              upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
-              return { result: witnessResult };
-            },
-          },
-          {
-            stepId: 'pr',
-            handler: async () => {
-              if (dryRun) return { result: { skipped: true, reason: 'dry-run' } };
-              if (isSimulateMode()) return { result: { skipped: true, reason: 'simulate' } };
-              if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
-              if (!state.fix?.ok) return { result: { skipped: true, reason: 'fix-not-ok' } };
-              // Only open PR after witness passes (safety + attack fixed + tests pass decision happens later,
-              // but the spec requires "after the witness step passes, commit... push... and open the PR").
-              if (!state.witness?.safe || !state.witness?.attackFixed) {
-                return { result: { skipped: true, reason: 'witness-not-passed' } };
-              }
-              const branch = `backtrack/${c.id}`;
-              const wt = ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
-              worktreePrepared = true;
-              const worktreeGit = targetGit.forCwd(wt);
-
-              // Commit the change in the worktree (idempotent: if nothing to commit, commit() is a no-op).
-              const changed = Array.isArray(state.fix.changedFiles) && state.fix.changedFiles.length > 0
-                ? state.fix.changedFiles
-                : [c.file];
-              worktreeGit.commit(changed, `Fix ReDoS in ${c.file}:${c.line} (Backtrack case ${c.id})`);
-
-              // Push branch to origin of that target.
-              worktreeGit.push(branch, 'origin');
-
-              // Open PR against target.branch with evidence and idempotency marker.
-              const pr = targetGit.openPr(
-                branch,
-                `fix(regex): harden ${c.file}:${c.line} against ReDoS`,
-                prBody(c, state.prosecution, state.witness, state.gate ?? 'NONE', state.fix?.sessionId),
-                target?.branch ?? 'main',
-                `${c.id}:pr`,
-              );
-              state.pr = { number: pr.number, url: pr.url };
-              caseEntry.pr = state.pr;
-              fs.writeFileSync(path.join(caseDirAbs, 'pr.json'), JSON.stringify(state.pr, null, 2));
-              upsertCase(report, caseEntry); saveReport(nightDir, report);
-              writeNightLog(nightDir, `PR_READY case=${c.id} pr=${state.pr.number} url=${state.pr.url}`);
-              return { result: state.pr };
-            },
-          },
-          {
-            stepId: 'gate',
-            handler: async () => {
-              if (dryRun || isSimulateMode()) {
-                state.gate = 'NONE';
-                caseEntry.gate = 'NONE';
-                upsertCase(report, caseEntry); saveReport(nightDir, report);
-                return { result: { status: 'NONE', skipped: true, reason: dryRun ? 'dry-run' : 'simulate' } };
-              }
-              if (!state.pr) {
-                state.gate = 'NONE'; caseEntry.gate = 'NONE';
-                return { result: { status: 'NONE', skipped: true, reason: 'no-pr' } };
-              }
-              const status = await sonar.waitForAnalysis(target?.sonarProjectKey ?? c.repo, String(state.pr.number));
-              state.gate = status; caseEntry.gate = status;
-              upsertCase(report, caseEntry); saveReport(nightDir, report);
-              return { result: { status } };
-            },
-          },
-          {
-            stepId: 'decide',
-            handler: async () => {
-              if (state.prosecution && !state.prosecution.confirmed) {
-                const decisionResult = { decision: 'not-reproduced' as const, reasons: ['attack not reproduced'] };
-                caseEntry.decision = 'not-reproduced';
-                caseEntry.reasons = decisionResult.reasons;
-                upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
-                return { result: decisionResult };
-              }
-              const decisionResult = decide({
-                attackFixed: state.witness?.attackFixed ?? false,
-                equivalence: state.witness?.equivalence?.verdict ?? 'unprovable',
-                testsPass: state.witness?.testsPass ?? null,
-                gate: state.gate ?? 'NONE',
-              });
-              state.decision = decisionResult;
-              caseEntry.decision = decisionResult.decision;
-              caseEntry.reasons = decisionResult.reasons;
-              upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
-
-              if (!dryRun && state.pr) {
-                if (decisionResult.decision === 'merged') {
-                  targetGit.merge(state.pr.number, 'squash');
-                  writeNightLog(nightDir, `MERGED case=${c.id} pr=${state.pr.number}`);
-                  addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: c.id, text: `Merged PR #${state.pr.number}` });
-                } else {
-                  targetGit.label(state.pr.number, 'needs-human');
-                  targetGit.comment(state.pr.number, `Backtrack parked this case: ${decisionResult.reasons.join('; ')}`, `parked:${c.id}`);
-                  writeNightLog(nightDir, `PARKED case=${c.id} pr=${state.pr.number} reasons=${decisionResult.reasons.join('|')}`);
-                  addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: c.id, text: `Parked PR #${state.pr.number}: ${decisionResult.reasons.join('; ')}` });
-                }
-              } else if (dryRun) {
-                writeNightLog(nightDir, `DRY_RUN case=${c.id} decision=${decisionResult.decision}`);
-              }
-              return { result: decisionResult };
-            },
-          },
-        ]);
+        const cases = await withNetworkRetry(() => scoutFn(sonar, {
+          repo: target.repo,
+          sonarProjectKey: target.sonarProjectKey,
+          localPath: resolveTargetLocalPath(target),
+        }), retryOpts());
+        found.push(...cases);
       } catch (err) {
+        if (err instanceof NetworkRetryDeadlineError) throw err;
         const msg = safeError(err);
-        caseEntry.decision = 'failed';
-        caseEntry.reasons = [msg];
-        upsertCase(report, caseEntry); recomputeCounts(report);
-        addEvent(report, { at: new Date().toISOString(), kind: 'failure', caseId: c.id, text: msg });
-        report.status = 'error';
-        report.error = { agent: 'runner', message: msg, resumeCommand: `backtrack run --until 07:00` };
+        writeNightLog(nightDir, `SCOUT_WARN target=${target.repo} error=${msg}`);
+        addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: '', text: `Scout failed for ${target.repo}: ${msg}` });
         saveReport(nightDir, report);
-        await writeMorningReport(nightDir).catch(() => undefined);
-        writeNightLog(nightDir, `CASE_FAILED case=${c.id} error=${msg}`);
-        // continue with next case
-      } finally {
-        // After a case is finished (merged, parked or failed), remove the worktree but keep the branch.
-        if (worktreePrepared && !isDrillMode() && !isSimulateMode()) {
-          const wt = computeWorktreeDir(config, target, c.id);
-          cleanupWorktree(targetGit, wt);
-          writeNightLog(nightDir, `WORKTREE_REMOVED case=${c.id} path=${wt}`);
+      }
+    }
+    const seen = new Set<string>();
+    return found.filter((c) => { if (seen.has(c.id)) return false; seen.add(c.id); return true; });
+  };
+
+  const recheckOpenPrGates = async (): Promise<number> => {
+    for (const entry of report.cases) {
+      if (!entry.pr) continue;
+      if (entry.decision !== 'needs-human') continue;
+      if (dryRun || isSimulateMode()) continue;
+      const c = allKnownCases.get(entry.id);
+      const target = config.targets.find((t) => t.repo === (c?.repo ?? entry.repo)) ?? config.targets[0];
+      if (shouldStop()) break;
+      try {
+        const status = await withNetworkRetry(() => sonar.gate(target.sonarProjectKey, { pullRequest: String(entry.pr!.number) }), retryOpts());
+        entry.gate = status;
+        const decisionResult = decide({
+          attackFixed: (entry.afterMs > 0 && entry.afterMs < config.attackTimeoutMs) || entry.after !== entry.before,
+          equivalence: entry.equivalence.verdict,
+          testsPass: entry.tests === 'skipped' ? null : entry.tests === 'pass',
+          gate: status,
+        });
+        if (decisionResult.decision === 'merged') {
+          const targetGit = await getTargetGit(target);
+          await withNetworkRetry(() => { targetGit.merge(entry.pr!.number, 'squash'); }, retryOpts());
+          entry.decision = 'merged';
+          entry.reasons = [];
+          writeNightLog(nightDir, `MERGED case=${entry.id} pr=${entry.pr.number}`);
+          addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: entry.id, text: `Merged PR #${entry.pr.number} on recheck` });
+        } else if (status !== 'NONE') {
+          entry.reasons = decisionResult.reasons;
+        }
+        upsertCase(report, entry);
+      } catch (err) {
+        if (err instanceof NetworkRetryDeadlineError) throw err;
+        const msg = safeError(err);
+        writeNightLog(nightDir, `GATE_RECHECK_WARN case=${entry.id} error=${msg}`);
+        addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: entry.id, text: `Gate recheck failed: ${msg}` });
+      }
+    }
+    const openPrs = report.cases.filter((e) => e.pr && e.decision === 'needs-human').length;
+    recomputeCounts(report);
+    return openPrs;
+  };
+
+  try {
+    const firstPass = async (): Promise<'ok' | 'stopped'> => {
+      let allCases: Case[] = [];
+      try {
+        allCases = await scoutAllTargets();
+      } catch (err) {
+        if (err instanceof NetworkRetryDeadlineError) {
+          const msg = safeError(err.causeError ?? err);
+          writeNightLog(nightDir, `NETWORK_DEADLINE phase=scout error=`);
+          addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: '', text: `Stopped waiting for network (deadline): ` });
+          await saveAndRender();
+          return 'stopped';
+        }
+        throw err;
+      }
+      for (const c of allCases) { allKnownCases.set(c.id, c); }
+      report.counts.found = allKnownCases.size;
+      await saveAndRender();
+
+      for (const c of allCases) {
+        if (opts.maxCases !== undefined && processed >= opts.maxCases) break;
+        if (shouldStop()) { markDeadlineStop(); return 'stopped'; }
+        processed++;
+        const result = await runOneCase(c);
+        if (result === 'stopped') return 'stopped';
+        if (result === 'done') doneCases.add(c.id);
+        await saveAndRender();
+      }
+      return 'ok';
+    };
+
+    const first = await firstPass();
+    if (first === 'stopped') {
+      // will finalize below
+    } else if (deadline) {
+      const intervalMs = Math.max(1, (config.watchIntervalMinutes ?? 15)) * 60_000;
+      while (!shouldStop()) {
+        const remaining = deadline.getTime() - nowFn().getTime();
+        if (remaining <= 0) break;
+        const waitMs = Math.min(intervalMs, remaining);
+        await sleepFn(waitMs);
+        if (shouldStop()) break;
+        tickNumber++;
+        let newCasesCount = 0;
+        let retried = 0;
+        try {
+          const rescouted = await scoutAllTargets();
+          for (const c of rescouted) {
+            if (!allKnownCases.has(c.id)) {
+              allKnownCases.set(c.id, c);
+              newCasesCount++;
+            }
+          }
+          const openPrs = await recheckOpenPrGates();
+
+          for (const [id, c] of allKnownCases.entries()) {
+            if (shouldStop()) break;
+            const entry = report.cases.find((x) => x.id === id);
+            const isDone = doneCases.has(id) || (entry && (entry.decision === 'merged' || entry.decision === 'not-reproduced'));
+            if (isDone) continue;
+            const attempts = transientAttempts.get(id) ?? 0;
+            if (entry && entry.decision === 'failed') continue;
+            const isNew = !entry;
+            const isTransientRetry = attempts > 0 && attempts <= maxTransientRetries && entry?.decision !== 'merged' && entry?.decision !== 'not-reproduced';
+            if (!isNew && !isTransientRetry) continue;
+            if (isTransientRetry) retried++;
+            if (opts.maxCases !== undefined && processed >= opts.maxCases) continue;
+            processed++;
+            const result = await runOneCase(c);
+            if (result === 'stopped') break;
+            if (result === 'done') doneCases.add(id);
+          }
+
+          const openPrsAfter = report.cases.filter((e) => e.pr && e.decision === 'needs-human').length;
+          report.counts.found = allKnownCases.size;
+          recomputeCounts(report);
+          const watchMsg = `WATCH_TICK n=${tickNumber} open_prs=${openPrsAfter} retried=${retried} new_cases=${newCasesCount}`;
+          writeNightLog(nightDir, watchMsg);
+          addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: '', text: watchMsg });
+          await saveAndRender();
+        } catch (err) {
+          if (err instanceof NetworkRetryDeadlineError) {
+            const msg = safeError(err.causeError ?? err);
+            writeNightLog(nightDir, `NETWORK_DEADLINE tick=${tickNumber} error=${msg}`);
+            addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: '', text: `Stopped waiting for network (deadline): ${msg}` });
+            await saveAndRender();
+            break;
+          }
+          const msg = safeError(err);
+          writeNightLog(nightDir, `WATCH_TICK_ERROR n=${tickNumber} error=${msg}`);
+          addEvent(report, { at: new Date().toISOString(), kind: 'failure', caseId: '', text: `Watch tick ${tickNumber} error: ${msg}` });
+          await saveAndRender();
         }
       }
-
-      processed++;
-      saveReport(nightDir, report);
-      await writeMorningReport(nightDir).catch(() => undefined);
     }
 
-    if (report.status !== 'error') {
-      report.status = allCases.length === 0 ? 'empty' : 'success';
+    const hasFailures = report.cases.some((c) => c.decision === 'failed');
+    if (hasFailures) {
+      report.status = 'error';
+      if (!report.error) {
+        const failed = report.cases.find((c) => c.decision === 'failed');
+        report.error = { agent: 'runner', message: failed?.reasons?.[0] ?? 'case failed', resumeCommand: 'backtrack run --until 07:00' };
+      }
+    } else {
+      report.status = allKnownCases.size === 0 ? 'empty' : 'success';
     }
     report.endedAt = new Date().toISOString();
     report.shiftHours = msToHours(report.startedAt, report.endedAt);
@@ -652,3 +874,7 @@ export async function runNight(opts: {
     throw err;
   }
 }
+
+
+
+
