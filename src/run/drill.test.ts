@@ -163,9 +163,9 @@ test('drill wait respects --wait-minutes (fails fast when witness never appears)
     fs.writeFileSync(configPath, JSON.stringify({ targets: [] }));
 
     const started = Date.now();
-    // Use the built CLI so the spawned child uses the same node entrypoint.
-    const cliPath = path.resolve(process.cwd(), 'dist', 'cli.js');
-    const r = spawnSync(process.execPath, [cliPath, 'drill', '--config', configPath, '--wait-minutes', '0.01'], {
+    // Run the CLI from source so the test does not depend on a built dist/.
+    const cliPath = path.resolve(process.cwd(), 'src', 'cli.ts');
+    const r = spawnSync(process.execPath, ['--import', 'tsx', cliPath, 'drill', '--config', configPath, '--wait-minutes', '0.01'], {
       cwd: process.cwd(),
       encoding: 'utf8',
       env: { ...process.env, BACKTRACK_SIMULATE: '' },
