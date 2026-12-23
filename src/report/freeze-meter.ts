@@ -4,11 +4,11 @@ const MIN_MS = 0.01;
 const MAX_MS = 10000;
 const DEFAULT_WIDTH = 980;
 const LEFT_PAD = 220;
-const RIGHT_PAD = 40;
+const RIGHT_PAD = 180;
 const TOP_PAD = 28;
-const ROW_H = 28;
+const ROW_H = 40;
 const BOTTOM_PAD = 36;
-const AXIS_Y = 18;
+const AXIS_Y = 22;
 
 function clampMs(value: number): number {
   if (!Number.isFinite(value) || value <= 0) {
@@ -106,21 +106,22 @@ export function renderFreezeMeter(cases: ReportCase[], options: FreezeMeterOptio
   for (const tick of tickValues()) {
     const x = logX(tick, plotWidth);
     parts.push(
-      `<line x1="${x.toFixed(2)}" y1="${axisY - 4}" x2="${x.toFixed(2)}" y2="${axisY + 4}" stroke="currentColor" stroke-width="1" opacity="0.35"/>`,
+      `<line x1="${x.toFixed(2)}" y1="${axisY - 4}" x2="${x.toFixed(2)}" y2="${height - BOTTOM_PAD + 4}" stroke="currentColor" stroke-width="1" opacity="0.18"/>`,
     );
     parts.push(
-      `<text x="${x.toFixed(2)}" y="${axisY - 8}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7">${escapeXml(tickLabel(tick))}</text>`,
+      `<text x="${x.toFixed(2)}" y="${axisY - 8}" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">${escapeXml(tickLabel(tick))}</text>`,
     );
   }
 
   visible.forEach((reportCase, index) => {
-    const y = axisY + 18 + index * ROW_H;
+    const y = axisY + 22 + index * ROW_H;
     const beforeX = logX(reportCase.beforeMs, plotWidth);
     const afterX = logX(reportCase.afterMs, plotWidth);
     const label = shortLabel(reportCase);
     const rowLabel = `${label} ${reportCase.id}`;
+    const valueLabel = `${formatMs(reportCase.beforeMs)} -> ${formatMs(reportCase.afterMs)}`;
     parts.push(
-      `<text x="${LEFT_PAD - 10}" y="${(y + 4).toFixed(2)}" text-anchor="end" font-size="11" fill="currentColor" opacity="0.8">${escapeXml(label)}</text>`,
+      `<text x="${LEFT_PAD - 10}" y="${(y + 5).toFixed(2)}" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">${escapeXml(label)}</text>`,
     );
     parts.push(
       `<line x1="${LEFT_PAD}" y1="${y.toFixed(2)}" x2="${(width - RIGHT_PAD).toFixed(2)}" y2="${y.toFixed(2)}" stroke="currentColor" stroke-width="1" opacity="0.08"/>`,
@@ -128,21 +129,24 @@ export function renderFreezeMeter(cases: ReportCase[], options: FreezeMeterOptio
     const left = Math.min(beforeX, afterX);
     const right = Math.max(beforeX, afterX);
     parts.push(
-      `<line x1="${left.toFixed(2)}" y1="${y.toFixed(2)}" x2="${right.toFixed(2)}" y2="${y.toFixed(2)}" stroke="currentColor" stroke-width="1" opacity="0.45">` +
+      `<line x1="${left.toFixed(2)}" y1="${y.toFixed(2)}" x2="${right.toFixed(2)}" y2="${y.toFixed(2)}" stroke="currentColor" stroke-width="2" opacity="0.45">` +
         `<title>${escapeXml(rowLabel)}: ${escapeXml(formatMs(reportCase.beforeMs))} to ${escapeXml(formatMs(reportCase.afterMs))}</title>` +
         `</line>`,
     );
     // before tick (red/oxblood)
     parts.push(
-      `<line x1="${beforeX.toFixed(2)}" y1="${(y - 7).toFixed(2)}" x2="${beforeX.toFixed(2)}" y2="${(y + 7).toFixed(2)}" stroke="var(--froze, #9B2C2C)" stroke-width="2">` +
+      `<line x1="${beforeX.toFixed(2)}" y1="${(y - 9).toFixed(2)}" x2="${beforeX.toFixed(2)}" y2="${(y + 9).toFixed(2)}" stroke="var(--froze, #9B2C2C)" stroke-width="2">` +
         `<title>Before: ${escapeXml(formatMs(reportCase.beforeMs))}</title>` +
         `</line>`,
     );
     // after tick (green/pine)
     parts.push(
-      `<line x1="${afterX.toFixed(2)}" y1="${(y - 7).toFixed(2)}" x2="${afterX.toFixed(2)}" y2="${(y + 7).toFixed(2)}" stroke="var(--proven, #2F6B4F)" stroke-width="2">` +
+      `<line x1="${afterX.toFixed(2)}" y1="${(y - 9).toFixed(2)}" x2="${afterX.toFixed(2)}" y2="${(y + 9).toFixed(2)}" stroke="var(--proven, #2F6B4F)" stroke-width="2">` +
         `<title>After: ${escapeXml(formatMs(reportCase.afterMs))}</title>` +
         `</line>`,
+    );
+    parts.push(
+      `<text x="${(width - RIGHT_PAD + 10).toFixed(2)}" y="${(y + 5).toFixed(2)}" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">${escapeXml(valueLabel)}</text>`,
     );
   });
 

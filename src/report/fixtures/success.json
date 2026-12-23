@@ -5,10 +5,11 @@
   "endedAt": "2026-12-23T01:38:00Z",
   "shiftHours": 6.1,
   "targets": [
+    { "repo": "nishantsingh0101/backtrack", "sonarProjectKey": "nishantsingh0101_backtrack" },
     { "repo": "nishantsingh0101/marked", "sonarProjectKey": "nishantsingh0101_marked" },
-    { "repo": "iamkun/dayjs", "sonarProjectKey": "iamkun_dayjs" }
+    { "repo": "nishantsingh0101/dayjs", "sonarProjectKey": "nishantsingh0101_dayjs" }
   ],
-  "counts": { "found": 14, "confirmed": 11, "merged": 9, "needsYou": 3, "notReproduced": 3, "failed": 1 },
+  "counts": { "found": 8, "confirmed": 7, "merged": 4, "needsYou": 2, "notReproduced": 1, "failed": 1 },
   "worst": { "caseId": "3f9a1c2b7d10", "inputLength": 37, "beforeMs": 41000, "afterMs": 0.2 },
   "cases": [
     {
@@ -42,7 +43,7 @@
     },
     {
       "id": "7ab22d91ce44",
-      "repo": "iamkun/dayjs",
+      "repo": "nishantsingh0101/dayjs",
       "file": "src/plugin/customParseFormat/index.js",
       "line": 84,
       "sonarRule": "javascript:S5852",
@@ -68,7 +69,7 @@
       "gate": "OK",
       "decision": "needs-human",
       "reasons": ["equivalence verdict is different: 3 example inputs change result"],
-      "pr": { "number": 7, "url": "https://github.com/iamkun/dayjs/pull/7" },
+      "pr": { "number": 7, "url": "https://github.com/nishantsingh0101/dayjs/pull/7" },
       "tirionSessionId": "sess_01JDAYJS001",
       "tirionAttempts": 2,
       "evidenceDir": "runs/2026-12-23/cases/7ab22d91ce44/"
@@ -103,7 +104,7 @@
     },
     {
       "id": "c44d11aa99f0",
-      "repo": "iamkun/dayjs",
+      "repo": "nishantsingh0101/dayjs",
       "file": "src/index.js",
       "line": 41,
       "sonarRule": "javascript:S5852",
@@ -124,7 +125,7 @@
       "gate": "OK",
       "decision": "merged",
       "reasons": [],
-      "pr": { "number": 8, "url": "https://github.com/iamkun/dayjs/pull/8" },
+      "pr": { "number": 8, "url": "https://github.com/nishantsingh0101/dayjs/pull/8" },
       "tirionSessionId": "sess_01JDAYJS002",
       "tirionAttempts": 1,
       "evidenceDir": "runs/2026-12-23/cases/c44d11aa99f0/"
@@ -160,7 +161,7 @@
     },
     {
       "id": "e66f33cc11b2",
-      "repo": "iamkun/dayjs",
+      "repo": "nishantsingh0101/dayjs",
       "file": "src/plugin/utc/index.js",
       "line": 19,
       "sonarRule": "javascript:S8786",
@@ -182,10 +183,65 @@
       "tirionSessionId": "",
       "tirionAttempts": 0,
       "evidenceDir": "runs/2026-12-23/cases/e66f33cc11b2/"
+    },
+    {
+      "id": "f77a44dd22c3",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/scan/regex-scan.ts",
+      "line": 88,
+      "sonarRule": "typescript:S5852",
+      "sonarIssueKey": "AZbacktrack001",
+      "before": "/^(a+)+$/",
+      "after": "/^a+$/",
+      "attackLength": 30000,
+      "beforeMs": 1200,
+      "afterMs": 0.1,
+      "growth": [
+        { "len": 1000, "ms": 2 },
+        { "len": 5000, "ms": 40 },
+        { "len": 30000, "ms": 1200 }
+      ],
+      "reachability": { "label": "internal", "reason": "used only on static scanner patterns" },
+      "equivalence": { "verdict": "equivalent", "examples": [], "reason": "" },
+      "tests": "pass",
+      "gate": "OK",
+      "decision": "merged",
+      "reasons": [],
+      "pr": { "number": 21, "url": "https://github.com/nishantsingh0101/backtrack/pull/21" },
+      "tirionSessionId": "sess_01JBACK001",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs/2026-12-23/cases/f77a44dd22c3/"
+    },
+    {
+      "id": "a88b55ee33d4",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/apply.ts",
+      "line": 57,
+      "sonarRule": "typescript:S5852",
+      "sonarIssueKey": "AZbacktrack002",
+      "before": "/(.*,)*(.*)/",
+      "after": "/([^,]*,)*([^,]*)/",
+      "attackLength": 20000,
+      "beforeMs": 900,
+      "afterMs": 0.2,
+      "growth": [
+        { "len": 1000, "ms": 2 },
+        { "len": 5000, "ms": 35 },
+        { "len": 20000, "ms": 900 }
+      ],
+      "reachability": { "label": "user-input", "reason": "parses user-supplied file globs" },
+      "equivalence": { "verdict": "unprovable", "examples": [], "reason": "recheck could not prove equivalence; generated inputs did not cover escaped separators" },
+      "tests": "fail",
+      "gate": "ERROR",
+      "decision": "failed",
+      "reasons": ["tests failed after rewrite"],
+      "tirionSessionId": "sess_01JBACK002",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs/2026-12-23/cases/a88b55ee33d4/"
     }
   ],
   "events": [
-    { "at": "2026-12-22T19:33:00Z", "kind": "note", "caseId": "", "text": "Night shift started for 2 targets." },
+    { "at": "2026-12-22T19:33:00Z", "kind": "note", "caseId": "", "text": "Night shift started for 3 targets." },
     { "at": "2026-12-22T20:04:11Z", "kind": "retry", "caseId": "7ab22d91ce44", "text": "Tirion attempt 1 failed witness (equivalence different), retrying with stricter prompt." },
     { "at": "2026-12-22T21:10:45Z", "kind": "crash", "caseId": "b10c88ef2201", "text": "Worker process exited unexpectedly during witness step." },
     { "at": "2026-12-22T21:10:52Z", "kind": "resumed", "caseId": "b10c88ef2201", "text": "RESUMED case=b10c88ef2201 at step=witness skipped=4 completed steps" },

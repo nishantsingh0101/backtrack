@@ -1,4 +1,4 @@
-import type { NightReport, ReportCase, ReportEvent } from "./types.js";
+import type { NightReport, ReportCase, ReportCounts, ReportEvent } from "./types.js";
 import { renderFreezeMeter, renderFreezeMeterForReport } from "./freeze-meter.js";
 import { renderGrowthCurve } from "./growth-curve.js";
 
@@ -81,6 +81,40 @@ function formatMs(ms: number): string {
   return `${ms.toFixed(2).replace(/0+$/, "").replace(/\.$/, "")} ms`;
 }
 
+function formatWorstFreeze(report: NightReport): string {
+  if (!report.worst) {
+    return "n/a";
+  }
+  return `${formatMs(report.worst.beforeMs)} -> ${formatMs(report.worst.afterMs)}`;
+}
+
+function caseCounts(report: NightReport): ReportCounts {
+  const found = report.cases.length;
+  let merged = 0;
+  let needsYou = 0;
+  let failed = 0;
+  let notReproduced = 0;
+  for (const reportCase of report.cases) {
+    if (reportCase.decision === "merged") {
+      merged += 1;
+    } else if (reportCase.decision === "needs-human") {
+      needsYou += 1;
+    } else if (reportCase.decision === "failed") {
+      failed += 1;
+    } else if (reportCase.decision === "not-reproduced") {
+      notReproduced += 1;
+    }
+  }
+  return {
+    found,
+    confirmed: found - notReproduced,
+    merged,
+    needsYou,
+    notReproduced,
+    failed,
+  };
+}
+
 function caseFileLabel(reportCase: ReportCase): string {
   return `${reportCase.file}:${reportCase.line}`;
 }
@@ -118,20 +152,20 @@ function statusLabel(status: NightReport["status"]): string {
 }
 
 function headline(report: NightReport): string {
+  const c = caseCounts(report);
   if (report.status === "empty") {
     const targets = report.targets.map((t) => t.repo).join(", ");
     return `Quiet night. SonarQube flagged no new regexes on ${targets || "the configured targets"}.`;
   }
   if (report.status === "in_progress") {
-    return `Night shift in progress: ${report.counts.confirmed} dangerous regexes confirmed so far, ${report.counts.merged} merged with proof, ${report.counts.needsYou} need you.`;
+    return `Night shift in progress: ${c.confirmed} dangerous regexes confirmed so far, ${c.merged} merged with proof, ${c.needsYou} need you.`;
   }
   if (report.status === "error") {
-    return `Night shift stopped: ${report.counts.merged} merged with proof before the error, ${report.counts.needsYou} still need you.`;
+    return `Night shift stopped: ${c.merged} merged with proof before the error, ${c.needsYou} still need you.`;
   }
   if (report.status === "permission") {
     return `Night shift could not start: a required permission is missing.`;
   }
-  const c = report.counts;
   return `Last night: ${c.found} regexes found, ${c.merged} merged with proof, ${c.needsYou} need you.`;
 }
 
@@ -182,8 +216,8 @@ ${opts.body}
 }
 
 function renderTopStrip(): string {
-  return `<div class="section narrow" style="padding-top:0; padding-bottom:16px;">
-  <p class="deck">One 34-character email froze a server for 5 s (zod, CVE-2023-4316). Backtrack fixes regexes like it overnight.</p>
+  return `<div class="top-strip">
+  <p>One 34-character email froze a server for 5 s (zod, CVE-2023-4316). Backtrack fixes regexes like it overnight.</p>
 </div>`;
 }
 
@@ -206,7 +240,7 @@ function renderStatusLine(report: NightReport): string {
 </div>`;
 }
 function renderMetricStrip(report: NightReport): string {
-  const c = report.counts;
+  const c = caseCounts(report);
   return `<ul class="metric-strip" aria-label="Night counts">
   <li><strong>${c.found}</strong> found</li>
   <li><strong>${c.confirmed}</strong> confirmed</li>
@@ -217,20 +251,47 @@ function renderMetricStrip(report: NightReport): string {
 </ul>`;
 }
 
+function renderKpiBand(report: NightReport): string {
+  const c = caseCounts(report);
+  const worst = report.worst;
+  const worstValue = worst
+    ? `<span class="kpi-value">${esc(formatMs(worst.beforeMs))}</span>
+    <span class="kpi-delta">-> ${esc(formatMs(worst.afterMs))}</span>`
+    : `<span class="kpi-value">n/a</span>`;
+  return `<div class="kpi-band" aria-label="Key numbers">
+  <div class="kpi">
+    <span class="kpi-value">${c.found}</span>
+    <span class="kpi-label">Found</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-value">${c.merged}</span>
+    <span class="kpi-label">Merged with proof</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-value">${c.needsYou}</span>
+    <span class="kpi-label">Need you</span>
+  </div>
+  <div class="kpi">
+    ${worstValue}
+    <span class="kpi-label">Worst freeze</span>
+  </div>
+</div>`;
+}
+
 function renderTargets(report: NightReport): string {
   if (report.targets.length === 0) {
-    return "";
+    return `<div class="rail-block">
+  <span class="rail-label">Targets</span>
+  <div class="rail-value">None configured</div>
+</div>`;
   }
   const items = report.targets
-    .map((t) => `<li><code>${esc(t.repo)}</code> <span class="mono" style="color:var(--ink-secondary)">(${esc(t.sonarProjectKey)})</span></li>`)
-    .join("\n    ");
-  return `<div class="section narrow">
-  <div class="section-header">
-    <p class="kicker">Targets</p>
-    <h2>Scanned this night</h2>
-  </div>
-  <ul class="prose" style="margin:0; padding-left:20px;">
-    ${items}
+    .map((t) => `<li><code>${esc(t.repo)}</code></li>`)
+    .join("\n      ");
+  return `<div class="rail-block">
+  <span class="rail-label">Targets</span>
+  <ul class="rail-numbers" style="display:block;">
+      ${items}
   </ul>
 </div>`;
 }
@@ -242,7 +303,7 @@ function renderWorst(report: NightReport): string {
   const w = report.worst;
   const ratio = w.afterMs > 0 ? (w.beforeMs / w.afterMs) : 0;
   const ratioNote = ratio > 0 ? ` (${esc(formatMs(w.beforeMs))} to ${esc(formatMs(w.afterMs))})` : "";
-  return `<div class="section">
+  return `<div class="section" id="worst-freeze">
   <div class="section-header">
     <p class="kicker">The night's worst regex</p>
     <h2>A ${w.inputLength}-character input froze it for ${esc(formatMs(w.beforeMs))}, now ${esc(formatMs(w.afterMs))}</h2>
@@ -297,71 +358,135 @@ function renderRegexBlock(reportCase: ReportCase): string {
 function renderCaseEvidenceLinks(reportCase: ReportCase, options: RenderOptions): string {
   const r = root(options);
   const links: string[] = [];
-  links.push(`<a href="${r}/cases/${encodeURIComponent(reportCase.id)}.html">Case file</a>`);
+  links.push(`<p><a href="${r}/cases/${encodeURIComponent(reportCase.id)}.html">Case file</a></p>`);
   if (reportCase.pr) {
-    links.push(`<a href="${esc(reportCase.pr.url)}">PR #${reportCase.pr.number}</a>`);
+    links.push(`<p>Pull request: <a href="${esc(reportCase.pr.url)}">PR #${reportCase.pr.number}</a></p>`);
+  } else {
+    links.push(`<p>Pull request: none.</p>`);
   }
   if (reportCase.evidenceDir) {
-    links.push(`<span class="mono">evidence: ${esc(reportCase.evidenceDir)}</span>`);
+    links.push(`<p>Evidence directory: <code>${esc(reportCase.evidenceDir)}</code></p>`);
   }
-  return `<div class="evidence-links">${links.join("")}</div>`;
+  if (reportCase.sonarIssueKey) {
+    links.push(`<p>SonarQube issue: <code>${esc(reportCase.sonarIssueKey)}</code></p>`);
+  }
+  return `<details class="evidence">
+  <summary>Evidence</summary>
+  <div class="evidence-body">
+    ${links.join("\n    ")}
+  </div>
+</details>`;
+}
+
+function verdictWord(decision: ReportCase["decision"]): { label: string; cls: string } {
+  switch (decision) {
+    case "merged":
+      return { label: "PROVEN", cls: "proven" };
+    case "needs-human":
+      return { label: "NEEDS YOU", cls: "needs-you" };
+    case "failed":
+      return { label: "FAILED", cls: "failed" };
+    case "not-reproduced":
+      return { label: "UNPROVEN", cls: "unproven" };
+    default:
+      return { label: "UNPROVEN", cls: "unproven" };
+  }
 }
 
 function renderCaseRow(reportCase: ReportCase, options: RenderOptions): string {
-  const signal = decisionSignal(reportCase.decision);
-  const reasons = reportCase.reasons.length > 0
-    ? `<div class="case-detail"><dt>Why</dt><dd>${esc(reportCase.reasons.join("; "))}</dd></div>`
+  const verdict = verdictWord(reportCase.decision);
+  const needsAttention = reportCase.decision === "needs-human" || reportCase.decision === "failed";
+  const whyLabel = reportCase.decision === "failed" ? "Why it failed" : "Why it needs you";
+  const why = needsAttention && reportCase.reasons.length > 0
+    ? `<p class="case-why"><strong>${whyLabel}:</strong> ${esc(reportCase.reasons.join("; "))}</p>`
     : "";
-  const diffExamples = reportCase.equivalence.verdict === "different" && reportCase.equivalence.examples.length > 0
-    ? `<div class="case-detail"><dt>Inputs that would now behave differently</dt><dd>${reportCase.equivalence.examples.map((e) => `<code>${esc(e)}</code>`).join(", ")}</dd></div>`
+  const diffExamples = reportCase.equivalence.examples.length > 0
+    ? `<div class="fact">
+      <span class="fact-label">Example inputs</span>
+      <div class="fact-value">
+        <ul class="example-chips">
+          ${reportCase.equivalence.examples.map((e) => `<li><span class="example-chip">"${esc(e)}"</span></li>`).join("\n          ")}
+        </ul>
+      </div>
+    </div>`
     : "";
-  const equivReason = reportCase.equivalence.reason
-    ? `<div class="case-detail"><dt>Equivalence note</dt><dd>${esc(reportCase.equivalence.reason)}</dd></div>`
-    : "";
-  const testsGate = `<p class="case-meta">Tests: <span class="mono">${esc(reportCase.tests)}</span> · Gate: <span class="mono">${esc(reportCase.gate)}</span> · Tirion: <span class="mono">${esc(reportCase.tirionSessionId || "n/a")}</span> (${reportCase.tirionAttempts} attempt${reportCase.tirionAttempts === 1 ? "" : "s"})</p>`;
-  return `<li class="case-row" id="case-${esc(reportCase.id)}">
-  <div class="case-head">
-    <p class="case-title"><code>${esc(caseFileLabel(reportCase))}</code> <span class="mono" style="color:var(--ink-secondary)">(${esc(reportCase.id)})</span></p>
-    <span class="signal ${signal.cls}"><span class="signal-label">${signal.label}</span></span>
+
+  const prValue = reportCase.pr
+    ? `<a href="${esc(reportCase.pr.url)}">PR #${reportCase.pr.number}</a>`
+    : "none";
+  const sessionValue = reportCase.tirionSessionId
+    ? `${reportCase.tirionSessionId} (${reportCase.tirionAttempts} attempt${reportCase.tirionAttempts === 1 ? "" : "s"})`
+    : "n/a";
+
+  return `<article class="case-card" id="case-${esc(reportCase.id)}">
+  <div class="case-card-head">
+    <div>
+      <p class="case-file"><code>${esc(caseFileLabel(reportCase))}</code><span class="case-repo">${esc(reportCase.repo)}</span></p>
+    </div>
+    <span class="verdict ${verdict.cls}">${verdict.label}</span>
   </div>
-  <p class="case-meta">${esc(reportCase.repo)} · ${esc(reportCase.sonarRule)} · ${esc(reportCase.reachability.label)}: ${esc(reportCase.reachability.reason)}</p>
   ${renderRegexBlock(reportCase)}
-  <p class="case-meta">Freeze: <span class="mono">${esc(formatMs(reportCase.beforeMs))}</span> before, <span class="mono">${esc(formatMs(reportCase.afterMs))}</span> after (attack length ${reportCase.attackLength}) · Equivalence: <span class="mono">${esc(reportCase.equivalence.verdict)}</span></p>
-  ${testsGate}
-  ${reasons}
-  ${diffExamples}
-  ${equivReason}
+  <div class="fact-grid" aria-label="Case facts">
+    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">${esc(formatMs(reportCase.beforeMs))}</span></div>
+    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">${esc(formatMs(reportCase.afterMs))}</span></div>
+    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">${reportCase.attackLength}</span></div>
+    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">${esc(reportCase.equivalence.verdict)}</span></div>
+    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">${esc(reportCase.tests)}</span></div>
+    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">${esc(reportCase.gate)}</span></div>
+    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">${prValue}</span></div>
+    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">${esc(sessionValue)}</span></div>
+    ${diffExamples}
+  </div>
+  ${why}
+  ${reportCase.equivalence.reason ? `<p class="case-meta"><strong>Equivalence note:</strong> ${esc(reportCase.equivalence.reason)}</p>` : ""}
   ${renderCaseEvidenceLinks(reportCase, options)}
-</li>`;
+</article>`;
 }
 
 function renderNeedsYou(report: NightReport, options: RenderOptions): string {
-  const needs = report.cases.filter((c) => c.decision === "needs-human" || c.decision === "failed");
+  const needs = report.cases.filter((c) => c.decision === "needs-human");
   if (needs.length === 0) {
-    return `<div class="section">
+    return `<div class="section" id="needs-you">
   <div class="section-header">
     <p class="kicker">Needs you</p>
     <h2>Nothing needs you</h2>
-    <p class="section-note">Every confirmed case was either merged with proof or marked not reproduced.</p>
+    <p class="section-note">No confirmed case is waiting for a human decision.</p>
   </div>
 </div>`;
   }
-  return `<div class="section">
+  return `<div class="section" id="needs-you">
   <div class="section-header">
     <p class="kicker">Needs you</p>
     <h2>${needs.length} case${needs.length === 1 ? "" : "s"} parked for a human decision</h2>
     <p class="section-note">Each case below includes why it was parked, what the rewrite would change, and the evidence links.</p>
   </div>
-  <ul class="case-list">
+  <div class="case-list">
     ${needs.map((c) => renderCaseRow(c, options)).join("\n    ")}
-  </ul>
+  </div>
+</div>`;
+}
+
+function renderFailed(report: NightReport, options: RenderOptions): string {
+  const failed = report.cases.filter((c) => c.decision === "failed");
+  if (failed.length === 0) {
+    return "";
+  }
+  return `<div class="section" id="failed">
+  <div class="section-header">
+    <p class="kicker">Failed</p>
+    <h2>${failed.length} case${failed.length === 1 ? "" : "s"} failed</h2>
+    <p class="section-note">These cases could not be completed automatically. The failure reason is shown for each case.</p>
+  </div>
+  <div class="case-list">
+    ${failed.map((c) => renderCaseRow(c, options)).join("\n    ")}
+  </div>
 </div>`;
 }
 
 function renderMerged(report: NightReport, options: RenderOptions): string {
   const merged = report.cases.filter((c) => c.decision === "merged");
   if (merged.length === 0) {
-    return `<div class="section">
+    return `<div class="section" id="merged">
   <div class="section-header">
     <p class="kicker">Merged with proof</p>
     <h2>No merges this night</h2>
@@ -369,15 +494,15 @@ function renderMerged(report: NightReport, options: RenderOptions): string {
   </div>
 </div>`;
   }
-  return `<div class="section">
+  return `<div class="section" id="merged">
   <div class="section-header">
     <p class="kicker">Merged with proof</p>
     <h2>${merged.length} fix${merged.length === 1 ? "" : "es"} merged after proof</h2>
     <p class="section-note">Each fix was checked for a real slowdown, a safe rewrite, equivalent behavior, passing tests, and a clean SonarQube gate.</p>
   </div>
-  <ul class="case-list">
+  <div class="case-list">
     ${merged.map((c) => renderCaseRow(c, options)).join("\n    ")}
-  </ul>
+  </div>
 </div>`;
 }
 function renderFreezeMeterSection(report: NightReport): string {
@@ -385,29 +510,36 @@ function renderFreezeMeterSection(report: NightReport): string {
   if (meterCases.length === 0) {
     return "";
   }
-  return `<div class="section">
+  return `<div class="section" id="freeze-meter">
   <div class="section-header">
     <p class="kicker">Freeze Meter</p>
     <h2>Distance, not just numbers</h2>
     <p class="section-note">Each row is one case. The red tick is the freeze time before the fix, the green tick is after. The axis is logarithmic from 0.01 ms to 10 s.</p>
   </div>
+  <p class="meter-legend"><span class="signal signal-froze">FROZE</span> = before. <span class="signal signal-proven">PROVEN</span> = after. A longer hairline means a bigger drop.</p>
   <div class="meter-wrap">
     ${renderFreezeMeter(meterCases, { title: `Freeze Meter for ${report.night}` })}
   </div>
-  <p class="meter-caption"><span class="signal signal-froze">FROZE</span> = before. <span class="signal signal-proven">PROVEN</span> = after. A longer hairline means a bigger drop.</p>
 </div>`;
 }
 
 function renderEvents(report: NightReport): string {
-  if (report.events.length === 0) {
-    return "";
-  }
-  const rows = report.events.map((event) => renderEventRow(event)).join("\n    ");
-  return `<div class="section">
+  const interesting = report.events.filter((e) => e.kind === "failure" || e.kind === "retry");
+  if (interesting.length === 0) {
+    return `<div class="section" id="what-went-wrong">
   <div class="section-header">
     <p class="kicker">What went wrong</p>
-    <h2>Failures, retries, and honest notes</h2>
-    <p class="section-note">Every event below comes from the night's event log.</p>
+    <h2>No failures recorded</h2>
+    <p class="section-note">No failure or retry events were recorded this night.</p>
+  </div>
+</div>`;
+  }
+  const rows = interesting.map((event) => renderEventRow(event)).join("\n    ");
+  return `<div class="section" id="what-went-wrong">
+  <div class="section-header">
+    <p class="kicker">What went wrong</p>
+    <h2>Failures and retries</h2>
+    <p class="section-note">Only failure and retry events are shown here.</p>
   </div>
   <ul class="log-list">
     ${rows}
@@ -419,24 +551,26 @@ function renderEventRow(event: ReportEvent): string {
   const utc = formatIsoUtc(event.at);
   const ist = formatIsoIst(event.at);
   const casePart = event.caseId ? ` <span class="mono">(case ${esc(event.caseId)})</span>` : "";
-  return `<li class="log-row">
+  const resumeClass = event.kind === "resumed" ? " is-resume" : "";
+  return `<li class="log-row${resumeClass}">
   <div class="log-time"><time datetime="${esc(event.at)}" title="${esc(utc)}">${esc(ist)}</time></div>
-  <div class="log-body"><span class="log-kind">${esc(event.kind)}</span>${esc(event.text)}${casePart}</div>
+  <div class="log-kind-wrap"><span class="event-kind">${esc(event.kind)}</span></div>
+  <div class="log-body">${esc(event.text)}${casePart}</div>
 </li>`;
 }
 
 function renderCrashResume(report: NightReport): string {
-  const interesting = report.events.filter((e) => e.kind === "crash" || e.kind === "resumed" || e.kind === "retry");
+  const interesting = report.events.filter((e) => e.kind === "crash" || e.kind === "resumed");
   if (interesting.length === 0) {
-    return `<div class="section">
+    return `<div class="section" id="crash-resume">
   <div class="section-header">
     <p class="kicker">Crash and resume</p>
     <h2>No crashes, no resumes</h2>
-    <p class="section-note">The night finished without a recorded crash or recovery event.</p>
+    <p class="section-note">The night finished without a recorded crash or resume event.</p>
   </div>
 </div>`;
   }
-  return `<div class="section">
+  return `<div class="section" id="crash-resume">
   <div class="section-header">
     <p class="kicker">Crash and resume</p>
     <h2>Recovery events</h2>
@@ -449,9 +583,9 @@ function renderCrashResume(report: NightReport): string {
 }
 
 function renderNumbers(report: NightReport): string {
-  const c = report.counts;
+  const c = caseCounts(report);
   const cost = report.costUsd > 0 ? `$${report.costUsd.toFixed(2)}` : "n/a";
-  return `<div class="section">
+  return `<div class="section" id="numbers">
   <div class="section-header">
     <p class="kicker">Numbers</p>
     <h2>The night in numbers</h2>
@@ -520,26 +654,75 @@ function renderPermissionState(report: NightReport): string {
   </div>
 </div>`;
 }
+function renderRail(report: NightReport): string {
+  const c = caseCounts(report);
+  const worst = report.worst
+    ? `${formatMs(report.worst.beforeMs)} -> ${formatMs(report.worst.afterMs)}`
+    : "n/a";
+  const startedIst = formatIsoIst(report.startedAt);
+  const endedIst = report.endedAt ? formatIsoIst(report.endedAt) : "in progress";
+  const shift = `${report.shiftHours} hours`;
+  const hasFailed = report.cases.some((c) => c.decision === "failed");
+  return `<aside class="rail" aria-label="Night summary">
+  <div class="rail-block rail-block-meta">
+    <p class="rail-label">Night</p>
+    <p class="rail-date">${esc(report.night)}</p>
+    <p><span class="status-badge status-${esc(report.status)}">${esc(statusLabel(report.status))}</span></p>
+  </div>
+  <div class="rail-block rail-block-meta">
+    <p class="rail-label">Shift (IST)</p>
+    <p class="rail-value">${esc(startedIst)}</p>
+    <p class="rail-value">to ${esc(endedIst)}</p>
+    <p class="rail-value" style="margin-top:8px; color:var(--ink-secondary); font-family:var(--sans);">Length: <span class="num">${esc(shift)}</span></p>
+  </div>
+  <div class="rail-block">
+    <p class="rail-label">Numbers</p>
+    <ul class="rail-numbers">
+      <li><span>Found</span><span class="num">${c.found}</span></li>
+      <li><span>Merged</span><span class="num">${c.merged}</span></li>
+      <li><span>Need you</span><span class="num">${c.needsYou}</span></li>
+      <li><span>Worst freeze</span><span class="num">${esc(worst)}</span></li>
+    </ul>
+  </div>
+  ${renderTargets(report)}
+  <div class="rail-block">
+    <p class="rail-label">On this page</p>
+    <ul class="rail-nav">
+      <li><a href="#needs-you">Needs you</a></li>
+      ${hasFailed ? `<li><a href="#failed">Failed</a></li>` : ""}
+      <li><a href="#worst-freeze">Worst freeze</a></li>
+      <li><a href="#freeze-meter">Freeze Meter</a></li>
+      <li><a href="#merged">Merged</a></li>
+      <li><a href="#what-went-wrong">What went wrong</a></li>
+      <li><a href="#crash-resume">Crash and resume</a></li>
+      <li><a href="#numbers">Numbers</a></li>
+    </ul>
+  </div>
+</aside>`;
+}
+
 function renderReportBody(report: NightReport, options: RenderOptions): string {
   const personal = personalityLine(report);
   const top = options.topStrip ? renderTopStrip() : "";
+  const r = root(options);
   const header = `<header class="masthead">
   <div class="masthead-top">
-    <p class="brand"><a href="${root(options)}/index.html">Backtrack</a></p>
+    <p class="brand"><a href="${r}/index.html">Backtrack</a></p>
     ${navLinks(options)}
   </div>
   ${top}
+</header>`;
+
+  const intro = `<div class="report-intro">
   <p class="kicker">Regex Autopsy</p>
   <h1>${esc(headline(report))}</h1>
   <p class="lede">A night shift that finds dangerous regexes, proves the danger with a real attack, rewrites them with Tirion, and merges only what is proven.</p>
   ${personal ? `<p class="deck">${esc(personal)}</p>` : ""}
   ${renderStatusLine(report)}
-  ${renderMetricStrip(report)}
-</header>`;
+  ${renderKpiBand(report)}
+</div>`;
 
   const sections: string[] = [];
-  sections.push(header);
-  sections.push(renderTargets(report));
 
   if (report.status === "permission") {
     sections.push(renderPermissionState(report));
@@ -563,6 +746,7 @@ function renderReportBody(report: NightReport, options: RenderOptions): string {
     sections.push(renderWorst(report));
     sections.push(renderFreezeMeterSection(report));
     sections.push(renderNeedsYou(report, options));
+    sections.push(renderFailed(report, options));
     sections.push(renderMerged(report, options));
     sections.push(renderEvents(report));
     sections.push(renderCrashResume(report));
@@ -570,6 +754,7 @@ function renderReportBody(report: NightReport, options: RenderOptions): string {
   } else {
     // success
     sections.push(renderNeedsYou(report, options));
+    sections.push(renderFailed(report, options));
     sections.push(renderWorst(report));
     sections.push(renderFreezeMeterSection(report));
     sections.push(renderMerged(report, options));
@@ -584,7 +769,14 @@ function renderReportBody(report: NightReport, options: RenderOptions): string {
 </footer>`);
 
   return `<main id="main">
+  ${header}
+  <div class="report-layout">
+    ${renderRail(report)}
+    <div class="main-col">
+      ${intro}
 ${sections.join("\n")}
+    </div>
+  </div>
 </main>`;
 }
 
@@ -762,41 +954,80 @@ export function renderAboutHtml(options: RenderOptions = {}): string {
     <p class="lede">Backtrack finds catastrophic-backtracking regexes, proves the danger with a real attack, rewrites them with Tirion, and merges only what is proven.</p>
   </header>
 
-  <div class="section narrow prose">
+  <div class="section" style="max-width:1240px;">
     <div class="section-header">
       <p class="kicker">The problem</p>
       <h2>One bad regex can freeze a real service</h2>
     </div>
-    <p>On 2 July 2019, a Cloudflare WAF regex backtracked and exhausted CPU worldwide for about 27 minutes (<a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019">Cloudflare incident report</a>).</p>
-    <p>On 20 July 2016, a Stack Overflow outage lasted 34 minutes because a whitespace-trimming regex hit a malformed post (<a href="https://adtmag.com/Blogs/Dev-Watch/2016/07/stack-overflow-crash.aspx">ADTmag report</a>).</p>
-    <p>As of 2026-12-22, the GitHub Advisory Database listed 445 reviewed ReDoS advisories (CWE-1333) across 8 ecosystems, 237 rated high, and 163 published so far in 2026. Affected packages include axios, joi, nodemailer, minimatch, picomatch, path-to-regexp, node-forge, vLLM, Open WebUI, and GitPython.</p>
-    <p>SonarQube rates this as CRITICAL: <code>javascript:S5852</code> ("Regular expressions should not cause catastrophic backtracking", also TypeScript, Python, Java) and <code>javascript:S8786</code> for non-linear backtracking.</p>
-    <p>Backtrack's opening demo uses the zod CVE-2023-4316 email regex (GHSA-m95q-7qp3-xv42): a 34-character input froze it for more than 5 seconds in the backtest, while the maintainer's fixed regex answered the same input in 0.21 ms. The fix is real, but proof is not universal: across 97 real maintainer fixes, 21% were provably equivalent, 44% deliberately changed behavior, and 35% were unprovable.</p>
+    <ul class="about-facts">
+      <li class="about-fact">
+        <span class="about-fact-stat">On 2 July 2019, a Cloudflare WAF regex backtracked and exhausted CPU worldwide for about 27 minutes.</span>
+        <span class="about-fact-source">Source: <a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019">Cloudflare incident report</a></span>
+      </li>
+      <li class="about-fact">
+        <span class="about-fact-stat">On 20 July 2016, a Stack Overflow outage lasted 34 minutes because a whitespace-trimming regex hit a malformed post.</span>
+        <span class="about-fact-source">Source: <a href="https://adtmag.com/Blogs/Dev-Watch/2016/07/stack-overflow-crash.aspx">ADTmag report</a></span>
+      </li>
+      <li class="about-fact">
+        <span class="about-fact-stat">As of 2026-12-22, the GitHub Advisory Database listed 445 reviewed ReDoS advisories (CWE-1333), 237 rated high, and 163 published in 2026. SonarQube rates S5852 as CRITICAL.</span>
+        <span class="about-fact-source">Sources: GitHub Advisory Database (CWE-1333) and SonarQube rules S5852, S8786.</span>
+      </li>
+    </ul>
   </div>
 
-  <div class="section narrow prose">
+  <div class="section" style="max-width:1240px;">
     <div class="section-header">
       <p class="kicker">How it works</p>
       <h2>Six agents, one durable handoff</h2>
     </div>
-    <ul>
-      <li><strong>Scout</strong> reads SonarQube issues (S5852, S8786) and runs a local regex scan to catch misses. Every case gets a stable id.</li>
-      <li><strong>Prosecutor</strong> builds an attack with recheck and runs it in a child process with a hard timeout, measuring the growth curve. It labels reachability with a reason.</li>
-      <li><strong>Fixer</strong> hands the case to Tirion in an isolated git worktree and branch. Tirion may edit only the flagged file.</li>
-      <li><strong>Witness</strong> checks the rewrite: recheck says safe, the attack now runs under 10 ms, equivalence is measured (equivalent, different with examples, or unprovable), and the repo's own tests pass.</li>
-      <li><strong>Gatekeeper</strong> opens or reuses a PR and reads the SonarQube quality gate. It merges only when the attack is fixed, behavior is equivalent, tests pass, and the gate is OK. Otherwise it leaves a <code>needs-human</code> PR with evidence.</li>
-      <li><strong>Reporter</strong> writes the morning report from the journal and events, never from memory.</li>
-    </ul>
-    <p>Models only write explanations. Decisions that merge code are deterministic checks.</p>
+    <div class="pipeline-diagram" aria-label="Six-agent pipeline">
+      <div class="pipeline-row">
+        <div class="pipeline-step">
+          <span class="pipeline-step-name">Scout</span>
+          <span class="pipeline-step-desc">Reads SonarQube issues (S5852, S8786) and runs a local regex scan.</span>
+          <span class="pipeline-step-mark">SonarQube</span>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">-></div>
+        <div class="pipeline-step">
+          <span class="pipeline-step-name">Prosecutor</span>
+          <span class="pipeline-step-desc">Builds an attack and measures growth in a child process with a hard timeout.</span>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">-></div>
+        <div class="pipeline-step">
+          <span class="pipeline-step-name">Fixer</span>
+          <span class="pipeline-step-desc">Hands the case to Tirion in an isolated git worktree and branch.</span>
+          <span class="pipeline-step-mark">Tirion</span>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">-></div>
+        <div class="pipeline-step">
+          <span class="pipeline-step-name">Witness</span>
+          <span class="pipeline-step-desc">Checks the rewrite: safe, fast, equivalent, and tests pass.</span>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">-></div>
+        <div class="pipeline-step">
+          <span class="pipeline-step-name">Gatekeeper</span>
+          <span class="pipeline-step-desc">Opens or reuses a PR and reads the SonarQube quality gate. Merges only on proof.</span>
+          <span class="pipeline-step-mark">SonarQube</span>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">-></div>
+        <div class="pipeline-step">
+          <span class="pipeline-step-name">Reporter</span>
+          <span class="pipeline-step-desc">Writes the morning report from the journal and events, never from memory.</span>
+        </div>
+      </div>
+    </div>
+    <p class="section-note">Models only write explanations. Decisions that merge code are deterministic checks.</p>
   </div>
 
   <div class="section narrow prose">
     <div class="section-header">
-      <p class="kicker">Crash and resume</p>
-      <h2>Durable by design</h2>
+      <p class="kicker">Pull the plug</p>
+      <h2>Crash and resume</h2>
     </div>
     <p>Each case runs as a durable Omega task with a file journal under <code>runs/&lt;night&gt;/journal/</code>. Every step has an idempotency key. Side effects (branch push, PR open, merge, comment) check GitHub before acting.</p>
     <p>If the process crashes, Backtrack plans recovery and replays unfinished cases from the journal. Completed steps are skipped, not repeated. The morning report records the resume event.</p>
+    <p>Real resume log line:</p>
+    <pre class="command-block"><code>RESUMED case=b10c88ef2201 at step=witness skipped=4 completed steps</code></pre>
   </div>
 
   <div class="section narrow prose">
@@ -822,6 +1053,7 @@ export function renderAboutHtml(options: RenderOptions = {}): string {
 
 export function renderReportMarkdown(report: NightReport): string {
   const lines: string[] = [];
+  const counts = caseCounts(report);
   lines.push(`# Regex Autopsy: ${report.night}`);
   lines.push("");
   lines.push(headline(report));
@@ -837,7 +1069,7 @@ export function renderReportMarkdown(report: NightReport): string {
     lines.push(`- Ended: ${formatIsoUtc(report.endedAt)}`);
   }
   lines.push(`- Shift length: ${report.shiftHours} hours`);
-  lines.push(`- Counts: found ${report.counts.found}, confirmed ${report.counts.confirmed}, merged ${report.counts.merged}, need you ${report.counts.needsYou}, not reproduced ${report.counts.notReproduced}, failed ${report.counts.failed}`);
+  lines.push(`- Counts: found ${counts.found}, confirmed ${counts.confirmed}, merged ${counts.merged}, need you ${counts.needsYou}, not reproduced ${counts.notReproduced}, failed ${counts.failed}`);
   lines.push("");
 
   if (report.status === "permission" && report.permission) {
@@ -866,7 +1098,7 @@ export function renderReportMarkdown(report: NightReport): string {
     lines.push("");
   }
 
-  const needs = report.cases.filter((c) => c.decision === "needs-human" || c.decision === "failed");
+  const needs = report.cases.filter((c) => c.decision === "needs-human");
   lines.push("## Needs you");
   lines.push("");
   if (needs.length === 0) {
@@ -892,6 +1124,27 @@ export function renderReportMarkdown(report: NightReport): string {
     }
   }
   lines.push("");
+
+  const failedCases = report.cases.filter((c) => c.decision === "failed");
+  if (failedCases.length > 0) {
+    lines.push("## Failed");
+    lines.push("");
+    for (const c of failedCases) {
+      lines.push(`### ${c.file}:${c.line} (${c.id})`);
+      lines.push("");
+      lines.push(`- Repo: ${c.repo}`);
+      lines.push(`- Decision: ${c.decision}`);
+      lines.push(`- Why: ${c.reasons.join("; ") || "n/a"}`);
+      lines.push(`- Before: \`${c.before}\``);
+      lines.push(`- After: \`${c.after || "(no rewrite produced)"}\``);
+      if (c.pr) {
+        lines.push(`- PR: ${c.pr.url}`);
+      }
+      lines.push(`- Evidence: ${c.evidenceDir}`);
+      lines.push("");
+    }
+    lines.push("");
+  }
 
   const merged = report.cases.filter((c) => c.decision === "merged");
   lines.push("## Merged with proof");
@@ -925,19 +1178,20 @@ export function renderReportMarkdown(report: NightReport): string {
     lines.push("");
   }
 
+  const wrongEvents = report.events.filter((e) => e.kind === "failure" || e.kind === "retry");
   lines.push("## What went wrong");
   lines.push("");
-  if (report.events.length === 0) {
-    lines.push("No events recorded.");
+  if (wrongEvents.length === 0) {
+    lines.push("No failures recorded.");
   } else {
-    for (const e of report.events) {
+    for (const e of wrongEvents) {
       const casePart = e.caseId ? ` (case ${e.caseId})` : "";
       lines.push(`- ${formatIsoUtc(e.at)} [${e.kind}]${casePart} ${e.text}`);
     }
   }
   lines.push("");
 
-  const crashResume = report.events.filter((e) => e.kind === "crash" || e.kind === "resumed" || e.kind === "retry");
+  const crashResume = report.events.filter((e) => e.kind === "crash" || e.kind === "resumed");
   lines.push("## Crash and resume");
   lines.push("");
   if (crashResume.length === 0) {
@@ -953,12 +1207,12 @@ export function renderReportMarkdown(report: NightReport): string {
   lines.push("## Numbers");
   lines.push("");
   lines.push(`- Shift length: ${report.shiftHours} hours`);
-  lines.push(`- Cases found: ${report.counts.found}`);
-  lines.push(`- Confirmed: ${report.counts.confirmed}`);
-  lines.push(`- Merged: ${report.counts.merged}`);
-  lines.push(`- Need you: ${report.counts.needsYou}`);
-  lines.push(`- Not reproduced: ${report.counts.notReproduced}`);
-  lines.push(`- Failed: ${report.counts.failed}`);
+  lines.push(`- Cases found: ${counts.found}`);
+  lines.push(`- Confirmed: ${counts.confirmed}`);
+  lines.push(`- Merged: ${counts.merged}`);
+  lines.push(`- Need you: ${counts.needsYou}`);
+  lines.push(`- Not reproduced: ${counts.notReproduced}`);
+  lines.push(`- Failed: ${counts.failed}`);
   lines.push(`- Cost: ${report.costUsd > 0 ? `$${report.costUsd.toFixed(2)}` : "n/a"}`);
   lines.push("");
 

@@ -6,7 +6,7 @@
   "shiftHours": 0.04,
   "targets": [
     { "repo": "nishantsingh0101/marked", "sonarProjectKey": "nishantsingh0101_marked" },
-    { "repo": "iamkun/dayjs", "sonarProjectKey": "iamkun_dayjs" }
+    { "repo": "nishantsingh0101/dayjs", "sonarProjectKey": "nishantsingh0101_dayjs" }
   ],
   "counts": { "found": 0, "confirmed": 0, "merged": 0, "needsYou": 0, "notReproduced": 0, "failed": 0 },
   "cases": [],
@@ -16,3 +16,4 @@
   ],
   "costUsd": 0.03
 }
+
