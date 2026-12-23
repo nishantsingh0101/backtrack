@@ -405,13 +405,24 @@ export function readRegexFromFile(
     return { error: "Tirion did not change the flagged regex" };
   }
 
-  // Look at the flagged line first, then at most 3 lines above and below.
+  // Look at the flagged line first, then at most 3 lines above and below (Tirion may reformat).
+  // The flagged line is authoritative: if it still contains the original regex unchanged, treat
+  // the case as unchanged even if another line in the window has a different regex.
+  const flaggedLineNo = idx + 1;
+  const flaggedFound = extractRegexLiteralFromSource(content, flaggedLineNo, undefined, abs);
+  if (flaggedFound) {
+    if (flaggedFound.pattern !== originalSource) {
+      return { newSource: flaggedFound.pattern, newFlags: flaggedFound.flags };
+    }
+    return { error: "Tirion did not change the flagged regex" };
+  }
+
   const ordered: number[] = [];
   const push = (i: number): void => {
     if (i < 0 || i >= totalLines) return;
+    if (i === idx) return;
     if (!ordered.includes(i)) ordered.push(i);
   };
-  push(idx);
   for (let d = 1; d <= 3; d += 1) {
     push(idx - d);
     push(idx + d);

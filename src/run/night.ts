@@ -233,21 +233,64 @@ function ensureTargetRepoReady(target: TargetConfig, nightDir: string, createGit
   return git;
 }
 
-export function ensureWorktreeDependencies(targetLocalPath: string, worktreeDir: string, nightDir: string, caseId: string): void {
+export function resolveNodeModulesLinkTarget(targetLocalPath: string): string | null {
   const targetNodeModules = path.join(targetLocalPath, 'node_modules');
+  if (!fs.existsSync(targetNodeModules)) {
+    return null;
+  }
+  try {
+    return fs.realpathSync(targetNodeModules);
+  } catch {
+    return targetNodeModules;
+  }
+}
+
+export function ensureWorktreeDependencies(targetLocalPath: string, worktreeDir: string, nightDir: string, caseId: string): void {
+  const linkTarget = resolveNodeModulesLinkTarget(targetLocalPath);
   const worktreeNodeModules = path.join(worktreeDir, 'node_modules');
-  if (!fs.existsSync(targetNodeModules)) return;
+  if (!linkTarget) return;
   if (fs.existsSync(worktreeNodeModules)) return;
   try {
-    const stat = fs.lstatSync(targetNodeModules);
+    const stat = fs.lstatSync(linkTarget);
     // Use a junction for directories on Windows; also fine for dir symlinks elsewhere.
     const type = stat.isDirectory() ? 'junction' : 'file';
-    fs.symlinkSync(targetNodeModules, worktreeNodeModules, type);
+    fs.symlinkSync(linkTarget, worktreeNodeModules, type);
     writeNightLog(nightDir, `WORKTREE_DEPS case=${caseId} linked=node_modules`);
   } catch (err) {
     // Best-effort: tests may still pass without deps (e.g. no deps needed) or fail later with a clear error.
     const msg = err instanceof Error ? err.message : String(err);
     writeNightLog(nightDir, `WORKTREE_DEPS_WARN case=${caseId} error=${msg}`);
+  }
+}
+
+export function removeWorktreeNodeModulesLink(worktreeDir: string): void {
+  const worktreeNodeModules = path.join(worktreeDir, 'node_modules');
+  let stat: fs.Stats;
+  try {
+    stat = fs.lstatSync(worktreeNodeModules);
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code === 'ENOENT') {
+      return;
+    }
+    throw err;
+  }
+
+  if (!stat.isSymbolicLink()) {
+    return;
+  }
+
+  // Remove only the link itself. Never use recursive deletion on a link path.
+  try {
+    fs.unlinkSync(worktreeNodeModules);
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    // On Windows, junctions may require rmdir (without recursive) instead of unlink.
+    if (code === 'EPERM' || code === 'EISDIR' || code === 'UNKNOWN') {
+      fs.rmdirSync(worktreeNodeModules);
+      return;
+    }
+    throw err;
   }
 }
 
@@ -266,6 +309,11 @@ function ensureCaseWorktree(targetGit: GitClient, config: Config, target: Target
 }
 
 function cleanupWorktree(targetGit: GitClient, worktreeDir: string): void {
+  try {
+    removeWorktreeNodeModulesLink(worktreeDir);
+  } catch {
+    // Best-effort: removal of the link must not block worktree cleanup.
+  }
   try {
     targetGit.worktreeRemove(worktreeDir);
   } catch {

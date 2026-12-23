@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 export interface GitClientOptions {
@@ -119,6 +120,22 @@ export class GitClient {
     return false;
   }
 
+  private writeBodyFile(body: string): string {
+    const dir = mkdtempSync(join(tmpdir(), "backtrack-pr-"));
+    const filePath = join(dir, "body.md");
+    writeFileSync(filePath, body, "utf8");
+    return filePath;
+  }
+
+  private cleanupBodyFile(filePath: string): void {
+    try {
+      rmSync(filePath, { force: true });
+      rmSync(join(filePath, ".."), { recursive: true, force: true });
+    } catch {
+      // Best-effort temp cleanup.
+    }
+  }
+
   worktreeRemove(worktreeDir: string): void {
     const res = this.run(["git", "worktree", "remove", "--force", worktreeDir]);
     if (res.status !== 0) {
@@ -182,21 +199,28 @@ export class GitClient {
       }
     }
 
-    const res = this.run(["gh", "pr", "create", "--head", head, "--base", base, "--title", title, "--body", bodyWithMarker]);
-    if (res.status !== 0) {
-      // Maybe PR already exists or created concurrently, check list again
-      const retryList = this.run(["gh", "pr", "list", "--head", head, "--json", "number,url,headRefName,title,body"]);
-      if (retryList.status === 0 && retryList.stdout) {
-        try {
-          const prs = JSON.parse(retryList.stdout) as Array<PrInfo & { body?: string }>;
-          const byKey = idempotencyKey ? prs.find((p) => (p.body ?? "").includes(marker)) : undefined;
-          const found = byKey ?? prs[0];
-          if (found) {
-            return { number: found.number, url: found.url, headRefName: found.headRefName, title: found.title };
-          }
-        } catch {}
+    const bodyFile = this.writeBodyFile(bodyWithMarker);
+    let createError: string | undefined;
+    try {
+      const res = this.run(["gh", "pr", "create", "--head", head, "--base", base, "--title", title, "--body-file", bodyFile]);
+      if (res.status !== 0) {
+        createError = res.stderr || res.stdout;
+        // Maybe PR already exists or created concurrently, check list again
+        const retryList = this.run(["gh", "pr", "list", "--head", head, "--json", "number,url,headRefName,title,body"]);
+        if (retryList.status === 0 && retryList.stdout) {
+          try {
+            const prs = JSON.parse(retryList.stdout) as Array<PrInfo & { body?: string }>;
+            const byKey = idempotencyKey ? prs.find((p) => (p.body ?? "").includes(marker)) : undefined;
+            const found = byKey ?? prs[0];
+            if (found) {
+              return { number: found.number, url: found.url, headRefName: found.headRefName, title: found.title };
+            }
+          } catch {}
+        }
+        throw new Error(`gh pr create failed: ${createError}`);
       }
-      throw new Error(`gh pr create failed: ${res.stderr || res.stdout}`);
+    } finally {
+      this.cleanupBodyFile(bodyFile);
     }
 
     // Get the created PR info
@@ -249,9 +273,14 @@ export class GitClient {
       }
     }
 
-    const res = this.run(["gh", "pr", "comment", String(prNumberOrUrl), "--body", fullBody]);
-    if (res.status !== 0) {
-      throw new Error(`gh pr comment failed: ${res.stderr || res.stdout}`);
+    const bodyFile = this.writeBodyFile(fullBody);
+    try {
+      const res = this.run(["gh", "pr", "comment", String(prNumberOrUrl), "--body-file", bodyFile]);
+      if (res.status !== 0) {
+        throw new Error(`gh pr comment failed: ${res.stderr || res.stdout}`);
+      }
+    } finally {
+      this.cleanupBodyFile(bodyFile);
     }
   }
 }
