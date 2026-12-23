@@ -216,7 +216,7 @@ SonarQube closed the `S5852` issue after this commit.
   (`src/run/journal.test.ts`, `src/run/claim.test.ts`, `src/run/drill.test.ts`).
 
 ### Tests
-134 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
+144 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
 journal and resume, claim waits, the fixer and its retry, the GitHub and SonarQube clients, the decision rules, and
 the report and website rendering. Run them with:
 
