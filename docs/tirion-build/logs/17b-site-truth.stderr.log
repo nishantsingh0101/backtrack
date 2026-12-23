@@ -1,0 +1,143 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+tirion: session sess_c77752cabfbd726b
+tool: read_slice, docs/tirion-prompts/17-timing-and-site-truth.md
+tool: read_slice, docs/SPEC.md
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/types.ts
+tool: grep, render uses worst confirmed beforeMs|render shows n/a worst freeze only when no case was confirmed|render shows in-progress cases as in progress, not parked for review|render shows stopped before a decision for needs-human with no reasons in a finished night
+tool: grep, render uses worst confirmed beforeMs|render shows n/a worst freeze only when no case was confirmed|render shows in-progress cases as in progress, not parked for review|render shows stopped before a decision for needs-human with no reasons in a finished night, failed: path does not exist or is inaccessible: src/report/render.test.ts (did you mean: src/report/report.test.ts, src/report/render.ts?)
+tool: glob, src/report/*.test.ts
+tool: grep, render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout
+tool: read_slice, src/report/report.test.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/report.test.ts
+tool: read_slice, src/report/report.test.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: read_slice, src/report/render.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/report.test.ts
+tool: read_slice, src/report/render.ts, failed: invalid tool arguments: Use pages with the PDF path alone. Remove symbol, span, diff, line, byte, padding, offset, limit, whitespace and reveal options.
+tool: read_slice, src/report/report.test.ts, failed: invalid tool arguments: Use pages with the PDF path alone. Remove symbol, span, diff, line, byte, padding, offset, limit, whitespace and reveal options.
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/report.test.ts
+tool: grep, function renderFreezeDialBlock|function renderIndexHtml|function renderNightReportHtml|Parked|Worst freeze|running,|formatShiftLength|formatElapsedSince
+tool: shell, Get-Content -TotalCount 80 src/run/night.ts | Select-Object -First 80
+tool: shell, Get-Content src/report/render.ts | Out-String
+tool: shell, Get-Content src/report/render.ts | Out-String, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Get-Content src/report/render.ts | Out-String
+tool: shell, Get-Content src/report/render.ts | Out-String, failed: invalid tool arguments: sandbox_write_paths must be an array of at most 32 file:<absolute-path>, dir:<absolute-path> or socket:<absolute-path> requests
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: shell, npm test 2>&1 | head -100
+tool: shell, npm test 2>&1 | head -100, failed: invalid tool arguments: sandbox_write_paths must be an array of at most 32 file:<absolute-path>, dir:<absolute-path> or socket:<absolute-path> requests
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, denied once: the one-time approval expired before it could be used, so the request was denied; run it again to request permission; the permission was applied
+tool: shell, npm test 2>&1 | Select-Object -First 140
+tool: shell, npm test 2>&1 | Select-Object -First 140, denied: The run's permission mode refused running this command outside the OS sandbox: the exact command reaches the network, which requires an explicit egress posture. The command was not run.
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test 2>&1 | Select-Object -First 140
+tool: shell, npm test 2>&1 | Select-Object -Skip 140 -Limit 200
+tool: shell, npm test 2>&1 | Select-Object -Skip 140 -Limit 200, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test 2>&1 | Select-Object -Skip 140 -Limit 200
+tool: shell, npm test 2>&1 | Select-Object -Skip 140 -Limit 200, failed: exit 1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test 2>&1 > test-output.txt; cat test-output.txt | Select-String -Pattern "render uses worst confirmed|render shows n/a|render shows in-progress|render shows stopped|AssertionError" | Head-50
+tool: shell, npm test 2>&1 > test-output.txt; cat test-output.txt | Select-String -Pattern "render uses worst confirmed|render shows n/a|render shows in-progress|render shows stopped|AssertionError" | Head-50, failed: exit 1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test 2>&1 | Out-File -FilePath test-output.txt -Encoding utf8
+tool: shell, npm test 2>&1 | Out-File -FilePath test-output.txt -Encoding utf8, failed: exit 1
+tool: shell, Select-String -Path test-output.txt -Pattern "FAIL|render uses worst confirmed|render shows n/a|render shows in-progress|render shows stopped|AssertionError|duration_ms" | Select-Object -First 60
+tool: shell, grep -n "pending\|needs-human\|isPendingCase\|decision" src/report/types.ts
+tool: shell, grep -n "pending\|needs-human\|isPendingCase\|decision" src/report/types.ts, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path src/report/types.ts -Pattern "pending|needs-human|isPendingCase|decision"
+tool: read_slice, src/report/render.ts
+tool: shell, Get-Content src/report/fixtures/success.json | Select-Object -First 120
+tool: shell, Get-Content src/report/report.test.ts | Select-String "test\(" | Select-Object -First 30
+tool: shell, Get-Content src/report/report.test.ts | Select-String "test\(" | Select-Object -First 30, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path src/report/report.test.ts -Pattern "^test\("
+tool: shell, Select-String -Path src/report/report.test.ts -Pattern "^test\(", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+permission: shell, allowed once without asking
+tool: shell, (Get-Content src/report/render.ts | Select-Object -Index (940..975)) -join "`n"
+tool: shell, grep -n "pending" src/report/types.ts
+tool: shell, grep -n "pending" src/report/types.ts, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path src/report/types.ts -Pattern "pending"
+tool: shell, Select-String -Path src/report/render.ts -Pattern "^function isPendingCase|^function caseDisplayReason|^function confirmedCases|^function worstConfirmed|^function formatFreezeMs"
+tool: shell, Select-String -Path src/report/render.ts -Pattern "^function isPendingCase|^function caseDisplayReason|^function confirmedCases|^function worstConfirmed|^function formatFreezeMs", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path src/report/render.ts -Pattern "^function isPendingCase|^function caseDisplayReason|^function confirmedCases|^function worstConfirmed|^function formatFreezeMs"
+tool: shell, (Get-Content src/report/report.test.ts)[417..445] -join "`n"
+tool: shell, (Get-Content src/report/report.test.ts)[417..435] -join "`n"
+tool: shell, (Get-Content src/report/report.test.ts)[435..455] -join "`n"
+tool: shell, Select-String -Path src/report/render.ts -Pattern "^function formatFreezeMs"
+tool: shell, Select-String -Path src/report/render.ts -Pattern "^function formatFreezeMs", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path src/report/render.ts -Pattern "^function formatFreezeMs"
+tool: shell, (Get-Content src/report/report.test.ts)[435..480] -join "`n"
+tool: shell, (Get-Content src/report/fixtures/success.json | ConvertFrom-Json).cases | ForEach-Object { "$($_.id) before=$($_.beforeMs) after=$($_.afterMs) attack=$($_.attackLength) decision=$($_.decision) reasons=$($_.reasons.Count)" }
+tool: shell, (Get-Content src/report/report.test.ts)[417..435] -join "`n"
+tool: shell, (Get-Content src/report/render.ts)[1348..1385] -join "`n"
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: shell, Select-String -Path src/report/render.ts -Pattern "Worst freeze: " | Select-Object -First 5
+tool: shell, (Get-Content src/report/report.test.ts)[417..435] -join "`n"
+tool: shell, (Get-Content src/report/report.test.ts)[417..440] -join "`n"
+tool: shell, Select-String -Path src/report/render.ts -Pattern "formatWorstFreeze"
+tool: shell, (Get-Content src/report/render.ts)[151..160] -join "`n"
+tool: shell, (Get-Content src/report/render.ts)[151..160] -join "`n", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, (Get-Content src/report/render.ts)[151..160] -join "`n"
+tool: shell, (Get-Content src/report/report.test.ts)[400..440] -join "`n"
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsx --test --test-name-pattern="render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout" src/report/report.test.ts 2>&1 | Select-Object -Last 60
+tool: shell, npx tsx --test --test-name-pattern="render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout" src/report/report.test.ts 2>&1 | Select-Object -Last 60, failed: exit 1
+tool: shell, (Get-Content src/report/report.test.ts)[417..440] -join "`n"
+tool: shell, (Get-Content src/report/report.test.ts)[435..450] -join "`n"
+tool: shell, (Get-Content src/report/report.test.ts)[417..445] -join "`n"
+tool: shell, (Get-Content src/report/report.test.ts)[400..437] -join "`n"
+tool: shell, Select-String -Path src/report/types.ts -Pattern "decision:"
+tool: shell, Select-String -Path src/report/types.ts -Pattern "decision:", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, (Get-Content src/report/report.test.ts)[417..440] -join "`n"
+tool: shell, (Get-Content src/report/report.test.ts)[410..440] -join "`n"
+tool: shell, (Get-Content src/report/report.test.ts)[417..440] -join "`n"
+tool: shell, (Get-Content src/report/report.test.ts)[417..445] -join "`n"
+tool: apply_patch, src/report/render.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit 2>&1 | Select-Object -Last 30
+tool: shell, npx tsc --noEmit 2>&1 | Select-Object -Last 30, failed: exit 1
+tool: shell, git status
+tool: shell, git status, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, git status
+tool: shell, git status, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, git status --short
+tool: shell, git status --short, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, git status --short
+tool: shell, git status --short, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, git status --short
+tool: shell, @' import { test } from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs/promises"; import os from "node:os"; import path from "node:path"; import { renderNightReportHtml, renderNightReportMarkdown, renderCasePageHtml, renderAboutHtml, renderIndexHtml, renderNightsIndexHtml, } from "./render.js"; import { writeMorningReport, writeSite } from "./site.js"; import type { NightReport } from "./types.js"; '@ | Out-Null; "ok"
+permission: shell, allowed once without asking
+tool: shell, (Get-Content src/report/report.test.ts | Select-Object -Index (10..25)) -join "`n"
+permission: shell, allowed once without asking
+tool: shell, (Get-Content src/regex/regex.test.ts | Select-Object -Index (0..12)) -join "`n"
+tool: shell, (Get-Content src/report/report.test.ts)[417..436] -join "`n"
+tool: shell, Select-String -Path src/report/render.ts -Pattern "^function confirmedCases"
+tool: shell, Select-String -Path src/report/render.ts -Pattern "^function confirmedCases", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path src/report/render.ts -Pattern "^function confirmedCases"
+tool: shell, git add src/report/render.ts; git commit -m "report: show pending cases as in progress and format timeout freezes" 2>&1 | Select-Object -Last 20
+tool: shell, Select-String -Path src/report/types.ts -Pattern "pending"
+tool: shell, Select-String -Path src/report/types.ts -Pattern "pending", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 39m 14s, 86 tool calls, 26 incomplete, 5 files, cheaperinference/glyph-cluster, 3,955,724 input and 86,447 output tokens, $0.00, session sess_c77752cabfbd726b

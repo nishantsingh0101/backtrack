@@ -12,6 +12,10 @@ export interface AttackInput {
 
 export type TimeAttackResult = number | "timeout";
 
+export type SpawnLike = typeof spawnSync;
+
+export const STARTUP_ALLOWANCE_MS = 3000;
+
 const WORKER_SOURCE = `
 import { readFileSync } from "node:fs";
 const file = process.argv[2];
@@ -28,11 +32,17 @@ process.stdout.write(String(end - start));
  * The regex and attack are passed via a temp JSON file (attack may be very large).
  * Returns elapsed milliseconds, or "timeout" if the child was killed by timeout.
  * Spawn/IO errors are thrown (they are not treated as hangs).
+ *
+ * The child process is killed only after timeoutMs + STARTUP_ALLOWANCE_MS so a
+ * slow Node.js startup on a loaded machine does not mask a fast regex. The
+ * worker measures only re.test() time; a measured time above timeoutMs is
+ * reported as "timeout" even if the child exited on its own.
  */
 export function timeAttack(
   regex: RegexLiteral,
   attack: string,
   timeoutMs: number,
+  spawn: SpawnLike = spawnSync,
 ): TimeAttackResult {
   const dir = mkdtempSync(join(tmpdir(), "backtrack-"));
   const inputPath = join(dir, "input.json");
@@ -47,9 +57,10 @@ export function timeAttack(
     writeFileSync(inputPath, JSON.stringify(payload), "utf8");
     writeFileSync(workerPath, WORKER_SOURCE, "utf8");
 
-    const result = spawnSync(process.execPath, [workerPath, inputPath], {
+    const killAfterMs = timeoutMs + STARTUP_ALLOWANCE_MS;
+    const result = spawn(process.execPath, [workerPath, inputPath], {
       encoding: "utf8",
-      timeout: timeoutMs,
+      timeout: killAfterMs,
       // Do not use shell. We pass only short file paths.
     });
 
@@ -61,10 +72,8 @@ export function timeAttack(
       throw err;
     }
 
-    // A real timeout: process killed by signal due to timeout.
+    // A real timeout: process killed by signal due to the hard kill timeout.
     if (result.signal !== null) {
-      // On timeout spawnSync sets signal (SIGTERM) and/or ETIMEDOUT error.
-      // Treat any signal-killed run that hit the timeout as timeout.
       return "timeout";
     }
 
@@ -79,6 +88,9 @@ export function timeAttack(
     const ms = Number.parseFloat(out);
     if (!Number.isFinite(ms)) {
       throw new Error(`timeAttack worker returned invalid timing: ${out}`);
+    }
+    if (ms > timeoutMs) {
+      return "timeout";
     }
     return ms;
   } finally {

@@ -79,6 +79,14 @@ function upsertCase(report: NightReport, entry: ReportCase): void {
   else report.cases.push(entry);
 }
 
+function isPendingCase(c: ReportCase): boolean {
+  return c.decision === 'pending';
+}
+
+function isConfirmedCase(c: ReportCase): boolean {
+  return c.attackLength > 0 && c.decision !== 'not-reproduced' && c.decision !== 'pending';
+}
+
 function recomputeCounts(report: NightReport): void {
   const counts = emptyCounts();
   counts.found = report.cases.length;
@@ -87,9 +95,25 @@ function recomputeCounts(report: NightReport): void {
     if (c.decision === 'needs-human') counts.needsYou++;
     if (c.decision === 'failed') counts.failed++;
     if (c.decision === 'not-reproduced') counts.notReproduced++;
-    if (c.beforeMs > 0 || c.attackLength > 0) counts.confirmed++;
+    if (isConfirmedCase(c)) counts.confirmed++;
   }
   report.counts = counts;
+
+  const confirmed = report.cases.filter(isConfirmedCase);
+  if (confirmed.length === 0) {
+    delete (report as Partial<NightReport>).worst;
+    return;
+  }
+  let worst = confirmed[0];
+  for (const c of confirmed) {
+    if (c.beforeMs > worst.beforeMs) worst = c;
+  }
+  report.worst = {
+    caseId: worst.id,
+    inputLength: worst.attackLength,
+    beforeMs: worst.beforeMs,
+    afterMs: worst.afterMs,
+  };
 }
 
 function addEvent(report: NightReport, event: ReportEvent): void {
@@ -444,7 +468,7 @@ export async function runNight(opts: {
       attackLength: 0, beforeMs: 0, afterMs: 0, growth: [],
       reachability: { label: 'unknown', reason: 'not analyzed' },
       equivalence: { verdict: 'unprovable', examples: [], reason: 'not analyzed' },
-      tests: 'skipped', gate: 'NONE', decision: 'needs-human', reasons: [],
+      tests: 'skipped', gate: 'NONE', decision: 'pending', reasons: [],
       tirionSessionId: '', tirionAttempts: 0, evidenceDir: caseEvidenceDir,
     };
     upsertCase(report, entry);
@@ -475,6 +499,7 @@ export async function runNight(opts: {
     if (caseEntry.decision === 'failed' && !fixNotOkOnResume) {
       caseEntry.decision = 'needs-human';
       caseEntry.reasons = [];
+      caseEntry.decidedAt = nowFn().toISOString();
       upsertCase(report, caseEntry);
     }
     recomputeCounts(report);
@@ -547,7 +572,11 @@ export async function runNight(opts: {
             caseEntry.beforeMs = prosecutionResult.beforeMs === 'timeout' ? config.attackTimeoutMs : prosecutionResult.beforeMs;
             caseEntry.growth = prosecutionResult.growth.map((g) => ({ len: g.len, ms: g.ms === 'timeout' ? config.attackTimeoutMs : g.ms }));
             caseEntry.reachability = prosecutionResult.reachability;
-            if (!prosecutionResult.confirmed) { caseEntry.decision = 'not-reproduced'; caseEntry.reasons = ['attack not reproduced']; }
+            if (!prosecutionResult.confirmed) {
+              caseEntry.decision = 'not-reproduced';
+              caseEntry.reasons = ['attack not reproduced'];
+              caseEntry.decidedAt = nowFn().toISOString();
+            }
             upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
             return { result: prosecutionResult };
           },
@@ -597,6 +626,7 @@ export async function runNight(opts: {
               caseEntry.reasons = [reason];
               caseEntry.tests = 'skipped';
               caseEntry.gate = 'NONE';
+              caseEntry.decidedAt = nowFn().toISOString();
               upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
               writeNightLog(nightDir, `FIX_FAILED case=${c.id} attempts=${fixResult.attempts} reason=${reason}`);
               addEvent(report, { at: new Date().toISOString(), kind: 'failure', caseId: c.id, text: reason });
@@ -708,6 +738,7 @@ export async function runNight(opts: {
               const decisionResult = { decision: 'failed' as const, reasons: caseEntry.reasons.length > 0 ? caseEntry.reasons : ['Tirion did not produce a fix'] };
               caseEntry.decision = 'failed';
               caseEntry.reasons = decisionResult.reasons;
+              caseEntry.decidedAt = nowFn().toISOString();
               upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
               return { result: decisionResult, terminal: { kind: 'failed', reason: decisionResult.reasons[0] } };
             }
@@ -715,6 +746,7 @@ export async function runNight(opts: {
               const decisionResult = { decision: 'not-reproduced' as const, reasons: ['attack not reproduced'] };
               caseEntry.decision = 'not-reproduced';
               caseEntry.reasons = decisionResult.reasons;
+              caseEntry.decidedAt = nowFn().toISOString();
               upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
               return { result: decisionResult };
             }
@@ -727,6 +759,7 @@ export async function runNight(opts: {
             state.decision = decisionResult;
             caseEntry.decision = decisionResult.decision;
             caseEntry.reasons = decisionResult.reasons;
+            caseEntry.decidedAt = nowFn().toISOString();
             upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
 
             if (!dryRun && state.pr) {

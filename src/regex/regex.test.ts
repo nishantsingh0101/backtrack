@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseLiteral } from "./parseLiteral.js";
 import { checkRegex } from "./checkRegex.js";
-import { timeAttack } from "./timeAttack.js";
 import { growthCurve } from "./growthCurve.js";
 import { equivalence, equivalenceIsolated } from "./equivalence.js";
 import { differential } from "./differential.js";
@@ -161,4 +160,59 @@ test("equivalenceIsolated: returns unprovable with timeout reason when child exc
   rmSync(dir, { recursive: true, force: true });
   assert.equal(result.verdict, "unprovable");
   assert.match(result.reason, /equivalence proof stopped: timeout/);
+});
+
+import type { SpawnSyncReturns } from "node:child_process";
+import { timeAttack, STARTUP_ALLOWANCE_MS } from "./timeAttack.js";
+
+test("timeAttack uses startup allowance and keeps a fast measured regex time", () => {
+  let seenTimeout = -1;
+  const fakeSpawn = ((_cmd: string, _args: readonly string[], options: { timeout?: number }) => {
+    seenTimeout = options.timeout ?? -1;
+    return {
+      pid: 1,
+      output: [],
+      stdout: "3.5\n",
+      stderr: "",
+      status: 0,
+      signal: null,
+    } as SpawnSyncReturns<string>;
+  }) as unknown as typeof import("node:child_process").spawnSync;
+
+  const ms = timeAttack({ source: "^a+$", flags: "" }, "a".repeat(32) + "\u0000", 2000, fakeSpawn);
+  assert.equal(seenTimeout, 2000 + STARTUP_ALLOWANCE_MS);
+  assert.equal(ms, 3.5);
+});
+
+test("timeAttack reports timeout when measured regex time exceeds attack timeout", () => {
+  const fakeSpawn = ((_cmd: string) => {
+    return {
+      pid: 1,
+      output: [],
+      stdout: "2500\n",
+      stderr: "",
+      status: 0,
+      signal: null,
+    } as SpawnSyncReturns<string>;
+  }) as unknown as typeof import("node:child_process").spawnSync;
+
+  const ms = timeAttack({ source: "^a+$", flags: "" }, "aaa", 2000, fakeSpawn);
+  assert.equal(ms, "timeout");
+});
+
+test("timeAttack reports timeout when the child is killed after the hard limit", () => {
+  const fakeSpawn = ((_cmd: string) => {
+    return {
+      pid: 1,
+      output: [],
+      stdout: "",
+      stderr: "",
+      status: null,
+      signal: "SIGTERM",
+      error: Object.assign(new Error("timed out"), { code: "ETIMEDOUT" }),
+    } as SpawnSyncReturns<string>;
+  }) as unknown as typeof import("node:child_process").spawnSync;
+
+  const ms = timeAttack({ source: "^(a+)+$", flags: "" }, "aaa!", 2000, fakeSpawn);
+  assert.equal(ms, "timeout");
 });
