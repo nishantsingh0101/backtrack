@@ -10,7 +10,7 @@
     "backtrack": "dist/cli.js"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/copy-assets.mjs",
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
     "lint": "tsc --noEmit",
     "start": "node dist/cli.js"
@@ -23,14 +23,14 @@
     "recheck": "^4.6.2",
     "refa": "^0.12.1",
     "regexp-ast-analysis": "^0.7.1",
-    "scslre": "^0.3.0"
+    "scslre": "^0.3.0",
+    "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource-variable/source-serif-4": "^5.3.2",
     "@types/node": "^22.10.0",
-    "tsx": "^4.23.16",
-    "typescript": "^5.9.3"
+    "tsx": "^4.23.16"
   },
   "license": "MIT"
 }

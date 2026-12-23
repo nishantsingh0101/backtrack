@@ -41,8 +41,26 @@ function getThemeCssPath(): string {
   return path.join(here, "theme.css");
 }
 
+function getSrcThemeCssFallbackPath(): string {
+  // Fallback to source theme when running from dist but asset copy is missing.
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const distMarker = `${path.sep}dist${path.sep}report`;
+  if (here.includes(distMarker)) {
+    const srcHere = here.replace(distMarker, `${path.sep}src${path.sep}report`);
+    return path.join(srcHere, "theme.css");
+  }
+  return path.join(here, "theme.css");
+}
+
 export async function loadThemeCss(): Promise<string> {
-  return readTextFile(getThemeCssPath());
+  try {
+    return await readTextFile(getThemeCssPath());
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code !== "ENOENT") throw err;
+    // dist copy missing; fall back to source asset
+    return readTextFile(getSrcThemeCssFallbackPath());
+  }
 }
 
 function isNightReport(value: unknown): value is NightReport {

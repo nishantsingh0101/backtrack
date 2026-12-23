@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import * as acorn from 'acorn';
+import ts from 'typescript';
 import { agent, tool } from '@future-agi/omega-core';
 import type { Case } from '../cases/model.js';
 import { caseId as makeCaseId } from '../cases/model.js';
@@ -126,6 +126,25 @@ function extractRegexFromMessage(message: string): { pattern: string; flags: str
 
 type SonarTextRange = { startLine?: number; endLine?: number; startOffset?: number; endOffset?: number };
 
+function scriptKindForPath(filePath: string): ts.ScriptKind {
+  const ext = path.extname(filePath).toLowerCase();
+  switch (ext) {
+    case '.ts':
+      return ts.ScriptKind.TS;
+    case '.tsx':
+      return ts.ScriptKind.TSX;
+    case '.js':
+    case '.mjs':
+    case '.cjs':
+      return ts.ScriptKind.JS;
+    case '.jsx':
+      return ts.ScriptKind.JSX;
+    default:
+      // Default to TS so generics/type syntax in .ts-like files parses.
+      return ts.ScriptKind.TS;
+  }
+}
+
 function getLineStartOffsets(text: string): number[] {
   const starts = [0];
   for (let i = 0; i < text.length; i += 1) {
@@ -135,171 +154,152 @@ function getLineStartOffsets(text: string): number[] {
 }
 
 function rangeCovers(aStart: number, aEnd: number, bStart: number, bEnd: number): boolean {
+  // Covers if the node span contains the target start position (per spec) or the full target span.
   return aStart <= bStart && aEnd >= bEnd;
 }
 
-function parseRegexTokenFromSlice(slice: string): { pattern: string; flags: string } | null {
-  // Handles a regex literal token like /.../gimsuy or "new RegExp('...','g')".
-  if (slice.startsWith('/')) {
-    for (let i = slice.length - 1; i > 0; i -= 1) {
-      if (slice[i] === '/') {
-        const pattern = slice.slice(1, i);
-        const flags = slice.slice(i + 1);
-        if (/^[dgimsuvy]*$/.test(flags)) return { pattern, flags };
-      }
+function splitRegexLiteralToken(tokenText: string): { pattern: string; flags: string } | null {
+  // tokenText is like /.../gimsuy. Split at the last unescaped '/'.
+  if (!tokenText.startsWith('/')) return null;
+  for (let i = tokenText.length - 1; i > 0; i -= 1) {
+    if (tokenText[i] !== '/') continue;
+    // Count preceding backslashes to see if this slash is escaped.
+    let backslashes = 0;
+    let k = i - 1;
+    while (k >= 0 && tokenText[k] === '\\') {
+      backslashes += 1;
+      k -= 1;
     }
-  }
-  const ctor = slice.match(/^\s*new\s+RegExp\(\s*(['"`])((?:\\.|(?!\1).)*)\1\s*(?:,\s*(['"`])([dgimsuvy]*)\3\s*)?\)\s*$/);
-  if (ctor) {
-    const raw = ctor[2] ?? '';
-    const flags = ctor[4] ?? '';
-    const pattern = raw.replace(/\\\\/g, '\\');
+    if (backslashes % 2 === 1) continue;
+    const pattern = tokenText.slice(1, i);
+    const flags = tokenText.slice(i + 1);
+    if (!/^[dgimsuvy]*$/.test(flags)) continue;
     return { pattern, flags };
   }
   return null;
 }
 
-function extractRegexFromLineByScan(lineText: string, targetStart: number | null, targetEnd: number | null): { pattern: string; flags: string } | null {
-  // Fallback scanner: finds regex literal tokens /.../flags on a line (skipping // comments).
-  const candidates: Array<{ start: number; end: number; pattern: string; flags: string }> = [];
-  for (let i = 0; i < lineText.length; i += 1) {
-    const ch = lineText[i];
-    if (ch === '/' && lineText[i + 1] === '/') break; // line comment
-    if (ch !== '/') continue;
-    // Heuristic: treat as regex literal if preceded by start or common token chars.
-    const prev = i > 0 ? lineText[i - 1] : '';
-    if (i > 0 && /[A-Za-z0-9_$)\]]/.test(prev)) continue;
-    let j = i + 1;
-    let inClass = false;
-    let escaped = false;
-    let closed = false;
-    for (; j < lineText.length; j += 1) {
-      const c = lineText[j];
-      if (escaped) { escaped = false; continue; }
-      if (c === '\\') { escaped = true; continue; }
-      if (inClass) {
-        if (c === ']') inClass = false;
-        continue;
-      }
-      if (c === '[') { inClass = true; continue; }
-      if (c === '/') { closed = true; j += 1; break; }
-      if (c === '\n') break;
-    }
-    if (!closed) continue;
-    let k = j;
-    while (k < lineText.length && /[dgimsuvy]/.test(lineText[k] ?? '')) k += 1;
-    const token = lineText.slice(i, k);
-    const parsed = parseRegexTokenFromSlice(token);
-    if (parsed && parsed.pattern.length > 0) {
-      candidates.push({ start: i, end: k, pattern: parsed.pattern, flags: parsed.flags });
-    }
-    i = k - 1;
-  }
-  if (candidates.length === 0) return null;
-  if (targetStart !== null && targetEnd !== null) {
-    const covering = candidates.find((c) => rangeCovers(c.start, c.end, targetStart, targetEnd));
-    if (covering) return { pattern: covering.pattern, flags: covering.flags };
-  }
-  return { pattern: candidates[0].pattern, flags: candidates[0].flags };
+function isRegExpCtorName(name: string): boolean {
+  return name === 'RegExp';
 }
 
 export function extractRegexLiteralFromSource(
   sourceText: string,
   line: number,
   textRange?: SonarTextRange,
+  filePath = 'file.ts',
 ): { pattern: string; flags: string } | null {
-  const lines = sourceText.split(/\r?\n/);
-  const lineIndex = Math.max(0, line - 1);
-  const lineText = lines[lineIndex] ?? '';
-
   const lineStarts = getLineStartOffsets(sourceText);
+  const lineIndex = Math.max(0, line - 1);
   const lineStart = lineStarts[lineIndex] ?? 0;
+  const lineText = sourceText.split(/\r?\n/)[lineIndex] ?? '';
   const lineEnd = lineStart + lineText.length;
 
-  let targetStartInLine: number | null = null;
-  let targetEndInLine: number | null = null;
   let targetAbsStart: number | null = null;
   let targetAbsEnd: number | null = null;
-  if (textRange && typeof textRange.startOffset === 'number' && typeof textRange.endOffset === 'number') {
-    const trLine = (textRange.startLine ?? line) - 1;
-    const trStart = (lineStarts[Math.max(0, trLine)] ?? lineStart) + textRange.startOffset;
+  if (textRange && typeof textRange.startOffset === 'number') {
+    const trStartLine = (textRange.startLine ?? line) - 1;
     const trEndLine = (textRange.endLine ?? textRange.startLine ?? line) - 1;
-    const trEnd = (lineStarts[Math.max(0, trEndLine)] ?? lineStart) + textRange.endOffset;
+    const trStart = (lineStarts[Math.max(0, trStartLine)] ?? 0) + textRange.startOffset;
+    const trEnd = (lineStarts[Math.max(0, trEndLine)] ?? 0) + (textRange.endOffset ?? textRange.startOffset);
     targetAbsStart = trStart;
     targetAbsEnd = trEnd;
-    if (trLine === lineIndex) {
-      targetStartInLine = textRange.startOffset;
-      targetEndInLine = textRange.endOffset;
-    }
+  } else {
+    // No textRange: point at start of the requested line.
+    targetAbsStart = lineStart;
+    targetAbsEnd = lineStart;
   }
 
-  // 1) Try acorn tokenizer over the full source to find literal/RegExp tokens covering the range.
-  try {
-    const tokens = acorn.tokenizer(sourceText, { ecmaVersion: 'latest', locations: true }) as unknown as Iterable<any>;
-    const candidates: Array<{ start: number; end: number; pattern: string; flags: string; line: number }> = [];
-    for (const tok of tokens) {
-      const t = tok as { type?: { label?: string }; start?: number; end?: number; value?: unknown; loc?: { start?: { line?: number } } };
-      const label = t.type?.label;
-      if (label !== 'regexp' && label !== 'RegularExpression') continue;
-      const start = typeof t.start === 'number' ? t.start : -1;
-      const end = typeof t.end === 'number' ? t.end : -1;
-      if (start < 0 || end < 0) continue;
-      let pattern = '';
-      let flags = '';
-      const v = t.value as any;
-      if (v && typeof v === 'object' && typeof v.pattern === 'string') {
-        pattern = v.pattern;
-        flags = typeof v.flags === 'string' ? v.flags : '';
-      } else {
-        const slice = sourceText.slice(start, end);
-        const parsed = parseRegexTokenFromSlice(slice);
-        if (parsed) { pattern = parsed.pattern; flags = parsed.flags; }
+  const scriptKind = scriptKindForPath(filePath);
+  const sourceFile = ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, true, scriptKind);
+
+  type RegexNode = { start: number; end: number; pattern: string; flags: string; line: number };
+  const regexLiterals: RegexNode[] = [];
+  const ctorStrings: RegexNode[] = [];
+
+  function visit(node: ts.Node): void {
+    if (node.kind === ts.SyntaxKind.RegularExpressionLiteral) {
+      const start = node.getStart(sourceFile);
+      const end = node.getEnd();
+      const tokenText = node.getText(sourceFile);
+      const parsed = splitRegexLiteralToken(tokenText);
+      if (parsed) {
+        const { line: nodeLine } = sourceFile.getLineAndCharacterOfPosition(start);
+        regexLiterals.push({ start, end, pattern: parsed.pattern, flags: parsed.flags, line: nodeLine + 1 });
       }
-      if (!pattern) continue;
-      const tokLine = t.loc?.start?.line ?? 0;
-      candidates.push({ start, end, pattern, flags, line: tokLine });
     }
 
-    if (candidates.length > 0) {
-      if (targetAbsStart !== null && targetAbsEnd !== null) {
-        const covering = candidates.find((c) => rangeCovers(c.start, c.end, targetAbsStart, targetAbsEnd));
-        if (covering) return { pattern: covering.pattern, flags: covering.flags };
-      }
-      const onLine = candidates.filter((c) => c.line === line);
-      if (onLine.length > 0) return { pattern: onLine[0].pattern, flags: onLine[0].flags };
-      // nearest by absolute distance to line start
-      let best: typeof candidates[number] | null = null;
-      let bestDist = Number.POSITIVE_INFINITY;
-      for (const c of candidates) {
-        const dist = Math.abs(c.start - lineStart);
-        if (dist < bestDist) { bestDist = dist; best = c; }
-      }
-      if (best) return { pattern: best.pattern, flags: best.flags };
-    }
-  } catch {
-    // fall back to line scanner (e.g. TS syntax not parseable by acorn tokenizer)
-  }
-
-  // 2) Try to detect new RegExp('...') on the line.
-  const ctorMatches = [...lineText.matchAll(/\bnew\s+RegExp\(\s*(['"`])((?:\\.|(?!\1).)*)\1\s*(?:,\s*(['"`])([dgimsuvy]*)\3\s*)?\)/g)];
-  if (ctorMatches.length > 0) {
-    if (targetStartInLine !== null && targetEndInLine !== null) {
-      for (const m of ctorMatches) {
-        const s = m.index ?? 0;
-        const e = s + m[0].length;
-        if (rangeCovers(s, e, targetStartInLine, targetEndInLine)) {
-          const raw = m[2] ?? '';
-          const flags = m[4] ?? '';
-          return { pattern: raw.replace(/\\\\/g, '\\'), flags };
+    // new RegExp('...') or RegExp('...')
+    if (ts.isCallExpression(node) || ts.isNewExpression(node)) {
+      const callee = node.expression;
+      const isRegExpCtor =
+        (ts.isIdentifier(callee) && isRegExpCtorName(callee.text)) ||
+        (ts.isPropertyAccessExpression(callee) && isRegExpCtorName(callee.name.text));
+      if (isRegExpCtor) {
+        const args = node.arguments ?? [];
+        const first = args[0];
+        if (first && ts.isStringLiteral(first)) {
+          const start = node.getStart(sourceFile);
+          const end = node.getEnd();
+          const pattern = first.text; // cooked string value
+          let flags = '';
+          const second = args[1];
+          if (second && ts.isStringLiteral(second)) {
+            flags = second.text;
+          }
+          const { line: nodeLine } = sourceFile.getLineAndCharacterOfPosition(start);
+          ctorStrings.push({ start, end, pattern, flags, line: nodeLine + 1 });
+        } else if (first && ts.isNoSubstitutionTemplateLiteral(first)) {
+          const start = node.getStart(sourceFile);
+          const end = node.getEnd();
+          const pattern = first.text;
+          let flags = '';
+          const second = args[1];
+          if (second && (ts.isStringLiteral(second) || ts.isNoSubstitutionTemplateLiteral(second))) {
+            flags = second.text;
+          }
+          const { line: nodeLine } = sourceFile.getLineAndCharacterOfPosition(start);
+          ctorStrings.push({ start, end, pattern, flags, line: nodeLine + 1 });
         }
       }
     }
-    const m = ctorMatches[0];
-    return { pattern: (m[2] ?? '').replace(/\\\\/g, '\\'), flags: m[4] ?? '' };
+
+    ts.forEachChild(node, visit);
+  }
+  visit(sourceFile);
+
+  // 1) RegularExpressionLiteral whose span contains the SonarQube textRange start.
+  if (targetAbsStart !== null) {
+    const covering = regexLiterals.find((c) => c.start <= targetAbsStart && c.end >= (targetAbsEnd ?? targetAbsStart));
+    if (covering) return { pattern: covering.pattern, flags: covering.flags };
+    // Also accept covering by start position alone when end is missing/point-like.
+    const coveringStart = regexLiterals.find((c) => c.start <= targetAbsStart && c.end > targetAbsStart);
+    if (coveringStart) return { pattern: coveringStart.pattern, flags: coveringStart.flags };
   }
 
-  // 3) Fallback regex-literal scanner on the line.
-  return extractRegexFromLineByScan(lineText, targetStartInLine, targetEndInLine);
+  // 2) StringLiteral first argument of new RegExp(...) / RegExp(...) call on that line.
+  const ctorOnLine = ctorStrings.filter((c) => c.line === line);
+  if (ctorOnLine.length > 0) {
+    if (targetAbsStart !== null) {
+      const coveringCtor = ctorOnLine.find((c) => c.start <= targetAbsStart && c.end >= (targetAbsEnd ?? targetAbsStart));
+      if (coveringCtor) return { pattern: coveringCtor.pattern, flags: coveringCtor.flags };
+    }
+    return { pattern: ctorOnLine[0].pattern, flags: ctorOnLine[0].flags };
+  }
+
+  // 3) First regex literal on that line.
+  const onLine = regexLiterals.filter((c) => c.line === line);
+  if (onLine.length > 0) {
+    return { pattern: onLine[0].pattern, flags: onLine[0].flags };
+  }
+
+  // Fallback: any regex literal covering the position (multi-line literals are rare but safe).
+  if (targetAbsStart !== null) {
+    const coveringAny = regexLiterals.find((c) => c.start <= targetAbsStart && c.end >= targetAbsStart);
+    if (coveringAny) return { pattern: coveringAny.pattern, flags: coveringAny.flags };
+  }
+
+  return null;
 }
 
 async function scanLocalRegexes(localPath: string, repo: string): Promise<Case[]> {
@@ -409,7 +409,7 @@ export async function scout(
       const abs = normalizeLocalPath(target.localPath, file);
       const text = await readFileSafe(abs);
       if (text !== null) {
-        const fromSource = extractRegexLiteralFromSource(text, line, textRange);
+        const fromSource = extractRegexLiteralFromSource(text, line, textRange, abs);
         if (fromSource) {
           pattern = fromSource.pattern;
           flags = fromSource.flags;

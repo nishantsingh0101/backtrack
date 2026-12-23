@@ -244,3 +244,59 @@ test('createCrew defines six agents with handoffs and deterministic explain fall
     if (prevUrl === undefined) delete process.env.FREEAI_BASE_URL; else process.env.FREEAI_BASE_URL = prevUrl;
   }
 });
+
+
+test('extractRegexLiteralFromSource: tirion.ts regex with char class slash (TS file, generics present)', () => {
+  // Real case from src/fixer/tirion.ts: a regex containing '/' inside a character class.
+  const literal = "/(?:modified|changed|edited|updated|wrote)\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)/gi";
+  const src = [
+    "function f() {",
+    "  const x = new Set<string>();",
+    "  const patterns = [",
+    "    " + literal + ",",
+    "  ];",
+    "  return x;",
+    "}",
+    "",
+  ].join("\n");
+  // Line 4 (1-based) holds the regex literal. Compute textRange covering the whole literal.
+  const lineText = src.split(/\r?\n/)[3];
+  const start = lineText.indexOf(literal);
+  const end = start + literal.length;
+  assert.ok(start >= 0);
+  const result = extractRegexLiteralFromSource(src, 4, { startLine: 4, endLine: 4, startOffset: start, endOffset: end }, "src/fixer/tirion.ts");
+  assert.ok(result);
+  // Expected: the exact source and flags split at the last unescaped '/'.
+  assert.strictEqual(result?.pattern, "(?:modified|changed|edited|updated|wrote)\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)");
+  assert.strictEqual(result?.flags, "gi");
+});
+
+test('extractRegexLiteralFromSource: textRange covers only fragment 0+$ inside literal', () => {
+  const src = "const x = s.replace(/\.?0+$/, '');\n";
+  const lineText = src.split(/\r?\n/)[0];
+  const fragment = "0+$";
+  const startOffset = lineText.indexOf(fragment);
+  assert.ok(startOffset > 0);
+  const result = extractRegexLiteralFromSource(src, 1, { startLine: 1, endLine: 1, startOffset, endOffset: startOffset + fragment.length }, "file.ts");
+  assert.ok(result);
+  assert.strictEqual(result?.pattern, "\.?0+$");
+  assert.strictEqual(result?.flags, "");
+});
+
+test('extractRegexLiteralFromSource: parses .ts file with generics', () => {
+  const src = [
+    "function make<T>(items: T[]): Set<T> {",
+    "  const s = new Set<T>(items);",
+    "  const re = /^(a+)+$/gim;",
+    "  return s;",
+    "}",
+    "",
+  ].join("\n");
+  const lineText = src.split(/\r?\n/)[2];
+  const startOffset = lineText.indexOf("/^(a+)+$/gim");
+  const endOffset = startOffset + "/^(a+)+$/gim".length;
+  const result = extractRegexLiteralFromSource(src, 3, { startLine: 3, endLine: 3, startOffset, endOffset }, "generics.ts");
+  assert.ok(result);
+  assert.strictEqual(result?.pattern, "^(a+)+$");
+  assert.strictEqual(result?.flags, "gim");
+});
