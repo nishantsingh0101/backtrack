@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "sessionId": "sess_dcd41539ac16ca8a",
+  "outcome": "failed",
+  "exitCode": 1,
+  "attempts": 1,
+  "changedFiles": [
+    "src/report/freeze-meter.ts"
+  ]
+}

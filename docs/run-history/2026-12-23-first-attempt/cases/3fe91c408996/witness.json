@@ -1,0 +1,11 @@
+{
+  "safe": true,
+  "attackFixed": true,
+  "afterMs": 0.40399999999999636,
+  "equivalence": {
+    "verdict": "equivalent",
+    "examples": [],
+    "reason": "minimized DFAs are structurally equal"
+  },
+  "testsPass": false
+}

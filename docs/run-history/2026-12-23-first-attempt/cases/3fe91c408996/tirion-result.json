@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "newSource": "^[A-Z0-9_+-]+(?:\\.[A-Z0-9_+-]+)*@(?:[A-Z0-9][A-Z0-9\\-]*\\.)+[A-Z]{2,}$",
+  "newFlags": "i",
+  "sessionId": "sess_fb779d92feac94b8",
+  "outcome": "ok",
+  "exitCode": 0,
+  "attempts": 1,
+  "changedFiles": [
+    "examples/demo-signup/src/validate-email.mjs"
+  ]
+}

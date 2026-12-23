@@ -1,0 +1,501 @@
+{
+  "night": "2026-12-23",
+  "status": "error",
+  "startedAt": "2026-12-23T07:41:52.389Z",
+  "shiftHours": 0,
+  "targets": [
+    {
+      "repo": "nishantsingh0101/backtrack",
+      "sonarProjectKey": "nishantsingh0101_backtrack"
+    },
+    {
+      "repo": "nishantsingh0101/marked",
+      "sonarProjectKey": "nishantsingh0101_marked"
+    },
+    {
+      "repo": "nishantsingh0101/dayjs",
+      "sonarProjectKey": "nishantsingh0101_dayjs"
+    }
+  ],
+  "counts": {
+    "found": 9,
+    "confirmed": 9,
+    "merged": 0,
+    "needsYou": 1,
+    "notReproduced": 0,
+    "failed": 8
+  },
+  "cases": [
+    {
+      "id": "eda4282d7079",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.ts",
+      "line": 222,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhSZ-VdgmZkAIaV97Y",
+      "before": "(?:modified|changed|edited|updated|wrote)\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)",
+      "after": "(?:modified|changed|edited|updated|wrote)\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.7469999999999999
+        },
+        {
+          "len": 5000,
+          "ms": 32.596399999999996
+        },
+        {
+          "len": 20000,
+          "ms": 521.8566000000001
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 121 matches readFileSync: const content = fs.readFileSync(abs, 'utf-8');"
+      },
+      "equivalence": {
+        "verdict": "equivalent",
+        "examples": [],
+        "reason": "identical literals"
+      },
+      "tests": "pass",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_c4ded73e28d091f8",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-23\\cases\\eda4282d7079"
+    },
+    {
+      "id": "38648345add7",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.ts",
+      "line": 223,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhSZ-VdgmZkAIaV97Z",
+      "before": "file\\s*:?\\s+([A-Za-z0-9_./\\\\-]+\\.[A-Za-z0-9]+)",
+      "after": "file(?:\\s+|\\s*:\\s+)([A-Za-z0-9_.",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2.242099999999997
+        },
+        {
+          "len": 5000,
+          "ms": 30.243299999999998
+        },
+        {
+          "len": 20000,
+          "ms": 615.0106999999999
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 121 matches readFileSync: const content = fs.readFileSync(abs, 'utf-8');"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "equivalence check failed: Invalid regular expression: /[\\s\\S]*(?:file(?:\\s+|\\s*:\\s+)([A-Za-z0-9_.)[\\s\\S]*/: Unterminated group"
+      },
+      "tests": "fail",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "equivalence verdict is unprovable",
+        "tests failed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_7f1f2912154b5083",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-23\\cases\\38648345add7"
+    },
+    {
+      "id": "ae093a5aecbb",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/fixer/tirion.ts",
+      "line": 237,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhSZ-VdgmZkAIaV97a",
+      "before": "\\/+$",
+      "after": "\\/+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.9590999999999994
+        },
+        {
+          "len": 5000,
+          "ms": 33.242900000000006
+        },
+        {
+          "len": 20000,
+          "ms": 450.5894
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 121 matches readFileSync: const content = fs.readFileSync(abs, 'utf-8');"
+      },
+      "equivalence": {
+        "verdict": "equivalent",
+        "examples": [],
+        "reason": "identical literals"
+      },
+      "tests": "fail",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "tests failed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_110898c8a7d0ca54",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-23\\cases\\ae093a5aecbb"
+    },
+    {
+      "id": "a6f781f734b9",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/freeze-meter.ts",
+      "line": 52,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhL7Oq9ugyNcdahVz3",
+      "before": "0+$",
+      "after": "0+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.6675000000000004
+        },
+        {
+          "len": 5000,
+          "ms": 16.7306
+        },
+        {
+          "len": 20000,
+          "ms": 292.6674
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "equivalent",
+        "examples": [],
+        "reason": "identical literals"
+      },
+      "tests": "fail",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "tests failed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_dcd41539ac16ca8a",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-23\\cases\\a6f781f734b9"
+    },
+    {
+      "id": "da24b398d13b",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/growth-curve.ts",
+      "line": 34,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhL7Pp9ugyNcdahVz4",
+      "before": "0+$",
+      "after": "0+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.1891999999999996
+        },
+        {
+          "len": 5000,
+          "ms": 26.419999999999995
+        },
+        {
+          "len": 20000,
+          "ms": 398.1737
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "equivalent",
+        "examples": [],
+        "reason": "identical literals"
+      },
+      "tests": "fail",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "tests failed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\da24b398d13b"
+    },
+    {
+      "id": "b3a7b95ccdb6",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/render.ts",
+      "line": 81,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKhL7P09ugyNcdahVz5",
+      "before": "0+$",
+      "after": "0+$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.4271999999999991
+        },
+        {
+          "len": 5000,
+          "ms": 26.900199999999998
+        },
+        {
+          "len": 20000,
+          "ms": 406.5038
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 194 matches body: body: string;"
+      },
+      "equivalence": {
+        "verdict": "equivalent",
+        "examples": [],
+        "reason": "identical literals"
+      },
+      "tests": "fail",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "tests failed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_624c1193cb7459ba",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\b3a7b95ccdb6"
+    },
+    {
+      "id": "3fe91c408996",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "examples/demo-signup/src/validate-email.mjs",
+      "line": 3,
+      "sonarRule": "javascript:S5852",
+      "sonarIssueKey": "AaKdJn3WFasSVWSFIUrs",
+      "before": "^([A-Z0-9_+-]+\\.?)*[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\\-]*\\.)+[A-Z]{2,}$",
+      "after": "^[A-Z0-9_+-]+(?:\\.[A-Z0-9_+-]+)*@(?:[A-Z0-9][A-Z0-9\\-]*\\.)+[A-Z]{2,}$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0.40399999999999636,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2000
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "internal",
+        "reason": "no request/body/query/headers/params/argv/readFile/stdin reference found in scanned source"
+      },
+      "equivalence": {
+        "verdict": "equivalent",
+        "examples": [],
+        "reason": "minimized DFAs are structurally equal"
+      },
+      "tests": "fail",
+      "gate": "OK",
+      "decision": "failed",
+      "reasons": [
+        "gh pr edit label failed: 'needs-human' not found"
+      ],
+      "tirionSessionId": "sess_fb779d92feac94b8",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-23\\cases\\3fe91c408996",
+      "pr": {
+        "number": 1,
+        "url": "https://github.com/nishantsingh0101/backtrack/pull/1"
+      }
+    },
+    {
+      "id": "9c762ab0eee0",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 53,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "<svg[^>]*class=\"freeze-meter\"",
+      "after": "<svg[^>]*class=\"freeze-meter\"",
+      "attackLength": 50000,
+      "beforeMs": 1222.8477,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.7453000000000003
+        },
+        {
+          "len": 5000,
+          "ms": 12.957300000000004
+        },
+        {
+          "len": 20000,
+          "ms": 189.1633
+        },
+        {
+          "len": 50000,
+          "ms": 1236.4574
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 22 matches readFile: const raw = await fs.readFile(file, \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "equivalent",
+        "examples": [],
+        "reason": "identical literals"
+      },
+      "tests": "fail",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "tests failed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_94c532c689612741",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-23\\cases\\9c762ab0eee0"
+    },
+    {
+      "id": "eb72f942f31b",
+      "repo": "nishantsingh0101/backtrack",
+      "file": "src/report/report.test.ts",
+      "line": 71,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "<svg[^>]*class=\"growth-curve\"",
+      "after": "<svg[^>]*class=\"growth-curve\"",
+      "attackLength": 50000,
+      "beforeMs": 1557.3101000000001,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.5213999999999999
+        },
+        {
+          "len": 5000,
+          "ms": 10.563599999999994
+        },
+        {
+          "len": 20000,
+          "ms": 198.99350000000004
+        },
+        {
+          "len": 50000,
+          "ms": 1667.8355000000001
+        }
+      ],
+      "reachability": {
+        "label": "user-input",
+        "reason": "line 22 matches readFile: const raw = await fs.readFile(file, \"utf8\");"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "needs-human",
+      "reasons": [],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-23\\cases\\eb72f942f31b"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-23T08:44:11.846Z",
+      "kind": "failure",
+      "caseId": "3fe91c408996",
+      "text": "gh pr edit label failed: 'needs-human' not found"
+    }
+  ],
+  "costUsd": 0,
+  "error": {
+    "agent": "runner",
+    "message": "gh pr edit label failed: 'needs-human' not found",
+    "resumeCommand": "backtrack run --until 07:00"
+  }
+}

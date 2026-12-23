@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "sessionId": "sess_c4ded73e28d091f8",
+  "outcome": "failed",
+  "exitCode": 1,
+  "attempts": 1,
+  "changedFiles": [
+    "src/fixer/tirion.ts"
+  ]
+}

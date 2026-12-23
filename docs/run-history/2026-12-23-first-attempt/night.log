@@ -1,0 +1,37 @@
+2026-12-23T07:41:52.392Z NIGHT_START night=2026-12-23 dryRun=false
+2026-12-23T07:43:38.137Z TARGET_READY repo=nishantsingh0101/backtrack path=D:\backtrack-targets\backtrack-self branch=main
+2026-12-23T07:43:44.160Z WORKTREE_DEPS case=eda4282d7079 linked=node_modules
+2026-12-23T07:43:44.160Z WORKTREE_READY case=eda4282d7079 path=D:\backtrack-targets\.worktrees\backtrack\eda4282d7079
+2026-12-23T07:50:41.985Z WITNESS_START case=eda4282d7079
+2026-12-23T07:50:59.429Z WORKTREE_REMOVED case=eda4282d7079 path=D:\backtrack-targets\.worktrees\backtrack\eda4282d7079
+2026-12-23T07:51:05.255Z WORKTREE_DEPS case=38648345add7 linked=node_modules
+2026-12-23T07:51:05.255Z WORKTREE_READY case=38648345add7 path=D:\backtrack-targets\.worktrees\backtrack\38648345add7
+2026-12-23T07:55:40.073Z WITNESS_START case=38648345add7
+2026-12-23T07:55:41.164Z WORKTREE_REMOVED case=38648345add7 path=D:\backtrack-targets\.worktrees\backtrack\38648345add7
+2026-12-23T07:55:46.228Z WORKTREE_DEPS case=ae093a5aecbb linked=node_modules
+2026-12-23T07:55:46.229Z WORKTREE_READY case=ae093a5aecbb path=D:\backtrack-targets\.worktrees\backtrack\ae093a5aecbb
+2026-12-23T08:04:35.926Z WITNESS_START case=ae093a5aecbb
+2026-12-23T08:04:39.014Z WORKTREE_REMOVED case=ae093a5aecbb path=D:\backtrack-targets\.worktrees\backtrack\ae093a5aecbb
+2026-12-23T08:04:44.156Z WORKTREE_DEPS case=a6f781f734b9 linked=node_modules
+2026-12-23T08:04:44.156Z WORKTREE_READY case=a6f781f734b9 path=D:\backtrack-targets\.worktrees\backtrack\a6f781f734b9
+2026-12-23T08:15:42.918Z WITNESS_START case=a6f781f734b9
+2026-12-23T08:15:45.976Z WORKTREE_REMOVED case=a6f781f734b9 path=D:\backtrack-targets\.worktrees\backtrack\a6f781f734b9
+2026-12-23T08:15:50.764Z WORKTREE_DEPS case=da24b398d13b linked=node_modules
+2026-12-23T08:15:50.937Z WITNESS_START case=da24b398d13b
+2026-12-23T08:15:53.880Z WORKTREE_REMOVED case=da24b398d13b path=D:\backtrack-targets\.worktrees\backtrack\da24b398d13b
+2026-12-23T08:15:58.974Z WORKTREE_DEPS case=b3a7b95ccdb6 linked=node_modules
+2026-12-23T08:15:58.975Z WORKTREE_READY case=b3a7b95ccdb6 path=D:\backtrack-targets\.worktrees\backtrack\b3a7b95ccdb6
+2026-12-23T08:36:48.402Z WITNESS_START case=b3a7b95ccdb6
+2026-12-23T08:36:51.366Z WORKTREE_REMOVED case=b3a7b95ccdb6 path=D:\backtrack-targets\.worktrees\backtrack\b3a7b95ccdb6
+2026-12-23T08:37:01.855Z WORKTREE_DEPS case=3fe91c408996 linked=node_modules
+2026-12-23T08:37:01.855Z WORKTREE_READY case=3fe91c408996 path=D:\backtrack-targets\.worktrees\backtrack\3fe91c408996
+2026-12-23T08:43:08.684Z WITNESS_START case=3fe91c408996
+2026-12-23T08:43:25.730Z PR_READY case=3fe91c408996 pr=1 url=https://github.com/nishantsingh0101/backtrack/pull/1
+2026-12-23T08:44:11.884Z CASE_FAILED case=3fe91c408996 error=gh pr edit label failed: 'needs-human' not found
+2026-12-23T08:44:12.056Z WORKTREE_REMOVED case=3fe91c408996 path=D:\backtrack-targets\.worktrees\backtrack\3fe91c408996
+2026-12-23T08:44:16.718Z WORKTREE_DEPS case=9c762ab0eee0 linked=node_modules
+2026-12-23T08:44:16.719Z WORKTREE_READY case=9c762ab0eee0 path=D:\backtrack-targets\.worktrees\backtrack\9c762ab0eee0
+2026-12-23T08:57:56.510Z WITNESS_START case=9c762ab0eee0
+2026-12-23T08:58:02.556Z WORKTREE_REMOVED case=9c762ab0eee0 path=D:\backtrack-targets\.worktrees\backtrack\9c762ab0eee0
+2026-12-23T08:58:08.396Z WORKTREE_DEPS case=eb72f942f31b linked=node_modules
+2026-12-23T08:58:08.396Z WORKTREE_READY case=eb72f942f31b path=D:\backtrack-targets\.worktrees\backtrack\eb72f942f31b

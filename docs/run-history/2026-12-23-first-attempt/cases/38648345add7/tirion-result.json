@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "newSource": "file(?:\\s+|\\s*:\\s+)([A-Za-z0-9_.",
+  "newFlags": "",
+  "sessionId": "sess_7f1f2912154b5083",
+  "outcome": "ok",
+  "exitCode": 0,
+  "attempts": 1,
+  "changedFiles": [
+    "src/fixer/tirion.ts"
+  ]
+}

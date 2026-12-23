@@ -1,0 +1,11 @@
+{
+  "safe": false,
+  "attackFixed": false,
+  "afterMs": "timeout",
+  "equivalence": {
+    "verdict": "unprovable",
+    "examples": [],
+    "reason": "equivalence check failed: Invalid regular expression: /[\\s\\S]*(?:file(?:\\s+|\\s*:\\s+)([A-Za-z0-9_.)[\\s\\S]*/: Unterminated group"
+  },
+  "testsPass": false
+}

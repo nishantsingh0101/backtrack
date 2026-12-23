@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "sessionId": "sess_94c532c689612741",
+  "outcome": "failed",
+  "exitCode": 1,
+  "attempts": 2,
+  "changedFiles": [
+    "src/report/report.test.ts"
+  ]
+}

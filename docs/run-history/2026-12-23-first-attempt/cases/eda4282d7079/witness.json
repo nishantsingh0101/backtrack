@@ -1,0 +1,11 @@
+{
+  "safe": false,
+  "attackFixed": false,
+  "afterMs": "timeout",
+  "equivalence": {
+    "verdict": "equivalent",
+    "examples": [],
+    "reason": "identical literals"
+  },
+  "testsPass": true
+}
