@@ -1,0 +1,201 @@
+tirion: session sess_69eb96ce5cda8406
+tool: glob, docs/tirion-prompts/**/*
+tool: read_slice, D:\backtrack-wt\t17\docs\tirion-prompts\17-timing-and-site-truth.md
+tool: read_slice, D:\backtrack-wt\t17\docs\SPEC.md
+tool: read_slice, D:\backtrack-wt\t17\src\regex\timeAttack.ts
+tool: read_slice, D:\backtrack-wt\t17\src\agents\index.ts
+tool: read_slice, D:\backtrack-wt\t17\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t17\src\report\types.ts
+tool: read_slice, D:\backtrack-wt\t17\src\report\render.ts
+tool: read_slice, D:\backtrack-wt\t17\src\report\render.ts
+tool: read_slice, D:\backtrack-wt\t17\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t17\src\regex\timeAttack.test.ts
+tool: read_slice, D:\backtrack-wt\t17\src\report\render.test.ts
+tool: read_slice, D:\backtrack-wt\t17\src\regex\timeAttack.test.ts, failed: path does not exist or is inaccessible: src/regex/timeAttack.test.ts (did you mean: src/regex/timeAttack.ts, src/regex/regex.test.ts?)
+tool: read_slice, D:\backtrack-wt\t17\src\report\render.test.ts, failed: path does not exist or is inaccessible: src/report/render.test.ts (did you mean: src/report/report.test.ts, src/report/render.ts?)
+tool: glob
+tool: glob, failed: invalid tool arguments: stopped while streaming after 4204 bytes, because `path` passed 4096 bytes, longer than any path, id or handle can be
+tool: glob
+tool: glob, failed: invalid tool arguments: stopped while streaming after 49088 bytes, because the last 2048 bytes repeated the same 130-byte text
+tool: shell, Get-ChildItem -Path D:\backtrack-wt\t17\src -Recurse -Filter "*.test.ts" | Select-Object FullName
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\report.test.ts | Select-Object -First 220
+tool: shell, Get-Content D:\backtrack-wt\t17\src\agents\index.test.ts | Select-Object -First 260
+tool: shell, Get-Content D:\backtrack-wt\t17\src\run\night.test.ts | Select-Object -First 260
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (1040..1280)
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (1280..1505)
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\run\night.ts | Select-Object -Index (840..980)
+tool: shell, Get-Content D:\backtrack-wt\t17\src\run\night.ts | Select-Object -Last 120
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (1505..1695)
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\render.ts -Pattern "formatWorstFreeze|renderWorst|freeze dial|Worst freeze|Last shift|formatShiftLength|renderSiteMasthead|shiftHours|needs-you|Parked|In progress|Stopped before" | Select-Object -First 60 LineNumber,Line
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\run\night.ts -Pattern "worst|beforeMs|attackTimeoutMs|pending|needs-human|decidedAt|recomputeCounts|ensureCaseEntry" | Select-Object -First 60 LineNumber,Line
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (1695..1885)
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\fixtures\success.json | Select-Object -First 220
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\fixtures\error.json | Select-Object -First 120
+tool: apply_patch, src/regex/timeAttack.ts
+tool: apply_patch, src/regex/timeAttack.ts
+tool: apply_patch, src/regex/timeAttack.ts
+tool: read_slice, D:\backtrack-wt\t17\src\regex\timeAttack.ts
+tool: read_slice, D:\backtrack-wt\t17\src\regex\timeAttack.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: read_slice, D:\backtrack-wt\t17\src\regex\timeAttack.ts
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\run\night.ts -Pattern "worst" | Select-Object LineNumber,Line
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\render.ts -Pattern "formatWorstFreeze|renderWorst|freeze dial|Worst freeze|worst" | Select-Object LineNumber,Line
+tool: shell, Get-Content D:\backtrack-wt\t17\src\regex\timeAttack.ts | Select-Object -Skip 90
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\site.ts -Pattern "worst" | Select-Object LineNumber,Line
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\site.ts | Select-Object -First 220
+tool: apply_patch, src/regex/timeAttack.ts
+tool: apply_patch, src/report/types.ts
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\agents\index.ts -Pattern "decision|pending|needs-human" | Select-Object -First 30 LineNumber,Line
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\agents\index.ts -Pattern "decision|pending|needs-human" | Select-Object -First 30 LineNumber,Line, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\agents\index.ts -Pattern "decision|pending|needs-human" | Select-Object -First 30 LineNumber,Line
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\agents\index.ts -Pattern "decision|pending|needs-human" | Select-Object -First 30 LineNumber,Line, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\agents\index.ts -Pattern "decision|pending|needs-human" | Select-Object -First 30 LineNumber,Line
+tool: shell, Get-Content D:\backtrack-wt\t17\runs\2026-12-23\report.json | Select-Object -First 80
+tool: shell, Get-Content D:\backtrack-wt\t17\runs\2026-12-23\report.json | Select-Object -First 80, failed: exit 1
+tool: shell, Get-ChildItem -Path D:\backtrack-wt\t17\runs -Recurse -Directory | Select-Object -First 20
+tool: shell, $null
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\run\night.ts -Pattern "report.worst|worst" | Select-Object LineNumber,Line
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\render.ts -Pattern "formatMs" | Select-Object LineNumber,Line | Select-Object -First 20
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts, failed: search text was not found
+tool: shell, Get-Content D:\backtrack-wt\t17\src\run\night.ts | Select-Object -Index (430..455)
+tool: shell, Get-Content D:\backtrack-wt\t17\src\run\night.ts | Select-Object -Index (430..455), failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\run\night.ts | Select-Object -Index (430..455)
+tool: apply_patch, src/run/night.ts
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\run\night.ts -Pattern "report.worst|worst =" | Select-Object LineNumber,Line
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\run\night.ts -Pattern "decidedAt|caseEntry.decision =|decision = 'not-reproduced'|decision = 'failed'|decision = 'merged'|decision = 'needs-human'" | Select-Object LineNumber,Line
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\site.ts -Pattern "worst" | Select-Object LineNumber,Line
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (100..140)
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\render.ts -Pattern "formatShiftLength|report\.status === \"in_progress\"" | Select-Object -First 15 LineNumber,Line
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\render.ts -Pattern "formatShiftLength|report\.status === \"in_progress\"" | Select-Object -First 15 LineNumber,Line, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\render.ts -Pattern "formatShiftLength|report\.status === \"in_progress\"" | Select-Object -First 15 LineNumber,Line
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\render.ts -Pattern "formatShiftLength|report\.status === \"in_progress\"" | Select-Object -First 15 LineNumber,Line, failed: exit 1
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\render.ts -Pattern "formatShiftLength|in_progress" | Select-Object -First 15 LineNumber,Line
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (540..620)
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\run\night.ts -Pattern "report.worst|worst" | Select-Object LineNumber,Line
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\run\night.ts | Select-Object -Index (466..490)
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\run\night.ts | Select-Object -Index (500..540)
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts, failed: search text was not found
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\run\night.ts | Select-Object -Index (36..50)
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\run\night.ts | Select-Object -Index (70..88)
+tirion: provider retry 1, stream reconnect, retrying in 0s
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\run\night.ts | Select-Object -Index (500..520)
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (420..470)
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (360..410)
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (410..440)
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/report/render.ts
+tool: shell, npx tsc --noEmit 2>&1 | head -50
+tool: shell, npx tsc --noEmit 2>&1 | head -50, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: apply_patch, src/report/render.ts
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (500..560)
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (560..600)
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: shell, git status --short
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (1240..1295)
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (1035..1085)
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (985..1040)
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (1085..1145)
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: shell, git add src/regex/timeAttack.ts src/report/types.ts src/report/render.ts src/run/night.ts; git commit -m "fix: honor attack timeouts and show honest night status" && git status --short
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit 2>&1 | Select-Object -First 40
+tool: shell, Get-Content D:\backtrack-wt\t17\src\regex\regex.test.ts | Select-Object -Last 80
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\report.test.ts | Select-Object -Last 120
+tool: shell, @' import type { SpawnSyncReturns } from "node:child_process"; import { timeAttack, STARTUP_ALLOWANCE_MS } from "./timeAttack.js"; test("timeAttack uses startup allowance and keeps a fast measured regex time", () => { let seenTimeout = -1; const fakeSpawn = ((_cmd: string, _args: readonly string[], options: { timeout?: number }) => { seenTimeout = options.timeout ?? -1; return { pid: 1, output: [], stdout: "3.5\n", stderr: "", status: 0, signal: null, } as SpawnSyncReturns<string>; }) as unknown as typeof import("node:child_process").spawnSync; const ms = timeAttack({ source: "^a+$", flags: "" }, "a".repeat(32) + "\u0000", 2000, fakeSpawn); assert.equal(seenTimeout, 2000 + STARTUP_ALLOWANCE_MS); assert.equal(ms, 3.5); }); test("timeAttack reports timeout when measured regex time exc …[cut]
+permission: shell, allowed once without asking
+tool: shell, @' import type { NightReport } from "./types.js"; test("render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout", async () => { const report = await loadFixture("success"); const mutated: NightReport = structuredClone(report); mutated.status = "in_progress"; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = "needs-human"; mutated.cases[0].reasons = ["equivalence unprovable"]; const html = renderNightReportHtml(mutated, { rootPath: "..", css: "" }); assert.match(html, /Worst freeze: > 2 s -&gt; 0\.2 ms/); assert.match(html, /A 50000-character input froze it for > 2 s, now 0\.2 ms/); assert.match(html, /class="dial-main"><span …[cut]
+tool: shell, git add src/regex/regex.test.ts src/report/report.test.ts; git commit --amend --no-edit && git status --short
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, $env:npm_config_cache='D:\backtrack-wt\t17\.npm-cache'; npx tsx --test src/regex/regex.test.ts 2>&1 | Select-Object -Last 20
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, $env:npm_config_cache='D:\backtrack-wt\t17\.npm-cache'; npx tsx --test src/report/report.test.ts 2>&1 | Select-Object -Last 20
+tool: shell, $env:npm_config_cache='D:\backtrack-wt\t17\.npm-cache'; npx tsx --test src/report/report.test.ts 2>&1 | Select-Object -Last 20, failed: exit 1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, $env:npm_config_cache='D:\backtrack-wt\t17\.npm-cache'; npx tsx --test src/report/report.test.ts 2>&1 | Select-Object -First 60
+tool: shell, $env:npm_config_cache='D:\backtrack-wt\t17\.npm-cache'; npx tsx --test -t "render uses worst confirmed" src/report/report.test.ts 2>&1
+tool: shell, $env:npm_config_cache='D:\backtrack-wt\t17\.npm-cache'; npx tsx --test -t "render uses worst confirmed" src/report/report.test.ts 2>&1, failed: invalid tool arguments: sandbox_write_paths must be an array of at most 32 file:<absolute-path>, dir:<absolute-path> or socket:<absolute-path> requests
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, $env:npm_config_cache='D:\backtrack-wt\t17\.npm-cache'; npx tsx --test --test-name-pattern "render uses worst confirmed" src/report/report.test.ts 2>&1 | Select-Object -Last 40
+tool: shell, $env:npm_config_cache='D:\backtrack-wt\t17\.npm-cache'; npx tsx --test --test-name-pattern "render uses worst confirmed" src/report/report.test.ts 2>&1 | Select-Object -Last 40, failed: exit 1
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\render.ts -Pattern "function worstConfirmed|function formatWorstFreeze" | Select-Object LineNumber,Line
+tool: shell, (Get-Content D:\backtrack-wt\t17\src\report\render.ts -Raw) -replace 'function renderKpiBand\(report: NightReport\): string \{\r?\n const c = caseCounts\(report\);\r?\n const worst = report\.worst;', "function renderKpiBand(report: NightReport): string {`n const c = caseCounts(report);`n const worst = worstConfirmed(report);" | Set-Content D:\backtrack-wt\t17\src\report\render.ts -NoNewline
+tool: shell, (Get-Content D:\backtrack-wt\t17\src\report\render.ts -Raw) -replace 'const worst = report\.worst\r?\n \? `\$\{formatMs\(report\.worst\.beforeMs\)\} -> \$\{formatMs\(report\.worst\.afterMs\)\}`\r?\n : "n/a";', "const w = worstConfirmed(report);`n const worst = w`n ? ``${formatFreezeMs(w.beforeMs)} -> ${formatMs(w.afterMs)}```n : `"n/a`";" | Set-Content D:\backtrack-wt\t17\src\report\render.ts -NoNewline
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, $env:npm_config_cache='D:\backtrack-wt\t17\.npm-cache'; npx tsx --test --test-name-pattern "render uses worst confirmed" src/report/report.test.ts 2>&1 | Select-Object -Last 10
+tool: shell, $env:npm_config_cache='D:\backtrack-wt\t17\.npm-cache'; npx tsx --test --test-name-pattern "render uses worst confirmed" src/report/report.test.ts 2>&1 | Select-Object -Last 10, failed: exit 1
+permission: shell, allowed once without asking
+tool: shell, $r = Get-Content D:\backtrack-wt\t17\src\report\render.ts -Raw; $r = $r -replace 'const w = worstConfirmed\(report\);\r?\n const worst = w\r?\n \? ``\$\{formatFreezeMs\(w\.beforeMs\)\} -> \$\{formatMs\(w\.afterMs\)\}``\r?\n : "n/a";', "const w = worstConfirmed(report);`n const worst = w`n ? ``${formatFreezeMs(w.beforeMs)} -> ${formatMs(w.afterMs)}```n : `"n/a`";"; Set-Content D:\backtrack-wt\t17\src\report\render.ts -NoNewline $r
+tool: shell, Select-String -Path D:\backtrack-wt\t17\src\report\render.ts -Pattern 'Worst freeze' | Select-Object -First 10 LineNumber,Line
+permission: shell, allowed once without asking
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (1365..1385)
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (1375..1382)
+tool: shell, Get-Content D:\backtrack-wt\t17\src\report\render.ts | Select-Object -Index (1375..1382), failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, $env:npm_config_cache='D:\backtrack-wt\t17\.npm-cache'; npx tsx --test --test-name-pattern "render uses worst confirmed" src/report/report.test.ts 2>&1 | Select-Object -First 5
+permission: shell, allowed once without asking
+tool: shell, $r = Get-Content D:\backtrack-wt\t17\src\report\render.ts -Raw; $r = $r -replace 'const w = worstConfirmed\(report\);\r?\n const worst = w\r?\n \? ``\$\{formatFreezeMs\(w\.beforeMs\)\} -> \$\{formatMs\(w\.afterMs\)\}``\r?\n : "n/a";', "const w = worstConfirmed(report);`n const worst = w ? ``${formatFreezeMs(w.beforeMs)} -> ${formatMs(w.afterMs)}`` : `"n/a`";"; Set-Content D:\backtrack-wt\t17\src\report\render.ts -NoNewline $r
+tool: shell, (Get-Content D:\backtrack-wt\t17\src\report\render.ts -Raw) | Select-String -Pattern "const w = worstConfirmed" -Context 0,2 | Select-Object -First 1 | ForEach-Object { $_.Context.PostContext }
+tool: shell, git diff --stat HEAD 2>&1 | head -20
+tool: shell, git diff --stat HEAD 2>&1 | head -20, failed: exit 1
+tool: shell, git status --short
+
+warning: --timeout elapsed; cancelling the run and finalizing the session
+tirion: cancelled after 45m 00s, 127 tool calls, 15 incomplete, 7 files, cheaperinference/glyph-cluster, 8,762,394 input and 88,124 output tokens, $0.00, session sess_69eb96ce5cda8406
+error: interrupted by termination signal (SIGTERM)
+  next: continue it in the session with `tirion --resume sess_69eb96ce5cda8406`

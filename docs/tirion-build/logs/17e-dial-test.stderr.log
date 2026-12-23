@@ -1,0 +1,56 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+tirion: session sess_20b220df77e5ffbc
+tool: read_slice, D:\backtrack-wt\t17\src\report\report.test.ts
+tool: read_slice, D:\backtrack-wt\t17\src\rules.ts
+tool: read_slice, D:\backtrack-wt\t17\src\rules.ts, failed: path does not exist or is inaccessible: src/rules.ts (did you mean: src/cli.ts?)
+tool: grep, render shows not fixed yet for a failed worst case
+tool: grep, function renderFreezeDialBlock|const renderFreezeDialBlock|freezeDialBlock|worstFreezeCase
+tool: shell
+tool: shell, failed: invalid tool arguments: stopped while streaming after 27008 bytes, because the last 2048 bytes repeated the same 177-byte text
+tool: shell
+tool: shell, failed: invalid tool arguments: stopped while streaming after 9792 bytes, because the last 2048 bytes repeated the same 238-byte text
+tool: shell
+tool: shell, failed: EOF while parsing a string at line 1 column 52366
+tool: shell
+tool: shell, failed: invalid tool arguments: stopped while streaming after 3200 bytes, because the last 2048 bytes repeated the same 76-byte text
+tool: shell, $ErrorActionPreference='Stop'; Get-Content -Path 'D:\backtrack-wt\t17\src\report\report.test.ts' | Select-Object -Skip 430 -First 70
+tool: grep, function worstConfirmedCase|function isProvenFix|const worstConfirmedCase|const isProvenFix
+tool: read_slice, D:\backtrack-wt\t17\docs\tirion-prompts\17-timing-and-site-truth.md
+tool: shell, $ErrorActionPreference='Stop'; $r = Get-Content -Raw 'D:\backtrack-wt\t17\src\report\fixtures\success.json' | ConvertFrom-Json; $r.cases | ForEach-Object { [pscustomobject]@{ id=$_.id; file=$_.file; line=$_.line; decision=$_.decision; beforeMs=$_.beforeMs; afterMs=$_.afterMs; attackLength=$_.attackLength } } | Format-Table -AutoSize | Out-String -Width 400
+tool: grep, src/rules\.ts:599|rules\.ts|599
+tool: shell, $ErrorActionPreference='Stop'; node --import tsx -e "import { renderIndexHtml } from './src/report/render.ts'; import fs from 'fs'; const report=JSON.parse(fs.readFileSync('./src/report/fixtures/success.json','utf8')); const mutated=structuredClone(report); mutated.worst=undefined; mutated.cases[0].beforeMs=2000; mutated.cases[0].afterMs=0; mutated.cases[0].attackLength=50000; mutated.cases[0].decision='failed'; mutated.cases[0].equivalence={verdict:'unprovable',examples:[],reason:'no proof'}; mutated.cases[0].reasons=['witness failed']; // replicate worstConfirmedCase logic const confirmed = mutated.cases.filter(c=>c.attackLength>0 && c.decision!=='not-reproduced'); let worst=confirmed[0]; for(const c of confirmed){ if(c.beforeMs>worst.beforeMs) worst=c; } console.log('worst picked …[cut]
+tool: apply_patch, D:\backtrack-wt\t17\src\report\report.test.ts
+tool: shell, node --import tsx --test src/report/report.test.ts
+tool: shell, node --import tsx --test src/report/report.test.ts, failed: exit 1
+tool: shell, $ErrorActionPreference='Stop'; node --import tsx -e "import { renderReportMarkdown } from './src/report/render.ts'; import fs from 'fs'; const report=JSON.parse(fs.readFileSync('./src/report/fixtures/success.json','utf8')); const mutated=structuredClone(report); mutated.worst=undefined; mutated.cases[0].beforeMs=2000; mutated.cases[0].afterMs=0; mutated.cases[0].attackLength=50000; mutated.cases[0].decision='failed'; mutated.cases[0].equivalence={verdict:'unprovable',examples:[],reason:'no proof'}; mutated.cases[0].reasons=['witness failed']; mutated.cases[1].beforeMs=100; const md=renderReportMarkdown(mutated); console.log(md.includes(\"## The night's worst regex\")); console.log(md.match(/The night's worst regex[\\s\\S]{0,200}/)?.[0]);"
+tool: shell, $ErrorActionPreference='Stop'; node --import tsx -e "import { renderReportMarkdown } from './src/report/render.ts'; import fs from 'fs'; const report=JSON.parse(fs.readFileSync('./src/report/fixtures/success.json','utf8')); const mutated=structuredClone(report); mutated.worst=undefined; mutated.cases[0].beforeMs=2000; mutated.cases[0].afterMs=0; mutated.cases[0].attackLength=50000; mutated.cases[0].decision='failed'; mutated.cases[0].equivalence={verdict:'unprovable',examples:[],reason:'no proof'}; mutated.cases[0].reasons=['witness failed']; mutated.cases[1].beforeMs=100; const md=renderReportMarkdown(mutated); console.log(md.includes(\"## The night's worst regex\")); console.log(md.match(/The night's worst regex[\\s\\S]{0,200}/)?.[0]);", failed: exit 1
+tool: grep, The night's worst regex|night's worst regex|worstRegexSection|renderWorstRegex
+tool: apply_patch, D:\backtrack-wt\t17\src\report\report.test.ts
+tool: shell, None
+tool: shell, None, failed: exit 1
+tool: shell, $ErrorActionPreference='Stop'; Select-String -Path 'D:\backtrack-wt\t17\src\report\render.ts' -Pattern "The night's worst regex" -Context 6,10 | ForEach-Object { $_.LineNumber; $_.Context.PreContext; $_.Line; $_.Context.PostContext; '---' } | Out-String -Width 400
+tool: shell, $ErrorActionPreference='Stop'; Select-String -Path 'D:\backtrack-wt\t17\src\report\render.ts' -Pattern "report.worst" -Context 2,8 | Select-Object -First 1 | ForEach-Object { $_.LineNumber; $_.Context.PreContext; $_.Line; $_.Context.PostContext } | Out-String -Width 400
+tool: shell, node --import tsx --test src/report/report.test.ts 2>&1 | head -30
+tool: shell, node --import tsx --test src/report/report.test.ts 2>&1 | head -30, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, node --import tsx --test src/report/report.test.ts
+tool: shell, node --import tsx --test src/report/report.test.ts, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `D:\u{8}acktrack-wt 17 est-output.txt`
+tool: shell, node --import tsx --test src/report/report.test.ts
+tool: shell, node --import tsx --test src/report/report.test.ts, failed: exit 1
+tool: apply_patch, D:\backtrack-wt\t17\src\report\report.test.ts
+tool: shell, node --import tsx --test src/report/report.test.ts
+tool: shell, node --import tsx --test src/report/report.test.ts, failed: exit 1
+tool: apply_patch, D:\backtrack-wt\t17\src\report\render.ts
+tool: shell, node --import tsx --test src/report/report.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test
+
+warning: --timeout elapsed; cancelling the run and finalizing the session
+tirion: cancelled after 25m 01s, 31 tool calls, 10 incomplete, 5 files, cheaperinference/glyph-cluster, 509,906 input and 42,706 output tokens, $0.00, session sess_20b220df77e5ffbc
+error: interrupted by termination signal (SIGTERM)
+  next: continue it in the session with `tirion --resume sess_20b220df77e5ffbc`

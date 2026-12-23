@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseLiteral } from "./parseLiteral.js";
 import { checkRegex } from "./checkRegex.js";
-import { timeAttack } from "./timeAttack.js";
 import { growthCurve } from "./growthCurve.js";
 import { equivalence } from "./equivalence.js";
 import { differential } from "./differential.js";

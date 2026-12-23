@@ -133,13 +133,19 @@ function confirmedCases(report: NightReport): ReportCase[] {
   return report.cases.filter((c) => c.attackLength > 0 && c.decision !== "not-reproduced" && !isPendingCase(report, c));
 }
 
-function worstConfirmed(report: NightReport): { caseId: string; beforeMs: number; afterMs: number; inputLength: number } | undefined {
+function worstConfirmedCase(report: NightReport): ReportCase | undefined {
   const confirmed = confirmedCases(report);
   if (confirmed.length === 0) return undefined;
   let worst = confirmed[0];
   for (const c of confirmed) {
     if (c.beforeMs > worst.beforeMs) worst = c;
   }
+  return worst;
+}
+
+function worstConfirmed(report: NightReport): { caseId: string; beforeMs: number; afterMs: number; inputLength: number } | undefined {
+  const worst = worstConfirmedCase(report);
+  if (!worst) return undefined;
   return {
     caseId: worst.id,
     beforeMs: worst.beforeMs,
@@ -148,12 +154,19 @@ function worstConfirmed(report: NightReport): { caseId: string; beforeMs: number
   };
 }
 
+function isProvenFix(c: ReportCase): boolean {
+  return c.decision === "merged" && c.equivalence.verdict === "equivalent";
+}
+
 function formatWorstFreeze(report: NightReport): string {
-  const worst = worstConfirmed(report);
+  const worst = worstConfirmedCase(report);
   if (!worst) {
     return "n/a";
   }
-  return `${formatFreezeMs(worst.beforeMs)} -> ${formatMs(worst.afterMs)}`;
+  if (isProvenFix(worst)) {
+    return `${formatFreezeMs(worst.beforeMs)} -> ${formatMs(worst.afterMs)}`;
+  }
+  return `${formatFreezeMs(worst.beforeMs)} -> not fixed yet`;
 }
 
 function isPendingCase(report: NightReport, c: ReportCase): boolean {
@@ -424,11 +437,13 @@ function describeArc(cx: number, cy: number, r: number, startAngle: number, endA
 }
 
 function renderFreezeDialSvg(report: NightReport): string {
-  const worst = worstConfirmed(report);
+  const worst = worstConfirmedCase(report);
+  const proven = worst ? isProvenFix(worst) : false;
   const beforeMs = worst ? worst.beforeMs : 0;
-  const afterMs = worst ? worst.afterMs : 0;
+  const afterMs = worst && proven ? worst.afterMs : 0;
   const beforeAngle = dialAngle(beforeMs > 0 ? beforeMs : 0.01);
-  const afterAngle = dialAngle(afterMs > 0 ? afterMs : 0.01);
+  // For an unfixed worst case keep the needle on the before value and hide the green "after" arc.
+  const needleAngle = proven ? dialAngle(afterMs > 0 ? afterMs : 0.01) : beforeAngle;
   const cx = 170;
   const cy = 170;
   const r = 132;
@@ -461,15 +476,17 @@ function renderFreezeDialSvg(report: NightReport): string {
   // arcs: before arc from min to before (red), after arc from min to after (green)
   const minAngle = -135;
   const beforeArc = beforeMs > 0 ? describeArc(cx, cy, r - 24, minAngle, beforeAngle) : "";
-  const afterArc = afterMs > 0 ? describeArc(cx, cy, r - 24, minAngle, afterAngle) : "";
-  const needleEnd = polar(cx, cy, r - 36, afterAngle);
-  const needleStart = polar(cx, cy, 14, afterAngle + 180);
+  const afterArc = proven && afterMs > 0 ? describeArc(cx, cy, r - 24, minAngle, needleAngle) : "";
+  const needleEnd = polar(cx, cy, r - 36, needleAngle);
+  const needleStart = polar(cx, cy, 14, needleAngle + 180);
 
   const title = worst
-    ? `Freeze dial showing ${formatMs(beforeMs)} before and ${formatMs(afterMs)} after`
+    ? (proven
+      ? `Freeze dial showing ${formatMs(beforeMs)} before and ${formatMs(afterMs)} after`
+      : `Freeze dial showing ${formatMs(beforeMs)} before and no proven fix yet`)
     : "Freeze dial with no measured case";
 
-  return `<svg class="dial-svg freeze-dial" viewBox="0 0 340 320" role="img" aria-labelledby="freeze-dial-title freeze-dial-desc" data-before-angle="${beforeAngle.toFixed(2)}" data-after-angle="${afterAngle.toFixed(2)}">
+  return `<svg class="dial-svg freeze-dial" viewBox="0 0 340 320" role="img" aria-labelledby="freeze-dial-title freeze-dial-desc" data-before-angle="${beforeAngle.toFixed(2)}" data-after-angle="${needleAngle.toFixed(2)}">
   <title id="freeze-dial-title">Freeze Dial</title>
   <desc id="freeze-dial-desc">${esc(title)}</desc>
   <defs>
@@ -483,7 +500,7 @@ function renderFreezeDialSvg(report: NightReport): string {
   ${labelEls}
   ${beforeArc ? `<path d="${beforeArc}" fill="none" stroke="#E5534B" stroke-width="5" stroke-linecap="round" opacity="0.9"/>` : ""}
   ${afterArc ? `<path d="${afterArc}" fill="none" stroke="#3DD68C" stroke-width="5" stroke-linecap="round" opacity="0.95"/>` : ""}
-  <g id="freeze-dial-needle" style="transform-origin:${cx}px ${cy}px; transform: rotate(${afterAngle.toFixed(2)}deg);">
+  <g id="freeze-dial-needle" style="transform-origin:${cx}px ${cy}px; transform: rotate(${needleAngle.toFixed(2)}deg);">
     <line x1="${cx}" y1="${cy + 14}" x2="${cx}" y2="${cy - (r - 36)}" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round"/>
     <circle cx="${cx}" cy="${cy}" r="5" fill="#F5F5F5"/>
   </g>
@@ -493,14 +510,21 @@ function renderFreezeDialSvg(report: NightReport): string {
 }
 
 function renderFreezeDialBlock(report: NightReport): string {
-  const worst = worstConfirmed(report);
-  const worstCase = worst ? report.cases.find((c) => c.id === worst.caseId) : undefined;
-  const label = worstCase ? caseFileLabel(worstCase) : (worst ? worst.caseId : "no case");
+  const worst = worstConfirmedCase(report);
+  const proven = worst ? isProvenFix(worst) : false;
+  const label = worst ? caseFileLabel(worst) : "no case";
   const before = worst ? formatFreezeMs(worst.beforeMs) : "n/a";
-  const after = worst ? formatMs(worst.afterMs) : "n/a";
+  const after = worst && proven ? formatMs(worst.afterMs) : "n/a";
   const note = worst
-    ? `${esc(label)}`
+    ? (proven
+      ? `${esc(label)} / the night's worst regex, proven equivalent`
+      : `${esc(label)} / the night's worst regex, no proven fix yet`)
     : "No confirmed freeze recorded.";
+  const readout = worst
+    ? (proven
+      ? `<span class="dial-main"><span class="dial-before">${esc(before)}</span> -&gt; <span class="dial-after">${esc(after)}</span></span>`
+      : `<span class="dial-main"><span class="dial-before">${esc(before)}</span> -&gt; <span class="dial-after">not fixed yet</span></span>`)
+    : `<span class="dial-main"><span class="dial-before">${esc(before)}</span> -&gt; <span class="dial-after">${esc(after)}</span></span>`;
   return `<div class="dial-wrap">
   <p class="dial-kicker">Freeze Dial</p>
   ${renderFreezeDialSvg(report)}
@@ -509,8 +533,8 @@ function renderFreezeDialBlock(report: NightReport): string {
     <span class="dial-legend-item"><span class="dial-swatch dial-swatch-after" aria-hidden="true"></span>PROVEN</span>
   </div>
   <div class="dial-readout">
-    <span class="dial-main"><span class="dial-before">${esc(before)}</span> -&gt; <span class="dial-after">${esc(after)}</span></span>
-    <span>${note} / the night's worst regex, proven equivalent</span>
+    ${readout}
+    <span>${note}</span>
   </div>
 </div>`;
 }
@@ -942,10 +966,13 @@ function renderMetricStrip(report: NightReport): string {
 
 function renderKpiBand(report: NightReport): string {
   const c = caseCounts(report);
-  const worst = worstConfirmed(report);
+  const worst = worstConfirmedCase(report);
   const worstValue = worst
-    ? `<span class="kpi-value">${esc(formatFreezeMs(worst.beforeMs))}</span>
+    ? (isProvenFix(worst)
+      ? `<span class="kpi-value">${esc(formatFreezeMs(worst.beforeMs))}</span>
     <span class="kpi-delta">-&gt; ${esc(formatMs(worst.afterMs))}</span>`
+      : `<span class="kpi-value">${esc(formatFreezeMs(worst.beforeMs))}</span>
+    <span class="kpi-delta">-&gt; not fixed yet</span>`)
     : `<span class="kpi-value">n/a</span>`;
   return `<div class="kpi-band" aria-label="Key numbers">
   <div class="kpi">
@@ -986,17 +1013,21 @@ function renderTargets(report: NightReport): string {
 }
 
 function renderWorst(report: NightReport): string {
-  const w = worstConfirmed(report);
+  const w = worstConfirmedCase(report);
   if (!w) {
     return "";
   }
-  const ratio = w.afterMs > 0 ? (w.beforeMs / w.afterMs) : 0;
+  const proven = isProvenFix(w);
+  const ratio = proven && w.afterMs > 0 ? (w.beforeMs / w.afterMs) : 0;
   const ratioNote = ratio > 0 ? ` (${esc(formatFreezeMs(w.beforeMs))} to ${esc(formatMs(w.afterMs))})` : "";
+  const headline = proven
+    ? `A ${w.attackLength}-character input froze it for ${esc(formatFreezeMs(w.beforeMs))}, now ${esc(formatMs(w.afterMs))}`
+    : `A ${w.attackLength}-character input froze it for ${esc(formatFreezeMs(w.beforeMs))}, not fixed yet`;
   return `<div class="section sheet-section" id="worst-freeze">
   <div class="section-header">
     <p class="kicker">The night's worst regex</p>
-    <h2>A ${w.inputLength}-character input froze it for ${esc(formatFreezeMs(w.beforeMs))}, now ${esc(formatMs(w.afterMs))}</h2>
-    <p class="section-note">Case <a href="#case-${esc(w.caseId)}"><code>${esc(w.caseId)}</code></a>${ratioNote}. The Freeze Meter below shows the distance.</p>
+    <h2>${headline}</h2>
+    <p class="section-note">Case <a href="#case-${esc(w.id)}"><code>${esc(w.id)}</code></a>${ratioNote}. The Freeze Meter below shows the distance.</p>
   </div>
 </div>`;
 }
@@ -1348,9 +1379,11 @@ function renderPermissionState(report: NightReport): string {
 }
 function renderRail(report: NightReport): string {
   const c = caseCounts(report);
-  const w = worstConfirmed(report);
+  const w = worstConfirmedCase(report);
   const worst = w
-    ? `${formatFreezeMs(w.beforeMs)} -> ${formatMs(w.afterMs)}`
+    ? (isProvenFix(w)
+      ? `${formatFreezeMs(w.beforeMs)} -> ${formatMs(w.afterMs)}`
+      : `${formatFreezeMs(w.beforeMs)} -> not fixed yet`)
     : "n/a";
   const startedIst = formatIsoIst(report.startedAt);
   const endedIst = report.endedAt ? formatIsoIst(report.endedAt) : "in progress";
@@ -1423,6 +1456,7 @@ function renderReportBody(report: NightReport, options: RenderOptions): string {
     sections.push(renderNumbers(report));
   } else if (report.status === "error") {
     sections.push(renderErrorState(report));
+    sections.push(renderNeedsYou(report, options));
     if (report.cases.some((c) => c.decision === "merged")) {
       sections.push(renderWorst(report));
       sections.push(renderFreezeMeterSection(report));
@@ -1893,10 +1927,17 @@ export function renderReportMarkdown(report: NightReport): string {
   }
   lines.push("");
 
+  const worstCase = worstConfirmedCase(report);
   if (report.worst) {
     lines.push("## The night's worst regex");
     lines.push("");
-    lines.push(`A ${report.worst.inputLength}-character input froze case ${report.worst.caseId} for ${formatMs(report.worst.beforeMs)}, now ${formatMs(report.worst.afterMs)}.`);
+    if (worstCase && isProvenFix(worstCase)) {
+      lines.push(`A ${report.worst.inputLength}-character input froze case ${report.worst.caseId} for ${formatFreezeMs(report.worst.beforeMs)}, now ${formatMs(report.worst.afterMs)}.`);
+    } else if (worstCase) {
+      lines.push(`A ${report.worst.inputLength}-character input froze case ${report.worst.caseId} for ${formatFreezeMs(report.worst.beforeMs)}, not fixed yet.`);
+    } else {
+      lines.push(`A ${report.worst.inputLength}-character input froze case ${report.worst.caseId} for ${formatFreezeMs(report.worst.beforeMs)}, now ${formatMs(report.worst.afterMs)}.`);
+    }
     lines.push("");
   }
 

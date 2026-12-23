@@ -413,7 +413,6 @@ test("writeMorningReport and writeSite produce files", async () => {
   assert.ok(fontFiles.includes("source-serif-4-LICENSE"));
   assert.ok(fontFiles.includes("geist-mono-LICENSE"));
 });
-import type { NightReport } from "./types.js";
 
 test("render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout", async () => {
   const report = await loadFixture("success");
@@ -428,9 +427,52 @@ test("render uses worst confirmed beforeMs and shows > 2 s when it hits the time
   mutated.cases[0].reasons = ["equivalence unprovable"];
 
   const html = renderNightReportHtml(mutated, { rootPath: "..", css: "" });
-  assert.match(html, /Worst freeze: > 2 s -&gt; 0\.2 ms/);
-  assert.match(html, /A 50000-character input froze it for > 2 s, now 0\.2 ms/);
-  assert.match(html, /class="dial-main"><span class="dial-before">> 2 s<\/span> -&gt; <span class="dial-after">0\.2 ms<\/span>/);
+  const indexHtml = renderIndexHtml(mutated, { rootPath: ".", css: "" });
+  // Case decision is needs-human with unprovable equivalence => not fixed yet
+  assert.match(html, /Worst freeze<\/span><span class="num">&gt; 2 s -&gt; not fixed yet<\/span>/);
+  assert.match(html, /A 50000-character input froze it for &gt; 2 s, not fixed yet/);
+  assert.match(indexHtml, /class="dial-main"><span class="dial-before">&gt; 2 s<\/span> -&gt; <span class="dial-after">not fixed yet<\/span><\/span>/);
+  assert.match(indexHtml, /src\/plugin\/customParseFormat\/index\.js:84 \/ the night's worst regex, no proven fix yet/);
+  assert.doesNotMatch(indexHtml, /proven equivalent/);
+});
+
+test("render shows not fixed yet for a failed worst case", async () => {
+  const report = await loadFixture("success");
+  const mutated: NightReport = structuredClone(report);
+  mutated.worst = undefined;
+  mutated.cases[0].beforeMs = 2000;
+  mutated.cases[0].afterMs = 0;
+  mutated.cases[0].attackLength = 50000;
+  mutated.cases[0].decision = "failed";
+  mutated.cases[0].equivalence = { verdict: "unprovable", examples: [], reason: "no proof" };
+  mutated.cases[0].reasons = ["witness failed"];
+  // Ensure this failed case has the highest confirmed beforeMs so it is picked as worst.
+  mutated.cases[1].beforeMs = 100;
+  mutated.cases[1].afterMs = 0;
+  mutated.worst = {
+    caseId: mutated.cases[0].id,
+    beforeMs: mutated.cases[0].beforeMs,
+    afterMs: mutated.cases[0].afterMs,
+    inputLength: mutated.cases[0].attackLength,
+  };
+
+  const html = renderNightReportHtml(mutated, { rootPath: "..", css: "" });
+  const indexHtml = renderIndexHtml(mutated, { rootPath: ".", css: "" });
+  const md = renderReportMarkdown(mutated);
+
+  assert.match(html, /Worst freeze<\/span><span class="num">&gt; 2 s -&gt; not fixed yet<\/span>/);
+  assert.match(html, /A 50000-character input froze it for &gt; 2 s, not fixed yet/);
+  assert.match(indexHtml, /class="dial-main"><span class="dial-before">&gt; 2 s<\/span> -&gt; <span class="dial-after">not fixed yet<\/span><\/span>/);
+  assert.match(indexHtml, /src\/rules\.ts:599 \/ the night's worst regex, no proven fix yet/);
+  assert.doesNotMatch(indexHtml, /proven equivalent/);
+  // hero/meta line
+  assert.match(indexHtml, /Worst freeze: &gt; 2 s -&gt; not fixed yet\./);
+  // dial: no green after arc, needle stays on before angle
+  assert.doesNotMatch(indexHtml, /stroke="#3DD68C"/);
+
+  assert.match(md, /## The night's worst regex/);
+  assert.match(md, /A 50000-character input froze case 3f9a1c2b7d10 for > 2 s, not fixed yet\./);
+  assert.doesNotMatch(md, /now 0 ms/);
 });
 
 test("render shows n/a worst freeze only when no case was confirmed", async () => {
@@ -443,7 +485,8 @@ test("render shows n/a worst freeze only when no case was confirmed", async () =
     c.beforeMs = 0;
   }
   const html = renderNightReportHtml(mutated, { rootPath: "..", css: "" });
-  assert.match(html, /Worst freeze: n\/a/);
+  assert.match(html, /Worst freeze<\/span><span class="num">n\/a<\/span>/);
+  assert.match(html, /<span class="kpi-value">n\/a<\/span>/);
   assert.doesNotMatch(html, /The night's worst regex/);
 });
 
@@ -471,7 +514,7 @@ test("render shows in-progress cases as in progress, not parked for review", asy
 
   const html = renderIndexHtml(mutated, { rootPath: ".", css: "" });
   assert.match(html, /In progress/);
-  assert.match(html, /in progress src\/pending\.ts:10/);
+  assert.match(html, /In progress src\/pending\.ts:10/);
   assert.doesNotMatch(html, /Parked .* for review/);
   assert.doesNotMatch(html, /Needs a human decision\./);
   assert.match(html, /running,/);

@@ -1,0 +1,143 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+tirion: session sess_28bc524682f7302d
+tool: read_slice, src/report/render.ts
+tool: read_slice, docs/SPEC.md
+tool: grep, render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout
+tool: grep, render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout, failed: path does not exist or is inaccessible: src/report/render.test.ts (did you mean: src/report/report.test.ts, src/report/render.ts?)
+tool: grep, renderFreezeDialBlock|Worst freeze|The night's worst regex
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: grep, render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout|not fixed yet|proven equivalent
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: grep, function caseFileLabel|function formatShiftRangeIst|function formatWorstFreeze|worstConfirmed
+tool: read_slice, src/report/report.ts
+tool: grep, formatWorstFreeze
+tool: read_slice, src/report/report.ts, failed: path does not exist or is inaccessible: src/report/report.ts (did you mean: src/report/render.ts?)
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.test.ts
+tool: read_slice, src/report/render.test.ts, failed: path does not exist or is inaccessible: src/report/render.test.ts (did you mean: src/report/report.test.ts, src/report/render.ts?)
+tool: glob, src/report/**test*
+tool: glob, src/report/**test*, failed: invalid tool arguments: invalid type: string "None", expected a boolean at `include_ignored`
+tool: grep, render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout
+tool: grep, render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout, failed: invalid tool arguments: invalid type: string "None", expected a boolean at `include_ignored`
+tool: glob, src/report/**test*
+tool: grep, render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/report.test.ts
+tool: shell, Get-Content -Raw src/report/fixtures/success/report.json | Select-Object -First 1 | Out-Null; $j = Get-Content -Raw src/report/fixtures/success/report.json | ConvertFrom-Json; $c = $j.cases[0]; [PSCustomObject]@{id=$c.id; decision=$c.decision; equivalence=$c.equivalence.verdict; beforeMs=$c.beforeMs; afterMs=$c.afterMs; attackLength=$c.attackLength} | ConvertTo-Json -Compress
+tool: shell, Get-ChildItem src/report/fixtures -Recurse -Name | Select-Object -First 20
+tool: shell, $j = Get-Content -Raw src/report/fixtures/success.json | ConvertFrom-Json; $c = $j.cases[0]; [PSCustomObject]@{id=$c.id; decision=$c.decision; equiv=$c.equivalence.verdict; beforeMs=$c.beforeMs; afterMs=$c.afterMs; attackLength=$c.attackLength} | ConvertTo-Json -Compress
+tool: grep, worstConfirmed|interface ReportCase|type ReportCase
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts, failed: search text was not found
+tool: read_slice, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/report.test.ts
+tool: shell, None
+tool: shell, None, failed: exit 1
+tool: apply_patch, src/report/report.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit
+tool: shell, npx tsc --noEmit, failed: exit 2
+tool: read_slice, src/report/render.ts
+tool: grep, import type \{ NightReport \} from "./types.js";
+tool: grep, timeAttack
+tool: read_slice, src/report/render.ts
+tool: read_slice, src/report/render.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: read_slice, src/report/render.ts
+tool: shell, grep -n "afterAngle" src/report/render.ts
+tool: shell, grep -n "afterAngle" src/report/render.ts, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path src/report/render.ts -Pattern "afterAngle"
+tool: shell, Select-String -Path src/report/render.ts -Pattern "afterAngle"
+tool: shell, Select-String -Path src/report/render.ts -Pattern "afterAngle", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path src/report/render.ts -Pattern "afterAngle" | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }
+tool: apply_patch, src/report/render.ts
+tool: apply_patch, src/report/report.test.ts
+tool: apply_patch, src/regex/regex.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+tool: shell, npm test -- --grep "render uses worst confirmed beforeMs"
+tool: shell, npm test -- --grep "render uses worst confirmed beforeMs", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test -- --test-name-pattern "render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout"
+tool: shell, npm test -- --test-name-pattern "render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout", failed: exit 1
+tool: shell, Get-Content "<user>\AppData\Local\Tirion\workspaces\t17-fd4147c58bff15bd65b096dfd06b7d3e\cache\tool-outputs\shell-spillover\session-20768-1798042534381327400-0-da6975c9d409c0880dfeb89c888203df\call_59b80bbaf1f440dfb26fab46079cb5de-ca050d4e41a4f9e8e36ce11da75298fa-raw.txt" | Select-String -Pattern "fail|not ok|AssertionError|render uses worst confirmed" -Context 2,8 | Select-Object -First 60
+tool: shell, Select-String -Path "<user>\AppData\Local\Tirion\workspaces\t17-fd4147c58bff15bd65b096dfd06b7d3e\cache\tool-outputs\shell-spillover\session-20768-1798042534381327400-0-da6975c9d409c0880dfeb89c888203df\call_9c847a35fc294125ab7471c61c9f3928-39b8c7b3b7ba2aa8bcb15359002d3890-raw.txt" -Pattern "render uses worst confirmed beforeMs and shows|render shows not fixed yet for a failed worst case|AssertionError|Expected values|actual:|expected:" -Context 1,12 | Select-Object -First 80 | ForEach-Object { $_.ToString() }
+tool: shell, node --import tsx --test --test-name-pattern "render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout" src/report/report.test.ts > tmp-test-out.txt 2>&1; Get-Content tmp-test-out.txt -Tail 60
+tool: shell, Select-String -Path tmp-test-out.txt -Pattern "dial-main" -Context 0,2 | Select-Object -First 10 | ForEach-Object { $_.ToString() }
+tool: shell, Select-String -Path tmp-test-out.txt -Pattern "dial-main|dial-before|dial-after" | Select-Object -First 20 | ForEach-Object { $_.Line.Substring(0, [Math]::Min(260, $_.Line.Length)) }
+tool: shell, Select-String -Path tmp-test-out.txt -Pattern 'class="dial-main"' | Select-Object -First 5 | ForEach-Object { $l=$_.Line; $i=$l.IndexOf('class="dial-main"'); if($i -ge 0){ $l.Substring($i, [Math]::Min(140, $l.Length-$i)) } }
+tool: shell, $txt = Get-Content tmp-test-out.txt -Raw; $i = $txt.IndexOf('dial-main'); if($i -ge 0){ $txt.Substring([Math]::Max(0,$i-30), 220) } else { "not found" }
+tool: shell, $txt = Get-Content tmp-test-out.txt -Raw; $m = [regex]::Match($txt, 'class=\"dial-main\"[^>]*>[^<]*<\/span>'); if($m.Success) { $m.Value } else { "no match" }
+tool: shell, $txt = Get-Content tmp-test-out.txt -Raw; $m = [regex]::Match($txt, 'class=\"dial-main\"[^>]*>[^<]*<\/span>'); if($m.Success) { $m.Value } else { "no match" }, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, $txt = Get-Content tmp-test-out.txt -Raw; $m = [regex]::Match($txt, 'dial-main'); $m.Index
+tool: shell, Select-String -Path src/report/render.ts -Pattern "export function render" | ForEach-Object { $_.Line.Trim() }
+tool: shell, node --import tsx -e "import { renderIndexHtml } from './src/report/render.ts'; console.log('ok')" 2>&1 | Select-Object -Last 5
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm test 2>&1 | Select-Object -Last 12
+tool: shell, npm test 2>&1 | Select-Object -Last 12, failed: exit 1
+tool: shell, node --import tsx --test --test-name-pattern "render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout|render shows not fixed yet for a failed worst case|render shows n/a worst freeze only when no case was confirmed" src/report/report.test.ts 2>&1 | Select-Object -Last 20
+tool: shell, node --import tsx --test --test-name-pattern "render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout|render shows not fixed yet for a failed worst case|render shows n/a worst freeze only when no case was confirmed" src/report/report.test.ts 2>&1 | Select-Object -Last 20, failed: exit 1
+tool: shell, $txt = Get-Content tmp-test-out.txt -Raw; $idx = $txt.IndexOf('class="dial-main"><span class="dial-before">'); if($idx -lt 0){ 'NOT FOUND'; $idx2 = $txt.IndexOf('dial-main'); "idx2=$idx2"; $txt.Substring($idx2, 120) } else { $txt.Substring($idx, 140) }
+tool: shell, cd . && node --import tsx -e " import { renderNightReportHtml } from './src/report/render.js'; import type { NightReport } from './src/report/types.js'; // Load the fixture and mutate as test does import { loadFixture } from './src/report/site.js'; async function main() { const report = await loadFixture('success'); const mutated: NightReport = structuredClone(report); mutated.status = 'in_progress'; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = 'needs-human'; mutated.cases[0].reasons = ['equivalence unprovable']; const html = renderNightReportHtml(mutated, { rootPath: '..', css: '' }); // Check for the patterns const checks = [ /Worst freeze …[cut]
+tool: shell, cd . && node --import tsx -e " import { renderNightReportHtml } from './src/report/render.js'; import type { NightReport } from './src/report/types.js'; // Load the fixture and mutate as test does import { loadFixture } from './src/report/site.js'; async function main() { const report = await loadFixture('success'); const mutated: NightReport = structuredClone(report); mutated.status = 'in_progress'; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = 'needs-human'; mutated.cases[0].reasons = ['equivalence unprovable']; const html = renderNightReportHtml(mutated, { rootPath: '..', css: '' }); // Check for the patterns const checks = [ /Worst freeze …[cut], failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, cd . && node --import tsx -e " import { renderNightReportHtml } from './src/report/render.js'; import { loadFixture } from './src/report/site.js'; async function main() { const report = await loadFixture('success'); const mutated: NightReport = structuredClone(report); mutated.status = 'in_progress'; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = 'needs-human'; mutated.cases[0].reasons = ['equivalence unprovable']; const html = renderNightReportHtml(mutated, { rootPath: '..', css: '' }); // Show what the meta line looks like const metaMatch = html.match(/Worst freeze: [^\\.]+\\./); if(metaMatch) console.log('Meta line:', metaMatch[0]); else {  …[cut]
+tool: shell, cd . && node --import tsx -e " import { renderNightReportHtml } from './src/report/render.js'; import { loadFixture } from './src/report/site.js'; async function main() { const report = await loadFixture('success'); const mutated: NightReport = structuredClone(report); mutated.status = 'in_progress'; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = 'needs-human'; mutated.cases[0].reasons = ['equivalence unprovable']; const html = renderNightReportHtml(mutated, { rootPath: '..', css: '' }); // Show what the meta line looks like const metaMatch = html.match(/Worst freeze: [^\\.]+\\./); if(metaMatch) console.log('Meta line:', metaMatch[0]); else {  …[cut], failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, node --import tsx --test --test-name-pattern "render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout|render shows not fixed yet for a failed worst case|render shows n/a worst freeze only when no case was confirmed" src/report/report.test.ts
+tool: shell, node --import tsx --test --test-name-pattern "render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout|render shows not fixed yet for a failed worst case|render shows n/a worst freeze only when no case was confirmed" src/report/report.test.ts, failed: exit 1
+tool: shell, @' import { renderNightReportHtml } from './src/report/render.ts'; import fs from 'node:fs'; const report = JSON.parse(fs.readFileSync('./src/report/fixtures/success.json', 'utf8')); const mutated = structuredClone(report); mutated.status = 'in_progress'; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = 'needs-human'; mutated.cases[0].reasons = ['equivalence unprovable']; const html = renderNightReportHtml(mutated, { rootPath: '..', css: '' }); const re = /class="dial-main"><span class="dial-before">&gt; 2 s<\/span> -&gt; <span class="dial-after">not fixed yet<\/span><\/span>/; console.log(re.test(html)); const idx = html.indexOf('dial-main'); c …[cut]
+tool: shell, @' import { renderNightReportHtml } from './src/report/render.ts'; import fs from 'node:fs'; const report = JSON.parse(fs.readFileSync('./src/report/fixtures/success.json', 'utf8')); const mutated = structuredClone(report); mutated.status = 'in_progress'; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = 'needs-human'; mutated.cases[0].reasons = ['equivalence unprovable']; const html = renderNightReportHtml(mutated, { rootPath: '..', css: '' }); console.log(html.includes('dial-readout')); console.log(html.includes('Freeze Dial')); console.log(html.includes('dial-main')); const idx = html.indexOf('dial-readout'); console.log(html.slice(idx, idx+20 …[cut]
+tool: shell, Select-String -Path src/report/render.ts -Pattern "renderFreezeDialBlock" | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim().Substring(0,[Math]::Min(120,$_.Line.Trim().Length)))" }
+tool: shell, Select-String -Path src/report/render.ts -Pattern "renderShiftPanel|renderFreezeDialBlock" | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim().Substring(0,[Math]::Min(140,$_.Line.Trim().Length)))" }
+permission: shell, allowed once without asking
+tool: shell, @' import { renderNightReportHtml, renderIndexHtml, renderReportMarkdown } from './src/report/render.ts'; import fs from 'node:fs'; const report = JSON.parse(fs.readFileSync('./src/report/fixtures/success.json', 'utf8')); const mutated = structuredClone(report); mutated.status = 'in_progress'; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = 'needs-human'; mutated.cases[0].reasons = ['equivalence unprovable']; const night = renderNightReportHtml(mutated, { rootPath: '..', css: '' }); const index = renderIndexHtml(mutated, { rootPath: '.', css: '' }); console.log('night has dial:', night.includes('dial-main')); console.log('index has dial:', inde …[cut]
+tool: shell, @' import { renderNightReportHtml } from "./src/report/render.ts"; import fs from "node:fs"; const report = JSON.parse(fs.readFileSync("./src/report/fixtures/success.json", "utf8")); const mutated = structuredClone(report); mutated.status = "in_progress"; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = "needs-human"; mutated.cases[0].reasons = ["equivalence unprovable"]; const html = renderNightReportHtml(mutated, { rootPath: "..", css: "" }); // Show the exact dial-main section const idx = html.indexOf("dial-main"); if(idx >= 0) { console.log("FROM index:", idx, "TO:", idx+140); console.log(html.substring(idx, idx+140)); } // Show what the tes …[cut]
+tool: shell, @' import { renderNightReportHtml } from "./src/report/render.ts"; import fs from "node:fs"; const report = JSON.parse(fs.readFileSync("./src/report/fixtures/success.json", "utf8")); const mutated = structuredClone(report); mutated.status = "in_progress"; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = "needs-human"; mutated.cases[0].reasons = ["equivalence unprovable"]; const html = renderNightReportHtml(mutated, { rootPath: "..", css: "" }); // Show the exact dial-main section const idx = html.indexOf("dial-main"); if(idx >= 0) { console.log("FROM index:", idx, "TO:", idx+140); console.log(html.substring(idx, idx+140)); } // Show what the tes …[cut], failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, @' import { renderNightReportHtml, renderIndexHtml, renderReportMarkdown } from './src/report/render.ts'; import fs from 'node:fs'; const report = JSON.parse(fs.readFileSync('./src/report/fixtures/success.json', 'utf8')); const mutated = structuredClone(report); mutated.status = 'in_progress'; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = 'needs-human'; mutated.cases[0].reasons = ['equivalence unprovable']; const html = renderNightReportHtml(mutated, { rootPath: '..', css: '' }); const index = renderIndexHtml(mutated, { rootPath: '.', css: '' }); // print the actual dial snippet from index const idx = index.indexOf('dial-main'); console.log(i …[cut]
+permission: shell, allowed once without asking
+tool: shell, @' import { renderIndexHtml } from './src/report/render.ts'; import fs from 'node:fs'; const report = JSON.parse(fs.readFileSync('./src/report/fixtures/success.json', 'utf8')); const mutated = structuredClone(report); mutated.status = 'in_progress'; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = 'needs-human'; mutated.cases[0].reasons = ['equivalence unprovable']; const index = renderIndexHtml(mutated, { rootPath: '.', css: '' }); console.log(index.includes("src/rules.ts:599 / the night's worst regex, no proven fix yet")); console.log(index.includes("proven equivalent")); // find which case is worst const m = index.match(/the night's worst reg …[cut]
+tool: shell, Select-String -Path src/report/report.test.ts -Pattern "render uses worst confirmed beforeMs" -Context 25
+tool: shell, Select-String -Path src/report/report.test.ts -Pattern "render uses worst confirmed beforeMs" -Context 25, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, npx tsc --noEmit 2>&1 | tail -5
+tool: shell, npx tsc --noEmit 2>&1 | tail -5, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+permission: shell, allowed once without asking
+tool: shell, @' $path = 'src/report/report.test.ts' $text = Get-Content -Raw $path $old = @" const html = renderNightReportHtml(mutated, { rootPath: "..", css: "" }); // Case decision is needs-human with unprovable equivalence => not fixed yet assert.match(html, /Worst freeze<\/span><span class="num">&gt; 2 s -&gt; not fixed yet<\/span>/); assert.match(html, /A 50000-character input froze it for &gt; 2 s, not fixed yet/); assert.match(html, /class="dial-main"><span class="dial-before">&gt; 2 s<\/span> -&gt; <span class="dial-after">not fixed yet<\/span><\/span>/); assert.match(html, /src\/rules\.ts:599 \/ the night's worst regex, no proven fix yet/); assert.doesNotMatch(html, /proven equivalent/); }); "@ $new = @" const html = renderNightReportHtml(mutated, { rootPath: "..", css: "" }); const in …[cut]
+tool: shell, node --import tsx --test --test-name-pattern "render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout|render shows not fixed yet for a failed worst case|render shows n/a worst freeze only when no case was confirmed" src/report/report.test.ts 2>&1 | Select-Object -Last 6
+tool: shell, node --import tsx --test --test-name-pattern "render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout|render shows not fixed yet for a failed worst case|render shows n/a worst freeze only when no case was confirmed" src/report/report.test.ts 2>&1 | Select-Object -Last 6, failed: exit 1
+tool: shell, node --import tsx -e " import { renderNightReportHtml, renderIndexHtml } from './src/report/render.ts'; import { loadFixture } from './src/report/site.ts'; import fs from 'node:fs'; const report = JSON.parse(fs.readFileSync('./src/report/fixtures/success.json', 'utf8')); const mutated = structuredClone(report); mutated.status = 'in_progress'; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = 'needs-human'; mutated.cases[0].reasons = ['equivalence unprovable']; const html = renderNightReportHtml(mutated, { rootPath: '..', css: '' }); const indexHtml = renderIndexHtml(mutated, { rootPath: '.', css: '' }); // test expectations console.log('--- night …[cut]
+tool: shell, node --import tsx -e " import { renderNightReportHtml, renderIndexHtml } from './src/report/render.ts'; import { loadFixture } from './src/report/site.ts'; import fs from 'node:fs'; const report = JSON.parse(fs.readFileSync('./src/report/fixtures/success.json', 'utf8')); const mutated = structuredClone(report); mutated.status = 'in_progress'; mutated.endedAt = undefined; mutated.worst = undefined; mutated.cases[0].beforeMs = 2000; mutated.cases[0].afterMs = 0.2; mutated.cases[0].attackLength = 50000; mutated.cases[0].decision = 'needs-human'; mutated.cases[0].reasons = ['equivalence unprovable']; const html = renderNightReportHtml(mutated, { rootPath: '..', css: '' }); const indexHtml = renderIndexHtml(mutated, { rootPath: '.', css: '' }); // test expectations console.log('--- night …[cut], failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+
+warning: --timeout elapsed; cancelling the run and finalizing the session
+tirion: cancelled after 30m 01s, 93 tool calls, 17 failed, 4 files, cheaperinference/glyph-cluster, 3,257,365 input and 56,836 output tokens, $0.00, session sess_28bc524682f7302d
+error: interrupted by termination signal (SIGTERM)
+  next: continue it in the session with `tirion --resume sess_28bc524682f7302d`
