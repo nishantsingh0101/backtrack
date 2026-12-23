@@ -234,7 +234,7 @@ function extractChangedFilesFromText(text: string): string[] {
 
 export function normalizeChangedFiles(files: string[], worktree: string): string[] {
   const out: string[] = [];
-  const worktreeSlashed = worktree.replace(/\\/g, "/").replace(/\/+$/, "");
+  const worktreeSlashed = worktree.replace(/\\/g, "/").replace(/(?<!\/)\/+$/, "");
   for (const f of files) {
     let slashed = f.replace(/\\/g, "/").trim();
     if (slashed.length === 0) {
