@@ -1,0 +1,9 @@
+tirion: session sess_c72d455f16fbf1a3
+tool: read_slice, src/report/report.test.ts
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: apply_patch, src/report/report.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npm run build && npm test
+tirion: completed in 48s, 3 tool calls, 1 file, gemini-2.5-flash, 38,932 input and 367 output tokens, $0.01, session sess_c72d455f16fbf1a3

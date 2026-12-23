@@ -4,8 +4,8 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 
-import { renderFreezeMeter } from "./freeze-meter.ts";
-import { renderGrowthCurve } from "./growth-curve.ts";
+import { renderFreezeMeter } from "./freeze-meter.js";
+import { renderGrowthCurve } from "./growth-curve.js";
 import {
   renderAboutHtml,
   renderCasePageHtml,
@@ -13,9 +13,9 @@ import {
   renderNightReportHtml,
   renderNightsIndexHtml,
   renderReportMarkdown,
-} from "./render.ts";
-import { writeMorningReport, writeSite } from "./site.ts";
-import type { NightReport } from "./types.ts";
+} from "./render.js";
+import { writeMorningReport, writeSite } from "./site.js";
+import type { NightReport } from "./types.js";
 
 async function loadFixture(name: string): Promise<NightReport> {
   const file = path.join(import.meta.dirname, "fixtures", `${name}.json`);
