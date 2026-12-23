@@ -3,6 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import { resolveBin } from "../util/bin.js";
+import { stripTrailingSlashes } from "../util/strings.js";
 import {
   SubagentSupervisor,
   createShellSubagentProfile,
@@ -225,25 +226,201 @@ export function parseTirionStdout(stdout: string): TirionStdoutPayload | null {
   return null;
 }
 
-function extractChangedFilesFromText(text: string): string[] {
-  const files = new Set<string>();
-  const patterns = [
-    /(?:modified|changed|edited|updated|wrote)\s*:?\s+([A-Za-z0-9_./\\-]+\.[A-Za-z0-9]+)/gi,
-    /file\s*:?\s+([A-Za-z0-9_./\\-]+\.[A-Za-z0-9]+)/gi,
-  ];
-  for (const re of patterns) {
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(text)) !== null) {
-      const raw = m[1].replace(/\\/g, "/");
-      files.add(raw);
+function isAsciiLetter(code: number): boolean {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function isDigit(code: number): boolean {
+  return code >= 48 && code <= 57;
+}
+
+function isFileNameChar(code: number): boolean {
+  // [A-Za-z0-9_./\\-]
+  return (
+    isAsciiLetter(code) ||
+    isDigit(code) ||
+    code === 95 /* _ */ ||
+    code === 46 /* . */ ||
+    code === 47 /* / */ ||
+    code === 92 /* \ */ ||
+    code === 45 /* - */
+  );
+}
+
+function isFileNameTailChar(code: number): boolean {
+  // [A-Za-z0-9]
+  return isAsciiLetter(code) || isDigit(code);
+}
+
+function isWhitespace(code: number): boolean {
+  // \s in JS
+  return (
+    code === 32 ||
+    code === 9 ||
+    code === 10 ||
+    code === 13 ||
+    code === 12 ||
+    code === 11 ||
+    code === 160 ||
+    code === 0x1680 ||
+    (code >= 0x2000 && code <= 0x200a) ||
+    code === 0x2028 ||
+    code === 0x2029 ||
+    code === 0x202f ||
+    code === 0x205f ||
+    code === 0x3000 ||
+    code === 0xfeff
+  );
+}
+
+function lowerAsciiChar(code: number): number {
+  if (code >= 65 && code <= 90) {
+    return code + 32;
+  }
+  return code;
+}
+
+function matchesKeywordAt(text: string, index: number, keyword: string): boolean {
+  if (index + keyword.length > text.length) {
+    return false;
+  }
+  for (let i = 0; i < keyword.length; i += 1) {
+    if (lowerAsciiChar(text.charCodeAt(index + i)) !== keyword.charCodeAt(i)) {
+      return false;
     }
+  }
+  return true;
+}
+
+const CHANGE_KEYWORDS = ["modified", "changed", "edited", "updated", "wrote"] as const;
+
+function scanFileToken(text: string, start: number): { token: string; end: number } | null {
+  // Replicates greedy regex capture: ([A-Za-z0-9_./\\-]+\.[A-Za-z0-9]+)
+  // Greedy: consume as many filename chars as possible, then backtrack so the
+  // capture ends with '.' followed by one or more [A-Za-z0-9].
+  let limit = start;
+  while (limit < text.length && isFileNameChar(text.charCodeAt(limit))) {
+    limit += 1;
+  }
+  for (let end = limit; end > start; end -= 1) {
+    // find rightmost dot such that suffix is alnum+
+    let dot = -1;
+    for (let k = end - 1; k >= start; k -= 1) {
+      if (text.charCodeAt(k) === 46 /* . */) {
+        dot = k;
+        break;
+      }
+    }
+    if (dot < 0 || dot === start) {
+      // no dot or dot is first char (would mean empty prefix before dot in capture? prefix is [start,dot) length >=1 required)
+      // but dot==start means prefix is empty; regex requires [A-Za-z0-9_./\\-]+ before dot so prefix length>=1
+      if (dot === start) {
+        // try earlier dot? no, this is the rightmost dot in [start,end)
+        // but maybe there is no valid split
+      }
+      // if no dot at all, cannot match
+      if (dot < 0) {
+        return null;
+      }
+    }
+    if (dot <= start) {
+      continue;
+    }
+    let allAlnum = dot + 1 < end;
+    for (let k = dot + 1; k < end; k += 1) {
+      if (!isFileNameTailChar(text.charCodeAt(k))) {
+        allAlnum = false;
+        break;
+      }
+    }
+    if (allAlnum) {
+      return { token: text.slice(start, end), end };
+    }
+  }
+  return null;
+}
+
+function tryMatchAt(text: string, i: number, keyword: string): { token: string; end: number } | null {
+  if (!matchesKeywordAt(text, i, keyword)) {
+    return null;
+  }
+  let j = i + keyword.length;
+  const wsStart = j;
+  // \s*
+  while (j < text.length && isWhitespace(text.charCodeAt(j))) {
+    j += 1;
+  }
+  const wsAfterStar = j;
+  // optional ':'
+  let hasColon = false;
+  if (j < text.length && text.charCodeAt(j) === 58 /* : */) {
+    j += 1;
+    hasColon = true;
+  }
+  // \s+ (one or more required)
+  const beforeMandatoryWs = j;
+  while (j < text.length && isWhitespace(text.charCodeAt(j))) {
+    j += 1;
+  }
+  if (j === beforeMandatoryWs) {
+    // No whitespace after colon/after star. But if there was no colon and \s* consumed some,
+    // regex backtracking lets \s+ take one char from \s*'s match.
+    if (!hasColon && wsAfterStar > wsStart) {
+      // backtrack: \s* gives back one char to \s+, token starts at wsAfterStar (same position)
+      // j is already wsAfterStar
+    } else {
+      return null;
+    }
+  }
+  const scanned = scanFileToken(text, j);
+  if (scanned === null) {
+    return null;
+  }
+  return scanned;
+}
+
+function collectPatternMatches(text: string, keywords: readonly string[]): string[] {
+  // Mirrors: let m; while ((m = re.exec(text)) !== null) out.push(m[1]);
+  // The regex tries to match at each position left-to-right; on success lastIndex
+  // advances to end of the full match, on failure it advances by 1.
+  // For alternation (kw1|kw2|...) the engine tries alternatives in order at the same position.
+  const out: string[] = [];
+  let i = 0;
+  while (i < text.length) {
+    let matched: { token: string; end: number } | null = null;
+    for (const keyword of keywords) {
+      matched = tryMatchAt(text, i, keyword);
+      if (matched !== null) {
+        break;
+      }
+    }
+    if (matched === null) {
+      i += 1;
+      continue;
+    }
+    out.push(matched.token.replace(/\\/g, "/"));
+    // RegExp.exec with /g advances lastIndex to end of full match.
+    i = matched.end;
+  }
+  return out;
+}
+
+export function extractChangedFilesFromText(text: string): string[] {
+  const files = new Set<string>();
+  // First pattern: (modified|changed|edited|updated|wrote)\s*:?\s+([A-Za-z0-9_./\\-]+\.[A-Za-z0-9]+)
+  for (const f of collectPatternMatches(text, CHANGE_KEYWORDS)) {
+    files.add(f);
+  }
+  // Second pattern: file\s*:?\s+([A-Za-z0-9_./\\-]+\.[A-Za-z0-9]+)
+  for (const f of collectPatternMatches(text, ["file"])) {
+    files.add(f);
   }
   return [...files];
 }
 
 export function normalizeChangedFiles(files: string[], worktree: string): string[] {
   const out: string[] = [];
-  const worktreeSlashed = worktree.replace(/\\/g, "/").replace(/\/+$/, "");
+  const worktreeSlashed = stripTrailingSlashes(worktree.replace(/\\/g, "/"));
   for (const f of files) {
     let slashed = f.replace(/\\/g, "/").trim();
     if (slashed.length === 0) {

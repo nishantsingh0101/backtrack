@@ -1,4 +1,5 @@
 import type { NightReport, ReportCase } from "./types.js";
+import { stripTrailingZerosAndDot } from "../util/strings.js";
 
 const MIN_MS = 0.01;
 const MAX_MS = 10000;
@@ -49,7 +50,7 @@ function formatMs(ms: number): string {
   if (ms >= 1) {
     return `${ms.toFixed(1).replace(/\.0$/, "")} ms`;
   }
-  return `${ms.toFixed(2).replace(/0+$/, "").replace(/\.$/, "")} ms`;
+  return `${stripTrailingZerosAndDot(ms.toFixed(2))} ms`;
 }
 
 function shortLabel(reportCase: ReportCase): string {

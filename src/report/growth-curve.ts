@@ -1,4 +1,5 @@
 import type { GrowthPoint } from "./types.js";
+import { stripTrailingZerosAndDot } from "../util/strings.js";
 
 const DEFAULT_WIDTH = 640;
 const DEFAULT_HEIGHT = 260;
@@ -31,7 +32,7 @@ function formatMs(ms: number): string {
   if (ms >= 1) {
     return `${ms.toFixed(1).replace(/\.0$/, "")} ms`;
   }
-  return `${ms.toFixed(2).replace(/0+$/, "").replace(/\.$/, "")} ms`;
+  return `${stripTrailingZerosAndDot(ms.toFixed(2))} ms`;
 }
 
 export interface GrowthCurveOptions {
