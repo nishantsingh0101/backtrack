@@ -1,0 +1,22 @@
+{
+  "targets": [
+    {
+      "repo": "nishantsingh0101/marked",
+      "branch": "master",
+      "sonarProjectKey": "nishantsingh0101_marked",
+      "localPath": "D:/backtrack-targets/marked",
+      "testCmd": "npm run build:esbuild && npm run test:specs && npm run test:unit"
+    },
+    {
+      "repo": "nishantsingh0101/dayjs",
+      "branch": "dev",
+      "sonarProjectKey": "nishantsingh0101_dayjs",
+      "localPath": "D:/backtrack-targets/dayjs",
+      "testCmd": "npx jest --coverage=false"
+    }
+  ],
+  "attackTimeoutMs": 2000,
+  "slowMs": 100,
+  "fixedMs": 10,
+  "fuzzCount": 20000
+}
