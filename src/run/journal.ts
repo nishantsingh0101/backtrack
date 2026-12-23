@@ -78,11 +78,29 @@ export async function runCaseSteps(
         expectedStepIds
       });
 
+      const lastByStep = new Map<string, (typeof replayReceipt.steps)[number]>();
       for (const stepReceipt of replayReceipt.steps) {
-        if (stepReceipt.status === 'succeeded' && stepReceipt.replayed) {
+        lastByStep.set(stepReceipt.stepId, stepReceipt);
+      }
+
+      const allSucceeded = expectedStepIds.every((id) => lastByStep.get(id)?.status === 'succeeded');
+      if (allSucceeded) {
+        const total = expectedStepIds.length;
+        if (total > 0 && !hasLoggedResumed && replayReceipt.steps.some((s) => s.replayed)) {
+          // All steps already completed; nothing to do.
+        }
+        if (replayReceipt.status === 'succeeded') {
+          return replayReceipt;
+        }
+        return { ...replayReceipt, status: 'succeeded' as const };
+      }
+
+      for (const stepId of expectedStepIds) {
+        const stepReceipt = lastByStep.get(stepId);
+        if (stepReceipt && stepReceipt.status === 'succeeded' && stepReceipt.replayed) {
           skippedCount++;
         } else {
-          resumeStepId = stepReceipt.stepId;
+          resumeStepId = stepId;
           break;
         }
       }
@@ -95,8 +113,14 @@ export async function runCaseSteps(
       }
 
       const records = await journal.list({ taskId, epochId });
+      const succeededSteps = new Set<string>();
       for (const record of records) {
-        if (record.status === 'failed' || record.status === 'started') {
+        if (record.status === 'succeeded') {
+          succeededSteps.add(record.stepId);
+        }
+      }
+      for (const record of records) {
+        if ((record.status === 'failed' || record.status === 'started') && !succeededSteps.has(record.stepId)) {
           if (!retryKeyByStepId.has(record.stepId)) {
             retryKeyByStepId.set(record.stepId, `${record.stepId}:retry:${record.updatedAt}:${Math.random()}`);
           }
