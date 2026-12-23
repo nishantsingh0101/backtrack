@@ -4,8 +4,8 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 
-import { renderFreezeMeter } from "./freeze-meter.ts";
-import { renderGrowthCurve } from "./growth-curve.ts";
+import { renderFreezeMeter } from "./freeze-meter.js";
+import { renderGrowthCurve } from "./growth-curve.js";
 import {
   renderAboutHtml,
   renderCasePageHtml,
@@ -13,8 +13,8 @@ import {
   renderNightReportHtml,
   renderNightsIndexHtml,
   renderReportMarkdown,
-} from "./render.ts";
-import { writeMorningReport, writeSite } from "./site.ts";
+} from "./render.js";
+import { writeMorningReport, writeSite } from "./site.js";
 import type { NightReport } from "./types.ts";
 
 async function loadFixture(name: string): Promise<NightReport> {
@@ -105,7 +105,7 @@ test("renders success report with key sections and data", async () => {
   assert.match(html, /class="kpi-label">Merged with proof</);
   assert.match(html, /class="kpi-label">Need you</);
   assert.match(html, /class="kpi-label">Worst freeze</);
-  assert.match(html, /class="kpi-delta">-> 0\.2 ms/);
+  assert.match(html, /class="kpi-delta">-&gt; 0\.2 ms/);
   // Layout v2: case card structure
   assert.match(html, /class="case-card"/);
   assert.match(html, /class="case-card-head"/);
@@ -204,8 +204,9 @@ test("renders markdown report", async () => {
 test("renders index and nights archive", async () => {
   const report = await loadFixture("success");
   const index = renderIndexHtml(report, { rootPath: ".", css: "" });
-  assert.match(index, /One 34-character email froze a server for 5 s/);
-  assert.match(index, /Regex Autopsy/);
+  assert.match(index, /One 33-character email froze a server for 6 seconds \(zod, CVE-2023-4316\)\. Backtrack fixes regexes like it overnight\./);
+  assert.match(index, /One input should never freeze your server\./);
+  assert.match(index, /Read last night/);
 
   const nights = renderNightsIndexHtml([
     { night: "2026-12-23", status: "success", headline: "Last night: 8 regexes found, 4 merged with proof, 2 need you." },
@@ -242,7 +243,7 @@ test("Needs you section lists only needs-human cases and count matches headline"
   const report = await loadFixture("success");
   const html = renderNightReportHtml(report, { rootPath: ".", css: "" });
 
-  const needsSection = html.match(/id="needs-you">([\s\S]*?)<div class="section" id="failed">/);
+  const needsSection = html.match(/id="needs-you">([\s\S]*?)<div class="section[^"]*" id="failed">/);
   assert.ok(needsSection);
   const needsCards = needsSection[1].match(/class="case-card"/g) ?? [];
   assert.equal(needsCards.length, report.counts.needsYou);
@@ -251,7 +252,7 @@ test("Needs you section lists only needs-human cases and count matches headline"
   assert.match(needsSection[1], /id="case-d55e22bb00a1"/);
   assert.doesNotMatch(needsSection[1], /id="case-f00aa11bb22c"/);
 
-  const failedSection = html.match(/id="failed">([\s\S]*?)<div class="section" id="worst-freeze">/);
+  const failedSection = html.match(/id="failed">([\s\S]*?)<div class="section[^"]*" id="worst-freeze">/);
   assert.ok(failedSection);
   const failedCards = failedSection[1].match(/class="case-card"/g) ?? [];
   assert.equal(failedCards.length, report.counts.failed);
@@ -280,6 +281,97 @@ test("rendered pages do not contain double-escaped arrow text", async () => {
   }
 });
 
+test("pull-the-plug terminal uses real event times and has no invented log lines", async () => {
+  const report = await loadFixture("success");
+  const html = renderIndexHtml(report, { rootPath: ".", css: "" });
+
+  // The old hard-coded strings must never appear.
+  assert.doesNotMatch(html, /01:12:04/);
+  assert.doesNotMatch(html, /01:31:09/);
+  assert.doesNotMatch(html, /worker exited unexpectedly/);
+  assert.doesNotMatch(html, /no step repeated, no PR opened twice/);
+
+  // Terminal shows real command and real event lines around the resume.
+  assert.match(html, /<span class="terminal-cmd">backtrack run<\/span>/);
+  // Crash event (real IST time from fixture 2026-12-22T21:10:45Z = 02:40:45 IST next day)
+  assert.match(html, /\[02:40:45\] Worker process exited unexpectedly during witness step\./);
+  // Resumed event
+  assert.match(html, /\[02:40:52\] RESUMED case=b10c88ef2201 at step=witness skipped=4 completed steps/);
+  // Next event after resumed (failure at 22:41:03Z = 04:11:03 IST)
+  assert.match(html, /\[04:11:03\] Equivalence proof unprovable, parked for human review\./);
+
+  // Every terminal content line (dim/resumed) must come from report.events text.
+  const terminalMatch = html.match(/<div class="terminal"[\s\S]*?<\/div>\s*<\/section>/);
+  assert.ok(terminalMatch, "terminal block present");
+  const terminalBlock = terminalMatch[0];
+  const lineTexts = [...terminalBlock.matchAll(/<p class="terminal-line[^"]*">(?:<span[^>]*>.*?<\/span>\s*)*(?:\[([0-9:]+)\]\s*)?([^<]*)<\/p>/g)].map((m) => m[2].trim());
+  // Filter out the command line (it has the prompt/cmd spans, captured differently)
+  const contentLines = [...terminalBlock.matchAll(/<p class="(terminal-line terminal-dim|terminal-line terminal-resumed)">\[([0-9:]+)\] ([^<]*)<\/p>/g)].map((m) => ({ time: m[2], text: m[3] }));
+  assert.ok(contentLines.length > 0, "has event lines");
+  const formatIstClock = (iso: string): string => {
+    const d = new Date(iso);
+    const ist = new Date(d.getTime() + (5 * 60 + 30) * 60 * 1000);
+    const pad = (n: number): string => String(n).padStart(2, "0");
+    return `${pad(ist.getUTCHours())}:${pad(ist.getUTCMinutes())}:${pad(ist.getUTCSeconds())}`;
+  };
+  for (const line of contentLines) {
+    const matchesEvent = report.events.some((e) => {
+      const t = formatIstClock(e.at);
+      return t === line.time && e.text === line.text;
+    });
+    assert.ok(matchesEvent, `terminal line not from events: [${line.time}] ${line.text}`);
+  }
+});
+
+test("pull-the-plug shows no-crash message when night has no resumed event", async () => {
+  const report = await loadFixture("empty");
+  const html = renderIndexHtml(report, { rootPath: ".", css: "" });
+
+  assert.match(html, /No crash this night\. Run backtrack drill to pull the plug yourself\./);
+  assert.doesNotMatch(html, /RESUMED/);
+  assert.doesNotMatch(html, /01:12:04/);
+  assert.doesNotMatch(html, /01:31:09/);
+  assert.match(html, /<span class="terminal-cmd">backtrack run<\/span>/);
+});
+
+test("theme.css has a 560px media rule for .timeline-item", async () => {
+  const css = await fs.readFile(path.join(import.meta.dirname, "theme.css"), "utf8");
+  assert.match(css, /@media\s*\(max-width:\s*560px\)\s*\{[\s\S]*?\.timeline-item\s*\{/);
+  assert.match(css, /\.timeline-item\s*\{[^}]*grid-template-columns:\s*48px\s+12px\s+minmax\(0,\s*1fr\)/);
+  assert.match(css, /\.t-time\s*\{[^}]*grid-row:\s*1;[^}]*grid-column:\s*1;[^}]*overflow-wrap:\s*break-word/);
+  assert.match(css, /\.t-dot\s*\{[^}]*grid-row:\s*1;[^}]*grid-column:\s*2/);
+  assert.match(css, /\.t-text\s*\{[^}]*grid-row:\s*1;[^}]*grid-column:\s*3;[^}]*overflow-wrap:\s*break-word/);
+  assert.match(css, /\.t-fact\s*\{[^}]*grid-row:\s*2;[^}]*grid-column:\s*3;[^}]*text-align:\s*left;[^}]*white-space:\s*normal/);
+});
+
+test("home page contains Freeze Dial SVG, six tabs, and fonts @font-face", async () => {
+  const report = await loadFixture("success");
+  const html = renderIndexHtml(report, { rootPath: ".", css: "/* css */" });
+
+  assert.match(html, /@font-face\{font-family:"Source Serif 4"/);
+  assert.match(html, /@font-face\{font-family:"Geist Mono"/);
+  assert.match(html, /freeze-dial/);
+  assert.match(html, /<svg[^>]*class="dial-svg freeze-dial"/);
+  assert.match(html, /id="freeze-dial-needle"/);
+
+  for (let i = 0; i < 6; i += 1) {
+    assert.match(html, new RegExp(`id="agent-tab-${i}"`));
+    assert.match(html, new RegExp(`for="agent-tab-${i}"`));
+  }
+  assert.match(html, /01/);
+  assert.match(html, /Scout/);
+  assert.match(html, /Prosecutor/);
+  assert.match(html, /Tirion fixer/);
+  assert.match(html, /Witness/);
+  assert.match(html, /Gatekeeper/);
+  assert.match(html, /Reporter/);
+
+  assert.match(html, /41 s/);
+  assert.match(html, /0\.2 ms/);
+  assert.doesNotMatch(html, /[\u2014]/);
+  assert.doesNotMatch(html, /[\u{1F300}-\u{1FAFF}]/u);
+});
+
 test("writeMorningReport and writeSite produce files", async () => {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "backtrack-report-"));
   const nightDir = path.join(tmp, "runs", "2026-12-23");
@@ -304,9 +396,20 @@ test("writeMorningReport and writeSite produce files", async () => {
   const aboutHtml = await fs.readFile(path.join(outDir, "about.html"), "utf8");
   const archiveHtml = await fs.readFile(path.join(outDir, "nights", "index.html"), "utf8");
 
-  assert.match(indexHtml, /One 34-character email froze a server/);
+  assert.match(indexHtml, /One 33-character email froze a server for 6 seconds \(zod, CVE-2023-4316\)\. Backtrack fixes regexes like it overnight\./);
+  assert.match(indexHtml, /class="dial-svg freeze-dial"/);
+  assert.match(indexHtml, /id="agent-tab-5"/);
+  assert.match(indexHtml, /@font-face/);
   assert.match(nightHtml, /Regex Autopsy/);
   assert.match(caseHtml, /Case file/);
   assert.match(aboutHtml, /A security night shift for dangerous regexes/);
   assert.match(archiveHtml, /Night reports/);
+
+  // font files copied
+  const fontsDir = path.join(outDir, "fonts");
+  const fontFiles = await fs.readdir(fontsDir);
+  assert.ok(fontFiles.includes("source-serif-4-latin-opsz-normal.woff2"));
+  assert.ok(fontFiles.includes("geist-mono-latin-wght-normal.woff2"));
+  assert.ok(fontFiles.includes("source-serif-4-LICENSE"));
+  assert.ok(fontFiles.includes("geist-mono-LICENSE"));
 });

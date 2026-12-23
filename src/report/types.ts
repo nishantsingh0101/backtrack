@@ -92,6 +92,7 @@ export interface NightReport {
   startedAt: string;
   endedAt?: string;
   shiftHours: number;
+  until?: string;
   targets: ReportTarget[];
   error?: ReportError;
   permission?: ReportPermission;

@@ -41,6 +41,15 @@ function getThemeCssPath(): string {
   return path.join(here, "theme.css");
 }
 
+function getReportDir(): string {
+  return path.dirname(fileURLToPath(import.meta.url));
+}
+
+function getRepoRootFromReportDir(): string {
+  // src/report -> repo root
+  return path.resolve(getReportDir(), "..", "..");
+}
+
 export async function loadThemeCss(): Promise<string> {
   return readTextFile(getThemeCssPath());
 }
@@ -114,6 +123,32 @@ export interface WriteSiteResult {
   casePages: number;
 }
 
+export async function copySiteFonts(outDir: string, repoRoot = getRepoRootFromReportDir()): Promise<void> {
+  const fontsOut = path.join(outDir, "fonts");
+  await ensureDir(fontsOut);
+  const sourceSerif = path.join(
+    repoRoot,
+    "node_modules",
+    "@fontsource-variable",
+    "source-serif-4",
+  );
+  const geistMono = path.join(
+    repoRoot,
+    "node_modules",
+    "@fontsource-variable",
+    "geist-mono",
+  );
+  const copies: Array<[string, string]> = [
+    [path.join(sourceSerif, "files", "source-serif-4-latin-opsz-normal.woff2"), path.join(fontsOut, "source-serif-4-latin-opsz-normal.woff2")],
+    [path.join(sourceSerif, "LICENSE"), path.join(fontsOut, "source-serif-4-LICENSE")],
+    [path.join(geistMono, "files", "geist-mono-latin-wght-normal.woff2"), path.join(fontsOut, "geist-mono-latin-wght-normal.woff2")],
+    [path.join(geistMono, "LICENSE"), path.join(fontsOut, "geist-mono-LICENSE")],
+  ];
+  for (const [src, dest] of copies) {
+    await copyFile(src, dest);
+  }
+}
+
 /**
  * Writes the static site into outDir from runsDir.
  * - site/index.html: latest night (top strip + report)
@@ -130,9 +165,11 @@ export async function writeSite(runsDir: string, outDir: string): Promise<WriteS
   await ensureDir(outDir);
   await ensureDir(path.join(outDir, "nights"));
   await ensureDir(path.join(outDir, "cases"));
+  await ensureDir(path.join(outDir, "fonts"));
 
   // Copy theme.css as a standalone asset too (pages also inline it).
   await copyFile(getThemeCssPath(), path.join(outDir, "theme.css"));
+  await copySiteFonts(outDir);
 
   const entries: NightIndexEntry[] = reports.map(toIndexEntry).reverse();
 
