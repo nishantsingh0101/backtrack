@@ -71,12 +71,13 @@ export interface ReportCase {
   equivalence: Equivalence;
   tests: "pass" | "fail" | "skipped";
   gate: "OK" | "ERROR" | "NONE";
-  decision: "merged" | "needs-human" | "failed" | "not-reproduced";
+  decision: "merged" | "needs-human" | "failed" | "not-reproduced" | "pending";
   reasons: string[];
   pr?: CasePullRequest;
   tirionSessionId: string;
   tirionAttempts: number;
   evidenceDir: string;
+  decidedAt?: string;
 }
 
 export interface ReportEvent {

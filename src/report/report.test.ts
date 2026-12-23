@@ -413,3 +413,126 @@ test("writeMorningReport and writeSite produce files", async () => {
   assert.ok(fontFiles.includes("source-serif-4-LICENSE"));
   assert.ok(fontFiles.includes("geist-mono-LICENSE"));
 });
+import type { NightReport } from "./types.js";
+
+test("render uses worst confirmed beforeMs and shows > 2 s when it hits the timeout", async () => {
+  const report = await loadFixture("success");
+  const mutated: NightReport = structuredClone(report);
+  mutated.status = "in_progress";
+  mutated.endedAt = undefined;
+  mutated.worst = undefined;
+  mutated.cases[0].beforeMs = 2000;
+  mutated.cases[0].afterMs = 0.2;
+  mutated.cases[0].attackLength = 50000;
+  mutated.cases[0].decision = "needs-human";
+  mutated.cases[0].reasons = ["equivalence unprovable"];
+
+  const html = renderNightReportHtml(mutated, { rootPath: "..", css: "" });
+  assert.match(html, /Worst freeze: > 2 s -&gt; 0\.2 ms/);
+  assert.match(html, /A 50000-character input froze it for > 2 s, now 0\.2 ms/);
+  assert.match(html, /class="dial-main"><span class="dial-before">> 2 s<\/span> -&gt; <span class="dial-after">0\.2 ms<\/span>/);
+});
+
+test("render shows n/a worst freeze only when no case was confirmed", async () => {
+  const report = await loadFixture("success");
+  const mutated: NightReport = structuredClone(report);
+  mutated.worst = undefined;
+  for (const c of mutated.cases) {
+    c.decision = "not-reproduced";
+    c.attackLength = 0;
+    c.beforeMs = 0;
+  }
+  const html = renderNightReportHtml(mutated, { rootPath: "..", css: "" });
+  assert.match(html, /Worst freeze: n\/a/);
+  assert.doesNotMatch(html, /The night's worst regex/);
+});
+
+test("render shows in-progress cases as in progress, not parked for review", async () => {
+  const report = await loadFixture("success");
+  const mutated: NightReport = structuredClone(report);
+  mutated.status = "in_progress";
+  mutated.endedAt = undefined;
+  mutated.startedAt = "2026-12-23T00:00:00Z";
+  mutated.cases = [
+    {
+      ...mutated.cases[0],
+      id: "pendingcase01",
+      file: "src/pending.ts",
+      line: 10,
+      decision: "pending",
+      reasons: [],
+      decidedAt: undefined,
+      beforeMs: 2000,
+      afterMs: 0,
+      attackLength: 50000,
+    },
+  ];
+  mutated.counts = { found: 1, confirmed: 0, merged: 0, needsYou: 0, notReproduced: 0, failed: 0 };
+
+  const html = renderIndexHtml(mutated, { rootPath: ".", css: "" });
+  assert.match(html, /In progress/);
+  assert.match(html, /in progress src\/pending\.ts:10/);
+  assert.doesNotMatch(html, /Parked .* for review/);
+  assert.doesNotMatch(html, /Needs a human decision\./);
+  assert.match(html, /running,/);
+});
+
+test("render treats old in-progress needs-human cases with no reasons as in progress", async () => {
+  const report = await loadFixture("success");
+  const mutated: NightReport = structuredClone(report);
+  mutated.status = "in_progress";
+  mutated.endedAt = undefined;
+  mutated.cases = [
+    {
+      ...mutated.cases[0],
+      id: "legacycase01",
+      file: "src/legacy.ts",
+      line: 5,
+      decision: "needs-human",
+      reasons: [],
+      decidedAt: undefined,
+    },
+  ];
+  const html = renderIndexHtml(mutated, { rootPath: ".", css: "" });
+  assert.match(html, /In progress/);
+  assert.doesNotMatch(html, /Parked .* for review/);
+});
+
+test("render shows stopped before a decision for needs-human with no reasons in a finished night", async () => {
+  const report = await loadFixture("success");
+  const mutated: NightReport = structuredClone(report);
+  mutated.status = "error";
+  mutated.cases = [
+    {
+      ...mutated.cases[0],
+      id: "stoppedcase01",
+      file: "src/stopped.ts",
+      line: 9,
+      decision: "needs-human",
+      reasons: [],
+      decidedAt: undefined,
+    },
+  ];
+  const html = renderNightReportHtml(mutated, { rootPath: "..", css: "" });
+  assert.match(html, /Stopped before a decision/);
+  assert.doesNotMatch(html, /In progress<\/span>/);
+});
+
+test("timeline items are sorted by time and use case decision time", async () => {
+  const report = await loadFixture("success");
+  const mutated: NightReport = structuredClone(report);
+  mutated.status = "success";
+  mutated.startedAt = "2026-12-22T19:00:00Z";
+  mutated.endedAt = "2026-12-23T01:00:00Z";
+  mutated.cases = [
+    { ...mutated.cases[0], id: "latecase0001", file: "src/late.ts", line: 1, decision: "merged", decidedAt: "2026-12-22T20:30:00Z", beforeMs: 1200, afterMs: 0.2 },
+    { ...mutated.cases[1], id: "earlycase001", file: "src/early.ts", line: 2, decision: "merged", decidedAt: "2026-12-22T19:10:00Z", beforeMs: 900, afterMs: 0.1 },
+  ];
+  const html = renderIndexHtml(mutated, { rootPath: ".", css: "" });
+  const early = html.indexOf("Merged src/early.ts:2");
+  const late = html.indexOf("Merged src/late.ts:1");
+  assert.ok(early >= 0 && late >= 0);
+  assert.ok(early < late, "expected early decision before late decision in timeline");
+  assert.match(html, /00:40[\s\S]*Merged src\/early\.ts:2/); // 19:10Z = 00:40 IST
+  assert.match(html, /02:00[\s\S]*Merged src\/late\.ts:1/); // 20:30Z = 02:00 IST
+});

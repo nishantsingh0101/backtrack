@@ -129,3 +129,57 @@ test("growthCurve returns points for a vulnerable pattern", () => {
     }
   }
 });
+import type { SpawnSyncReturns } from "node:child_process";
+import { timeAttack, STARTUP_ALLOWANCE_MS } from "./timeAttack.js";
+
+test("timeAttack uses startup allowance and keeps a fast measured regex time", () => {
+  let seenTimeout = -1;
+  const fakeSpawn = ((_cmd: string, _args: readonly string[], options: { timeout?: number }) => {
+    seenTimeout = options.timeout ?? -1;
+    return {
+      pid: 1,
+      output: [],
+      stdout: "3.5\n",
+      stderr: "",
+      status: 0,
+      signal: null,
+    } as SpawnSyncReturns<string>;
+  }) as unknown as typeof import("node:child_process").spawnSync;
+
+  const ms = timeAttack({ source: "^a+$", flags: "" }, "a".repeat(32) + "\u0000", 2000, fakeSpawn);
+  assert.equal(seenTimeout, 2000 + STARTUP_ALLOWANCE_MS);
+  assert.equal(ms, 3.5);
+});
+
+test("timeAttack reports timeout when measured regex time exceeds attack timeout", () => {
+  const fakeSpawn = ((_cmd: string) => {
+    return {
+      pid: 1,
+      output: [],
+      stdout: "2500\n",
+      stderr: "",
+      status: 0,
+      signal: null,
+    } as SpawnSyncReturns<string>;
+  }) as unknown as typeof import("node:child_process").spawnSync;
+
+  const ms = timeAttack({ source: "^a+$", flags: "" }, "aaa", 2000, fakeSpawn);
+  assert.equal(ms, "timeout");
+});
+
+test("timeAttack reports timeout when the child is killed after the hard limit", () => {
+  const fakeSpawn = ((_cmd: string) => {
+    return {
+      pid: 1,
+      output: [],
+      stdout: "",
+      stderr: "",
+      status: null,
+      signal: "SIGTERM",
+      error: Object.assign(new Error("timed out"), { code: "ETIMEDOUT" }),
+    } as SpawnSyncReturns<string>;
+  }) as unknown as typeof import("node:child_process").spawnSync;
+
+  const ms = timeAttack({ source: "^(a+)+$", flags: "" }, "aaa!", 2000, fakeSpawn);
+  assert.equal(ms, "timeout");
+});
