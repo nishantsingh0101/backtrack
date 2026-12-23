@@ -942,9 +942,9 @@ function renderMetricStrip(report: NightReport): string {
 
 function renderKpiBand(report: NightReport): string {
   const c = caseCounts(report);
-  const worst = report.worst;
+  const worst = worstConfirmed(report);
   const worstValue = worst
-    ? `<span class="kpi-value">${esc(formatMs(worst.beforeMs))}</span>
+    ? `<span class="kpi-value">${esc(formatFreezeMs(worst.beforeMs))}</span>
     <span class="kpi-delta">-&gt; ${esc(formatMs(worst.afterMs))}</span>`
     : `<span class="kpi-value">n/a</span>`;
   return `<div class="kpi-band" aria-label="Key numbers">
@@ -1348,8 +1348,9 @@ function renderPermissionState(report: NightReport): string {
 }
 function renderRail(report: NightReport): string {
   const c = caseCounts(report);
-  const worst = report.worst
-    ? `${formatMs(report.worst.beforeMs)} -> ${formatMs(report.worst.afterMs)}`
+  const w = worstConfirmed(report);
+  const worst = w
+    ? `${formatFreezeMs(w.beforeMs)} -> ${formatMs(w.afterMs)}`
     : "n/a";
   const startedIst = formatIsoIst(report.startedAt);
   const endedIst = report.endedAt ? formatIsoIst(report.endedAt) : "in progress";
