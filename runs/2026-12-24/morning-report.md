@@ -7,7 +7,7 @@ Tonight's slowest regex took 2 s to say no.
 - Status: ERROR
 - Started: 2026-12-23 20:17:38.004 UTC
 - Shift length: 0 hours
-- Counts: found 48, confirmed 38, merged 0, need you 3, not reproduced 8, failed 35
+- Counts: found 50, confirmed 40, merged 0, need you 3, not reproduced 8, failed 37
 
 ## Error
 
@@ -367,6 +367,24 @@ Tonight's slowest regex took 2 s to say no.
 - After: `\[(?:\\[\s\S]|[^\[\]\\])*\]`
 - Evidence: runs\2026-12-24\cases\d8ce58ec12a5
 
+### lib/marked.esm.js:14 (c3aa1ca2af22)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (timeout)
+- Before: `<(?:\\.|[^\n<>\\])*>|bareHref|(?=\))`
+- After: `<(?:\\.|[^\n<>\\])*>|bareHref|(?=\))`
+- Evidence: runs\2026-12-24\cases\c3aa1ca2af22
+
+### lib/marked.esm.js:14 (5de28d45ef8e)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (timeout)
+- Before: `"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:\\[\s\S]|[^()\\])*\)`
+- After: `"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:\\[\s\S]|[^()\\])*\)`
+- Evidence: runs\2026-12-24\cases\5de28d45ef8e
+
 
 ## Merged with proof
 
@@ -411,6 +429,8 @@ A 50000-character input froze case db6cc2bb92bc for > 2 s, not fixed yet.
 - 2026-12-24 10:16:20.657 UTC [failure] (case a48c29c6b793) Tirion did not produce a fix (timeout)
 - 2026-12-24 10:31:33.204 UTC [failure] (case 0197b9a653b9) Tirion did not produce a fix (timeout)
 - 2026-12-24 10:46:42.675 UTC [failure] (case d8ce58ec12a5) Tirion did not produce a fix (timeout)
+- 2026-12-24 11:01:51.576 UTC [failure] (case c3aa1ca2af22) Tirion did not produce a fix (timeout)
+- 2026-12-24 11:17:00.878 UTC [failure] (case 5de28d45ef8e) Tirion did not produce a fix (timeout)
 
 ## Crash and resume
 
@@ -419,10 +439,10 @@ No crashes, no resumes.
 ## Numbers
 
 - Shift length: 0 hours
-- Cases found: 48
-- Confirmed: 38
+- Cases found: 50
+- Confirmed: 40
 - Merged: 0
 - Need you: 3
 - Not reproduced: 8
-- Failed: 35
+- Failed: 37
 - Cost: n/a

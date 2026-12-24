@@ -18,12 +18,12 @@
     }
   ],
   "counts": {
-    "found": 48,
-    "confirmed": 38,
+    "found": 50,
+    "confirmed": 40,
     "merged": 0,
     "needsYou": 3,
     "notReproduced": 8,
-    "failed": 35
+    "failed": 37
   },
   "cases": [
     {
@@ -2420,11 +2420,111 @@
       },
       "tests": "skipped",
       "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_03525221cd1f5c81",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-24\\cases\\c3aa1ca2af22",
+      "decidedAt": "2026-12-24T11:01:51.612Z"
+    },
+    {
+      "id": "5de28d45ef8e",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.esm.js",
+      "line": 14,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "\"(?:\\\\[\\s\\S]|[^\"\\\\])*\"|'(?:\\\\[\\s\\S]|[^'\\\\])*'|\\((?:\\\\[\\s\\S]|[^()\\\\])*\\)",
+      "after": "\"(?:\\\\[\\s\\S]|[^\"\\\\])*\"|'(?:\\\\[\\s\\S]|[^'\\\\])*'|\\((?:\\\\[\\s\\S]|[^()\\\\])*\\)",
+      "attackLength": 50000,
+      "beforeMs": 1270.8423,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.8487000000000009
+        },
+        {
+          "len": 5000,
+          "ms": 15.992500000000003
+        },
+        {
+          "len": 20000,
+          "ms": 269.62760000000003
+        },
+        {
+          "len": 50000,
+          "ms": 1273.5439999999999
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_7ee069844de32ba9",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-24\\cases\\5de28d45ef8e",
+      "decidedAt": "2026-12-24T11:17:00.970Z"
+    },
+    {
+      "id": "2733e1e0a9a7",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.esm.js",
+      "line": 14,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "[a-zA-Z0-9-_]+(?:\\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\\w-])",
+      "after": "[a-zA-Z0-9-_]+(?:\\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\\w-])",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2.407199999999996
+        },
+        {
+          "len": 5000,
+          "ms": 68.5022
+        },
+        {
+          "len": 20000,
+          "ms": 1067.2212
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
       "decision": "pending",
       "reasons": [],
       "tirionSessionId": "",
       "tirionAttempts": 0,
-      "evidenceDir": "runs\\2026-12-24\\cases\\c3aa1ca2af22"
+      "evidenceDir": "runs\\2026-12-24\\cases\\2733e1e0a9a7"
     }
   ],
   "events": [
@@ -2636,6 +2736,18 @@
       "at": "2026-12-24T10:46:42.675Z",
       "kind": "failure",
       "caseId": "d8ce58ec12a5",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-24T11:01:51.576Z",
+      "kind": "failure",
+      "caseId": "c3aa1ca2af22",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-24T11:17:00.878Z",
+      "kind": "failure",
+      "caseId": "5de28d45ef8e",
       "text": "Tirion did not produce a fix (timeout)"
     }
   ],
