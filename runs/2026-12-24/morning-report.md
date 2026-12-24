@@ -7,7 +7,7 @@ Tonight's slowest regex took 2 s to say no.
 - Status: ERROR
 - Started: 2026-12-23 20:17:38.004 UTC
 - Shift length: 0 hours
-- Counts: found 44, confirmed 34, merged 0, need you 3, not reproduced 8, failed 31
+- Counts: found 46, confirmed 36, merged 0, need you 3, not reproduced 8, failed 33
 
 ## Error
 
@@ -331,6 +331,24 @@ Tonight's slowest regex took 2 s to say no.
 - After: `[ \t]*(?:\n|$)| {4}`
 - Evidence: runs\2026-12-24\cases\d66a2a617eea
 
+### lib/marked.esm.js:13 (72b67d2aabf3)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- Before: `[ \t]*(?:\n|$)`
+- After: `[ \t]*(?:\n|$)`
+- Evidence: runs\2026-12-24\cases\72b67d2aabf3
+
+### lib/marked.esm.js:14 (a48c29c6b793)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (timeout)
+- Before: `(?<b>`+)[^`]+\k<b>(?!`)`
+- After: `(?<b>`+)[^`]+\k<b>(?!`)`
+- Evidence: runs\2026-12-24\cases\a48c29c6b793
+
 
 ## Merged with proof
 
@@ -371,6 +389,8 @@ A 50000-character input froze case db6cc2bb92bc for > 2 s, not fixed yet.
 - 2026-12-24 09:30:36.211 UTC [failure] (case aeb55df8e9eb) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
 - 2026-12-24 09:30:48.318 UTC [failure] (case a3efa96764a4) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
 - 2026-12-24 09:46:00.303 UTC [failure] (case d66a2a617eea) Tirion did not produce a fix (timeout)
+- 2026-12-24 10:01:11.205 UTC [failure] (case 72b67d2aabf3) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- 2026-12-24 10:16:20.657 UTC [failure] (case a48c29c6b793) Tirion did not produce a fix (timeout)
 
 ## Crash and resume
 
@@ -379,10 +399,10 @@ No crashes, no resumes.
 ## Numbers
 
 - Shift length: 0 hours
-- Cases found: 44
-- Confirmed: 34
+- Cases found: 46
+- Confirmed: 36
 - Merged: 0
 - Need you: 3
 - Not reproduced: 8
-- Failed: 31
+- Failed: 33
 - Cost: n/a

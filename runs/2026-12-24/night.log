@@ -151,3 +151,11 @@
 2026-12-24T09:46:00.515Z WORKTREE_REMOVED case=d66a2a617eea path=D:\backtrack-targets\.worktrees\marked\d66a2a617eea
 2026-12-24T09:46:07.166Z WORKTREE_DEPS case=72b67d2aabf3 linked=node_modules
 2026-12-24T09:46:07.166Z WORKTREE_READY case=72b67d2aabf3 path=D:\backtrack-targets\.worktrees\marked\72b67d2aabf3
+2026-12-24T10:01:11.209Z CASE_FAILED case=72b67d2aabf3 error=git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+2026-12-24T10:01:11.381Z WORKTREE_REMOVED case=72b67d2aabf3 path=D:\backtrack-targets\.worktrees\marked\72b67d2aabf3
+2026-12-24T10:01:16.387Z WORKTREE_DEPS case=a48c29c6b793 linked=node_modules
+2026-12-24T10:01:16.387Z WORKTREE_READY case=a48c29c6b793 path=D:\backtrack-targets\.worktrees\marked\a48c29c6b793
+2026-12-24T10:16:20.657Z FIX_FAILED case=a48c29c6b793 attempts=1 reason=Tirion did not produce a fix (timeout)
+2026-12-24T10:16:20.871Z WORKTREE_REMOVED case=a48c29c6b793 path=D:\backtrack-targets\.worktrees\marked\a48c29c6b793
+2026-12-24T10:16:28.339Z WORKTREE_DEPS case=0197b9a653b9 linked=node_modules
+2026-12-24T10:16:28.340Z WORKTREE_READY case=0197b9a653b9 path=D:\backtrack-targets\.worktrees\marked\0197b9a653b9

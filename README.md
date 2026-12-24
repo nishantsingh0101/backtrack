@@ -206,11 +206,11 @@ Status: **Still running** until 19:32 IST. This section is regenerated from the 
 
 | Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes failed | Pull requests parked for a human | Merged | Still to do |
 |---|---|---|---|---|---|---|
-| 44 | 34 | 8 | 31 | 3 | 0 | 2 |
+| 46 | 36 | 8 | 33 | 3 | 0 | 2 |
 
-Cases per target so far: `backtrack` 9, `marked` 35.
+Cases per target so far: `backtrack` 9, `marked` 37.
 
-Why fixes failed: Gemini free-tier daily limit reached (10); Tirion timed out (6); Tirion stopped without a usable fix (5); flagged file is a build output not tracked by git (5); Gemini API rejected a tool call (3); Tirion left the regex unchanged (2).
+Why fixes failed: Gemini free-tier daily limit reached (10); Tirion timed out (7); flagged file is a build output not tracked by git (6); Tirion stopped without a usable fix (5); Gemini API rejected a tool call (3); Tirion left the regex unchanged (2).
 
 **Fixes that passed the tests, and why none was merged.** Three rewrites passed `marked`'s own tests. All three were held because the Witness could not prove the new regex matches the same strings (each uses a lookahead, a backreference or a `$` inside a group, which the equivalence checker does not model). Looking at them by hand shows the Witness was right to hold every one:
 
