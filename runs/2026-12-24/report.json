@@ -18,12 +18,12 @@
     }
   ],
   "counts": {
-    "found": 52,
-    "confirmed": 42,
+    "found": 54,
+    "confirmed": 44,
     "merged": 0,
     "needsYou": 3,
     "notReproduced": 8,
-    "failed": 39
+    "failed": 41
   },
   "cases": [
     {
@@ -2618,11 +2618,110 @@
       },
       "tests": "skipped",
       "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-24\\cases\\24aada9b9a89"
+    },
+    {
+      "id": "bf07b25c7de5",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.umd.js",
+      "line": 13,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": " {0,3}(?:(?:-[\\t ]*){3,}|(?:_[ \\t]*){3,}|(?:\\*[ \\t]*){3,})(?:\\n+|$)",
+      "after": " {0,3}(?:(?:-[\\t ]*){3,}|(?:_[ \\t]*){3,}|(?:\\*[ \\t]*){3,})(?:\\n+|$)",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 4.502099999999999
+        },
+        {
+          "len": 5000,
+          "ms": 77.727
+        },
+        {
+          "len": 20000,
+          "ms": 1133.5252
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_bb23a21e9aa6249e",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-24\\cases\\bf07b25c7de5",
+      "decidedAt": "2026-12-24T12:18:06.039Z"
+    },
+    {
+      "id": "aae201280c1b",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.umd.js",
+      "line": 13,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\\\n]|\\n(?![ \\t]*\\n))+",
+      "after": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\\\n]|\\n(?![ \\t]*\\n))+",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 3.1481999999999957
+        },
+        {
+          "len": 5000,
+          "ms": 34.792300000000004
+        },
+        {
+          "len": 20000,
+          "ms": 592.8358000000001
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
       "decision": "pending",
       "reasons": [],
       "tirionSessionId": "",
       "tirionAttempts": 0,
-      "evidenceDir": "runs\\2026-12-24\\cases\\24aada9b9a89"
+      "evidenceDir": "runs\\2026-12-24\\cases\\aae201280c1b"
     }
   ],
   "events": [
@@ -2859,6 +2958,18 @@
       "kind": "failure",
       "caseId": "8ae7fdf3609c",
       "text": "git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git"
+    },
+    {
+      "at": "2026-12-24T12:02:49.460Z",
+      "kind": "failure",
+      "caseId": "24aada9b9a89",
+      "text": "git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git"
+    },
+    {
+      "at": "2026-12-24T12:18:05.965Z",
+      "kind": "failure",
+      "caseId": "bf07b25c7de5",
+      "text": "Tirion did not produce a fix (timeout)"
     }
   ],
   "costUsd": 0,
@@ -2870,7 +2981,7 @@
   },
   "error": {
     "agent": "runner",
-    "message": "git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git",
+    "message": "git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git",
     "resumeCommand": "backtrack run --until 07:00"
   }
 }

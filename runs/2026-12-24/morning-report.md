@@ -7,12 +7,12 @@ Tonight's slowest regex took 2 s to say no.
 - Status: ERROR
 - Started: 2026-12-23 20:17:38.004 UTC
 - Shift length: 0 hours
-- Counts: found 52, confirmed 42, merged 0, need you 3, not reproduced 8, failed 39
+- Counts: found 54, confirmed 44, merged 0, need you 3, not reproduced 8, failed 41
 
 ## Error
 
 - Agent: runner
-- Message: git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- Message: git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
 - Resume: `backtrack run --until 07:00`
 
 ## Needs you
@@ -403,6 +403,24 @@ Tonight's slowest regex took 2 s to say no.
 - After: `[A-Za-z0-9._+-]+@domain`
 - Evidence: runs\2026-12-24\cases\8ae7fdf3609c
 
+### lib/marked.umd.js:13 (24aada9b9a89)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
+- Before: ` {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})`
+- After: ` {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})`
+- Evidence: runs\2026-12-24\cases\24aada9b9a89
+
+### lib/marked.umd.js:13 (bf07b25c7de5)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (timeout)
+- Before: ` {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)`
+- After: ` {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)`
+- Evidence: runs\2026-12-24\cases\bf07b25c7de5
+
 
 ## Merged with proof
 
@@ -451,6 +469,8 @@ A 50000-character input froze case db6cc2bb92bc for > 2 s, not fixed yet.
 - 2026-12-24 11:17:00.878 UTC [failure] (case 5de28d45ef8e) Tirion did not produce a fix (timeout)
 - 2026-12-24 11:32:22.069 UTC [failure] (case 2733e1e0a9a7) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
 - 2026-12-24 11:47:32.195 UTC [failure] (case 8ae7fdf3609c) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- 2026-12-24 12:02:49.460 UTC [failure] (case 24aada9b9a89) git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
+- 2026-12-24 12:18:05.965 UTC [failure] (case bf07b25c7de5) Tirion did not produce a fix (timeout)
 
 ## Crash and resume
 
@@ -459,10 +479,10 @@ No crashes, no resumes.
 ## Numbers
 
 - Shift length: 0 hours
-- Cases found: 52
-- Confirmed: 42
+- Cases found: 54
+- Confirmed: 44
 - Merged: 0
 - Need you: 3
 - Not reproduced: 8
-- Failed: 39
+- Failed: 41
 - Cost: n/a
