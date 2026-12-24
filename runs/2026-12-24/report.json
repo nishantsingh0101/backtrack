@@ -18,12 +18,12 @@
     }
   ],
   "counts": {
-    "found": 43,
-    "confirmed": 33,
+    "found": 44,
+    "confirmed": 34,
     "merged": 0,
     "needsYou": 3,
     "notReproduced": 8,
-    "failed": 30
+    "failed": 31
   },
   "cases": [
     {
@@ -2171,11 +2171,61 @@
       },
       "tests": "skipped",
       "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_c656167636bf145c",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-24\\cases\\d66a2a617eea",
+      "decidedAt": "2026-12-24T09:46:00.335Z"
+    },
+    {
+      "id": "72b67d2aabf3",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.esm.js",
+      "line": 13,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "[ \\t]*(?:\\n|$)",
+      "after": "[ \\t]*(?:\\n|$)",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.9334999999999987
+        },
+        {
+          "len": 5000,
+          "ms": 22.000899999999998
+        },
+        {
+          "len": 20000,
+          "ms": 354.9515
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
       "decision": "pending",
       "reasons": [],
       "tirionSessionId": "",
       "tirionAttempts": 0,
-      "evidenceDir": "runs\\2026-12-24\\cases\\d66a2a617eea"
+      "evidenceDir": "runs\\2026-12-24\\cases\\72b67d2aabf3"
     }
   ],
   "events": [
@@ -2358,6 +2408,12 @@
       "kind": "failure",
       "caseId": "a3efa96764a4",
       "text": "git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git"
+    },
+    {
+      "at": "2026-12-24T09:46:00.303Z",
+      "kind": "failure",
+      "caseId": "d66a2a617eea",
+      "text": "Tirion did not produce a fix (timeout)"
     }
   ],
   "costUsd": 0,

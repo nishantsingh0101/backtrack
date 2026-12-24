@@ -7,7 +7,7 @@ Tonight's slowest regex took 2 s to say no.
 - Status: ERROR
 - Started: 2026-12-23 20:17:38.004 UTC
 - Shift length: 0 hours
-- Counts: found 43, confirmed 33, merged 0, need you 3, not reproduced 8, failed 30
+- Counts: found 44, confirmed 34, merged 0, need you 3, not reproduced 8, failed 31
 
 ## Error
 
@@ -322,6 +322,15 @@ Tonight's slowest regex took 2 s to say no.
 - After: `[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*"[^"\n]*"|[ \t]*=[ \t]*'[^'\n]*'|[ \t]*=[ \t]*[^\s"'=<>`]+)?`
 - Evidence: runs\2026-12-24\cases\a3efa96764a4
 
+### lib/marked.esm.js:13 (d66a2a617eea)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (timeout)
+- Before: `[ \t]*(?:\n|$)| {4}`
+- After: `[ \t]*(?:\n|$)| {4}`
+- Evidence: runs\2026-12-24\cases\d66a2a617eea
+
 
 ## Merged with proof
 
@@ -361,6 +370,7 @@ A 50000-character input froze case db6cc2bb92bc for > 2 s, not fixed yet.
 - 2026-12-24 09:30:24.907 UTC [failure] (case d6c50dff2330) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
 - 2026-12-24 09:30:36.211 UTC [failure] (case aeb55df8e9eb) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
 - 2026-12-24 09:30:48.318 UTC [failure] (case a3efa96764a4) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- 2026-12-24 09:46:00.303 UTC [failure] (case d66a2a617eea) Tirion did not produce a fix (timeout)
 
 ## Crash and resume
 
@@ -369,10 +379,10 @@ No crashes, no resumes.
 ## Numbers
 
 - Shift length: 0 hours
-- Cases found: 43
-- Confirmed: 33
+- Cases found: 44
+- Confirmed: 34
 - Merged: 0
 - Need you: 3
 - Not reproduced: 8
-- Failed: 30
+- Failed: 31
 - Cost: n/a
