@@ -205,11 +205,11 @@ Status: **Still running** until 19:32 IST. This section is regenerated from the 
 
 | Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes failed | Pull requests parked for a human | Merged | Still to do |
 |---|---|---|---|---|---|---|
-| 19 | 13 | 4 | 11 | 2 | 0 | 2 |
+| 30 | 20 | 8 | 17 | 3 | 0 | 2 |
 
-Cases per target so far: `backtrack` 9, `marked` 10.
+Cases per target so far: `backtrack` 9, `marked` 21.
 
-Why fixes failed: Tirion timed out (5); Tirion stopped without a usable fix (3); Tirion left the regex unchanged (2); Gemini API rejected a tool call (1).
+Why fixes failed: Tirion stopped without a usable fix (7); Tirion timed out (5); Gemini API rejected a tool call (3); Tirion left the regex unchanged (2).
 
 **The pull requests it opened, and why none was merged.** Both passed `marked`'s own tests, and both were parked because the Witness could not prove the new regex matches the same strings (a lookahead in #1 and a `$` inside a group in #2, which the equivalence checker does not model). Looking at them by hand shows the Witness was right to hold them:
 

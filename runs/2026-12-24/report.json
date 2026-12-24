@@ -18,12 +18,12 @@
     }
   ],
   "counts": {
-    "found": 19,
-    "confirmed": 13,
+    "found": 30,
+    "confirmed": 20,
     "merged": 0,
-    "needsYou": 2,
-    "notReproduced": 4,
-    "failed": 11
+    "needsYou": 3,
+    "notReproduced": 8,
+    "failed": 17
   },
   "cases": [
     {
@@ -974,11 +974,563 @@
       },
       "tests": "skipped",
       "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (See https://aistudio.google.com/docs/rate-limits. Please retry in 59.550895342s.; the exhausted quota counts input tokens, with a stated limit of 250000. Every request carries tool schemas, instructio)"
+      ],
+      "tirionSessionId": "sess_0ccd8fccea6059a6",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-24\\cases\\d6d97c36d33d",
+      "decidedAt": "2026-12-24T09:01:05.131Z"
+    },
+    {
+      "id": "15f3a005cdde",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 222,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYt",
+      "before": "[ \\t]+[a-zA-Z:_][\\w.:-]*(?:[ \\t]*=[ \\t]*\"[^\"\\n]*\"|[ \\t]*=[ \\t]*'[^'\\n]*'|[ \\t]*=[ \\t]*[^\\s\"'=<>`]+)?",
+      "after": "[ \\t]+[a-zA-Z:_][\\w.:-]*(?:[ \\t]*=[ \\t]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|[^\\s\"'=<>`]+))?",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 2000,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.7494000000000014
+        },
+        {
+          "len": 5000,
+          "ms": 38.3886
+        },
+        {
+          "len": 20000,
+          "ms": 453.9993
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "equivalent",
+        "examples": [],
+        "reason": "minimized DFAs are structurally equal"
+      },
+      "tests": "pass",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_a6f36e00ae6205a2",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-24\\cases\\15f3a005cdde",
+      "decidedAt": "2026-12-24T09:05:07.972Z"
+    },
+    {
+      "id": "ef7076a8d806",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 195,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYs",
+      "before": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\\\n]|\\n(?![ \\t]*\\n))+",
+      "after": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\\\n]|\\n(?![ \\t]*\\n))+",
+      "attackLength": 50000,
+      "beforeMs": 1762.4039,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.7344000000000008
+        },
+        {
+          "len": 5000,
+          "ms": 15.850699999999996
+        },
+        {
+          "len": 20000,
+          "ms": 270.10819999999995
+        },
+        {
+          "len": 50000,
+          "ms": 1634.6352000000002
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (4d8f837 error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)"
+      ],
+      "tirionSessionId": "sess_0db67f7304d8f837",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-24\\cases\\ef7076a8d806",
+      "decidedAt": "2026-12-24T09:11:06.820Z"
+    },
+    {
+      "id": "bf8eaffc446c",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 503,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYy",
+      "before": "(`+)(?:[^`]|[^`][\\s\\S]*?[^`])\\1(?!`)|`+|\\\\(punct)",
+      "after": "(`+)(?:[^`]|[^`][\\s\\S]*?[^`])\\1(?!`)|`+|\\\\(punct)",
+      "attackLength": 50000,
+      "beforeMs": 0.11299999999999955,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.06149999999999878
+        },
+        {
+          "len": 5000,
+          "ms": 0.06149999999999878
+        },
+        {
+          "len": 20000,
+          "ms": 0.0782999999999987
+        },
+        {
+          "len": 50000,
+          "ms": 0.08779999999999788
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-24\\cases\\bf8eaffc446c",
+      "decidedAt": "2026-12-24T09:11:07.523Z"
+    },
+    {
+      "id": "2ab31796612a",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 583,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY2",
+      "before": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\]){1,999}",
+      "after": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\]){1,999}",
+      "attackLength": 50000,
+      "beforeMs": 0.04619999999999891,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.05980000000000274
+        },
+        {
+          "len": 5000,
+          "ms": 0.049099999999999255
+        },
+        {
+          "len": 20000,
+          "ms": 0.04420000000000002
+        },
+        {
+          "len": 50000,
+          "ms": 0.04630000000000223
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-24\\cases\\2ab31796612a",
+      "decidedAt": "2026-12-24T09:11:08.361Z"
+    },
+    {
+      "id": "73bdee50e072",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 584,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY3",
+      "before": "(?:[^\\[\\]\\\\`]*(?:\\[(?:brackets|\\\\[\\s\\S]|[^\\[\\]\\\\])*\\]|\\\\[\\s\\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\\]))){0,999}?[^\\[\\]\\\\`]*?",
+      "after": "(?:[^\\[\\]\\\\`]*(?:\\[(?:brackets|\\\\[\\s\\S]|[^\\[\\]\\\\])*\\]|\\\\[\\s\\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\\]))){0,999}?[^\\[\\]\\\\`]*?",
+      "attackLength": 50000,
+      "beforeMs": 0.06679999999999708,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.07629999999999981
+        },
+        {
+          "len": 5000,
+          "ms": 0.06380000000000052
+        },
+        {
+          "len": 20000,
+          "ms": 0.06210000000000093
+        },
+        {
+          "len": 50000,
+          "ms": 0.06319999999999837
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-24\\cases\\73bdee50e072",
+      "decidedAt": "2026-12-24T09:11:08.714Z"
+    },
+    {
+      "id": "4dadb6ca5b18",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 529,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY1",
+      "before": "(?:\\[(?:brackets|\\\\[\\s\\S]|[^\\[\\]\\\\])*\\]|\\\\[\\s\\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\\])|[^\\[\\]\\\\`])*?",
+      "after": "(?:\\[(?:brackets|\\\\[\\s\\S]|[^\\[\\]\\\\])*\\]|\\\\[\\s\\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\\])|[^\\[\\]\\\\`])*?",
+      "attackLength": 50000,
+      "beforeMs": 0.06390000000000029,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.06040000000000134
+        },
+        {
+          "len": 5000,
+          "ms": 0.07450000000000045
+        },
+        {
+          "len": 20000,
+          "ms": 0.06430000000000291
+        },
+        {
+          "len": 50000,
+          "ms": 0.05979999999999919
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-24\\cases\\4dadb6ca5b18",
+      "decidedAt": "2026-12-24T09:11:09.083Z"
+    },
+    {
+      "id": "14dc16a6a44d",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 376,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYx",
+      "before": "(?<b>`+)[^`]+\\k<b>(?!`)",
+      "after": "(?<b>`+)[^`]*?\\k<b>(?!`)",
+      "attackLength": 50000,
+      "beforeMs": 1783.5716,
+      "afterMs": 0.20660000000000167,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.6988999999999983
+        },
+        {
+          "len": 5000,
+          "ms": 12.594700000000003
+        },
+        {
+          "len": 20000,
+          "ms": 231.56980000000001
+        },
+        {
+          "len": 50000,
+          "ms": 1322.8269
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "backreferences are not supported for equivalence (refa can mis-model them)"
+      },
+      "tests": "pass",
+      "gate": "NONE",
+      "decision": "needs-human",
+      "reasons": [
+        "equivalence verdict is unprovable",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_9132883fb3b6d470",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-24\\cases\\14dc16a6a44d",
+      "decidedAt": "2026-12-24T09:14:19.020Z"
+    },
+    {
+      "id": "25520299be86",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 509,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYz",
+      "before": "[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])",
+      "after": "[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.9610999999999983
+        },
+        {
+          "len": 5000,
+          "ms": 22.312
+        },
+        {
+          "len": 20000,
+          "ms": 359.9284
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (308bbbe error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)"
+      ],
+      "tirionSessionId": "sess_19f9fa5d7308bbbe",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-24\\cases\\25520299be86",
+      "decidedAt": "2026-12-24T09:17:02.164Z"
+    },
+    {
+      "id": "1f5b89f9369f",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 521,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY0",
+      "before": "\\s+[a-zA-Z:_][\\w.:-]*(?:\\s*=\\s*\"[^\"]*\"|\\s*=\\s*'[^']*'|\\s*=\\s*[^\\s\"'=<>`]+)?",
+      "after": "\\s+[a-zA-Z:_][\\w.:-]*(?:\\s*=\\s*\"[^\"]*\"|\\s*=\\s*'[^']*'|\\s*=\\s*[^\\s\"'=<>`]+)?",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.0747
+        },
+        {
+          "len": 5000,
+          "ms": 22.1942
+        },
+        {
+          "len": 20000,
+          "ms": 358.6939
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (: shell, npm run test:specs tirion: incomplete after 9m 10s, 58 tool calls, 7 failed, 3 files, gemini-2.5-flash, 1,521,976 input and 13,620 output tokens, $0.13, session sess_d374a6d5901eb62a warning:)"
+      ],
+      "tirionSessionId": "sess_d374a6d5901eb62a",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-24\\cases\\1f5b89f9369f",
+      "decidedAt": "2026-12-24T09:26:22.378Z"
+    },
+    {
+      "id": "161ce95e78d4",
+      "repo": "nishantsingh0101/marked",
+      "file": "test/rules.js",
+      "line": 74,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8CF5uq-TZsyQTGYd",
+      "before": "^(\\s*)\"(.*)\": \"(.*)\",?$",
+      "after": "^(\\s*)\"(.*)\": \"(.*)\",?$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 21.484700000000004
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h33m10.876610866s. · wait for Google's daily reset or ask Goog)"
+      ],
+      "tirionSessionId": "sess_d581f4215a78bd6d",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-24\\cases\\161ce95e78d4",
+      "decidedAt": "2026-12-24T09:26:51.454Z"
+    },
+    {
+      "id": "7c4d445ff396",
+      "repo": "nishantsingh0101/marked",
+      "file": "test/rules.js",
+      "line": 72,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8CF5uq-TZsyQTGYb",
+      "before": "^(\\s*)\"(.*)\": null,?$",
+      "after": "^(\\s*)\"(.*)\": null,?$",
+      "attackLength": 50000,
+      "beforeMs": 1445.8011,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.483900000000002
+        },
+        {
+          "len": 5000,
+          "ms": 11.497300000000003
+        },
+        {
+          "len": 20000,
+          "ms": 199.1526
+        },
+        {
+          "len": 50000,
+          "ms": 1252.3805
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
       "decision": "pending",
       "reasons": [],
       "tirionSessionId": "",
       "tirionAttempts": 0,
-      "evidenceDir": "runs\\2026-12-24\\cases\\d6d97c36d33d"
+      "evidenceDir": "runs\\2026-12-24\\cases\\7c4d445ff396"
     }
   ],
   "events": [
@@ -1053,6 +1605,36 @@
       "kind": "failure",
       "caseId": "b5f0d61fdc79",
       "text": "Tirion did not produce a fix (Tirion made no detectable file changes)"
+    },
+    {
+      "at": "2026-12-24T09:01:05.096Z",
+      "kind": "failure",
+      "caseId": "d6d97c36d33d",
+      "text": "Tirion did not produce a fix (See https://aistudio.google.com/docs/rate-limits. Please retry in 59.550895342s.; the exhausted quota counts input tokens, with a stated limit of 250000. Every request carries tool schemas, instructio)"
+    },
+    {
+      "at": "2026-12-24T09:11:06.791Z",
+      "kind": "failure",
+      "caseId": "ef7076a8d806",
+      "text": "Tirion did not produce a fix (4d8f837 error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)"
+    },
+    {
+      "at": "2026-12-24T09:17:02.133Z",
+      "kind": "failure",
+      "caseId": "25520299be86",
+      "text": "Tirion did not produce a fix (308bbbe error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)"
+    },
+    {
+      "at": "2026-12-24T09:26:22.347Z",
+      "kind": "failure",
+      "caseId": "1f5b89f9369f",
+      "text": "Tirion did not produce a fix (: shell, npm run test:specs tirion: incomplete after 9m 10s, 58 tool calls, 7 failed, 3 files, gemini-2.5-flash, 1,521,976 input and 13,620 output tokens, $0.13, session sess_d374a6d5901eb62a warning:)"
+    },
+    {
+      "at": "2026-12-24T09:26:51.424Z",
+      "kind": "failure",
+      "caseId": "161ce95e78d4",
+      "text": "Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h33m10.876610866s. · wait for Google's daily reset or ask Goog)"
     }
   ],
   "costUsd": 0,

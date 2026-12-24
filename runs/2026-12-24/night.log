@@ -67,3 +67,31 @@
 2026-12-24T08:48:57.998Z WORKTREE_REMOVED case=a0183234e8ae path=D:\backtrack-targets\.worktrees\marked\a0183234e8ae
 2026-12-24T08:49:04.433Z WORKTREE_DEPS case=d6d97c36d33d linked=node_modules
 2026-12-24T08:49:04.433Z WORKTREE_READY case=d6d97c36d33d path=D:\backtrack-targets\.worktrees\marked\d6d97c36d33d
+2026-12-24T09:01:05.096Z FIX_FAILED case=d6d97c36d33d attempts=2 reason=Tirion did not produce a fix (See https://aistudio.google.com/docs/rate-limits. Please retry in 59.550895342s.; the exhausted quota counts input tokens, with a stated limit of 250000. Every request carries tool schemas, instructio)
+2026-12-24T09:01:05.310Z WORKTREE_REMOVED case=d6d97c36d33d path=D:\backtrack-targets\.worktrees\marked\d6d97c36d33d
+2026-12-24T09:01:12.612Z WORKTREE_DEPS case=15f3a005cdde linked=node_modules
+2026-12-24T09:01:12.613Z WORKTREE_READY case=15f3a005cdde path=D:\backtrack-targets\.worktrees\marked\15f3a005cdde
+2026-12-24T09:04:52.330Z WITNESS_START case=15f3a005cdde
+2026-12-24T09:05:08.152Z WORKTREE_REMOVED case=15f3a005cdde path=D:\backtrack-targets\.worktrees\marked\15f3a005cdde
+2026-12-24T09:05:12.861Z WORKTREE_DEPS case=ef7076a8d806 linked=node_modules
+2026-12-24T09:05:12.861Z WORKTREE_READY case=ef7076a8d806 path=D:\backtrack-targets\.worktrees\marked\ef7076a8d806
+2026-12-24T09:11:06.791Z FIX_FAILED case=ef7076a8d806 attempts=2 reason=Tirion did not produce a fix (4d8f837 error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)
+2026-12-24T09:11:07.003Z WORKTREE_REMOVED case=ef7076a8d806 path=D:\backtrack-targets\.worktrees\marked\ef7076a8d806
+2026-12-24T09:11:14.321Z WORKTREE_DEPS case=14dc16a6a44d linked=node_modules
+2026-12-24T09:11:14.321Z WORKTREE_READY case=14dc16a6a44d path=D:\backtrack-targets\.worktrees\marked\14dc16a6a44d
+2026-12-24T09:14:04.956Z WITNESS_START case=14dc16a6a44d
+2026-12-24T09:14:19.195Z WORKTREE_REMOVED case=14dc16a6a44d path=D:\backtrack-targets\.worktrees\marked\14dc16a6a44d
+2026-12-24T09:14:25.152Z WORKTREE_DEPS case=25520299be86 linked=node_modules
+2026-12-24T09:14:25.152Z WORKTREE_READY case=25520299be86 path=D:\backtrack-targets\.worktrees\marked\25520299be86
+2026-12-24T09:17:02.133Z FIX_FAILED case=25520299be86 attempts=2 reason=Tirion did not produce a fix (308bbbe error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)
+2026-12-24T09:17:02.336Z WORKTREE_REMOVED case=25520299be86 path=D:\backtrack-targets\.worktrees\marked\25520299be86
+2026-12-24T09:17:08.992Z WORKTREE_DEPS case=1f5b89f9369f linked=node_modules
+2026-12-24T09:17:08.992Z WORKTREE_READY case=1f5b89f9369f path=D:\backtrack-targets\.worktrees\marked\1f5b89f9369f
+2026-12-24T09:26:22.347Z FIX_FAILED case=1f5b89f9369f attempts=1 reason=Tirion did not produce a fix (: shell, npm run test:specs tirion: incomplete after 9m 10s, 58 tool calls, 7 failed, 3 files, gemini-2.5-flash, 1,521,976 input and 13,620 output tokens, $0.13, session sess_d374a6d5901eb62a warning:)
+2026-12-24T09:26:22.549Z WORKTREE_REMOVED case=1f5b89f9369f path=D:\backtrack-targets\.worktrees\marked\1f5b89f9369f
+2026-12-24T09:26:41.211Z WORKTREE_DEPS case=161ce95e78d4 linked=node_modules
+2026-12-24T09:26:41.211Z WORKTREE_READY case=161ce95e78d4 path=D:\backtrack-targets\.worktrees\marked\161ce95e78d4
+2026-12-24T09:26:51.424Z FIX_FAILED case=161ce95e78d4 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h33m10.876610866s. · wait for Google's daily reset or ask Goog)
+2026-12-24T09:26:51.630Z WORKTREE_REMOVED case=161ce95e78d4 path=D:\backtrack-targets\.worktrees\marked\161ce95e78d4
+2026-12-24T09:26:55.381Z WORKTREE_DEPS case=7c4d445ff396 linked=node_modules
+2026-12-24T09:26:55.381Z WORKTREE_READY case=7c4d445ff396 path=D:\backtrack-targets\.worktrees\marked\7c4d445ff396

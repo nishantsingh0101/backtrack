@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Backtrack: Regex Autopsy 2026-12-24</title>
-  <meta name="description" content="Night shift in progress: 13 dangerous regexes confirmed so far, 0 merged with proof, 2 need you.">
+  <meta name="description" content="Night shift in progress: 20 dangerous regexes confirmed so far, 0 merged with proof, 3 need you.">
   <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("./fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2-variations");}
 @font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url("./fonts/geist-mono-latin-wght-normal.woff2") format("woff2-variations");}
@@ -1254,9 +1254,9 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   <div class="rail-block">
     <p class="rail-label">Numbers</p>
     <ul class="rail-numbers">
-      <li><span>Found</span><span class="num">19</span></li>
+      <li><span>Found</span><span class="num">30</span></li>
       <li><span>Merged</span><span class="num">0</span></li>
-      <li><span>Need you</span><span class="num">2</span></li>
+      <li><span>Need you</span><span class="num">3</span></li>
       <li><span>Worst freeze</span><span class="num">&gt; 2 s -&gt; not fixed yet</span></li>
     </ul>
   </div>
@@ -1285,7 +1285,7 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
       <div class="main-col">
         <div class="report-intro" style="padding-top:0;border-bottom:1px dashed var(--hairline);padding-bottom:24px;margin-bottom:0;">
   <p class="kicker">Regex Autopsy</p>
-  <h1>Night shift in progress: 13 dangerous regexes confirmed so far, 0 merged with proof, 2 need you.</h1>
+  <h1>Night shift in progress: 20 dangerous regexes confirmed so far, 0 merged with proof, 3 need you.</h1>
   <p class="lede">A night shift that finds dangerous regexes, proves the danger with a real attack, rewrites them with Tirion, and merges only what is proven.</p>
   <p class="deck">Tonight&#39;s slowest regex took 2 s to say no.</p>
   <div class="status-line">
@@ -1295,7 +1295,7 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
 </div>
   <div class="kpi-band" aria-label="Key numbers">
   <div class="kpi">
-    <span class="kpi-value">19</span>
+    <span class="kpi-value">30</span>
     <span class="kpi-label">Found</span>
   </div>
   <div class="kpi">
@@ -1303,7 +1303,7 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
     <span class="kpi-label">Merged with proof</span>
   </div>
   <div class="kpi">
-    <span class="kpi-value">2</span>
+    <span class="kpi-value">3</span>
     <span class="kpi-label">Need you</span>
   </div>
   <div class="kpi">
@@ -1328,13 +1328,13 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   </div>
   <p class="meter-legend"><span class="signal signal-froze">FROZE</span> = before. <span class="signal signal-proven">PROVEN</span> = after. A longer hairline means a bigger drop.</p>
   <div class="meter-wrap">
-    <svg class="freeze-meter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 646" role="img" aria-labelledby="freeze-meter-title freeze-meter-desc"><title id="freeze-meter-title">Freeze Meter for 2026-12-24</title><desc id="freeze-meter-desc">Log scale from 0.01 milliseconds to 10 seconds. Each row shows the before time in red and the after time in green, connected by a hairline.</desc><rect x="0" y="0" width="980" height="646" fill="none"/><line x1="220" y1="50" x2="800" y2="50" stroke="currentColor" stroke-width="1" opacity="0.35"/><line x1="220.00" y1="46" x2="220.00" y2="614" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="220.00" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">0.01 ms</text><line x1="316.67" y1="46" x2="316.67" y2="614" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="316.67" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">0.1 ms</text><line x1="413.33" y1="46" x2="413.33" y2="614" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="413.33" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">1 ms</text><line x1="510.00" y1="46" x2="510.00" y2="614" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="510.00" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">10 ms</text><line x1="606.67" y1="46" x2="606.67" y2="614" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="606.67" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">100 ms</text><line x1="703.33" y1="46" x2="703.33" y2="614" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="703.33" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">1 s</text><line x1="800.00" y1="46" x2="800.00" y2="614" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="800.00" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">10 s</text><text x="210" y="77.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.test.ts:7</text><line x1="220" y1="72.00" x2="800.00" y2="72.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="72.00" x2="732.43" y2="72.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.test.ts:7 db6cc2bb92bc: 2 s to 0 ms</title></line><line x1="732.43" y1="63.00" x2="732.43" y2="81.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="63.00" x2="220.00" y2="81.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="77.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="117.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.test.ts:11</text><line x1="220" y1="112.00" x2="800.00" y2="112.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="112.00" x2="730.08" y2="112.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.test.ts:11 0145db6ea576: 1.9 s to 0 ms</title></line><line x1="730.08" y1="103.00" x2="730.08" y2="121.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 1.9 s</title></line><line x1="220.00" y1="103.00" x2="220.00" y2="121.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="117.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">1.9 s -&gt; 0 ms</text><text x="210" y="157.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.test.ts:20</text><line x1="220" y1="152.00" x2="800.00" y2="152.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="152.00" x2="732.43" y2="152.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.test.ts:20 46243f1c2753: 2 s to 0 ms</title></line><line x1="732.43" y1="143.00" x2="732.43" y2="161.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="143.00" x2="220.00" y2="161.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="157.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="197.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.ts:3</text><line x1="220" y1="192.00" x2="800.00" y2="192.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="192.00" x2="732.43" y2="192.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.ts:3 1db259f734c6: 2 s to 0 ms</title></line><line x1="732.43" y1="183.00" x2="732.43" y2="201.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="183.00" x2="220.00" y2="201.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="197.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="237.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">report.test.ts:53</text><line x1="220" y1="232.00" x2="800.00" y2="232.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="232.00" x2="720.75" y2="232.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>report.test.ts:53 9c762ab0eee0: 1.5 s to 0 ms</title></line><line x1="720.75" y1="223.00" x2="720.75" y2="241.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 1.5 s</title></line><line x1="220.00" y1="223.00" x2="220.00" y2="241.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="237.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">1.5 s -&gt; 0 ms</text><text x="210" y="277.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:124</text><line x1="220" y1="272.00" x2="800.00" y2="272.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="272.00" x2="732.43" y2="272.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:124 74d2e4ad12fc: 2 s to 0 ms</title></line><line x1="732.43" y1="263.00" x2="732.43" y2="281.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="263.00" x2="220.00" y2="281.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="277.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="317.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:404</text><line x1="220" y1="312.00" x2="800.00" y2="312.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="312.00" x2="732.43" y2="312.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:404 caffcc513f7e: 2 s to 0 ms</title></line><line x1="732.43" y1="303.00" x2="732.43" y2="321.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="303.00" x2="220.00" y2="321.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="317.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="357.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:427</text><line x1="220" y1="352.00" x2="800.00" y2="352.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="352.00" x2="732.43" y2="352.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:427 897d6e68817e: 2 s to 0 ms</title></line><line x1="732.43" y1="343.00" x2="732.43" y2="361.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="343.00" x2="220.00" y2="361.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="357.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="397.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:497</text><line x1="220" y1="392.00" x2="800.00" y2="392.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="392.00" x2="732.43" y2="392.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:497 fe58c26a2008: 2 s to 0 ms</title></line><line x1="732.43" y1="383.00" x2="732.43" y2="401.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="383.00" x2="220.00" y2="401.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="397.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="437.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:176</text><line x1="220" y1="432.00" x2="800.00" y2="432.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="432.00" x2="732.43" y2="432.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:176 5bc9375bc663: 2 s to 0 ms</title></line><line x1="732.43" y1="423.00" x2="732.43" y2="441.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="423.00" x2="220.00" y2="441.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="437.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="477.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:179</text><line x1="220" y1="472.00" x2="800.00" y2="472.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="472.00" x2="732.43" y2="472.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:179 bfe7e7e7bd60: 2 s to 0.01 ms</title></line><line x1="732.43" y1="463.00" x2="732.43" y2="481.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="463.00" x2="220.00" y2="481.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0.01 ms</title></line><text x="810.00" y="477.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0.01 ms</text><text x="210" y="517.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:599</text><line x1="220" y1="512.00" x2="800.00" y2="512.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="512.00" x2="732.43" y2="512.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:599 0cfc552c7826: 2 s to 0 ms</title></line><line x1="732.43" y1="503.00" x2="732.43" y2="521.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="503.00" x2="220.00" y2="521.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="517.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="557.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:600</text><line x1="220" y1="552.00" x2="800.00" y2="552.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="552.00" x2="732.43" y2="552.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:600 b5f0d61fdc79: 2 s to 0 ms</title></line><line x1="732.43" y1="543.00" x2="732.43" y2="561.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="543.00" x2="220.00" y2="561.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="557.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="597.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:259</text><line x1="220" y1="592.00" x2="800.00" y2="592.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="732.43" y1="592.00" x2="732.43" y2="592.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:259 a0183234e8ae: 2 s to 2 s</title></line><line x1="732.43" y1="583.00" x2="732.43" y2="601.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="732.43" y1="583.00" x2="732.43" y2="601.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 2 s</title></line><text x="810.00" y="597.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 2 s</text></svg>
+    <svg class="freeze-meter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 926" role="img" aria-labelledby="freeze-meter-title freeze-meter-desc"><title id="freeze-meter-title">Freeze Meter for 2026-12-24</title><desc id="freeze-meter-desc">Log scale from 0.01 milliseconds to 10 seconds. Each row shows the before time in red and the after time in green, connected by a hairline.</desc><rect x="0" y="0" width="980" height="926" fill="none"/><line x1="220" y1="50" x2="800" y2="50" stroke="currentColor" stroke-width="1" opacity="0.35"/><line x1="220.00" y1="46" x2="220.00" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="220.00" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">0.01 ms</text><line x1="316.67" y1="46" x2="316.67" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="316.67" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">0.1 ms</text><line x1="413.33" y1="46" x2="413.33" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="413.33" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">1 ms</text><line x1="510.00" y1="46" x2="510.00" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="510.00" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">10 ms</text><line x1="606.67" y1="46" x2="606.67" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="606.67" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">100 ms</text><line x1="703.33" y1="46" x2="703.33" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="703.33" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">1 s</text><line x1="800.00" y1="46" x2="800.00" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="800.00" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">10 s</text><text x="210" y="77.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.test.ts:7</text><line x1="220" y1="72.00" x2="800.00" y2="72.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="72.00" x2="732.43" y2="72.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.test.ts:7 db6cc2bb92bc: 2 s to 0 ms</title></line><line x1="732.43" y1="63.00" x2="732.43" y2="81.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="63.00" x2="220.00" y2="81.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="77.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="117.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.test.ts:11</text><line x1="220" y1="112.00" x2="800.00" y2="112.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="112.00" x2="730.08" y2="112.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.test.ts:11 0145db6ea576: 1.9 s to 0 ms</title></line><line x1="730.08" y1="103.00" x2="730.08" y2="121.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 1.9 s</title></line><line x1="220.00" y1="103.00" x2="220.00" y2="121.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="117.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">1.9 s -&gt; 0 ms</text><text x="210" y="157.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.test.ts:20</text><line x1="220" y1="152.00" x2="800.00" y2="152.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="152.00" x2="732.43" y2="152.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.test.ts:20 46243f1c2753: 2 s to 0 ms</title></line><line x1="732.43" y1="143.00" x2="732.43" y2="161.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="143.00" x2="220.00" y2="161.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="157.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="197.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.ts:3</text><line x1="220" y1="192.00" x2="800.00" y2="192.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="192.00" x2="732.43" y2="192.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.ts:3 1db259f734c6: 2 s to 0 ms</title></line><line x1="732.43" y1="183.00" x2="732.43" y2="201.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="183.00" x2="220.00" y2="201.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="197.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="237.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">report.test.ts:53</text><line x1="220" y1="232.00" x2="800.00" y2="232.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="232.00" x2="720.75" y2="232.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>report.test.ts:53 9c762ab0eee0: 1.5 s to 0 ms</title></line><line x1="720.75" y1="223.00" x2="720.75" y2="241.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 1.5 s</title></line><line x1="220.00" y1="223.00" x2="220.00" y2="241.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="237.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">1.5 s -&gt; 0 ms</text><text x="210" y="277.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:124</text><line x1="220" y1="272.00" x2="800.00" y2="272.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="272.00" x2="732.43" y2="272.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:124 74d2e4ad12fc: 2 s to 0 ms</title></line><line x1="732.43" y1="263.00" x2="732.43" y2="281.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="263.00" x2="220.00" y2="281.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="277.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="317.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:404</text><line x1="220" y1="312.00" x2="800.00" y2="312.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="312.00" x2="732.43" y2="312.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:404 caffcc513f7e: 2 s to 0 ms</title></line><line x1="732.43" y1="303.00" x2="732.43" y2="321.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="303.00" x2="220.00" y2="321.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="317.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="357.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:427</text><line x1="220" y1="352.00" x2="800.00" y2="352.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="352.00" x2="732.43" y2="352.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:427 897d6e68817e: 2 s to 0 ms</title></line><line x1="732.43" y1="343.00" x2="732.43" y2="361.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="343.00" x2="220.00" y2="361.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="357.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="397.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:497</text><line x1="220" y1="392.00" x2="800.00" y2="392.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="392.00" x2="732.43" y2="392.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:497 fe58c26a2008: 2 s to 0 ms</title></line><line x1="732.43" y1="383.00" x2="732.43" y2="401.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="383.00" x2="220.00" y2="401.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="397.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="437.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:176</text><line x1="220" y1="432.00" x2="800.00" y2="432.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="432.00" x2="732.43" y2="432.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:176 5bc9375bc663: 2 s to 0 ms</title></line><line x1="732.43" y1="423.00" x2="732.43" y2="441.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="423.00" x2="220.00" y2="441.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="437.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="477.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:179</text><line x1="220" y1="472.00" x2="800.00" y2="472.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="472.00" x2="732.43" y2="472.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:179 bfe7e7e7bd60: 2 s to 0.01 ms</title></line><line x1="732.43" y1="463.00" x2="732.43" y2="481.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="463.00" x2="220.00" y2="481.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0.01 ms</title></line><text x="810.00" y="477.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0.01 ms</text><text x="210" y="517.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:599</text><line x1="220" y1="512.00" x2="800.00" y2="512.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="512.00" x2="732.43" y2="512.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:599 0cfc552c7826: 2 s to 0 ms</title></line><line x1="732.43" y1="503.00" x2="732.43" y2="521.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="503.00" x2="220.00" y2="521.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="517.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="557.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:600</text><line x1="220" y1="552.00" x2="800.00" y2="552.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="552.00" x2="732.43" y2="552.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:600 b5f0d61fdc79: 2 s to 0 ms</title></line><line x1="732.43" y1="543.00" x2="732.43" y2="561.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="543.00" x2="220.00" y2="561.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="557.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="597.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:259</text><line x1="220" y1="592.00" x2="800.00" y2="592.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="732.43" y1="592.00" x2="732.43" y2="592.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:259 a0183234e8ae: 2 s to 2 s</title></line><line x1="732.43" y1="583.00" x2="732.43" y2="601.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="732.43" y1="583.00" x2="732.43" y2="601.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 2 s</title></line><text x="810.00" y="597.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 2 s</text><text x="210" y="637.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:260</text><line x1="220" y1="632.00" x2="800.00" y2="632.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="632.00" x2="732.43" y2="632.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:260 d6d97c36d33d: 2 s to 0 ms</title></line><line x1="732.43" y1="623.00" x2="732.43" y2="641.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="623.00" x2="220.00" y2="641.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="637.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="677.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:222</text><line x1="220" y1="672.00" x2="800.00" y2="672.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="732.43" y1="672.00" x2="732.43" y2="672.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:222 15f3a005cdde: 2 s to 2 s</title></line><line x1="732.43" y1="663.00" x2="732.43" y2="681.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="732.43" y1="663.00" x2="732.43" y2="681.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 2 s</title></line><text x="810.00" y="677.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 2 s</text><text x="210" y="717.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:195</text><line x1="220" y1="712.00" x2="800.00" y2="712.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="712.00" x2="727.12" y2="712.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:195 ef7076a8d806: 1.8 s to 0 ms</title></line><line x1="727.12" y1="703.00" x2="727.12" y2="721.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 1.8 s</title></line><line x1="220.00" y1="703.00" x2="220.00" y2="721.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="717.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">1.8 s -&gt; 0 ms</text><text x="210" y="757.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:376</text><line x1="220" y1="752.00" x2="800.00" y2="752.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="347.13" y1="752.00" x2="727.62" y2="752.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:376 14dc16a6a44d: 1.8 s to 0.21 ms</title></line><line x1="727.62" y1="743.00" x2="727.62" y2="761.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 1.8 s</title></line><line x1="347.13" y1="743.00" x2="347.13" y2="761.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0.21 ms</title></line><text x="810.00" y="757.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">1.8 s -&gt; 0.21 ms</text><text x="210" y="797.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:509</text><line x1="220" y1="792.00" x2="800.00" y2="792.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="792.00" x2="732.43" y2="792.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:509 25520299be86: 2 s to 0 ms</title></line><line x1="732.43" y1="783.00" x2="732.43" y2="801.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="783.00" x2="220.00" y2="801.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="797.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="837.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:521</text><line x1="220" y1="832.00" x2="800.00" y2="832.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="832.00" x2="732.43" y2="832.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:521 1f5b89f9369f: 2 s to 0 ms</title></line><line x1="732.43" y1="823.00" x2="732.43" y2="841.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="823.00" x2="220.00" y2="841.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="837.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="877.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.js:74</text><line x1="220" y1="872.00" x2="800.00" y2="872.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="872.00" x2="732.43" y2="872.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.js:74 161ce95e78d4: 2 s to 0 ms</title></line><line x1="732.43" y1="863.00" x2="732.43" y2="881.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="863.00" x2="220.00" y2="881.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="877.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text></svg>
   </div>
 </div>
 <div class="section sheet-section" id="needs-you">
   <div class="section-header">
     <p class="kicker">Needs you</p>
-    <h2>2 cases parked for a human decision</h2>
+    <h2>3 cases parked for a human decision</h2>
     <p class="section-note">Each case below includes why it was parked, what the rewrite would change, and the evidence links.</p>
   </div>
   <div class="case-list">
@@ -1406,12 +1406,46 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   </div>
 </details>
 </article>
+    <article class="case-card" id="case-14dc16a6a44d">
+  <div class="case-card-head">
+    <div>
+      <p class="case-file"><code>src/rules.ts:376</code><span class="case-repo">nishantsingh0101/marked</span></p>
+    </div>
+    <span class="verdict needs-you">NEEDS YOU</span>
+  </div>
+  <div class="regex-block" aria-label="Regex before and after">
+  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>(?&lt;b&gt;`+)[^`]<span class="regex-changed">+</span>\k&lt;b&gt;(?!`)</code></span>
+  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>(?&lt;b&gt;`+)[^`]<span class="regex-changed">*?</span>\k&lt;b&gt;(?!`)</code></span>
+</div>
+  <div class="fact-grid" aria-label="Case facts">
+    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">1.8 s</span></div>
+    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0.21 ms</span></div>
+    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
+    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
+    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">pass</span></div>
+    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
+    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
+    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_9132883fb3b6d470 (1 attempt)</span></div>
+    
+  </div>
+  <p class="case-why"><strong>Why it needs you:</strong> equivalence verdict is unprovable; SonarQube quality gate missing</p>
+  <p class="case-meta"><strong>Equivalence note:</strong> backreferences are not supported for equivalence (refa can mis-model them)</p>
+  <details class="evidence">
+  <summary>Evidence</summary>
+  <div class="evidence-body">
+    <p><a href="./cases/14dc16a6a44d.html">Case file</a></p>
+    <p>Pull request: none.</p>
+    <p>Evidence directory: <code>runs\2026-12-24\cases\14dc16a6a44d</code></p>
+    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYx</code></p>
+  </div>
+</details>
+</article>
   </div>
 </div>
 <div class="section sheet-section" id="failed">
   <div class="section-header">
     <p class="kicker">Failed</p>
-    <h2>11 cases failed</h2>
+    <h2>17 cases failed</h2>
     <p class="section-note">These cases could not be completed automatically. The failure reason is shown for each case.</p>
   </div>
   <div class="case-list">
@@ -1781,6 +1815,210 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   </div>
 </details>
 </article>
+    <article class="case-card" id="case-d6d97c36d33d">
+  <div class="case-card-head">
+    <div>
+      <p class="case-file"><code>src/rules.ts:260</code><span class="case-repo">nishantsingh0101/marked</span></p>
+    </div>
+    <span class="verdict failed">FAILED</span>
+  </div>
+  <div class="regex-block" aria-label="Regex before and after">
+  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>[ \t]*(?:\n|$)</code></span>
+  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>[ \t]*(?:\n|$)</code></span>
+</div>
+  <div class="fact-grid" aria-label="Case facts">
+    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
+    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
+    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
+    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
+    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
+    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
+    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
+    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_0ccd8fccea6059a6 (2 attempts)</span></div>
+    
+  </div>
+  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (See https://aistudio.google.com/docs/rate-limits. Please retry in 59.550895342s.; the exhausted quota counts input tokens, with a stated limit of 250000. Every request carries tool schemas, instructio)</p>
+  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
+  <details class="evidence">
+  <summary>Evidence</summary>
+  <div class="evidence-body">
+    <p><a href="./cases/d6d97c36d33d.html">Case file</a></p>
+    <p>Pull request: none.</p>
+    <p>Evidence directory: <code>runs\2026-12-24\cases\d6d97c36d33d</code></p>
+    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYw</code></p>
+  </div>
+</details>
+</article>
+    <article class="case-card" id="case-15f3a005cdde">
+  <div class="case-card-head">
+    <div>
+      <p class="case-file"><code>src/rules.ts:222</code><span class="case-repo">nishantsingh0101/marked</span></p>
+    </div>
+    <span class="verdict failed">FAILED</span>
+  </div>
+  <div class="regex-block" aria-label="Regex before and after">
+  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*<span class="regex-changed">&quot;[^&quot;\n]*&quot;|[ \t]*=[ \t]*&#39;[^&#39;\n]*&#39;|[ \t]*=[ \t]*[^\s&quot;&#39;=&lt;&gt;`]+</span>)?</code></span>
+  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*<span class="regex-changed">(?:&quot;[^&quot;\n]*&quot;|&#39;[^&#39;\n]*&#39;|[^\s&quot;&#39;=&lt;&gt;`]+)</span>)?</code></span>
+</div>
+  <div class="fact-grid" aria-label="Case facts">
+    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
+    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">2 s</span></div>
+    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
+    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">equivalent</span></div>
+    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">pass</span></div>
+    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
+    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
+    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_a6f36e00ae6205a2 (2 attempts)</span></div>
+    
+  </div>
+  <p class="case-why"><strong>Why it failed:</strong> attack not fixed; SonarQube quality gate missing</p>
+  <p class="case-meta"><strong>Equivalence note:</strong> minimized DFAs are structurally equal</p>
+  <details class="evidence">
+  <summary>Evidence</summary>
+  <div class="evidence-body">
+    <p><a href="./cases/15f3a005cdde.html">Case file</a></p>
+    <p>Pull request: none.</p>
+    <p>Evidence directory: <code>runs\2026-12-24\cases\15f3a005cdde</code></p>
+    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYt</code></p>
+  </div>
+</details>
+</article>
+    <article class="case-card" id="case-ef7076a8d806">
+  <div class="case-card-head">
+    <div>
+      <p class="case-file"><code>src/rules.ts:195</code><span class="case-repo">nishantsingh0101/marked</span></p>
+    </div>
+    <span class="verdict failed">FAILED</span>
+  </div>
+  <div class="regex-block" aria-label="Regex before and after">
+  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+</code></span>
+  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+</code></span>
+</div>
+  <div class="fact-grid" aria-label="Case facts">
+    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">1.8 s</span></div>
+    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
+    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
+    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
+    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
+    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
+    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
+    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_0db67f7304d8f837 (2 attempts)</span></div>
+    
+  </div>
+  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (4d8f837 error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)</p>
+  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
+  <details class="evidence">
+  <summary>Evidence</summary>
+  <div class="evidence-body">
+    <p><a href="./cases/ef7076a8d806.html">Case file</a></p>
+    <p>Pull request: none.</p>
+    <p>Evidence directory: <code>runs\2026-12-24\cases\ef7076a8d806</code></p>
+    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYs</code></p>
+  </div>
+</details>
+</article>
+    <article class="case-card" id="case-25520299be86">
+  <div class="case-card-head">
+    <div>
+      <p class="case-file"><code>src/rules.ts:509</code><span class="case-repo">nishantsingh0101/marked</span></p>
+    </div>
+    <span class="verdict failed">FAILED</span>
+  </div>
+  <div class="regex-block" aria-label="Regex before and after">
+  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>[a-zA-Z0-9.!#$%&amp;&#39;*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])</code></span>
+  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>[a-zA-Z0-9.!#$%&amp;&#39;*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])</code></span>
+</div>
+  <div class="fact-grid" aria-label="Case facts">
+    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
+    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
+    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
+    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
+    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
+    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
+    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
+    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_19f9fa5d7308bbbe (2 attempts)</span></div>
+    
+  </div>
+  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (308bbbe error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)</p>
+  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
+  <details class="evidence">
+  <summary>Evidence</summary>
+  <div class="evidence-body">
+    <p><a href="./cases/25520299be86.html">Case file</a></p>
+    <p>Pull request: none.</p>
+    <p>Evidence directory: <code>runs\2026-12-24\cases\25520299be86</code></p>
+    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYz</code></p>
+  </div>
+</details>
+</article>
+    <article class="case-card" id="case-1f5b89f9369f">
+  <div class="case-card-head">
+    <div>
+      <p class="case-file"><code>src/rules.ts:521</code><span class="case-repo">nishantsingh0101/marked</span></p>
+    </div>
+    <span class="verdict failed">FAILED</span>
+  </div>
+  <div class="regex-block" aria-label="Regex before and after">
+  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*&quot;[^&quot;]*&quot;|\s*=\s*&#39;[^&#39;]*&#39;|\s*=\s*[^\s&quot;&#39;=&lt;&gt;`]+)?</code></span>
+  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*&quot;[^&quot;]*&quot;|\s*=\s*&#39;[^&#39;]*&#39;|\s*=\s*[^\s&quot;&#39;=&lt;&gt;`]+)?</code></span>
+</div>
+  <div class="fact-grid" aria-label="Case facts">
+    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
+    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
+    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
+    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
+    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
+    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
+    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
+    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_d374a6d5901eb62a (1 attempt)</span></div>
+    
+  </div>
+  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (: shell, npm run test:specs tirion: incomplete after 9m 10s, 58 tool calls, 7 failed, 3 files, gemini-2.5-flash, 1,521,976 input and 13,620 output tokens, $0.13, session sess_d374a6d5901eb62a warning:)</p>
+  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
+  <details class="evidence">
+  <summary>Evidence</summary>
+  <div class="evidence-body">
+    <p><a href="./cases/1f5b89f9369f.html">Case file</a></p>
+    <p>Pull request: none.</p>
+    <p>Evidence directory: <code>runs\2026-12-24\cases\1f5b89f9369f</code></p>
+    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGY0</code></p>
+  </div>
+</details>
+</article>
+    <article class="case-card" id="case-161ce95e78d4">
+  <div class="case-card-head">
+    <div>
+      <p class="case-file"><code>test/rules.js:74</code><span class="case-repo">nishantsingh0101/marked</span></p>
+    </div>
+    <span class="verdict failed">FAILED</span>
+  </div>
+  <div class="regex-block" aria-label="Regex before and after">
+  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>^(\s*)&quot;(.*)&quot;: &quot;(.*)&quot;,?$</code></span>
+  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>^(\s*)&quot;(.*)&quot;: &quot;(.*)&quot;,?$</code></span>
+</div>
+  <div class="fact-grid" aria-label="Case facts">
+    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
+    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
+    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
+    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
+    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
+    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
+    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
+    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_d581f4215a78bd6d (2 attempts)</span></div>
+    
+  </div>
+  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h33m10.876610866s. · wait for Google&#39;s daily reset or ask Goog)</p>
+  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
+  <details class="evidence">
+  <summary>Evidence</summary>
+  <div class="evidence-body">
+    <p><a href="./cases/161ce95e78d4.html">Case file</a></p>
+    <p>Pull request: none.</p>
+    <p>Evidence directory: <code>runs\2026-12-24\cases\161ce95e78d4</code></p>
+    <p>SonarQube issue: <code>AaKc8CF5uq-TZsyQTGYd</code></p>
+  </div>
+</details>
+</article>
   </div>
 </div>
 <div class="section sheet-section" id="merged">
@@ -1847,6 +2085,31 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
   <div class="log-body">Tirion did not produce a fix (Tirion made no detectable file changes) <span class="mono">(case b5f0d61fdc79)</span></div>
 </li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:01:05.096Z" title="2026-12-24 09:01:05.096 UTC">2026-12-24 14:31:05 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (See https://aistudio.google.com/docs/rate-limits. Please retry in 59.550895342s.; the exhausted quota counts input tokens, with a stated limit of 250000. Every request carries tool schemas, instructio) <span class="mono">(case d6d97c36d33d)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:11:06.791Z" title="2026-12-24 09:11:06.791 UTC">2026-12-24 14:41:06 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (4d8f837 error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an) <span class="mono">(case ef7076a8d806)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:17:02.133Z" title="2026-12-24 09:17:02.133 UTC">2026-12-24 14:47:02 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (308bbbe error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an) <span class="mono">(case 25520299be86)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:26:22.347Z" title="2026-12-24 09:26:22.347 UTC">2026-12-24 14:56:22 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (: shell, npm run test:specs tirion: incomplete after 9m 10s, 58 tool calls, 7 failed, 3 files, gemini-2.5-flash, 1,521,976 input and 13,620 output tokens, $0.13, session sess_d374a6d5901eb62a warning:) <span class="mono">(case 1f5b89f9369f)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:26:51.424Z" title="2026-12-24 09:26:51.424 UTC">2026-12-24 14:56:51 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h33m10.876610866s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 161ce95e78d4)</span></div>
+</li>
   </ul>
 </div>
 <div class="section sheet-section" id="crash-resume">
@@ -1863,12 +2126,12 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   </div>
   <ul class="numbers-grid">
     <li class="number-card"><span class="number-value">0</span><span class="number-label">Shift length (hours)</span></li>
-    <li class="number-card"><span class="number-value">19</span><span class="number-label">Regexes found</span></li>
-    <li class="number-card"><span class="number-value">13</span><span class="number-label">Confirmed dangerous</span></li>
+    <li class="number-card"><span class="number-value">30</span><span class="number-label">Regexes found</span></li>
+    <li class="number-card"><span class="number-value">20</span><span class="number-label">Confirmed dangerous</span></li>
     <li class="number-card"><span class="number-value">0</span><span class="number-label">Merged with proof</span></li>
-    <li class="number-card"><span class="number-value">2</span><span class="number-label">Need you</span></li>
-    <li class="number-card"><span class="number-value">4</span><span class="number-label">Not reproduced</span></li>
-    <li class="number-card"><span class="number-value">11</span><span class="number-label">Failed</span></li>
+    <li class="number-card"><span class="number-value">3</span><span class="number-label">Need you</span></li>
+    <li class="number-card"><span class="number-value">8</span><span class="number-label">Not reproduced</span></li>
+    <li class="number-card"><span class="number-value">17</span><span class="number-label">Failed</span></li>
     <li class="number-card"><span class="number-value">n/a</span><span class="number-label">Model cost (if known)</span></li>
   </ul>
 </div>
