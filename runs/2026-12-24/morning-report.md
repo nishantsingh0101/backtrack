@@ -7,7 +7,7 @@ Tonight's slowest regex took 2 s to say no.
 - Status: ERROR
 - Started: 2026-12-23 20:17:38.004 UTC
 - Shift length: 0 hours
-- Counts: found 50, confirmed 40, merged 0, need you 3, not reproduced 8, failed 37
+- Counts: found 52, confirmed 42, merged 0, need you 3, not reproduced 8, failed 39
 
 ## Error
 
@@ -385,6 +385,24 @@ Tonight's slowest regex took 2 s to say no.
 - After: `"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:\\[\s\S]|[^()\\])*\)`
 - Evidence: runs\2026-12-24\cases\5de28d45ef8e
 
+### lib/marked.esm.js:14 (2733e1e0a9a7)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- Before: `[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])`
+- After: `[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])`
+- Evidence: runs\2026-12-24\cases\2733e1e0a9a7
+
+### lib/marked.esm.js:14 (8ae7fdf3609c)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- Before: `[A-Za-z0-9._+-]+@domain`
+- After: `[A-Za-z0-9._+-]+@domain`
+- Evidence: runs\2026-12-24\cases\8ae7fdf3609c
+
 
 ## Merged with proof
 
@@ -431,6 +449,8 @@ A 50000-character input froze case db6cc2bb92bc for > 2 s, not fixed yet.
 - 2026-12-24 10:46:42.675 UTC [failure] (case d8ce58ec12a5) Tirion did not produce a fix (timeout)
 - 2026-12-24 11:01:51.576 UTC [failure] (case c3aa1ca2af22) Tirion did not produce a fix (timeout)
 - 2026-12-24 11:17:00.878 UTC [failure] (case 5de28d45ef8e) Tirion did not produce a fix (timeout)
+- 2026-12-24 11:32:22.069 UTC [failure] (case 2733e1e0a9a7) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- 2026-12-24 11:47:32.195 UTC [failure] (case 8ae7fdf3609c) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
 
 ## Crash and resume
 
@@ -439,10 +459,10 @@ No crashes, no resumes.
 ## Numbers
 
 - Shift length: 0 hours
-- Cases found: 50
-- Confirmed: 40
+- Cases found: 52
+- Confirmed: 42
 - Merged: 0
 - Need you: 3
 - Not reproduced: 8
-- Failed: 37
+- Failed: 39
 - Cost: n/a

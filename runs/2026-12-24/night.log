@@ -175,3 +175,11 @@
 2026-12-24T11:17:01.420Z WORKTREE_REMOVED case=5de28d45ef8e path=D:\backtrack-targets\.worktrees\marked\5de28d45ef8e
 2026-12-24T11:17:14.784Z WORKTREE_DEPS case=2733e1e0a9a7 linked=node_modules
 2026-12-24T11:17:14.784Z WORKTREE_READY case=2733e1e0a9a7 path=D:\backtrack-targets\.worktrees\marked\2733e1e0a9a7
+2026-12-24T11:32:22.077Z CASE_FAILED case=2733e1e0a9a7 error=git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+2026-12-24T11:32:22.245Z WORKTREE_REMOVED case=2733e1e0a9a7 path=D:\backtrack-targets\.worktrees\marked\2733e1e0a9a7
+2026-12-24T11:32:28.190Z WORKTREE_DEPS case=8ae7fdf3609c linked=node_modules
+2026-12-24T11:32:28.190Z WORKTREE_READY case=8ae7fdf3609c path=D:\backtrack-targets\.worktrees\marked\8ae7fdf3609c
+2026-12-24T11:47:32.199Z CASE_FAILED case=8ae7fdf3609c error=git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+2026-12-24T11:47:32.362Z WORKTREE_REMOVED case=8ae7fdf3609c path=D:\backtrack-targets\.worktrees\marked\8ae7fdf3609c
+2026-12-24T11:47:44.925Z WORKTREE_DEPS case=24aada9b9a89 linked=node_modules
+2026-12-24T11:47:44.925Z WORKTREE_READY case=24aada9b9a89 path=D:\backtrack-targets\.worktrees\marked\24aada9b9a89
