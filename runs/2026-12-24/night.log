@@ -191,3 +191,11 @@
 2026-12-24T12:18:06.448Z WORKTREE_REMOVED case=bf07b25c7de5 path=D:\backtrack-targets\.worktrees\marked\bf07b25c7de5
 2026-12-24T12:18:18.207Z WORKTREE_DEPS case=aae201280c1b linked=node_modules
 2026-12-24T12:18:18.207Z WORKTREE_READY case=aae201280c1b path=D:\backtrack-targets\.worktrees\marked\aae201280c1b
+2026-12-24T12:33:25.590Z CASE_FAILED case=aae201280c1b error=git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
+2026-12-24T12:33:26.008Z WORKTREE_REMOVED case=aae201280c1b path=D:\backtrack-targets\.worktrees\marked\aae201280c1b
+2026-12-24T12:33:39.530Z WORKTREE_DEPS case=fc3e003e0b33 linked=node_modules
+2026-12-24T12:33:39.531Z WORKTREE_READY case=fc3e003e0b33 path=D:\backtrack-targets\.worktrees\marked\fc3e003e0b33
+2026-12-24T12:48:47.677Z CASE_FAILED case=fc3e003e0b33 error=git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
+2026-12-24T12:48:48.067Z WORKTREE_REMOVED case=fc3e003e0b33 path=D:\backtrack-targets\.worktrees\marked\fc3e003e0b33
+2026-12-24T12:49:01.573Z WORKTREE_DEPS case=db02676d307d linked=node_modules
+2026-12-24T12:49:01.574Z WORKTREE_READY case=db02676d307d path=D:\backtrack-targets\.worktrees\marked\db02676d307d
