@@ -11,7 +11,7 @@ import {
   LocalSandbox,
 } from "@future-agi/omega-core";
 import type { Case } from "../cases/model.js";
-import { extractRegexLiteralFromSource } from "../agents/index.js";
+import { extractRegexLiteralFromSource, extractRegexLiteralsFromLine } from "../agents/index.js";
 
 export interface FixResultShape {
   ok: boolean;
@@ -568,6 +568,7 @@ export function readRegexFromFile(
   flaggedFile: string,
   line: number,
   originalSource: string,
+  originalContent: string | null = null,
 ): { newSource?: string; newFlags?: string; error?: string } {
   const abs = path.isAbsolute(flaggedFile) ? flaggedFile : path.join(worktree, flaggedFile);
   let content: string;
@@ -587,6 +588,29 @@ export function readRegexFromFile(
   // The flagged line is authoritative: if it still contains the original regex unchanged, treat
   // the case as unchanged even if another line in the window has a different regex.
   const flaggedLineNo = idx + 1;
+
+  if (originalContent !== null) {
+    const originalLiterals = extractRegexLiteralsFromLine(originalContent, flaggedLineNo, abs);
+    const updatedLiterals = extractRegexLiteralsFromLine(content, flaggedLineNo, abs);
+    let k = -1;
+    for (let i = 0; i < originalLiterals.length; i += 1) {
+      if (originalLiterals[i].pattern === originalSource) {
+        k = i;
+        break;
+      }
+    }
+    if (k !== -1 && originalLiterals.length === updatedLiterals.length) {
+      const picked = updatedLiterals[k];
+      if (picked) {
+        if (picked.pattern === originalSource) {
+          return { error: "Tirion did not change the flagged regex" };
+        }
+        return { newSource: picked.pattern, newFlags: picked.flags };
+      }
+    }
+    // k not found or counts differ: fall back to current behaviour below.
+  }
+
   const flaggedFound = extractRegexLiteralFromSource(content, flaggedLineNo, undefined, abs);
   if (flaggedFound) {
     if (flaggedFound.pattern !== originalSource) {
@@ -777,6 +801,7 @@ export async function runTirionOnce(input: TirionRunInput): Promise<TirionRunOut
       input.caseRecord.file,
       input.caseRecord.line,
       input.caseRecord.pattern,
+      originalContent,
     );
     newSource = extracted.newSource;
     newFlags = extracted.newFlags;

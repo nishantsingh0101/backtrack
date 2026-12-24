@@ -83,6 +83,80 @@ test('readRegexFromFile finds the new regex when Tirion moved it one line down',
   }
 });
 
+test('readRegexFromFile returns rewrite of the flagged literal when a line has multiple regex literals', () => {
+  // Arrange
+  const original = "x.replace(/hr/g, /(a+)+$/)\n";
+  const updated = "x.replace(/hr/g, /a+$/)\n";
+  const { dir, file } = makeTempFile(updated);
+
+  try {
+    // Act
+    const result = readRegexFromFile(dir, file, 1, '(a+)+$', original);
+
+    // Assert
+    assert.equal(result.error, undefined);
+    assert.equal(result.newSource, 'a+$');
+    assert.equal(result.newFlags, '');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('readRegexFromFile returns error when flagged literal on multi-regex line is unchanged', () => {
+  // Arrange
+  const original = "x.replace(/hr/g, /(a+)+$/)\n";
+  const updated = "x.replace(/hr/g, /(a+)+$/)\n";
+  const { dir, file } = makeTempFile(updated);
+
+  try {
+    // Act
+    const result = readRegexFromFile(dir, file, 1, '(a+)+$', original);
+
+    // Assert
+    assert.equal(result.newSource, undefined);
+    assert.equal(result.error, 'Tirion did not change the flagged regex');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('readRegexFromFile keeps working for a line with a single literal', () => {
+  // Arrange
+  const original = "const re = /(a+)+$/g;\n";
+  const updated = "const re = /a+$/g;\n";
+  const { dir, file } = makeTempFile(updated);
+
+  try {
+    // Act
+    const result = readRegexFromFile(dir, file, 1, '(a+)+$', original);
+
+    // Assert
+    assert.equal(result.error, undefined);
+    assert.equal(result.newSource, 'a+$');
+    assert.equal(result.newFlags, 'g');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('readRegexFromFile with originalContent null keeps first-literal behaviour', () => {
+  // Arrange
+  const updated = "x.replace(/hr/g, /a+$/)\n";
+  const { dir, file } = makeTempFile(updated);
+
+  try {
+    // Act
+    const result = readRegexFromFile(dir, file, 1, '(a+)+$', null);
+
+    // Assert
+    assert.equal(result.error, undefined);
+    assert.equal(result.newSource, 'hr');
+    assert.equal(result.newFlags, 'g');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 const OLD_CHANGE_RE = /(?:modified|changed|edited|updated|wrote)\s*:?\s+([A-Za-z0-9_./\\-]+\.[A-Za-z0-9]+)/gi;
 const OLD_FILE_RE = /file\s*:?\s+([A-Za-z0-9_./\\-]+\.[A-Za-z0-9]+)/gi;
 

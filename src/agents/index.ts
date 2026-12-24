@@ -185,37 +185,12 @@ function isRegExpCtorName(name: string): boolean {
   return name === 'RegExp';
 }
 
-export function extractRegexLiteralFromSource(
-  sourceText: string,
-  line: number,
-  textRange?: SonarTextRange,
-  filePath = 'file.ts',
-): { pattern: string; flags: string } | null {
-  const lineStarts = getLineStartOffsets(sourceText);
-  const lineIndex = Math.max(0, line - 1);
-  const lineStart = lineStarts[lineIndex] ?? 0;
-  const lineText = sourceText.split(/\r?\n/)[lineIndex] ?? '';
-  const lineEnd = lineStart + lineText.length;
+type RegexNode = { start: number; end: number; pattern: string; flags: string; line: number };
 
-  let targetAbsStart: number | null = null;
-  let targetAbsEnd: number | null = null;
-  if (textRange && typeof textRange.startOffset === 'number') {
-    const trStartLine = (textRange.startLine ?? line) - 1;
-    const trEndLine = (textRange.endLine ?? textRange.startLine ?? line) - 1;
-    const trStart = (lineStarts[Math.max(0, trStartLine)] ?? 0) + textRange.startOffset;
-    const trEnd = (lineStarts[Math.max(0, trEndLine)] ?? 0) + (textRange.endOffset ?? textRange.startOffset);
-    targetAbsStart = trStart;
-    targetAbsEnd = trEnd;
-  } else {
-    // No textRange: point at start of the requested line.
-    targetAbsStart = lineStart;
-    targetAbsEnd = lineStart;
-  }
-
+function collectRegexNodes(sourceText: string, filePath: string): { regexLiterals: RegexNode[]; ctorStrings: RegexNode[] } {
   const scriptKind = scriptKindForPath(filePath);
   const sourceFile = ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, true, scriptKind);
 
-  type RegexNode = { start: number; end: number; pattern: string; flags: string; line: number };
   const regexLiterals: RegexNode[] = [];
   const ctorStrings: RegexNode[] = [];
 
@@ -269,6 +244,55 @@ export function extractRegexLiteralFromSource(
     ts.forEachChild(node, visit);
   }
   visit(sourceFile);
+
+  return { regexLiterals, ctorStrings };
+}
+
+export function extractRegexLiteralsFromLine(
+  sourceText: string,
+  line: number,
+  filePath = 'file.ts',
+): Array<{ pattern: string; flags: string }> {
+  const { regexLiterals, ctorStrings } = collectRegexNodes(sourceText, filePath);
+  const onLine: RegexNode[] = [];
+  for (const n of regexLiterals) {
+    if (n.line === line) onLine.push(n);
+  }
+  for (const n of ctorStrings) {
+    if (n.line === line) onLine.push(n);
+  }
+  onLine.sort((a, b) => a.start - b.start);
+  return onLine.map((n) => ({ pattern: n.pattern, flags: n.flags }));
+}
+
+export function extractRegexLiteralFromSource(
+  sourceText: string,
+  line: number,
+  textRange?: SonarTextRange,
+  filePath = 'file.ts',
+): { pattern: string; flags: string } | null {
+  const lineStarts = getLineStartOffsets(sourceText);
+  const lineIndex = Math.max(0, line - 1);
+  const lineStart = lineStarts[lineIndex] ?? 0;
+  const lineText = sourceText.split(/\r?\n/)[lineIndex] ?? '';
+  const lineEnd = lineStart + lineText.length;
+
+  let targetAbsStart: number | null = null;
+  let targetAbsEnd: number | null = null;
+  if (textRange && typeof textRange.startOffset === 'number') {
+    const trStartLine = (textRange.startLine ?? line) - 1;
+    const trEndLine = (textRange.endLine ?? textRange.startLine ?? line) - 1;
+    const trStart = (lineStarts[Math.max(0, trStartLine)] ?? 0) + textRange.startOffset;
+    const trEnd = (lineStarts[Math.max(0, trEndLine)] ?? 0) + (textRange.endOffset ?? textRange.startOffset);
+    targetAbsStart = trStart;
+    targetAbsEnd = trEnd;
+  } else {
+    // No textRange: point at start of the requested line.
+    targetAbsStart = lineStart;
+    targetAbsEnd = lineStart;
+  }
+
+  const { regexLiterals, ctorStrings } = collectRegexNodes(sourceText, filePath);
 
   // 1) RegularExpressionLiteral whose span contains the SonarQube textRange start.
   if (targetAbsStart !== null) {
