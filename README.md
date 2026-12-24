@@ -221,9 +221,9 @@ Why fixes failed: Tirion timed out (14); flagged file is a build output not trac
 | [marked #2](https://github.com/nishantsingh0101/marked/pull/2) | `src/rules.ts:179`, hr | `[\t ]` became `[ \t]` | **No change at all**: the same character set, so the regex is exactly as slow as before. Correctly not merged. |
 | `14dc16a6a44d` (no pull request; parked before one was opened) | `src/rules.ts:376`, inline code | The middle part (one or more non-backtick characters, `+`) became zero or more, lazily (`*?`) | **Changes behaviour**: an empty code span now matches, for example two backticks followed by a letter. Correctly not merged. |
 
-**A bug this run found in Backtrack itself.** The lines of #1 and #2 hold two regex literals (`.replace(/hr/g, / {0,3}(?:...)/)`). When reading the rewrite back, Backtrack takes the first literal (`/hr/`, `/fences/`), so the "after" timing in these two pull requests (0.004 ms and 0.008 ms) was measured on the wrong regex and is not real. The decision was still right, because the merge rule also needs proven equivalence. Fixing the read-back to pick the literal at the flagged column is the next Tirion task.
+**A bug this run found in Backtrack itself.** The lines of #1 and #2 hold two regex literals (`.replace(/hr/g, / {0,3}(?:...)/)`). When reading the rewrite back, Backtrack takes the first literal (`/hr/`, `/fences/`), so the "after" timing in these two pull requests (0.004 ms and 0.008 ms) was measured on the wrong regex and is not real. The decision was still right, because the merge rule also needs proven equivalence. **Fixed by Tirion after the run** (task 24, commit [a5fda1c](https://github.com/nishantsingh0101/backtrack/commit/a5fda1c)): the read-back now takes the literal at the same position on the line.
 
-**A second bug.** SonarQube also flags regexes in `marked`'s built bundle `lib/marked.esm.js`. That folder is in `.gitignore`, so the file is not in git. Tirion still gets its full attempt (up to 15 minutes), and the case only fails afterwards, when the Fixer desk tries to reset the file. The Scout should skip files that git does not track.
+**A second bug.** SonarQube also flags regexes in `marked`'s built bundle `lib/marked.esm.js`. That folder is in `.gitignore`, so the file is not in git. Tirion still gets its full attempt (up to 15 minutes), and the case only fails afterwards, when the Fixer desk tries to reset the file. The Scout should have skipped them. **Fixed by Tirion after the run** (task 25, commit [b4a112a](https://github.com/nishantsingh0101/backtrack/commit/b4a112a)): the Scout now skips them.
 <!-- run-2026-12-24:end -->
 
 ### A proven fix, end to end
@@ -254,7 +254,7 @@ SonarQube closed the `S5852` issue after this commit.
   (`src/run/journal.test.ts`, `src/run/claim.test.ts`, `src/run/drill.test.ts`).
 
 ### Tests
-150 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
+157 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
 journal and resume, claim waits, the fixer and its retry, the GitHub and SonarQube clients, the decision rules, and
 the report and website rendering. Run them with:
 
