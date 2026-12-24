@@ -95,3 +95,55 @@
 2026-12-24T09:26:51.630Z WORKTREE_REMOVED case=161ce95e78d4 path=D:\backtrack-targets\.worktrees\marked\161ce95e78d4
 2026-12-24T09:26:55.381Z WORKTREE_DEPS case=7c4d445ff396 linked=node_modules
 2026-12-24T09:26:55.381Z WORKTREE_READY case=7c4d445ff396 path=D:\backtrack-targets\.worktrees\marked\7c4d445ff396
+2026-12-24T09:27:24.427Z FIX_FAILED case=7c4d445ff396 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m37.324572822s. · wait for Google's daily reset or ask Goog)
+2026-12-24T09:27:24.638Z WORKTREE_REMOVED case=7c4d445ff396 path=D:\backtrack-targets\.worktrees\marked\7c4d445ff396
+2026-12-24T09:27:27.561Z WORKTREE_DEPS case=c98fbfb85002 linked=node_modules
+2026-12-24T09:27:27.561Z WORKTREE_READY case=c98fbfb85002 path=D:\backtrack-targets\.worktrees\marked\c98fbfb85002
+2026-12-24T09:27:45.794Z FIX_FAILED case=c98fbfb85002 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m17.158550882s. · wait for Google's daily reset or ask Goog)
+2026-12-24T09:27:46.006Z WORKTREE_REMOVED case=c98fbfb85002 path=D:\backtrack-targets\.worktrees\marked\c98fbfb85002
+2026-12-24T09:27:51.176Z WORKTREE_DEPS case=66d78d2d6acc linked=node_modules
+2026-12-24T09:27:51.176Z WORKTREE_READY case=66d78d2d6acc path=D:\backtrack-targets\.worktrees\marked\66d78d2d6acc
+2026-12-24T09:27:59.656Z FIX_FAILED case=66d78d2d6acc attempts=2 reason=Tirion did not produce a fix (iption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m2.160547137s. · wait for Google's daily reset or ask Goog)
+2026-12-24T09:27:59.877Z WORKTREE_REMOVED case=66d78d2d6acc path=D:\backtrack-targets\.worktrees\marked\66d78d2d6acc
+2026-12-24T09:28:02.332Z WORKTREE_DEPS case=e1dedc6ce2a1 linked=node_modules
+2026-12-24T09:28:02.332Z WORKTREE_READY case=e1dedc6ce2a1 path=D:\backtrack-targets\.worktrees\marked\e1dedc6ce2a1
+2026-12-24T09:28:10.677Z FIX_FAILED case=e1dedc6ce2a1 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m51.065701353s. · wait for Google's daily reset or ask Goog)
+2026-12-24T09:28:10.896Z WORKTREE_REMOVED case=e1dedc6ce2a1 path=D:\backtrack-targets\.worktrees\marked\e1dedc6ce2a1
+2026-12-24T09:28:16.983Z WORKTREE_DEPS case=6f925db88722 linked=node_modules
+2026-12-24T09:28:16.983Z WORKTREE_READY case=6f925db88722 path=D:\backtrack-targets\.worktrees\marked\6f925db88722
+2026-12-24T09:28:26.455Z FIX_FAILED case=6f925db88722 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m35.679962351s. · wait for Google's daily reset or ask Goog)
+2026-12-24T09:28:26.673Z WORKTREE_REMOVED case=6f925db88722 path=D:\backtrack-targets\.worktrees\marked\6f925db88722
+2026-12-24T09:28:30.277Z WORKTREE_DEPS case=4a0ea2201dff linked=node_modules
+2026-12-24T09:28:30.277Z WORKTREE_READY case=4a0ea2201dff path=D:\backtrack-targets\.worktrees\marked\4a0ea2201dff
+2026-12-24T09:28:38.607Z FIX_FAILED case=4a0ea2201dff attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m23.273172922s. · wait for Google's daily reset or ask Goog)
+2026-12-24T09:28:38.818Z WORKTREE_REMOVED case=4a0ea2201dff path=D:\backtrack-targets\.worktrees\marked\4a0ea2201dff
+2026-12-24T09:28:42.887Z WORKTREE_DEPS case=0d5852a7cd11 linked=node_modules
+2026-12-24T09:28:42.887Z WORKTREE_READY case=0d5852a7cd11 path=D:\backtrack-targets\.worktrees\marked\0d5852a7cd11
+2026-12-24T09:28:51.476Z FIX_FAILED case=0d5852a7cd11 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m10.185379752s. · wait for Google's daily reset or ask Goog)
+2026-12-24T09:28:51.694Z WORKTREE_REMOVED case=0d5852a7cd11 path=D:\backtrack-targets\.worktrees\marked\0d5852a7cd11
+2026-12-24T09:28:55.538Z WORKTREE_DEPS case=50bf3831ba5e linked=node_modules
+2026-12-24T09:28:55.538Z WORKTREE_READY case=50bf3831ba5e path=D:\backtrack-targets\.worktrees\marked\50bf3831ba5e
+2026-12-24T09:29:05.459Z FIX_FAILED case=50bf3831ba5e attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h30m57.798612729s. · wait for Google's daily reset or ask Goog)
+2026-12-24T09:29:05.667Z WORKTREE_REMOVED case=50bf3831ba5e path=D:\backtrack-targets\.worktrees\marked\50bf3831ba5e
+2026-12-24T09:29:17.681Z WORKTREE_DEPS case=e5c6316fff52 linked=node_modules
+2026-12-24T09:29:17.681Z WORKTREE_READY case=e5c6316fff52 path=D:\backtrack-targets\.worktrees\marked\e5c6316fff52
+2026-12-24T09:29:51.413Z CASE_FAILED case=e5c6316fff52 error=git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+2026-12-24T09:29:51.586Z WORKTREE_REMOVED case=e5c6316fff52 path=D:\backtrack-targets\.worktrees\marked\e5c6316fff52
+2026-12-24T09:30:04.030Z WORKTREE_DEPS case=0d220772b4f7 linked=node_modules
+2026-12-24T09:30:04.030Z WORKTREE_READY case=0d220772b4f7 path=D:\backtrack-targets\.worktrees\marked\0d220772b4f7
+2026-12-24T09:30:08.649Z CASE_FAILED case=0d220772b4f7 error=git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+2026-12-24T09:30:08.819Z WORKTREE_REMOVED case=0d220772b4f7 path=D:\backtrack-targets\.worktrees\marked\0d220772b4f7
+2026-12-24T09:30:14.126Z WORKTREE_DEPS case=d6c50dff2330 linked=node_modules
+2026-12-24T09:30:14.126Z WORKTREE_READY case=d6c50dff2330 path=D:\backtrack-targets\.worktrees\marked\d6c50dff2330
+2026-12-24T09:30:24.913Z CASE_FAILED case=d6c50dff2330 error=git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+2026-12-24T09:30:25.114Z WORKTREE_REMOVED case=d6c50dff2330 path=D:\backtrack-targets\.worktrees\marked\d6c50dff2330
+2026-12-24T09:30:31.340Z WORKTREE_DEPS case=aeb55df8e9eb linked=node_modules
+2026-12-24T09:30:31.340Z WORKTREE_READY case=aeb55df8e9eb path=D:\backtrack-targets\.worktrees\marked\aeb55df8e9eb
+2026-12-24T09:30:36.220Z CASE_FAILED case=aeb55df8e9eb error=git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+2026-12-24T09:30:36.396Z WORKTREE_REMOVED case=aeb55df8e9eb path=D:\backtrack-targets\.worktrees\marked\aeb55df8e9eb
+2026-12-24T09:30:43.779Z WORKTREE_DEPS case=a3efa96764a4 linked=node_modules
+2026-12-24T09:30:43.779Z WORKTREE_READY case=a3efa96764a4 path=D:\backtrack-targets\.worktrees\marked\a3efa96764a4
+2026-12-24T09:30:48.322Z CASE_FAILED case=a3efa96764a4 error=git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+2026-12-24T09:30:48.486Z WORKTREE_REMOVED case=a3efa96764a4 path=D:\backtrack-targets\.worktrees\marked\a3efa96764a4
+2026-12-24T09:30:55.626Z WORKTREE_DEPS case=d66a2a617eea linked=node_modules
+2026-12-24T09:30:55.626Z WORKTREE_READY case=d66a2a617eea path=D:\backtrack-targets\.worktrees\marked\d66a2a617eea

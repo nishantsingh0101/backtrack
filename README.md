@@ -202,23 +202,27 @@ Status: **Still running** until 19:32 IST. This section is regenerated from the 
 | 03:54 | Tirion changed the Scout to skip test files and comments (task 23, commit [dd7bcbe](https://github.com/nishantsingh0101/backtrack/commit/dd7bcbe)); run restarted at 03:57. |
 | 05:37 | **The laptop powered off** (Windows event 1074, power off). The run had no chance to write `NIGHT_END`. |
 | 13:32 | Same command again. The Omega journal resumed the interrupted case: `RESUMED case=5bc9375bc663 at step=fix skipped=1`. Tirion's model switched to `gemini-2.5-flash` after its free quota reset. |
+| 14:57 | Gemini's free daily request limit ran out; 9 cases failed within two minutes before Tirion was switched back to `glyph-cluster` (our quota watcher looked for the wrong error text). |
 
 | Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes failed | Pull requests parked for a human | Merged | Still to do |
 |---|---|---|---|---|---|---|
-| 30 | 20 | 8 | 17 | 3 | 0 | 2 |
+| 43 | 33 | 8 | 30 | 3 | 0 | 2 |
 
-Cases per target so far: `backtrack` 9, `marked` 21.
+Cases per target so far: `backtrack` 9, `marked` 34.
 
-Why fixes failed: Tirion stopped without a usable fix (7); Tirion timed out (5); Gemini API rejected a tool call (3); Tirion left the regex unchanged (2).
+Why fixes failed: Gemini free-tier daily limit reached (10); Tirion stopped without a usable fix (5); Tirion timed out (5); flagged file is a build output not tracked by git (5); Gemini API rejected a tool call (3); Tirion left the regex unchanged (2).
 
-**The pull requests it opened, and why none was merged.** Both passed `marked`'s own tests, and both were parked because the Witness could not prove the new regex matches the same strings (a lookahead in #1 and a `$` inside a group in #2, which the equivalence checker does not model). Looking at them by hand shows the Witness was right to hold them:
+**Fixes that passed the tests, and why none was merged.** Three rewrites passed `marked`'s own tests. All three were held because the Witness could not prove the new regex matches the same strings (each uses a lookahead, a backreference or a `$` inside a group, which the equivalence checker does not model). Looking at them by hand shows the Witness was right to hold every one:
 
-| Pull request | Regex | What Tirion changed | Verdict |
+| Case | Regex | What Tirion changed | Verdict |
 |---|---|---|---|
 | [marked #1](https://github.com/nishantsingh0101/marked/pull/1) | `src/rules.ts:176`, code fences | Replaced a lookahead (which also accepts the end of the input) with a match that requires a newline | **Changes behaviour**: a fence on the last line of a document without a trailing newline no longer matches. Correctly not merged. |
 | [marked #2](https://github.com/nishantsingh0101/marked/pull/2) | `src/rules.ts:179`, hr | `[\t ]` became `[ \t]` | **No change at all**: the same character set, so the regex is exactly as slow as before. Correctly not merged. |
+| `14dc16a6a44d` (no pull request; parked before one was opened) | `src/rules.ts:376`, inline code | The middle part (one or more non-backtick characters, `+`) became zero or more, lazily (`*?`) | **Changes behaviour**: an empty code span now matches, for example two backticks followed by a letter. Correctly not merged. |
 
-**A bug this run found in Backtrack itself.** Both lines hold two regex literals (`.replace(/hr/g, / {0,3}(?:...)/)`). When reading the rewrite back, Backtrack takes the first literal (`/hr/`, `/fences/`), so the "after" timing in these two pull requests (0.004 ms and 0.008 ms) was measured on the wrong regex and is not real. The decision was still right, because the merge rule also needs proven equivalence. Fixing the read-back to pick the literal at the flagged column is the next Tirion task.
+**A bug this run found in Backtrack itself.** The lines of #1 and #2 hold two regex literals (`.replace(/hr/g, / {0,3}(?:...)/)`). When reading the rewrite back, Backtrack takes the first literal (`/hr/`, `/fences/`), so the "after" timing in these two pull requests (0.004 ms and 0.008 ms) was measured on the wrong regex and is not real. The decision was still right, because the merge rule also needs proven equivalence. Fixing the read-back to pick the literal at the flagged column is the next Tirion task.
+
+**A second bug.** SonarQube also flags regexes in `marked`'s built bundle `lib/marked.esm.js`. That folder is in `.gitignore`, so the file is not in git, the Fixer desk cannot reset it, and those cases fail in seconds. The Scout should skip files that git does not track.
 <!-- run-2026-12-24:end -->
 
 ### A proven fix, end to end

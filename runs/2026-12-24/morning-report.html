@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Backtrack: Regex Autopsy 2026-12-24</title>
-  <meta name="description" content="Night shift in progress: 20 dangerous regexes confirmed so far, 0 merged with proof, 3 need you.">
+  <meta name="description" content="Night shift stopped: 0 merged with proof before the error, 3 still need you.">
   <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("./fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2-variations");}
 @font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url("./fonts/geist-mono-latin-wght-normal.woff2") format("woff2-variations");}
@@ -1243,7 +1243,7 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   <div class="rail-block rail-block-meta">
     <p class="rail-label">Night</p>
     <p class="rail-date">2026-12-24</p>
-    <p><span class="status-badge status-in_progress">IN PROGRESS</span></p>
+    <p><span class="status-badge status-error">ERROR</span></p>
   </div>
   <div class="rail-block rail-block-meta">
     <p class="rail-label">Shift (IST)</p>
@@ -1254,7 +1254,7 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   <div class="rail-block">
     <p class="rail-label">Numbers</p>
     <ul class="rail-numbers">
-      <li><span>Found</span><span class="num">30</span></li>
+      <li><span>Found</span><span class="num">43</span></li>
       <li><span>Merged</span><span class="num">0</span></li>
       <li><span>Need you</span><span class="num">3</span></li>
       <li><span>Worst freeze</span><span class="num">&gt; 2 s -&gt; not fixed yet</span></li>
@@ -1285,17 +1285,17 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
       <div class="main-col">
         <div class="report-intro" style="padding-top:0;border-bottom:1px dashed var(--hairline);padding-bottom:24px;margin-bottom:0;">
   <p class="kicker">Regex Autopsy</p>
-  <h1>Night shift in progress: 20 dangerous regexes confirmed so far, 0 merged with proof, 3 need you.</h1>
+  <h1>Night shift stopped: 0 merged with proof before the error, 3 still need you.</h1>
   <p class="lede">A night shift that finds dangerous regexes, proves the danger with a real attack, rewrites them with Tirion, and merges only what is proven.</p>
   <p class="deck">Tonight&#39;s slowest regex took 2 s to say no.</p>
   <div class="status-line">
-  <span class="status-badge status-in_progress">IN PROGRESS</span>
-  <span>IN PROGRESS since <time datetime="2026-12-23T20:17:38.004Z" title="2026-12-24 01:47:38 IST">01:47 IST</time> (2026-12-23 20:17:38.004 UTC)</span>
+  <span class="status-badge status-error">ERROR</span>
+  <span>Started <time datetime="2026-12-23T20:17:38.004Z" title="2026-12-24 01:47:38 IST">2026-12-23 20:17:38.004 UTC</time></span>
   <span>Shift length: <span class="num">0</span> hours</span>
 </div>
   <div class="kpi-band" aria-label="Key numbers">
   <div class="kpi">
-    <span class="kpi-value">30</span>
+    <span class="kpi-value">43</span>
     <span class="kpi-label">Found</span>
   </div>
   <div class="kpi">
@@ -1313,22 +1313,17 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   </div>
 </div>
 </div>
-<div class="section sheet-section" id="worst-freeze">
+<div class="section sheet-section">
   <div class="section-header">
-    <p class="kicker">The night's worst regex</p>
-    <h2>A 50000-character input froze it for &gt; 2 s, not fixed yet</h2>
-    <p class="section-note">Case <a href="#case-db6cc2bb92bc"><code>db6cc2bb92bc</code></a>. The Freeze Meter below shows the distance.</p>
+    <p class="kicker">Error</p>
+    <h2>The night stopped early</h2>
+    <p class="section-note">Backtrack records every completed step in a durable journal. Resume continues from the last safe point without repeating work.</p>
   </div>
-</div>
-<div class="section sheet-section" id="freeze-meter">
-  <div class="section-header">
-    <p class="kicker">Freeze Meter</p>
-    <h2>Distance, not just numbers</h2>
-    <p class="section-note">Each row is one case. The red tick is the freeze time before the fix, the green tick is after. The axis is logarithmic from 0.01 ms to 10 s.</p>
-  </div>
-  <p class="meter-legend"><span class="signal signal-froze">FROZE</span> = before. <span class="signal signal-proven">PROVEN</span> = after. A longer hairline means a bigger drop.</p>
-  <div class="meter-wrap">
-    <svg class="freeze-meter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 926" role="img" aria-labelledby="freeze-meter-title freeze-meter-desc"><title id="freeze-meter-title">Freeze Meter for 2026-12-24</title><desc id="freeze-meter-desc">Log scale from 0.01 milliseconds to 10 seconds. Each row shows the before time in red and the after time in green, connected by a hairline.</desc><rect x="0" y="0" width="980" height="926" fill="none"/><line x1="220" y1="50" x2="800" y2="50" stroke="currentColor" stroke-width="1" opacity="0.35"/><line x1="220.00" y1="46" x2="220.00" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="220.00" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">0.01 ms</text><line x1="316.67" y1="46" x2="316.67" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="316.67" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">0.1 ms</text><line x1="413.33" y1="46" x2="413.33" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="413.33" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">1 ms</text><line x1="510.00" y1="46" x2="510.00" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="510.00" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">10 ms</text><line x1="606.67" y1="46" x2="606.67" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="606.67" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">100 ms</text><line x1="703.33" y1="46" x2="703.33" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="703.33" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">1 s</text><line x1="800.00" y1="46" x2="800.00" y2="894" stroke="currentColor" stroke-width="1" opacity="0.18"/><text x="800.00" y="42" text-anchor="middle" font-size="16" fill="currentColor" opacity="0.75">10 s</text><text x="210" y="77.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.test.ts:7</text><line x1="220" y1="72.00" x2="800.00" y2="72.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="72.00" x2="732.43" y2="72.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.test.ts:7 db6cc2bb92bc: 2 s to 0 ms</title></line><line x1="732.43" y1="63.00" x2="732.43" y2="81.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="63.00" x2="220.00" y2="81.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="77.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="117.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.test.ts:11</text><line x1="220" y1="112.00" x2="800.00" y2="112.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="112.00" x2="730.08" y2="112.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.test.ts:11 0145db6ea576: 1.9 s to 0 ms</title></line><line x1="730.08" y1="103.00" x2="730.08" y2="121.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 1.9 s</title></line><line x1="220.00" y1="103.00" x2="220.00" y2="121.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="117.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">1.9 s -&gt; 0 ms</text><text x="210" y="157.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.test.ts:20</text><line x1="220" y1="152.00" x2="800.00" y2="152.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="152.00" x2="732.43" y2="152.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.test.ts:20 46243f1c2753: 2 s to 0 ms</title></line><line x1="732.43" y1="143.00" x2="732.43" y2="161.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="143.00" x2="220.00" y2="161.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="157.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="197.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">strings.ts:3</text><line x1="220" y1="192.00" x2="800.00" y2="192.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="192.00" x2="732.43" y2="192.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>strings.ts:3 1db259f734c6: 2 s to 0 ms</title></line><line x1="732.43" y1="183.00" x2="732.43" y2="201.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="183.00" x2="220.00" y2="201.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="197.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="237.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">report.test.ts:53</text><line x1="220" y1="232.00" x2="800.00" y2="232.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="232.00" x2="720.75" y2="232.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>report.test.ts:53 9c762ab0eee0: 1.5 s to 0 ms</title></line><line x1="720.75" y1="223.00" x2="720.75" y2="241.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 1.5 s</title></line><line x1="220.00" y1="223.00" x2="220.00" y2="241.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="237.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">1.5 s -&gt; 0 ms</text><text x="210" y="277.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:124</text><line x1="220" y1="272.00" x2="800.00" y2="272.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="272.00" x2="732.43" y2="272.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:124 74d2e4ad12fc: 2 s to 0 ms</title></line><line x1="732.43" y1="263.00" x2="732.43" y2="281.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="263.00" x2="220.00" y2="281.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="277.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="317.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:404</text><line x1="220" y1="312.00" x2="800.00" y2="312.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="312.00" x2="732.43" y2="312.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:404 caffcc513f7e: 2 s to 0 ms</title></line><line x1="732.43" y1="303.00" x2="732.43" y2="321.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="303.00" x2="220.00" y2="321.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="317.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="357.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:427</text><line x1="220" y1="352.00" x2="800.00" y2="352.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="352.00" x2="732.43" y2="352.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:427 897d6e68817e: 2 s to 0 ms</title></line><line x1="732.43" y1="343.00" x2="732.43" y2="361.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="343.00" x2="220.00" y2="361.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="357.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="397.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">index.ts:497</text><line x1="220" y1="392.00" x2="800.00" y2="392.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="392.00" x2="732.43" y2="392.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>index.ts:497 fe58c26a2008: 2 s to 0 ms</title></line><line x1="732.43" y1="383.00" x2="732.43" y2="401.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="383.00" x2="220.00" y2="401.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="397.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="437.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:176</text><line x1="220" y1="432.00" x2="800.00" y2="432.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="432.00" x2="732.43" y2="432.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:176 5bc9375bc663: 2 s to 0 ms</title></line><line x1="732.43" y1="423.00" x2="732.43" y2="441.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="423.00" x2="220.00" y2="441.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="437.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="477.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:179</text><line x1="220" y1="472.00" x2="800.00" y2="472.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="472.00" x2="732.43" y2="472.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:179 bfe7e7e7bd60: 2 s to 0.01 ms</title></line><line x1="732.43" y1="463.00" x2="732.43" y2="481.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="463.00" x2="220.00" y2="481.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0.01 ms</title></line><text x="810.00" y="477.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0.01 ms</text><text x="210" y="517.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:599</text><line x1="220" y1="512.00" x2="800.00" y2="512.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="512.00" x2="732.43" y2="512.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:599 0cfc552c7826: 2 s to 0 ms</title></line><line x1="732.43" y1="503.00" x2="732.43" y2="521.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="503.00" x2="220.00" y2="521.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="517.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="557.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:600</text><line x1="220" y1="552.00" x2="800.00" y2="552.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="552.00" x2="732.43" y2="552.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:600 b5f0d61fdc79: 2 s to 0 ms</title></line><line x1="732.43" y1="543.00" x2="732.43" y2="561.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="543.00" x2="220.00" y2="561.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="557.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="597.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:259</text><line x1="220" y1="592.00" x2="800.00" y2="592.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="732.43" y1="592.00" x2="732.43" y2="592.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:259 a0183234e8ae: 2 s to 2 s</title></line><line x1="732.43" y1="583.00" x2="732.43" y2="601.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="732.43" y1="583.00" x2="732.43" y2="601.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 2 s</title></line><text x="810.00" y="597.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 2 s</text><text x="210" y="637.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:260</text><line x1="220" y1="632.00" x2="800.00" y2="632.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="632.00" x2="732.43" y2="632.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:260 d6d97c36d33d: 2 s to 0 ms</title></line><line x1="732.43" y1="623.00" x2="732.43" y2="641.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="623.00" x2="220.00" y2="641.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="637.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="677.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:222</text><line x1="220" y1="672.00" x2="800.00" y2="672.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="732.43" y1="672.00" x2="732.43" y2="672.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:222 15f3a005cdde: 2 s to 2 s</title></line><line x1="732.43" y1="663.00" x2="732.43" y2="681.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="732.43" y1="663.00" x2="732.43" y2="681.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 2 s</title></line><text x="810.00" y="677.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 2 s</text><text x="210" y="717.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:195</text><line x1="220" y1="712.00" x2="800.00" y2="712.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="712.00" x2="727.12" y2="712.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:195 ef7076a8d806: 1.8 s to 0 ms</title></line><line x1="727.12" y1="703.00" x2="727.12" y2="721.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 1.8 s</title></line><line x1="220.00" y1="703.00" x2="220.00" y2="721.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="717.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">1.8 s -&gt; 0 ms</text><text x="210" y="757.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:376</text><line x1="220" y1="752.00" x2="800.00" y2="752.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="347.13" y1="752.00" x2="727.62" y2="752.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:376 14dc16a6a44d: 1.8 s to 0.21 ms</title></line><line x1="727.62" y1="743.00" x2="727.62" y2="761.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 1.8 s</title></line><line x1="347.13" y1="743.00" x2="347.13" y2="761.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0.21 ms</title></line><text x="810.00" y="757.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">1.8 s -&gt; 0.21 ms</text><text x="210" y="797.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:509</text><line x1="220" y1="792.00" x2="800.00" y2="792.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="792.00" x2="732.43" y2="792.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:509 25520299be86: 2 s to 0 ms</title></line><line x1="732.43" y1="783.00" x2="732.43" y2="801.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="783.00" x2="220.00" y2="801.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="797.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="837.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.ts:521</text><line x1="220" y1="832.00" x2="800.00" y2="832.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="832.00" x2="732.43" y2="832.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.ts:521 1f5b89f9369f: 2 s to 0 ms</title></line><line x1="732.43" y1="823.00" x2="732.43" y2="841.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="823.00" x2="220.00" y2="841.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="837.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text><text x="210" y="877.00" text-anchor="end" font-size="16" fill="currentColor" opacity="0.85">rules.js:74</text><line x1="220" y1="872.00" x2="800.00" y2="872.00" stroke="currentColor" stroke-width="1" opacity="0.08"/><line x1="220.00" y1="872.00" x2="732.43" y2="872.00" stroke="currentColor" stroke-width="2" opacity="0.45"><title>rules.js:74 161ce95e78d4: 2 s to 0 ms</title></line><line x1="732.43" y1="863.00" x2="732.43" y2="881.00" stroke="var(--froze, #9B2C2C)" stroke-width="2"><title>Before: 2 s</title></line><line x1="220.00" y1="863.00" x2="220.00" y2="881.00" stroke="var(--proven, #2F6B4F)" stroke-width="2"><title>After: 0 ms</title></line><text x="810.00" y="877.00" text-anchor="start" font-size="16" font-family="ui-monospace, monospace" fill="currentColor" opacity="0.85">2 s -&gt; 0 ms</text></svg>
+  <div class="error-state">
+    <p><span class="signal signal-froze">STOPPED</span> Agent <code>runner</code>: git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</p>
+    <p>Last event: <span class="mono">2026-12-24 09:30:48.318 UTC</span> - git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</p>
+    <p>Resume with:</p>
+    <pre class="command-block"><code>backtrack run --until 07:00</code></pre>
   </div>
 </div>
 <div class="section sheet-section" id="needs-you">
@@ -1442,592 +1437,6 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
 </article>
   </div>
 </div>
-<div class="section sheet-section" id="failed">
-  <div class="section-header">
-    <p class="kicker">Failed</p>
-    <h2>17 cases failed</h2>
-    <p class="section-note">These cases could not be completed automatically. The failure reason is shown for each case.</p>
-  </div>
-  <div class="case-list">
-    <article class="case-card" id="case-db6cc2bb92bc">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/util/strings.test.ts:7</code><span class="case-repo">nishantsingh0101/backtrack</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>0+$</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>0+$</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_701f64fbf6058a6f (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (s, 7 failed, 3 files, cheaperinference/glyph-cluster, 505,840 input and 15,981 output tokens, $0.00, session sess_701f64fbf6058a6f warning: stopped early because the model did not produce a usable res)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/db6cc2bb92bc.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\db6cc2bb92bc</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-0145db6ea576">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/util/strings.test.ts:11</code><span class="case-repo">nishantsingh0101/backtrack</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>\/+$</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>\/+$</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">1.9 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_14b6e244113739da (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (on: incomplete after 13m 37s, 16 tool calls, 4 failed, 2 files, cheaperinference/glyph-cluster, 288,187 input and 26,583 output tokens, $0.00, session sess_14b6e244113739da warning: stopped early beca)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/0145db6ea576.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\0145db6ea576</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-46243f1c2753">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/util/strings.test.ts:20</code><span class="case-repo">nishantsingh0101/backtrack</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>0+$</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>0+$</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_eb730de00b23d93b (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (timeout)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/46243f1c2753.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\46243f1c2753</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-1db259f734c6">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/util/strings.ts:3</code><span class="case-repo">nishantsingh0101/backtrack</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>0+$</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>0+$</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_4c31f23ef33b932b (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (Tirion did not change the flagged regex)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/1db259f734c6.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\1db259f734c6</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-74d2e4ad12fc">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/agents/index.ts:124</code><span class="case-repo">nishantsingh0101/backtrack</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>\/((?:\\.|[^\/\n])+)\/([dgimsuvy]*)</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>\/((?:\\.|[^\/\n])+)\/([dgimsuvy]*)</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_eecc7d4f65b7fe21 (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (timeout)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/74d2e4ad12fc.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\74d2e4ad12fc</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-caffcc513f7e">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/agents/index.ts:404</code><span class="case-repo">nishantsingh0101/backtrack</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>(^|[=(:\s,])\/((?:\\.|[^\/\n])+?)\/([dgimsuvy]*)</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>(^|[=(:\s,])\/((?:\\.|[^\/\n])+?)\/([dgimsuvy]*)</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_f9ee07282948146f (1 attempt)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (timeout)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/caffcc513f7e.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\caffcc513f7e</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-897d6e68817e">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/agents/index.ts:427</code><span class="case-repo">nishantsingh0101/backtrack</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>\bnew\s+RegExp\(\s*([&#39;&quot;`])((?:\\.|(?!\1).)*)\1\s*(?:,\s*([&#39;&quot;`])([dgimsuvy]*)\3\s*)?\)</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>\bnew\s+RegExp\(\s*([&#39;&quot;`])((?:\\.|(?!\1).)*)\1\s*(?:,\s*([&#39;&quot;`])([dgimsuvy]*)\3\s*)?\)</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_6eaa847e3f41854a (1 attempt)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (timeout)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/897d6e68817e.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\897d6e68817e</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-fe58c26a2008">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/agents/index.ts:497</code><span class="case-repo">nishantsingh0101/backtrack</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>\/((?:\\.|[^\/\n])+?)\/([dgimsuvy]*)</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>\/((?:\\.|[^\/\n])+?)\/([dgimsuvy]*)</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_9ca87123d97e865e (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (timeout)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/fe58c26a2008.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\fe58c26a2008</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-0cfc552c7826">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/rules.ts:599</code><span class="case-repo">nishantsingh0101/marked</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_721dbe01dc99ad8b (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (c99ad8b error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/0cfc552c7826.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\0cfc552c7826</code></p>
-    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGY4</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-b5f0d61fdc79">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/rules.ts:600</code><span class="case-repo">nishantsingh0101/marked</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>[A-Za-z0-9._+-]+@domain</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>[A-Za-z0-9._+-]+@domain</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_3413b86cfc0b4c27 (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (Tirion made no detectable file changes)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/b5f0d61fdc79.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\b5f0d61fdc79</code></p>
-    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGY5</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-a0183234e8ae">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/rules.ts:259</code><span class="case-repo">nishantsingh0101/marked</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>[ \t]<span class="regex-changed">*(?:\n|$)| {4}</span></code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>[ \t]<span class="regex-changed">+(?:\n|$)| {4}|^$</span></code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">pass</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_a1576c0193d85014 (1 attempt)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> attack not fixed; equivalence verdict is unprovable; SonarQube quality gate missing</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> regex uses features not safely modelable for equivalence (lookaround, multiline anchors, or inner anchors)</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/a0183234e8ae.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\a0183234e8ae</code></p>
-    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYv</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-d6d97c36d33d">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/rules.ts:260</code><span class="case-repo">nishantsingh0101/marked</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>[ \t]*(?:\n|$)</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>[ \t]*(?:\n|$)</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_0ccd8fccea6059a6 (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (See https://aistudio.google.com/docs/rate-limits. Please retry in 59.550895342s.; the exhausted quota counts input tokens, with a stated limit of 250000. Every request carries tool schemas, instructio)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/d6d97c36d33d.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\d6d97c36d33d</code></p>
-    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYw</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-15f3a005cdde">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/rules.ts:222</code><span class="case-repo">nishantsingh0101/marked</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*<span class="regex-changed">&quot;[^&quot;\n]*&quot;|[ \t]*=[ \t]*&#39;[^&#39;\n]*&#39;|[ \t]*=[ \t]*[^\s&quot;&#39;=&lt;&gt;`]+</span>)?</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*<span class="regex-changed">(?:&quot;[^&quot;\n]*&quot;|&#39;[^&#39;\n]*&#39;|[^\s&quot;&#39;=&lt;&gt;`]+)</span>)?</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">equivalent</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">pass</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_a6f36e00ae6205a2 (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> attack not fixed; SonarQube quality gate missing</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> minimized DFAs are structurally equal</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/15f3a005cdde.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\15f3a005cdde</code></p>
-    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYt</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-ef7076a8d806">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/rules.ts:195</code><span class="case-repo">nishantsingh0101/marked</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">1.8 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_0db67f7304d8f837 (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (4d8f837 error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/ef7076a8d806.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\ef7076a8d806</code></p>
-    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYs</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-25520299be86">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/rules.ts:509</code><span class="case-repo">nishantsingh0101/marked</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>[a-zA-Z0-9.!#$%&amp;&#39;*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>[a-zA-Z0-9.!#$%&amp;&#39;*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_19f9fa5d7308bbbe (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (308bbbe error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/25520299be86.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\25520299be86</code></p>
-    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYz</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-1f5b89f9369f">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>src/rules.ts:521</code><span class="case-repo">nishantsingh0101/marked</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*&quot;[^&quot;]*&quot;|\s*=\s*&#39;[^&#39;]*&#39;|\s*=\s*[^\s&quot;&#39;=&lt;&gt;`]+)?</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*&quot;[^&quot;]*&quot;|\s*=\s*&#39;[^&#39;]*&#39;|\s*=\s*[^\s&quot;&#39;=&lt;&gt;`]+)?</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_d374a6d5901eb62a (1 attempt)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (: shell, npm run test:specs tirion: incomplete after 9m 10s, 58 tool calls, 7 failed, 3 files, gemini-2.5-flash, 1,521,976 input and 13,620 output tokens, $0.13, session sess_d374a6d5901eb62a warning:)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/1f5b89f9369f.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\1f5b89f9369f</code></p>
-    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGY0</code></p>
-  </div>
-</details>
-</article>
-    <article class="case-card" id="case-161ce95e78d4">
-  <div class="case-card-head">
-    <div>
-      <p class="case-file"><code>test/rules.js:74</code><span class="case-repo">nishantsingh0101/marked</span></p>
-    </div>
-    <span class="verdict failed">FAILED</span>
-  </div>
-  <div class="regex-block" aria-label="Regex before and after">
-  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>^(\s*)&quot;(.*)&quot;: &quot;(.*)&quot;,?$</code></span>
-  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>^(\s*)&quot;(.*)&quot;: &quot;(.*)&quot;,?$</code></span>
-</div>
-  <div class="fact-grid" aria-label="Case facts">
-    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
-    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
-    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
-    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
-    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">skipped</span></div>
-    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
-    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
-    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_d581f4215a78bd6d (2 attempts)</span></div>
-    
-  </div>
-  <p class="case-why"><strong>Why it failed:</strong> Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h33m10.876610866s. · wait for Google&#39;s daily reset or ask Goog)</p>
-  <p class="case-meta"><strong>Equivalence note:</strong> not analyzed</p>
-  <details class="evidence">
-  <summary>Evidence</summary>
-  <div class="evidence-body">
-    <p><a href="./cases/161ce95e78d4.html">Case file</a></p>
-    <p>Pull request: none.</p>
-    <p>Evidence directory: <code>runs\2026-12-24\cases\161ce95e78d4</code></p>
-    <p>SonarQube issue: <code>AaKc8CF5uq-TZsyQTGYd</code></p>
-  </div>
-</details>
-</article>
-  </div>
-</div>
-<div class="section sheet-section" id="merged">
-  <div class="section-header">
-    <p class="kicker">Merged with proof</p>
-    <h2>No merges this night</h2>
-    <p class="section-note">No case met the merge bar: fixed attack, equivalent behavior, tests pass, SonarQube gate OK.</p>
-  </div>
-</div>
 <div class="section sheet-section" id="what-went-wrong">
   <div class="section-header">
     <p class="kicker">What went wrong</p>
@@ -2110,6 +1519,71 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
   <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h33m10.876610866s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 161ce95e78d4)</span></div>
 </li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:27:24.427Z" title="2026-12-24 09:27:24.427 UTC">2026-12-24 14:57:24 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m37.324572822s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 7c4d445ff396)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:27:45.794Z" title="2026-12-24 09:27:45.794 UTC">2026-12-24 14:57:45 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m17.158550882s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case c98fbfb85002)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:27:59.656Z" title="2026-12-24 09:27:59.656 UTC">2026-12-24 14:57:59 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (iption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m2.160547137s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 66d78d2d6acc)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:28:10.678Z" title="2026-12-24 09:28:10.678 UTC">2026-12-24 14:58:10 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m51.065701353s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case e1dedc6ce2a1)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:28:26.455Z" title="2026-12-24 09:28:26.455 UTC">2026-12-24 14:58:26 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m35.679962351s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 6f925db88722)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:28:38.607Z" title="2026-12-24 09:28:38.607 UTC">2026-12-24 14:58:38 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m23.273172922s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 4a0ea2201dff)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:28:51.476Z" title="2026-12-24 09:28:51.476 UTC">2026-12-24 14:58:51 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m10.185379752s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 0d5852a7cd11)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:29:05.459Z" title="2026-12-24 09:29:05.459 UTC">2026-12-24 14:59:05 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h30m57.798612729s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 50bf3831ba5e)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:29:51.407Z" title="2026-12-24 09:29:51.407 UTC">2026-12-24 14:59:51 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case e5c6316fff52)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:30:08.645Z" title="2026-12-24 09:30:08.645 UTC">2026-12-24 15:00:08 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case 0d220772b4f7)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:30:24.907Z" title="2026-12-24 09:30:24.907 UTC">2026-12-24 15:00:24 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case d6c50dff2330)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:30:36.211Z" title="2026-12-24 09:30:36.211 UTC">2026-12-24 15:00:36 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case aeb55df8e9eb)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:30:48.318Z" title="2026-12-24 09:30:48.318 UTC">2026-12-24 15:00:48 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case a3efa96764a4)</span></div>
+</li>
   </ul>
 </div>
 <div class="section sheet-section" id="crash-resume">
@@ -2126,12 +1600,12 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   </div>
   <ul class="numbers-grid">
     <li class="number-card"><span class="number-value">0</span><span class="number-label">Shift length (hours)</span></li>
-    <li class="number-card"><span class="number-value">30</span><span class="number-label">Regexes found</span></li>
-    <li class="number-card"><span class="number-value">20</span><span class="number-label">Confirmed dangerous</span></li>
+    <li class="number-card"><span class="number-value">43</span><span class="number-label">Regexes found</span></li>
+    <li class="number-card"><span class="number-value">33</span><span class="number-label">Confirmed dangerous</span></li>
     <li class="number-card"><span class="number-value">0</span><span class="number-label">Merged with proof</span></li>
     <li class="number-card"><span class="number-value">3</span><span class="number-label">Need you</span></li>
     <li class="number-card"><span class="number-value">8</span><span class="number-label">Not reproduced</span></li>
-    <li class="number-card"><span class="number-value">17</span><span class="number-label">Failed</span></li>
+    <li class="number-card"><span class="number-value">30</span><span class="number-label">Failed</span></li>
     <li class="number-card"><span class="number-value">n/a</span><span class="number-label">Model cost (if known)</span></li>
   </ul>
 </div>

@@ -1,13 +1,19 @@
 # Regex Autopsy: 2026-12-24
 
-Night shift in progress: 20 dangerous regexes confirmed so far, 0 merged with proof, 3 need you.
+Night shift stopped: 0 merged with proof before the error, 3 still need you.
 
 Tonight's slowest regex took 2 s to say no.
 
-- Status: IN PROGRESS
+- Status: ERROR
 - Started: 2026-12-23 20:17:38.004 UTC
 - Shift length: 0 hours
-- Counts: found 30, confirmed 20, merged 0, need you 3, not reproduced 8, failed 17
+- Counts: found 43, confirmed 33, merged 0, need you 3, not reproduced 8, failed 30
+
+## Error
+
+- Agent: runner
+- Message: git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- Resume: `backtrack run --until 07:00`
 
 ## Needs you
 
@@ -199,6 +205,123 @@ Tonight's slowest regex took 2 s to say no.
 - After: `^(\s*)"(.*)": "(.*)",?$`
 - Evidence: runs\2026-12-24\cases\161ce95e78d4
 
+### test/rules.js:72 (7c4d445ff396)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m37.324572822s. · wait for Google's daily reset or ask Goog)
+- Before: `^(\s*)"(.*)": null,?$`
+- After: `^(\s*)"(.*)": null,?$`
+- Evidence: runs\2026-12-24\cases\7c4d445ff396
+
+### test/rules.js:73 (c98fbfb85002)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m17.158550882s. · wait for Google's daily reset or ask Goog)
+- Before: `^(\s*)"(.*)": {$`
+- After: `^(\s*)"(.*)": {$`
+- Evidence: runs\2026-12-24\cases\c98fbfb85002
+
+### test/update-specs.js:44 (66d78d2d6acc)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (iption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m2.160547137s. · wait for Google's daily reset or ask Goog)
+- Before: `\d+\.\d+`
+- After: `\d+\.\d+`
+- Evidence: runs\2026-12-24\cases\66d78d2d6acc
+
+### test/update-specs.js:50 (e1dedc6ce2a1)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m51.065701353s. · wait for Google's daily reset or ask Goog)
+- Before: `^\d+\.\d+(.*?) \(extension\)[\s\S]*$`
+- After: `^\d+\.\d+(.*?) \(extension\)[\s\S]*$`
+- Evidence: runs\2026-12-24\cases\e1dedc6ce2a1
+
+### src/rules.ts:201 (6f925db88722)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m35.679962351s. · wait for Google's daily reset or ask Goog)
+- Before: `(?:"(?:\\[^\n]|\\(?=\n)|[^"\\\n]|\n(?![ \t]*\n))*"|'(?:\\[^\n]|\\(?=\n)|[^'\\\n]|\n(?![ \t]*\n))*'|\((?:\\[^\n]|\\(?=\n)|[^()\\\n]|\n(?![ \t]*\n))*\))`
+- After: `(?:"(?:\\[^\n]|\\(?=\n)|[^"\\\n]|\n(?![ \t]*\n))*"|'(?:\\[^\n]|\\(?=\n)|[^'\\\n]|\n(?![ \t]*\n))*'|\((?:\\[^\n]|\\(?=\n)|[^()\\\n]|\n(?![ \t]*\n))*\))`
+- Evidence: runs\2026-12-24\cases\6f925db88722
+
+### src/rules.ts:525 (4a0ea2201dff)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m23.273172922s. · wait for Google's daily reset or ask Goog)
+- Before: `\[(?:\\[\s\S]|[^\[\]\\])*\]`
+- After: `\[(?:\\[\s\S]|[^\[\]\\])*\]`
+- Evidence: runs\2026-12-24\cases\4a0ea2201dff
+
+### src/rules.ts:556 (0d5852a7cd11)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m10.185379752s. · wait for Google's daily reset or ask Goog)
+- Before: `<(?:\\.|[^\n<>\\])*>|bareHref|(?=\))`
+- After: `<(?:\\.|[^\n<>\\])*>|bareHref|(?=\))`
+- Evidence: runs\2026-12-24\cases\0d5852a7cd11
+
+### src/rules.ts:558 (50bf3831ba5e)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h30m57.798612729s. · wait for Google's daily reset or ask Goog)
+- Before: `"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:\\[\s\S]|[^()\\])*\)`
+- After: `"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:\\[\s\S]|[^()\\])*\)`
+- Evidence: runs\2026-12-24\cases\50bf3831ba5e
+
+### lib/marked.esm.js:13 (e5c6316fff52)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- Before: ` {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})`
+- After: ` {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})`
+- Evidence: runs\2026-12-24\cases\e5c6316fff52
+
+### lib/marked.esm.js:13 (0d220772b4f7)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- Before: ` {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)`
+- After: ` {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)`
+- Evidence: runs\2026-12-24\cases\0d220772b4f7
+
+### lib/marked.esm.js:13 (d6c50dff2330)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- Before: `(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+`
+- After: `(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+`
+- Evidence: runs\2026-12-24\cases\d6c50dff2330
+
+### lib/marked.esm.js:13 (aeb55df8e9eb)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- Before: `(?:"(?:\\[^\n]|\\(?=\n)|[^"\\\n]|\n(?![ \t]*\n))*"|'(?:\\[^\n]|\\(?=\n)|[^'\\\n]|\n(?![ \t]*\n))*'|\((?:\\[^\n]|\\(?=\n)|[^()\\\n]|\n(?![ \t]*\n))*\))`
+- After: `(?:"(?:\\[^\n]|\\(?=\n)|[^"\\\n]|\n(?![ \t]*\n))*"|'(?:\\[^\n]|\\(?=\n)|[^'\\\n]|\n(?![ \t]*\n))*'|\((?:\\[^\n]|\\(?=\n)|[^()\\\n]|\n(?![ \t]*\n))*\))`
+- Evidence: runs\2026-12-24\cases\aeb55df8e9eb
+
+### lib/marked.esm.js:13 (a3efa96764a4)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- Before: `[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*"[^"\n]*"|[ \t]*=[ \t]*'[^'\n]*'|[ \t]*=[ \t]*[^\s"'=<>`]+)?`
+- After: `[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*"[^"\n]*"|[ \t]*=[ \t]*'[^'\n]*'|[ \t]*=[ \t]*[^\s"'=<>`]+)?`
+- Evidence: runs\2026-12-24\cases\a3efa96764a4
+
 
 ## Merged with proof
 
@@ -225,6 +348,19 @@ A 50000-character input froze case db6cc2bb92bc for > 2 s, not fixed yet.
 - 2026-12-24 09:17:02.133 UTC [failure] (case 25520299be86) Tirion did not produce a fix (308bbbe error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)
 - 2026-12-24 09:26:22.347 UTC [failure] (case 1f5b89f9369f) Tirion did not produce a fix (: shell, npm run test:specs tirion: incomplete after 9m 10s, 58 tool calls, 7 failed, 3 files, gemini-2.5-flash, 1,521,976 input and 13,620 output tokens, $0.13, session sess_d374a6d5901eb62a warning:)
 - 2026-12-24 09:26:51.424 UTC [failure] (case 161ce95e78d4) Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h33m10.876610866s. · wait for Google's daily reset or ask Goog)
+- 2026-12-24 09:27:24.427 UTC [failure] (case 7c4d445ff396) Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m37.324572822s. · wait for Google's daily reset or ask Goog)
+- 2026-12-24 09:27:45.794 UTC [failure] (case c98fbfb85002) Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m17.158550882s. · wait for Google's daily reset or ask Goog)
+- 2026-12-24 09:27:59.656 UTC [failure] (case 66d78d2d6acc) Tirion did not produce a fix (iption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m2.160547137s. · wait for Google's daily reset or ask Goog)
+- 2026-12-24 09:28:10.678 UTC [failure] (case e1dedc6ce2a1) Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m51.065701353s. · wait for Google's daily reset or ask Goog)
+- 2026-12-24 09:28:26.455 UTC [failure] (case 6f925db88722) Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m35.679962351s. · wait for Google's daily reset or ask Goog)
+- 2026-12-24 09:28:38.607 UTC [failure] (case 4a0ea2201dff) Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m23.273172922s. · wait for Google's daily reset or ask Goog)
+- 2026-12-24 09:28:51.476 UTC [failure] (case 0d5852a7cd11) Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m10.185379752s. · wait for Google's daily reset or ask Goog)
+- 2026-12-24 09:29:05.459 UTC [failure] (case 50bf3831ba5e) Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h30m57.798612729s. · wait for Google's daily reset or ask Goog)
+- 2026-12-24 09:29:51.407 UTC [failure] (case e5c6316fff52) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- 2026-12-24 09:30:08.645 UTC [failure] (case 0d220772b4f7) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- 2026-12-24 09:30:24.907 UTC [failure] (case d6c50dff2330) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- 2026-12-24 09:30:36.211 UTC [failure] (case aeb55df8e9eb) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+- 2026-12-24 09:30:48.318 UTC [failure] (case a3efa96764a4) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
 
 ## Crash and resume
 
@@ -233,10 +369,10 @@ No crashes, no resumes.
 ## Numbers
 
 - Shift length: 0 hours
-- Cases found: 30
-- Confirmed: 20
+- Cases found: 43
+- Confirmed: 33
 - Merged: 0
 - Need you: 3
 - Not reproduced: 8
-- Failed: 17
+- Failed: 30
 - Cost: n/a
