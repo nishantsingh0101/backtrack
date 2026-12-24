@@ -194,7 +194,7 @@ packages through a junction). We stopped them, fixed the bugs with Tirion and ke
 
 **This run happened after the deadline. The official evidence is the 23 Dec run above; nothing in it was changed.** We ran Backtrack again with the scanner fix from task 23 to see how it does over a full shift. Log: [runs/2026-12-24/night.log](runs/2026-12-24/night.log) · report: [runs/2026-12-24/report.json](runs/2026-12-24/report.json) · morning report: [runs/2026-12-24/morning-report.md](runs/2026-12-24/morning-report.md)
 
-Status: **Still running** until 19:32 IST. Last log line at 14:19 IST; this section is regenerated from the run files during the day.
+Status: **Still running** until 19:32 IST. This section is regenerated from the run files while it runs.
 
 | Time (IST) | What happened |
 |---|---|
