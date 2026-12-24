@@ -194,7 +194,7 @@ packages through a junction). We stopped them, fixed the bugs with Tirion and ke
 
 **This run happened after the deadline. The official evidence is the 23 Dec run above; nothing in it was changed.** We ran Backtrack again with the scanner fix from task 23 to see how it does over a full shift. Log: [runs/2026-12-24/night.log](runs/2026-12-24/night.log) · report: [runs/2026-12-24/report.json](runs/2026-12-24/report.json) · morning report: [runs/2026-12-24/morning-report.md](runs/2026-12-24/morning-report.md)
 
-Status: **Finished** at 19:33 IST (`NIGHT_END`).
+Status: **Finished** at 19:33 IST: it reached its stop time (`NIGHT_STOP reason=until`) and wrote `NIGHT_END`. The report says `status=error` because Backtrack marks a night as an error when any case throws; here that was the build-bundle bug described below, not a crash. The 17.8 h shift length in the morning report counts from the first start at 01:47 and includes the power-off; the night shift actually worked about 3 h 50 min before the power-off and 6 h after the restart.
 
 | Time (IST) | What happened |
 |---|---|
