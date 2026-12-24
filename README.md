@@ -16,6 +16,7 @@ Built with **Tirion**, runs on **Omega**, gated by **SonarQube Cloud**. WeMakeDe
 | Website and morning report | https://nishantsingh0101.github.io/backtrack/ |
 | SonarQube Cloud (gate passing on `main`) | https://sonarcloud.io/project/overview?id=nishantsingh0101_backtrack |
 | Official run log | [runs/2026-12-23/night.log](runs/2026-12-23/night.log) |
+| Second run, after the deadline (24 Dec) | [results](#a-second-run-24-dec-2026-after-the-submission-deadline) · [runs/2026-12-24/night.log](runs/2026-12-24/night.log) |
 | A pull request opened by Backtrack | https://github.com/nishantsingh0101/backtrack/pull/2 |
 
 ---
@@ -187,6 +188,38 @@ Before this run, two earlier attempts found real bugs in our own pipeline (a per
 Tirion fix, missing dependencies, a regex read-back that cut fixes short, and a Windows cleanup that deleted shared
 packages through a junction). We stopped them, fixed the bugs with Tirion and kept their logs in
 [docs/run-history/](docs/run-history/).
+
+<!-- run-2026-12-24:begin -->
+### A second run (24 Dec 2026, after the submission deadline)
+
+**This run happened after the deadline. The official evidence is the 23 Dec run above; nothing in it was changed.** We ran Backtrack again with the scanner fix from task 23 to see how it does over a full shift. Log: [runs/2026-12-24/night.log](runs/2026-12-24/night.log) · report: [runs/2026-12-24/report.json](runs/2026-12-24/report.json) · morning report: [runs/2026-12-24/morning-report.md](runs/2026-12-24/morning-report.md)
+
+Status: **Still running** until 19:32 IST. Last log line at 14:19 IST; this section is regenerated from the run files during the day.
+
+| Time (IST) | What happened |
+|---|---|
+| 01:47 | Run started. Its first cases were regexes inside our own test files, kept on purpose to test the old slow versions. |
+| 03:54 | Tirion changed the Scout to skip test files and comments (task 23, commit [dd7bcbe](https://github.com/nishantsingh0101/backtrack/commit/dd7bcbe)); run restarted at 03:57. |
+| 05:37 | **The laptop powered off** (Windows event 1074, power off). The run had no chance to write `NIGHT_END`. |
+| 13:32 | Same command again. The Omega journal resumed the interrupted case: `RESUMED case=5bc9375bc663 at step=fix skipped=1`. Tirion's model switched to `gemini-2.5-flash` after its free quota reset. |
+
+| Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes failed | Pull requests parked for a human | Merged | Still to do |
+|---|---|---|---|---|---|---|
+| 19 | 13 | 4 | 11 | 2 | 0 | 2 |
+
+Cases per target so far: `backtrack` 9, `marked` 10.
+
+Why fixes failed: Tirion timed out (5); Tirion stopped without a usable fix (3); Tirion left the regex unchanged (2); Gemini API rejected a tool call (1).
+
+**The pull requests it opened, and why none was merged.** Both passed `marked`'s own tests, and both were parked because the Witness could not prove the new regex matches the same strings (a lookahead in #1 and a `$` inside a group in #2, which the equivalence checker does not model). Looking at them by hand shows the Witness was right to hold them:
+
+| Pull request | Regex | What Tirion changed | Verdict |
+|---|---|---|---|
+| [marked #1](https://github.com/nishantsingh0101/marked/pull/1) | `src/rules.ts:176`, code fences | Replaced a lookahead (which also accepts the end of the input) with a match that requires a newline | **Changes behaviour**: a fence on the last line of a document without a trailing newline no longer matches. Correctly not merged. |
+| [marked #2](https://github.com/nishantsingh0101/marked/pull/2) | `src/rules.ts:179`, hr | `[\t ]` became `[ \t]` | **No change at all**: the same character set, so the regex is exactly as slow as before. Correctly not merged. |
+
+**A bug this run found in Backtrack itself.** Both lines hold two regex literals (`.replace(/hr/g, / {0,3}(?:...)/)`). When reading the rewrite back, Backtrack takes the first literal (`/hr/`, `/fences/`), so the "after" timing in these two pull requests (0.004 ms and 0.008 ms) was measured on the wrong regex and is not real. The decision was still right, because the merge rule also needs proven equivalence. Fixing the read-back to pick the literal at the flagged column is the next Tirion task.
+<!-- run-2026-12-24:end -->
 
 ### A proven fix, end to end
 The demo regex (`examples/demo-signup/src/validate-email.mjs`, SonarQube `S5852`) was rewritten by Tirion (task 19,
