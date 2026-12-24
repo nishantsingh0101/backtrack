@@ -206,11 +206,11 @@ Status: **Still running** until 19:32 IST. This section is regenerated from the 
 
 | Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes failed | Pull requests parked for a human | Merged | Still to do |
 |---|---|---|---|---|---|---|
-| 56 | 46 | 8 | 43 | 3 | 0 | 2 |
+| 58 | 48 | 8 | 45 | 3 | 0 | 2 |
 
-Cases per target so far: `backtrack` 9, `marked` 47.
+Cases per target so far: `backtrack` 9, `marked` 49.
 
-Why fixes failed: Tirion timed out (12); flagged file is a build output not tracked by git (11); Gemini free-tier daily limit reached (10); Tirion stopped without a usable fix (5); Gemini API rejected a tool call (3); Tirion left the regex unchanged (2).
+Why fixes failed: Tirion timed out (13); flagged file is a build output not tracked by git (12); Gemini free-tier daily limit reached (10); Tirion stopped without a usable fix (5); Gemini API rejected a tool call (3); Tirion left the regex unchanged (2).
 
 **Fixes that passed the tests, and why none was merged.** Three rewrites passed `marked`'s own tests. All three were held because the Witness could not prove the new regex matches the same strings (each uses a lookahead, a backreference or a `$` inside a group, which the equivalence checker does not model). Looking at them by hand shows the Witness was right to hold every one:
 
@@ -222,7 +222,7 @@ Why fixes failed: Tirion timed out (12); flagged file is a build output not trac
 
 **A bug this run found in Backtrack itself.** The lines of #1 and #2 hold two regex literals (`.replace(/hr/g, / {0,3}(?:...)/)`). When reading the rewrite back, Backtrack takes the first literal (`/hr/`, `/fences/`), so the "after" timing in these two pull requests (0.004 ms and 0.008 ms) was measured on the wrong regex and is not real. The decision was still right, because the merge rule also needs proven equivalence. Fixing the read-back to pick the literal at the flagged column is the next Tirion task.
 
-**A second bug.** SonarQube also flags regexes in `marked`'s built bundle `lib/marked.esm.js`. That folder is in `.gitignore`, so the file is not in git, the Fixer desk cannot reset it, and those cases fail in seconds. The Scout should skip files that git does not track.
+**A second bug.** SonarQube also flags regexes in `marked`'s built bundle `lib/marked.esm.js`. That folder is in `.gitignore`, so the file is not in git. Tirion still gets its full attempt (up to 15 minutes), and the case only fails afterwards, when the Fixer desk tries to reset the file. The Scout should skip files that git does not track.
 <!-- run-2026-12-24:end -->
 
 ### A proven fix, end to end

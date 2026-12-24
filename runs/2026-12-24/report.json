@@ -18,12 +18,12 @@
     }
   ],
   "counts": {
-    "found": 56,
-    "confirmed": 46,
+    "found": 58,
+    "confirmed": 48,
     "merged": 0,
     "needsYou": 3,
     "notReproduced": 8,
-    "failed": 43
+    "failed": 45
   },
   "cases": [
     {
@@ -2815,11 +2815,110 @@
       },
       "tests": "skipped",
       "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_1967db0b0c09af6e",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-24\\cases\\db02676d307d",
+      "decidedAt": "2026-12-24T13:04:09.751Z"
+    },
+    {
+      "id": "2652462dcbee",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.umd.js",
+      "line": 13,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "[ \\t]*(?:\\n|$)| {4}",
+      "after": "[ \\t]*(?:\\n|$)| {4}",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 3.8018
+        },
+        {
+          "len": 5000,
+          "ms": 78.5892
+        },
+        {
+          "len": 20000,
+          "ms": 1323.1863
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-24\\cases\\2652462dcbee"
+    },
+    {
+      "id": "5aa11d8b857d",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.umd.js",
+      "line": 13,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "[ \\t]*(?:\\n|$)",
+      "after": "[ \\t]*(?:\\n|$)",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.5455000000000005
+        },
+        {
+          "len": 5000,
+          "ms": 39.024
+        },
+        {
+          "len": 20000,
+          "ms": 591.7298999999999
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
       "decision": "pending",
       "reasons": [],
       "tirionSessionId": "",
       "tirionAttempts": 0,
-      "evidenceDir": "runs\\2026-12-24\\cases\\db02676d307d"
+      "evidenceDir": "runs\\2026-12-24\\cases\\5aa11d8b857d"
     }
   ],
   "events": [
@@ -3079,6 +3178,18 @@
       "at": "2026-12-24T12:48:47.666Z",
       "kind": "failure",
       "caseId": "fc3e003e0b33",
+      "text": "git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git"
+    },
+    {
+      "at": "2026-12-24T13:04:09.672Z",
+      "kind": "failure",
+      "caseId": "db02676d307d",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-24T13:19:30.077Z",
+      "kind": "failure",
+      "caseId": "2652462dcbee",
       "text": "git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git"
     }
   ],
