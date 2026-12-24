@@ -18,12 +18,12 @@
     }
   ],
   "counts": {
-    "found": 58,
-    "confirmed": 48,
+    "found": 60,
+    "confirmed": 50,
     "merged": 0,
     "needsYou": 3,
     "notReproduced": 8,
-    "failed": 45
+    "failed": 47
   },
   "cases": [
     {
@@ -2914,11 +2914,110 @@
       },
       "tests": "skipped",
       "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-24\\cases\\5aa11d8b857d"
+    },
+    {
+      "id": "a90f12989651",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.umd.js",
+      "line": 14,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "(?<b>`+)[^`]+\\k<b>(?!`)",
+      "after": "(?<b>`+)[^`]+\\k<b>(?!`)",
+      "attackLength": 50000,
+      "beforeMs": 1492.1387,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.545300000000001
+        },
+        {
+          "len": 5000,
+          "ms": 17.505800000000004
+        },
+        {
+          "len": 20000,
+          "ms": 223.50529999999998
+        },
+        {
+          "len": 50000,
+          "ms": 1320.3454
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.umd.js))"
+      ],
+      "tirionSessionId": "sess_1e4496274da40d77",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-24\\cases\\a90f12989651",
+      "decidedAt": "2026-12-24T13:48:46.526Z"
+    },
+    {
+      "id": "dea0363c3c27",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.umd.js",
+      "line": 14,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "\\s+[a-zA-Z:_][\\w.:-]*(?:\\s*=\\s*\"[^\"]*\"|\\s*=\\s*'[^']*'|\\s*=\\s*[^\\s\"'=<>`]+)?",
+      "after": "\\s+[a-zA-Z:_][\\w.:-]*(?:\\s*=\\s*\"[^\"]*\"|\\s*=\\s*'[^']*'|\\s*=\\s*[^\\s\"'=<>`]+)?",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.9446000000000012
+        },
+        {
+          "len": 5000,
+          "ms": 22.4737
+        },
+        {
+          "len": 20000,
+          "ms": 430.2847
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
       "decision": "pending",
       "reasons": [],
       "tirionSessionId": "",
       "tirionAttempts": 0,
-      "evidenceDir": "runs\\2026-12-24\\cases\\5aa11d8b857d"
+      "evidenceDir": "runs\\2026-12-24\\cases\\dea0363c3c27"
     }
   ],
   "events": [
@@ -3191,6 +3290,18 @@
       "kind": "failure",
       "caseId": "2652462dcbee",
       "text": "git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git"
+    },
+    {
+      "at": "2026-12-24T13:34:41.248Z",
+      "kind": "failure",
+      "caseId": "5aa11d8b857d",
+      "text": "git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git"
+    },
+    {
+      "at": "2026-12-24T13:48:46.494Z",
+      "kind": "failure",
+      "caseId": "a90f12989651",
+      "text": "Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.umd.js))"
     }
   ],
   "costUsd": 0,

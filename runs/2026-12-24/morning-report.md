@@ -7,7 +7,7 @@ Tonight's slowest regex took 2 s to say no.
 - Status: ERROR
 - Started: 2026-12-23 20:17:38.004 UTC
 - Shift length: 0 hours
-- Counts: found 58, confirmed 48, merged 0, need you 3, not reproduced 8, failed 45
+- Counts: found 60, confirmed 50, merged 0, need you 3, not reproduced 8, failed 47
 
 ## Error
 
@@ -457,6 +457,24 @@ Tonight's slowest regex took 2 s to say no.
 - After: `[ \t]*(?:\n|$)| {4}`
 - Evidence: runs\2026-12-24\cases\2652462dcbee
 
+### lib/marked.umd.js:13 (5aa11d8b857d)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
+- Before: `[ \t]*(?:\n|$)`
+- After: `[ \t]*(?:\n|$)`
+- Evidence: runs\2026-12-24\cases\5aa11d8b857d
+
+### lib/marked.umd.js:14 (a90f12989651)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.umd.js))
+- Before: `(?<b>`+)[^`]+\k<b>(?!`)`
+- After: `(?<b>`+)[^`]+\k<b>(?!`)`
+- Evidence: runs\2026-12-24\cases\a90f12989651
+
 
 ## Merged with proof
 
@@ -511,6 +529,8 @@ A 50000-character input froze case db6cc2bb92bc for > 2 s, not fixed yet.
 - 2026-12-24 12:48:47.666 UTC [failure] (case fc3e003e0b33) git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
 - 2026-12-24 13:04:09.672 UTC [failure] (case db02676d307d) Tirion did not produce a fix (timeout)
 - 2026-12-24 13:19:30.077 UTC [failure] (case 2652462dcbee) git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
+- 2026-12-24 13:34:41.248 UTC [failure] (case 5aa11d8b857d) git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
+- 2026-12-24 13:48:46.494 UTC [failure] (case a90f12989651) Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.umd.js))
 
 ## Crash and resume
 
@@ -519,10 +539,10 @@ No crashes, no resumes.
 ## Numbers
 
 - Shift length: 0 hours
-- Cases found: 58
-- Confirmed: 48
+- Cases found: 60
+- Confirmed: 50
 - Merged: 0
 - Need you: 3
 - Not reproduced: 8
-- Failed: 45
+- Failed: 47
 - Cost: n/a

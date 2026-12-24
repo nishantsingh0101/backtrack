@@ -207,3 +207,11 @@
 2026-12-24T13:19:30.267Z WORKTREE_REMOVED case=2652462dcbee path=D:\backtrack-targets\.worktrees\marked\2652462dcbee
 2026-12-24T13:19:37.031Z WORKTREE_DEPS case=5aa11d8b857d linked=node_modules
 2026-12-24T13:19:37.031Z WORKTREE_READY case=5aa11d8b857d path=D:\backtrack-targets\.worktrees\marked\5aa11d8b857d
+2026-12-24T13:34:41.254Z CASE_FAILED case=5aa11d8b857d error=git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
+2026-12-24T13:34:41.431Z WORKTREE_REMOVED case=5aa11d8b857d path=D:\backtrack-targets\.worktrees\marked\5aa11d8b857d
+2026-12-24T13:34:46.312Z WORKTREE_DEPS case=a90f12989651 linked=node_modules
+2026-12-24T13:34:46.313Z WORKTREE_READY case=a90f12989651 path=D:\backtrack-targets\.worktrees\marked\a90f12989651
+2026-12-24T13:48:46.494Z FIX_FAILED case=a90f12989651 attempts=1 reason=Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.umd.js))
+2026-12-24T13:48:46.703Z WORKTREE_REMOVED case=a90f12989651 path=D:\backtrack-targets\.worktrees\marked\a90f12989651
+2026-12-24T13:48:53.582Z WORKTREE_DEPS case=dea0363c3c27 linked=node_modules
+2026-12-24T13:48:53.583Z WORKTREE_READY case=dea0363c3c27 path=D:\backtrack-targets\.worktrees\marked\dea0363c3c27
