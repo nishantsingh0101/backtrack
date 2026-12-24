@@ -7,7 +7,7 @@ Tonight's slowest regex took 2 s to say no.
 - Status: ERROR
 - Started: 2026-12-23 20:17:38.004 UTC
 - Shift length: 0 hours
-- Counts: found 46, confirmed 36, merged 0, need you 3, not reproduced 8, failed 33
+- Counts: found 48, confirmed 38, merged 0, need you 3, not reproduced 8, failed 35
 
 ## Error
 
@@ -349,6 +349,24 @@ Tonight's slowest regex took 2 s to say no.
 - After: `(?<b>`+)[^`]+\k<b>(?!`)`
 - Evidence: runs\2026-12-24\cases\a48c29c6b793
 
+### lib/marked.esm.js:14 (0197b9a653b9)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (timeout)
+- Before: `\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?`
+- After: `\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?`
+- Evidence: runs\2026-12-24\cases\0197b9a653b9
+
+### lib/marked.esm.js:14 (d8ce58ec12a5)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (timeout)
+- Before: `\[(?:\\[\s\S]|[^\[\]\\])*\]`
+- After: `\[(?:\\[\s\S]|[^\[\]\\])*\]`
+- Evidence: runs\2026-12-24\cases\d8ce58ec12a5
+
 
 ## Merged with proof
 
@@ -391,6 +409,8 @@ A 50000-character input froze case db6cc2bb92bc for > 2 s, not fixed yet.
 - 2026-12-24 09:46:00.303 UTC [failure] (case d66a2a617eea) Tirion did not produce a fix (timeout)
 - 2026-12-24 10:01:11.205 UTC [failure] (case 72b67d2aabf3) git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
 - 2026-12-24 10:16:20.657 UTC [failure] (case a48c29c6b793) Tirion did not produce a fix (timeout)
+- 2026-12-24 10:31:33.204 UTC [failure] (case 0197b9a653b9) Tirion did not produce a fix (timeout)
+- 2026-12-24 10:46:42.675 UTC [failure] (case d8ce58ec12a5) Tirion did not produce a fix (timeout)
 
 ## Crash and resume
 
@@ -399,10 +419,10 @@ No crashes, no resumes.
 ## Numbers
 
 - Shift length: 0 hours
-- Cases found: 46
-- Confirmed: 36
+- Cases found: 48
+- Confirmed: 38
 - Merged: 0
 - Need you: 3
 - Not reproduced: 8
-- Failed: 33
+- Failed: 35
 - Cost: n/a

@@ -159,3 +159,11 @@
 2026-12-24T10:16:20.871Z WORKTREE_REMOVED case=a48c29c6b793 path=D:\backtrack-targets\.worktrees\marked\a48c29c6b793
 2026-12-24T10:16:28.339Z WORKTREE_DEPS case=0197b9a653b9 linked=node_modules
 2026-12-24T10:16:28.340Z WORKTREE_READY case=0197b9a653b9 path=D:\backtrack-targets\.worktrees\marked\0197b9a653b9
+2026-12-24T10:31:33.204Z FIX_FAILED case=0197b9a653b9 attempts=1 reason=Tirion did not produce a fix (timeout)
+2026-12-24T10:31:33.432Z WORKTREE_REMOVED case=0197b9a653b9 path=D:\backtrack-targets\.worktrees\marked\0197b9a653b9
+2026-12-24T10:31:37.947Z WORKTREE_DEPS case=d8ce58ec12a5 linked=node_modules
+2026-12-24T10:31:37.947Z WORKTREE_READY case=d8ce58ec12a5 path=D:\backtrack-targets\.worktrees\marked\d8ce58ec12a5
+2026-12-24T10:46:42.674Z FIX_FAILED case=d8ce58ec12a5 attempts=1 reason=Tirion did not produce a fix (timeout)
+2026-12-24T10:46:42.900Z WORKTREE_REMOVED case=d8ce58ec12a5 path=D:\backtrack-targets\.worktrees\marked\d8ce58ec12a5
+2026-12-24T10:46:47.218Z WORKTREE_DEPS case=c3aa1ca2af22 linked=node_modules
+2026-12-24T10:46:47.218Z WORKTREE_READY case=c3aa1ca2af22 path=D:\backtrack-targets\.worktrees\marked\c3aa1ca2af22
