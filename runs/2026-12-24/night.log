@@ -215,3 +215,7 @@
 2026-12-24T13:48:46.703Z WORKTREE_REMOVED case=a90f12989651 path=D:\backtrack-targets\.worktrees\marked\a90f12989651
 2026-12-24T13:48:53.582Z WORKTREE_DEPS case=dea0363c3c27 linked=node_modules
 2026-12-24T13:48:53.583Z WORKTREE_READY case=dea0363c3c27 path=D:\backtrack-targets\.worktrees\marked\dea0363c3c27
+2026-12-24T14:03:58.047Z FIX_FAILED case=dea0363c3c27 attempts=1 reason=Tirion did not produce a fix (timeout)
+2026-12-24T14:03:58.254Z WORKTREE_REMOVED case=dea0363c3c27 path=D:\backtrack-targets\.worktrees\marked\dea0363c3c27
+2026-12-24T14:03:58.260Z NIGHT_STOP reason=until deadline=2026-12-24T14:02:00.000Z
+2026-12-24T14:03:58.268Z NIGHT_END night=2026-12-24 status=error merged=0

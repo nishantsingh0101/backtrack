@@ -2,7 +2,7 @@
   "night": "2026-12-24",
   "status": "error",
   "startedAt": "2026-12-23T20:17:38.004Z",
-  "shiftHours": 0,
+  "shiftHours": 17.8,
   "targets": [
     {
       "repo": "nishantsingh0101/backtrack",
@@ -19,11 +19,11 @@
   ],
   "counts": {
     "found": 60,
-    "confirmed": 50,
+    "confirmed": 51,
     "merged": 0,
     "needsYou": 3,
     "notReproduced": 8,
-    "failed": 47
+    "failed": 48
   },
   "cases": [
     {
@@ -3013,11 +3013,14 @@
       },
       "tests": "skipped",
       "gate": "NONE",
-      "decision": "pending",
-      "reasons": [],
-      "tirionSessionId": "",
-      "tirionAttempts": 0,
-      "evidenceDir": "runs\\2026-12-24\\cases\\dea0363c3c27"
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_c1270bb753402cf0",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-24\\cases\\dea0363c3c27",
+      "decidedAt": "2026-12-24T14:03:58.078Z"
     }
   ],
   "events": [
@@ -3302,6 +3305,12 @@
       "kind": "failure",
       "caseId": "a90f12989651",
       "text": "Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.umd.js))"
+    },
+    {
+      "at": "2026-12-24T14:03:58.047Z",
+      "kind": "failure",
+      "caseId": "dea0363c3c27",
+      "text": "Tirion did not produce a fix (timeout)"
     }
   ],
   "costUsd": 0,
@@ -3315,5 +3324,6 @@
     "agent": "runner",
     "message": "git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git",
     "resumeCommand": "backtrack run --until 07:00"
-  }
+  },
+  "endedAt": "2026-12-24T14:03:58.261Z"
 }

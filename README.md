@@ -194,7 +194,7 @@ packages through a junction). We stopped them, fixed the bugs with Tirion and ke
 
 **This run happened after the deadline. The official evidence is the 23 Dec run above; nothing in it was changed.** We ran Backtrack again with the scanner fix from task 23 to see how it does over a full shift. Log: [runs/2026-12-24/night.log](runs/2026-12-24/night.log) · report: [runs/2026-12-24/report.json](runs/2026-12-24/report.json) · morning report: [runs/2026-12-24/morning-report.md](runs/2026-12-24/morning-report.md)
 
-Status: **Still running** until 19:32 IST. This section is regenerated from the run files while it runs.
+Status: **Finished** at 19:33 IST (`NIGHT_END`).
 
 | Time (IST) | What happened |
 |---|---|
@@ -203,14 +203,15 @@ Status: **Still running** until 19:32 IST. This section is regenerated from the 
 | 05:37 | **The laptop powered off** (Windows event 1074, power off). The run had no chance to write `NIGHT_END`. |
 | 13:32 | Same command again. The Omega journal resumed the interrupted case: `RESUMED case=5bc9375bc663 at step=fix skipped=1`. Tirion's model switched to `gemini-2.5-flash` after its free quota reset. |
 | 14:57 | Gemini's free daily request limit ran out; 9 cases failed within two minutes before Tirion was switched back to `glyph-cluster` (our quota watcher looked for the wrong error text). |
+| 19:33 | `NIGHT_END`. |
 
 | Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes failed | Pull requests parked for a human | Merged | Still to do |
 |---|---|---|---|---|---|---|
-| 60 | 50 | 8 | 47 | 3 | 0 | 2 |
+| 60 | 51 | 8 | 48 | 3 | 0 | 1 |
 
 Cases per target so far: `backtrack` 9, `marked` 51.
 
-Why fixes failed: Tirion timed out (13); flagged file is a build output not tracked by git (13); Gemini free-tier daily limit reached (10); Tirion stopped without a usable fix (6); Gemini API rejected a tool call (3); Tirion left the regex unchanged (2).
+Why fixes failed: Tirion timed out (14); flagged file is a build output not tracked by git (13); Gemini free-tier daily limit reached (10); Tirion stopped without a usable fix (6); Gemini API rejected a tool call (3); Tirion left the regex unchanged (2).
 
 **Fixes that passed the tests, and why none was merged.** Three rewrites passed `marked`'s own tests. All three were held because the Witness could not prove the new regex matches the same strings (each uses a lookahead, a backreference or a `$` inside a group, which the equivalence checker does not model). Looking at them by hand shows the Witness was right to hold every one:
 

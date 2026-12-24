@@ -6,8 +6,9 @@ Tonight's slowest regex took 2 s to say no.
 
 - Status: ERROR
 - Started: 2026-12-23 20:17:38.004 UTC
-- Shift length: 0 hours
-- Counts: found 60, confirmed 50, merged 0, need you 3, not reproduced 8, failed 47
+- Ended: 2026-12-24 14:03:58.261 UTC
+- Shift length: 17.8 hours
+- Counts: found 60, confirmed 51, merged 0, need you 3, not reproduced 8, failed 48
 
 ## Error
 
@@ -475,6 +476,15 @@ Tonight's slowest regex took 2 s to say no.
 - After: `(?<b>`+)[^`]+\k<b>(?!`)`
 - Evidence: runs\2026-12-24\cases\a90f12989651
 
+### lib/marked.umd.js:14 (dea0363c3c27)
+
+- Repo: nishantsingh0101/marked
+- Decision: failed
+- Why: Tirion did not produce a fix (timeout)
+- Before: `\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?`
+- After: `\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?`
+- Evidence: runs\2026-12-24\cases\dea0363c3c27
+
 
 ## Merged with proof
 
@@ -531,6 +541,7 @@ A 50000-character input froze case db6cc2bb92bc for > 2 s, not fixed yet.
 - 2026-12-24 13:19:30.077 UTC [failure] (case 2652462dcbee) git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
 - 2026-12-24 13:34:41.248 UTC [failure] (case 5aa11d8b857d) git checkout -- lib/marked.umd.js failed: error: pathspec 'lib/marked.umd.js' did not match any file(s) known to git
 - 2026-12-24 13:48:46.494 UTC [failure] (case a90f12989651) Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.umd.js))
+- 2026-12-24 14:03:58.047 UTC [failure] (case dea0363c3c27) Tirion did not produce a fix (timeout)
 
 ## Crash and resume
 
@@ -538,11 +549,11 @@ No crashes, no resumes.
 
 ## Numbers
 
-- Shift length: 0 hours
+- Shift length: 17.8 hours
 - Cases found: 60
-- Confirmed: 50
+- Confirmed: 51
 - Merged: 0
 - Need you: 3
 - Not reproduced: 8
-- Failed: 47
+- Failed: 48
 - Cost: n/a
