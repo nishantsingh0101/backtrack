@@ -7,6 +7,7 @@ import type { Case } from '../cases/model.js';
 import { caseId as makeCaseId } from '../cases/model.js';
 import type { SonarClient } from '../sonar/client.js';
 import { parseLiteral } from '../regex/parseLiteral.js';
+import { resolveBin } from '../util/bin.js';
 import { checkRegex } from '../regex/checkRegex.js';
 import { timeAttack } from '../regex/timeAttack.js';
 import { growthCurve, buildAttackString } from '../regex/growthCurve.js';
@@ -93,6 +94,27 @@ export function detectReachability(sourceText: string, patternLine?: number): { 
 async function readFileSafe(filePath: string): Promise<string | null> {
   try {
     return await fs.readFile(filePath, 'utf8');
+  } catch {
+    return null;
+  }
+}
+
+function getTrackedFiles(localPath: string): Set<string> | null {
+  try {
+    const r = spawnSync(resolveBin('git'), ['ls-files', '-z'], {
+      cwd: localPath,
+      encoding: 'utf8',
+    });
+    if (r.error || r.status !== 0) {
+      return null;
+    }
+    const out = typeof r.stdout === 'string' ? r.stdout : '';
+    const tracked = new Set<string>();
+    for (const entry of out.split('\0')) {
+      if (entry.length === 0) continue;
+      tracked.add(entry.replace(/\\/g, '/'));
+    }
+    return tracked;
   } catch {
     return null;
   }
@@ -468,6 +490,7 @@ export async function scout(
   const seen = new Set<string>();
 
   // 1) Sonar issues
+  const trackedFiles = getTrackedFiles(target.localPath);
   try {
     const issues = await sonar.issues(target.sonarProjectKey, [
       'javascript:S5852',
@@ -477,6 +500,10 @@ export async function scout(
     ]);
     for (const issue of issues) {
       const file = extractComponentPath(issue.component);
+      const normalizedFile = file.replace(/\\/g, '/');
+      if (trackedFiles !== null && !trackedFiles.has(normalizedFile)) {
+        continue;
+      }
       const line = issue.line ?? lineFromMessage(issue.message);
       const extracted = extractRegexFromMessage(issue.message);
       const textRange = (issue as { textRange?: SonarTextRange }).textRange;

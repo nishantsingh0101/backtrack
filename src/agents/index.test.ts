@@ -3,8 +3,10 @@ import assert from 'node:assert';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { detectReachability, scout, prosecute, witness, createCrew, extractRegexLiteralFromSource } from './index.js';
 import type { Case } from '../cases/model.js';
+import { resolveBin } from '../util/bin.js';
 
 function makeCase(overrides: Partial<Case> = {}): Case {
   return {
@@ -362,6 +364,109 @@ test('scout local scan skips test files, test dirs, and comment-only regex liter
     assert.strictEqual(cases.length, 1);
     assert.strictEqual(cases[0]?.file, 'src/a.ts');
     assert.strictEqual(cases[0]?.source, 'scan');
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('scout skips sonar issues in files not tracked by git', async () => {
+  // Arrange
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'bt-scout-gitignore-'));
+  try {
+    const git = resolveBin('git');
+    const init = spawnSync(git, ['init'], { cwd: dir, encoding: 'utf-8' });
+    assert.strictEqual(init.status, 0, init.stderr);
+    assert.strictEqual(
+      spawnSync(git, ['config', 'user.email', 'test@example.com'], { cwd: dir, encoding: 'utf-8' }).status,
+      0,
+    );
+    assert.strictEqual(
+      spawnSync(git, ['config', 'user.name', 'Test'], { cwd: dir, encoding: 'utf-8' }).status,
+      0,
+    );
+
+    await fs.mkdir(path.join(dir, 'src'), { recursive: true });
+    await fs.mkdir(path.join(dir, 'lib'), { recursive: true });
+    await fs.writeFile(path.join(dir, 'src', 'a.ts'), "const r = /^(a+)+$/;\n", 'utf8');
+    await fs.writeFile(path.join(dir, 'lib', 'b.js'), "const r = /^(a+)+$/;\n", 'utf8');
+    await fs.writeFile(path.join(dir, '.gitignore'), "lib/\n", 'utf8');
+
+    assert.strictEqual(spawnSync(git, ['add', 'src/a.ts', '.gitignore'], { cwd: dir, encoding: 'utf-8' }).status, 0);
+    assert.strictEqual(
+      spawnSync(git, ['commit', '-m', 'init'], { cwd: dir, encoding: 'utf-8' }).status,
+      0,
+    );
+
+    const sonar = {
+      async issues() {
+        return [
+          {
+            key: 'ISSUE-TRACKED',
+            rule: 'javascript:S5852',
+            severity: 'CRITICAL',
+            status: 'OPEN',
+            message: 'Fix this regex /^(a+)+$/',
+            component: 'proj:src/a.ts',
+            line: 1,
+          },
+          {
+            key: 'ISSUE-UNTRACKED',
+            rule: 'javascript:S5852',
+            severity: 'CRITICAL',
+            status: 'OPEN',
+            message: 'Fix this regex /^(a+)+$/',
+            component: 'proj:lib/b.js',
+            line: 1,
+          },
+        ] as unknown[];
+      },
+    } as unknown as import('../sonar/client.ts').SonarClient;
+
+    // Act
+    const cases = await scout(sonar, { repo: 'owner/repo', sonarProjectKey: 'proj', localPath: dir });
+
+    // Assert
+    const sonarCases = cases.filter((c) => c.source === 'sonar');
+    assert.deepStrictEqual(
+      sonarCases.map((c) => ({ file: c.file, key: c.sonarIssueKey })),
+      [{ file: 'src/a.ts', key: 'ISSUE-TRACKED' }],
+    );
+    assert.strictEqual(cases.some((c) => c.sonarIssueKey === 'ISSUE-UNTRACKED'), false);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('scout keeps sonar issues when localPath is not a git repository', async () => {
+  // Arrange
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'bt-scout-nogit-'));
+  try {
+    await fs.mkdir(path.join(dir, 'src'), { recursive: true });
+    await fs.writeFile(path.join(dir, 'src', 'a.ts'), "const r = /^(a+)+$/;\n", 'utf8');
+
+    const sonar = {
+      async issues() {
+        return [
+          {
+            key: 'ISSUE-NOGIT',
+            rule: 'javascript:S5852',
+            severity: 'CRITICAL',
+            status: 'OPEN',
+            message: 'Fix this regex /^(a+)+$/',
+            component: 'proj:src/a.ts',
+            line: 1,
+          },
+        ] as unknown[];
+      },
+    } as unknown as import('../sonar/client.ts').SonarClient;
+
+    // Act
+    const cases = await scout(sonar, { repo: 'owner/repo', sonarProjectKey: 'proj', localPath: dir });
+
+    // Assert
+    assert.strictEqual(cases.length, 1);
+    assert.strictEqual(cases[0]?.file, 'src/a.ts');
+    assert.strictEqual(cases[0]?.sonarIssueKey, 'ISSUE-NOGIT');
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
   }
