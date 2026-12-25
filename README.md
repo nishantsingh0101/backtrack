@@ -279,7 +279,7 @@ Hash chaining was added on 25 Dec 2026, after the official run, so the logs of 2
 [`src/run/log.ts`](src/run/log.ts), [`src/run/verify-log.ts`](src/run/verify-log.ts).
 
 ### Tests
-233 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
+248 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
 journal and resume, claim waits, the fixer and its retry, the GitHub and SonarQube clients, the decision rules, and
 the report and website rendering. Run them with:
 
@@ -329,13 +329,22 @@ node dist/cli.js doctor        # checks Node, Tirion, gh auth and the SonarQube 
 
 **Run**
 ```bash
-node dist/cli.js run --until 07:00             # the night shift; safe to kill at any time
+npm run night -- --until 07:00                 # the unattended night: doctor checks, then the run under a supervisor
+npm run status                                 # what the newest night is doing now; safe while it runs
+node dist/cli.js run --until 07:00             # the night shift without the supervisor; safe to kill at any time
 node dist/cli.js run --dry-run --max-cases 2   # try it: no push, no pull requests
 node dist/cli.js drill                         # pull-the-plug test: kills a run mid-case and resumes it
 node dist/cli.js report 2026-12-23             # rebuild the morning report for a night
 node dist/cli.js site                          # build the website from runs/ into site/
 node dist/cli.js verify-log --all runs         # check the hash chain of every night's events.jsonl
 ```
+
+**Leave it running.** `npm run night` is what to start before going to bed. It runs `doctor` first and stops if
+anything is missing. It fixes the night's name once, so a restart after midnight continues the same night folder,
+and starts the run as a child process. If the run crashes or is killed before the stop time, the supervisor waits
+15 seconds and starts it again (up to 20 times), and the Omega journal resumes it without redoing finished steps
+(`SUPERVISOR_RESTART` in the log). It also keeps the computer from sleeping while it runs (Windows
+`SetThreadExecutionState`, `caffeinate` on macOS, `systemd-inhibit` on Linux) and changes no system settings.
 
 ### Configuration
 
