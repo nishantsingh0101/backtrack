@@ -473,7 +473,11 @@ test("buildTaskMarkdown includes Tools section with required guidance", () => {
     caseDir: "/tmp/case",
   });
   assert.match(md, /## Tools/);
-  assert.match(md, /run `node` to time/);
+  assert.match(md, /Never run the original regex on the attack string or on any input longer than 30 characters/);
+  assert.match(md, /Do not time anything/);
+  assert.match(md, /Make the edit first/);
+  assert.match(md, /Aim to finish in under 5 minutes/);
+  assert.doesNotMatch(md, /time the old and new regex on the attack string/);
   assert.match(md, /must not run `npm install`/);
   assert.match(md, /must not use the network/);
   assert.match(md, /must not commit/);
