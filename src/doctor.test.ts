@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
 
 import {
@@ -9,6 +11,9 @@ import {
   loadDotEnvIfPresent,
   type DoctorCheck,
 } from "./doctor.js";
+
+// Platform-neutral absolute path for testing
+const fakeBin = path.join(os.tmpdir(), "tools", process.platform === "win32" ? "tirion.exe" : "tirion");
 
 test("checkNodeVersion accepts Node 22.18.0", () => {
   const result = checkNodeVersion("v22.18.0");
@@ -53,22 +58,22 @@ test("formatDoctorTable renders a stable table", () => {
 
 test("checkTirionBinary uses TIRION_BIN absolute path when it exists", () => {
   const result = checkTirionBinary(
-    { TIRION_BIN: "C:/tools/tirion.exe" },
+    { TIRION_BIN: fakeBin },
     () => {
       throw new Error("runner should not be called for existing absolute TIRION_BIN");
     },
-    (path) => path === "C:/tools/tirion.exe",
+    (p) => p === fakeBin,
   );
   assert.deepEqual(result, {
     name: "tirion",
     status: "ok",
-    detail: "C:/tools/tirion.exe",
+    detail: fakeBin,
   });
 });
 
 test("checkTirionBinary fails when absolute TIRION_BIN is missing", () => {
   const result = checkTirionBinary(
-    { TIRION_BIN: "C:/tools/tirion.exe" },
+    { TIRION_BIN: fakeBin },
     () => {
       throw new Error("runner should not be called for absolute TIRION_BIN");
     },
