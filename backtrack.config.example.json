@@ -10,5 +10,12 @@
   "attackTimeoutMs": 2000,
   "slowMs": 100,
   "fixedMs": 10,
-  "fuzzCount": 20000
+  "fuzzCount": 20000,
+  "refixRounds": 2,
+  "models": [
+    { "profile": "nvidia", "model": "poolside/laguna-xs-2.1" },
+    { "profile": "nvidia", "model": "nvidia/nemotron-3.5-super-vl-120b-a12b" },
+    { "profile": "nvidia", "model": "qwen/qwen4-35b-a3b" },
+    { "profile": "freeai", "model": "cheaperinference/glyph-cluster" }
+  ]
 }

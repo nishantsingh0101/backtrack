@@ -11,6 +11,7 @@ import {
   LocalSandbox,
 } from "@future-agi/omega-core";
 import type { Case } from "../cases/model.js";
+import type { ModelRotation, ModelEntry } from "./models.js";
 import { extractRegexLiteralFromSource, extractRegexLiteralsFromLine } from "../agents/index.js";
 
 export interface FixResultShape {
@@ -23,10 +24,13 @@ export interface FixResultShape {
   attempts: number;
   changedFiles: string[];
   error?: string;
+  model?: string;
 }
 
 const TIRION_TIMEOUT_MS = 900_000;
 const TASK_PREVIEW_LIMIT = 120;
+
+
 
 export interface TirionRunInput {
   caseRecord: Case;
@@ -40,6 +44,7 @@ export interface TirionRunInput {
   sonarRule?: string;
   sonarIssueKey?: string;
   sourceLineText?: string;
+  rotation?: ModelRotation;
 }
 
 export interface TirionRunOutput {
@@ -128,6 +133,14 @@ function extractSourceLineText(worktree: string, file: string, line: number): st
   } catch {
     return '';
   }
+}
+
+export function modelArgs(rotation?: ModelRotation): string[] {
+  if (!rotation) {
+    return [];
+  }
+  const current = rotation.current();
+  return ["--build-provider-profile", current.profile, "--build-base-model", current.model];
 }
 
 export function buildTaskMarkdown(input: TirionRunInput): string {
@@ -690,7 +703,7 @@ export async function runTirionOnce(input: TirionRunInput): Promise<TirionRunOut
     supervisorId: `fixer-${input.caseRecord.id}`,
   });
 
-  const tirionArgs = [
+  const tirionArgs: string[] = [
     "--prompt",
     `@${taskPath}`,
     "--format",
@@ -704,6 +717,10 @@ export async function runTirionOnce(input: TirionRunInput): Promise<TirionRunOut
     "--cd",
     input.worktree,
   ];
+  
+  // Add model rotation args if rotation is provided
+  const modelArg = input.rotation ? input.rotation.current() : undefined;
+  tirionArgs.push(...modelArgs(input.rotation));
   const resolved = resolveCommandAndArgs(tirionBin, tirionArgs);
 
   const profile = createShellSubagentProfile({
@@ -844,6 +861,7 @@ export async function runTirionOnce(input: TirionRunInput): Promise<TirionRunOut
     attempts: 1,
     changedFiles,
     ...(finalError ? { error: finalError } : {}),
+    ...(modelArg ? { model: `${modelArg.profile}/${modelArg.model}` } : {}),
   };
 
   const resultPath = path.join(caseDir, "tirion-result.json");
@@ -861,6 +879,7 @@ export async function runTirionOnce(input: TirionRunInput): Promise<TirionRunOut
     stdout: stdout.slice(0, 20_000),
     stderr: stderr.slice(0, 20_000),
     parsed,
+    ...(modelArg ? { model: `${modelArg.profile}/${modelArg.model}` } : {}),
   };
   fs.writeFileSync(resultPath, JSON.stringify(payload, null, 2) + "\n", "utf-8");
 

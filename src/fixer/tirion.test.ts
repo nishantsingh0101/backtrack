@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { extractChangedFilesFromText, readRegexFromFile } from './tirion.js';
+import { extractChangedFilesFromText, readRegexFromFile, modelArgs } from './tirion.js';
+import { ModelRotation } from './models.js';
 
 function makeTempFile(content: string, fileName = 'target.ts'): { dir: string; file: string } {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'backtrack-tirion-'));
@@ -233,4 +234,13 @@ test('extractChangedFilesFromText differential random (5000)', () => {
     const actual = extractChangedFilesFromText(input);
     assert.deepEqual(actual, expected, `iter=${i} input=${JSON.stringify(input)}`);
   }
+});
+
+test('modelArgs returns empty array when rotation is undefined', () => {
+  assert.deepEqual(modelArgs(undefined), []);
+});
+
+test('modelArgs returns provider profile and model from current rotation entry', () => {
+  const rotation = new ModelRotation([{ profile: 'nvidia', model: 'poolside/laguna-xs-2.1' }]);
+  assert.deepEqual(modelArgs(rotation), ['--build-provider-profile', 'nvidia', '--build-base-model', 'poolside/laguna-xs-2.1']);
 });

@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import type { Case } from "../cases/model.js";
 import { runTirionOnce, type TirionRunInput } from "./tirion.js";
 import { resolveBin } from "../util/bin.js";
+import { classifyOutcome, type ModelRotation, type ModelEntry, type RunOutcome } from "./models.js";
 
 export interface FixInput {
   caseRecord: Case;                 // from src/cases/model.ts
@@ -15,6 +16,8 @@ export interface FixInput {
   retryFacts?: string;              // set on the single retry: what failed last time
   sonarRule?: string;               // e.g. typescript:S8786
   sonarIssueKey?: string;           // the Sonar issue key
+  rotation?: ModelRotation;       // optional model rotation controller
+  onModelSwitch?: (info: { from: ModelEntry; to: ModelEntry; reason: 'quota' | 'timeouts' }) => void;  // callback when model switches
 }
 
 export interface FixResult {
@@ -27,6 +30,7 @@ export interface FixResult {
   attempts: number;
   changedFiles: string[];
   error?: string;
+  model?: string;                   // label of the model used for this result
 }
 
 function resetFlaggedFile(worktree: string, flaggedFile: string): void {
@@ -160,7 +164,7 @@ async function persistStableResult(
 }
 
 export async function fixWithTirion(input: FixInput): Promise<FixResult> {
-  const firstInput: TirionRunInput = {
+  let currentInput: TirionRunInput = {
     caseRecord: input.caseRecord,
     worktree: input.worktree,
     attackPreview: input.attackPreview,
@@ -171,36 +175,66 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
     caseDir: caseDirFor(input, 1),
     sonarRule: input.sonarRule,
     sonarIssueKey: input.sonarIssueKey,
+    rotation: input.rotation,
   };
 
-  const first = await runTirionOnce(firstInput);
-  const firstRecord = readAttemptRecord(firstInput.caseDir, 1, first.result);
+  let attempts: AttemptRecord[] = [];
+  let lastResult: FixResult | undefined;
+  let lastRecord: AttemptRecord | undefined;
+  let attemptNum = 1;
 
-  if (first.result.ok || !isRetryable(first.result) || input.retryFacts) {
-    const finalResult: FixResult = { ...first.result, attempts: 1 };
-    await persistStableResult(input, finalResult, [firstRecord]);
+  const runAttempt = async (): Promise<FixResult> => {
+    const result = await runTirionOnce(currentInput);
+    const record = readAttemptRecord(currentInput.caseDir, attemptNum, result.result);
+    attempts.push(record);
+    lastResult = result.result;
+    lastRecord = record;
+    return result.result;
+  };
+
+  const first = await runAttempt();
+
+  // Report model switch if rotation is set
+  if (input.rotation && first.model) {
+    const switchInfo = input.rotation.report(classifyOutcome({ ...first }));
+    if (switchInfo.switched && input.onModelSwitch) {
+      input.onModelSwitch({ from: switchInfo.from!, to: switchInfo.to!, reason: switchInfo.reason! });
+    }
+  }
+
+  if (first.ok || !isRetryable(first) || input.retryFacts) {
+    const finalResult: FixResult = { ...first, attempts: 1 };
+    await persistStableResult(input, finalResult, attempts);
     return finalResult;
   }
 
   // Reset the flagged file before retry so attempt 2 starts from a clean state.
   resetFlaggedFile(input.worktree, input.caseRecord.file);
 
-  const retryInput: TirionRunInput = {
-    ...firstInput,
-    retryFacts: makeRetryFacts(first.result),
-    caseDir: caseDirFor(input, 2),
+  attemptNum = 2;
+  currentInput = {
+    ...currentInput,
+    retryFacts: makeRetryFacts(first),
+    caseDir: caseDirFor(input, attemptNum),
   };
 
-  const second = await runTirionOnce(retryInput);
-  const secondRecord = readAttemptRecord(retryInput.caseDir, 2, second.result);
+  const second = await runAttempt();
 
-  const merged: FixResult = {
-    ...second.result,
+  // Report model switch after retry
+  if (input.rotation && second.model) {
+    const switchInfo = input.rotation.report(classifyOutcome({ ...second }));
+    if (switchInfo.switched && input.onModelSwitch) {
+      input.onModelSwitch({ from: switchInfo.from!, to: switchInfo.to!, reason: switchInfo.reason! });
+    }
+  }
+
+  const finalResult: FixResult = {
+    ...second,
     attempts: 2,
   };
-  if (!merged.sessionId && first.result.sessionId) {
-    merged.sessionId = first.result.sessionId;
+  if (!finalResult.sessionId && first.sessionId) {
+    finalResult.sessionId = first.sessionId;
   }
-  await persistStableResult(input, merged, [firstRecord, secondRecord]);
-  return merged;
+  await persistStableResult(input, finalResult, attempts);
+  return finalResult;
 }

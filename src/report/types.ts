@@ -79,6 +79,7 @@ export interface ReportCase {
   evidenceDir: string;
   refixRounds?: number;
   decidedAt?: string;
+  models?: string[];
 }
 
 export interface ReportEvent {
