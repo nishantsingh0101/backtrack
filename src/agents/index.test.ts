@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { detectReachability, scout, prosecute, witness, createCrew, extractRegexLiteralFromSource } from './index.js';
+import { detectReachability, scout, prosecute, witness, createCrew, extractRegexLiteralFromSource, scanLocalRegexes } from './index.js';
 import type { Case } from '../cases/model.js';
 import { resolveBin } from '../util/bin.js';
 
@@ -43,6 +43,34 @@ test('detectReachability labels internal when no input indicators found', () => 
 test('detectReachability labels unknown for empty source', () => {
   const r = detectReachability('', 1);
   assert.strictEqual(r.label, 'unknown');
+});
+
+test('scanLocalRegexes skips files that git does not track (ignored build output)', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'bt-scan-git-'));
+  try {
+    const run = (args: string[], cwd: string) => {
+      const r = spawnSync(resolveBin('git'), args, { cwd, encoding: 'utf8' });
+      assert.strictEqual(r.status, 0, `git ${args.join(' ')} failed: ${r.stderr || r.stdout}`);
+    };
+    run(['init'], dir);
+    run(['config', 'user.email', 'test@example.com'], dir);
+    run(['config', 'user.name', 'Test'], dir);
+
+    await fs.mkdir(path.join(dir, 'src'), { recursive: true });
+    await fs.mkdir(path.join(dir, 'lib'), { recursive: true });
+    await fs.writeFile(path.join(dir, '.gitignore'), 'lib/\n');
+    await fs.writeFile(path.join(dir, 'src', 'a.js'), 'const re = /(a+)+$/;\n');
+    await fs.writeFile(path.join(dir, 'lib', 'b.js'), 'const re = /(a+)+$/;\n');
+
+    run(['add', '.gitignore', 'src/a.js'], dir);
+    run(['commit', '-m', 'init'], dir);
+
+    const cases = await scanLocalRegexes(dir, 'owner/repo');
+    const files = cases.map((c) => c.file).sort();
+    assert.deepStrictEqual(files, ['src/a.js']);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
 });
 
 test('prosecute confirms a catastrophic backtracking regex', async () => {

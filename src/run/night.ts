@@ -536,6 +536,7 @@ export async function runNight(opts: {
     caseEntry.decidedAt = nowFn().toISOString();
     upsertCase(report, caseEntry);
     recomputeCounts(report);
+    writeDecided(caseEntry);
     writeNightLog(nightDir, `CASE_BUDGET case=${caseEntry.id} spent=${spent.toFixed(2)} cap=${cap.toFixed(2)}`);
     addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: caseEntry.id, text: `Case budget exceeded: spent $${spent.toFixed(2)} of $${cap.toFixed(2)}` });
   };
@@ -544,6 +545,15 @@ export async function runNight(opts: {
     if (cost <= 0) return;
     caseEntry.costUsd = (caseEntry.costUsd ?? 0) + cost;
     report.costUsd = (report.costUsd ?? 0) + cost;
+  };
+
+  const decidedCases = new Set<string>();
+  const writeDecided = (caseEntry: ReportCase): void => {
+    if (decidedCases.has(caseEntry.id)) return;
+    decidedCases.add(caseEntry.id);
+    const reasons = (caseEntry.reasons ?? []).join('; ').slice(0, 200);
+    writeNightLog(nightDir, `DECIDED case=${caseEntry.id} decision=${caseEntry.decision} reasons=${reasons}`);
+    writeEventJsonl(nightDir, { event: 'DECIDED', caseId: caseEntry.id, decision: caseEntry.decision, reasons: caseEntry.reasons ?? [] });
   };
 
   const runOneCase = async (c: Case): Promise<'done' | 'transient' | 'stopped'> => {
@@ -562,6 +572,7 @@ export async function runNight(opts: {
       caseEntry.reasons = [];
       caseEntry.decidedAt = nowFn().toISOString();
       upsertCase(report, caseEntry);
+      writeDecided(caseEntry);
     }
     recomputeCounts(report);
     await saveAndRender();
@@ -637,6 +648,7 @@ export async function runNight(opts: {
               caseEntry.decision = 'not-reproduced';
               caseEntry.reasons = ['attack not reproduced'];
               caseEntry.decidedAt = nowFn().toISOString();
+              writeDecided(caseEntry);
             }
             upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
             return { result: prosecutionResult };
@@ -735,6 +747,7 @@ export async function runNight(opts: {
               caseEntry.gate = 'NONE';
               caseEntry.decidedAt = nowFn().toISOString();
               upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+              writeDecided(caseEntry);
               writeNightLog(nightDir, `FIX_FAILED case=${c.id} attempts=${fixResult.attempts} reason=${reason}`);
               addEvent(report, { at: new Date().toISOString(), kind: 'failure', caseId: c.id, text: reason });
               await saveAndRender();
@@ -902,6 +915,7 @@ export async function runNight(opts: {
               caseEntry.reasons = decisionResult.reasons;
               caseEntry.decidedAt = nowFn().toISOString();
               upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+              writeDecided(caseEntry);
               return { result: decisionResult, terminal: { kind: 'failed', reason: decisionResult.reasons[0] } };
             }
             if (state.prosecution && !state.prosecution.confirmed) {
@@ -910,6 +924,7 @@ export async function runNight(opts: {
               caseEntry.reasons = decisionResult.reasons;
               caseEntry.decidedAt = nowFn().toISOString();
               upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+              writeDecided(caseEntry);
               return { result: decisionResult };
             }
             const decisionResult = decide({
@@ -923,6 +938,7 @@ export async function runNight(opts: {
             caseEntry.reasons = decisionResult.reasons;
             caseEntry.decidedAt = nowFn().toISOString();
             upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+            writeDecided(caseEntry);
 
             if (!dryRun && state.pr) {
               if (decisionResult.decision === 'merged') {
@@ -968,7 +984,9 @@ export async function runNight(opts: {
       }
       caseEntry.decision = 'failed';
       caseEntry.reasons = [msg];
+      caseEntry.decidedAt = nowFn().toISOString();
       upsertCase(report, caseEntry); recomputeCounts(report);
+      writeDecided(caseEntry);
       addEvent(report, { at: new Date().toISOString(), kind: 'failure', caseId: c.id, text: msg });
       report.status = 'error';
       report.error = { agent: 'runner', message: msg, resumeCommand: `backtrack run --until 07:00` };

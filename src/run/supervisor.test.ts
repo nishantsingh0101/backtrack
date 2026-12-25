@@ -53,6 +53,49 @@ test("untilDeadlineLocal rolls to next day when time has passed", () => {
   assert.equal(d.getMinutes(), 0);
 });
 
+test("supervisor uses BACKTRACK_NIGHT from env when set (non-empty)", async () => {
+  const tmp = mkTmp();
+  const prev = process.env.BACKTRACK_NIGHT;
+  process.env.BACKTRACK_NIGHT = "x-night";
+  try {
+    const clock = makeClock("2026-01-02T20:00:00");
+    const spawnCalls: Array<{ cmd: string; args: string[]; env: NodeJS.ProcessEnv }> = [];
+    const spawnFn = ((cmd: string, args: string[], options: any) => {
+      if (String(cmd).toLowerCase().includes("powershell") || args.includes("-i") || args.includes("--what=idle:sleep")) {
+        return makeFakeChild() as unknown as ChildProcess;
+      }
+      const child = makeFakeChild();
+      spawnCalls.push({ cmd, args: [...args], env: { ...(options?.env ?? {}) } });
+      queueMicrotask(() => child.emitExit(0));
+      return child as unknown as ChildProcess;
+    }) as any;
+
+    const code = await runSupervisor({
+      until: "23:00",
+      configPath: "backtrack.config.json",
+      maxRestarts: 5,
+      runsDir: tmp,
+      spawnFn,
+      clock,
+      runDoctor: async () => 0,
+      nodeExec: "/fake/node",
+      cliEntrypoint: "/fake/dist/cli.js",
+      cwd: "/fake",
+      platform: "linux",
+    });
+
+    assert.equal(code, 0);
+    assert.equal(spawnCalls.length, 1);
+    assert.equal(spawnCalls[0].env.BACKTRACK_NIGHT, "x-night");
+    // night dir uses the env night name
+    assert.ok(fs.existsSync(path.join(tmp, "x-night", "night.log")));
+  } finally {
+    if (prev === undefined) delete process.env.BACKTRACK_NIGHT;
+    else process.env.BACKTRACK_NIGHT = prev;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 test("supervisor restarts after non-zero exit and passes same BACKTRACK_NIGHT each time", async () => {
   const tmp = mkTmp();
   try {

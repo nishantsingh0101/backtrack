@@ -144,20 +144,33 @@ function combineGatekeeperStatus(statuses: Map<string, StepStatus>): StepStatus 
   return "not-reached";
 }
 
-export function renderPipelineStrip(statuses: Map<string, StepStatus>): string {
+export function renderPipelineStrip(statuses: Map<string, StepStatus>, opts?: { decision?: string }): string {
   // Pre-compute statuses per box, enforcing "not reached after failure" rule.
+  // Reporter is derived from the case decision (not a journal step) and is not
+  // blocked by earlier pipeline failures.
   const resolved: StepStatus[] = [];
   let blocked = false;
   for (const step of PIPELINE_STEPS) {
-    if (blocked) {
-      resolved.push("not-reached");
-      continue;
-    }
     let status: StepStatus;
     if (step.stepIds.length === 0) {
       // Scout: done when the case exists.
       status = "done";
-    } else if (step.stepIds.length === 1) {
+      resolved.push(status);
+      continue;
+    }
+    if (step.label === "Reporter") {
+      // Reporter is not a journal step; it is done when the case has a final decision.
+      const decision = opts?.decision;
+      const final = typeof decision === "string" && decision.length > 0 && decision !== "pending" && decision !== "in_progress";
+      status = final ? "done" : "not-reached";
+      resolved.push(status);
+      continue;
+    }
+    if (blocked) {
+      resolved.push("not-reached");
+      continue;
+    }
+    if (step.stepIds.length === 1) {
       status = statuses.get(step.stepIds[0]) ?? "not-reached";
     } else {
       status = combineGatekeeperStatus(statuses);

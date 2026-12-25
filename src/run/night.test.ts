@@ -426,6 +426,64 @@ test('runNight skips witness and records Tirion failure reason when fix is not o
   }
 });
 
+test('runNight logs exactly one DECIDED line when witness rejects', async () => {
+  const tmp = mkTmpDir('backtrack-decided-');
+  const prevCwd = process.cwd();
+  const prevNight = process.env.BACKTRACK_NIGHT;
+  delete process.env.BACKTRACK_SIMULATE;
+  process.env.BACKTRACK_NIGHT = 'night-decided';
+  try {
+    process.chdir(tmp);
+    const configPath = writeConfig(tmp, { targets: [{ repo: 'owner/fork', sonarProjectKey: 'owner_fork', branch: 'main', testCmd: 'npm test', localPath: tmp }] });
+    const c = makeCase('dec1');
+    const scoutFn = async () => [c];
+    const now = () => new Date('2026-01-01T00:00:00Z');
+    const sleep = async () => {};
+    const prosecute = async () => ({ confirmed: true, beforeMs: 1200, attack: 'aaa', attackLength: 3, growth: [{ len: 10, ms: 100 }], reachability: { label: 'unknown', reason: 'x' } });
+    // Witness rejects: attack not fixed / not safe -> decide() will park as needs-human.
+    const witnessFn = async () => ({
+      safe: false,
+      attackFixed: false,
+      afterMs: 1200,
+      equivalence: { verdict: 'different' as const, examples: ['a'], reason: 'changed' },
+      testsPass: true,
+      newSource: '(a+)+$',
+    });
+    const fixWithTirion = async () => ({ ok: true, newSource: '(a+)+$', newFlags: '', sessionId: 's1', outcome: 'fixed', exitCode: 0, attempts: 1, changedFiles: ['src/a.ts'] });
+    const createSonar = () => ({ issues: async () => [], gate: async () => 'NONE' as const, waitForAnalysis: async () => 'NONE' as const });
+    const createGit = () => ({
+      fetch() {}, checkout() {}, runGit() { return ''; }, worktreeAdd() {}, worktreeRemove() {}, forCwd() { return this; },
+      commit() {}, push() {}, openPr() { return { number: 1, url: 'u', headRefName: 'b', title: 't' }; },
+      merge() {}, label() {}, comment() {},
+    } as any);
+
+    await runNight({ configPath, dryRun: true }, {
+      now, sleep, scout: scoutFn as any, prosecute: prosecute as any, witness: witnessFn as any,
+      fixWithTirion: fixWithTirion as any, createSonar: createSonar as any, createGit: createGit as any,
+      writeMorningReport: async () => ({ htmlPath: '', mdPath: '' }) as any,
+    });
+
+    const log = fs.readFileSync(path.join(tmp, 'runs', 'night-decided', 'night.log'), 'utf8');
+    const decidedLines = log.split(/\r?\n/).filter((l) => l.includes('DECIDED case=dec1'));
+    assert.strictEqual(decidedLines.length, 1);
+    assert.match(decidedLines[0], /DECIDED case=dec1 decision=/);
+    assert.match(decidedLines[0], /reasons=/);
+
+    const events = fs.readFileSync(path.join(tmp, 'runs', 'night-decided', 'events.jsonl'), 'utf8')
+      .trim().split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
+    const decidedEvents = events.filter((e: any) => e.event === 'DECIDED' && e.caseId === 'dec1');
+    assert.strictEqual(decidedEvents.length, 1);
+    assert.strictEqual(typeof decidedEvents[0].decision, 'string');
+    assert.ok(decidedEvents[0].decision.length > 0);
+    assert.ok(Array.isArray(decidedEvents[0].reasons));
+  } finally {
+    process.chdir(prevCwd);
+    if (prevNight === undefined) delete process.env.BACKTRACK_NIGHT;
+    else process.env.BACKTRACK_NIGHT = prevNight;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 test('runNight records witness.json with testsOutput and exit code', async () => {
   const tmp = mkTmpDir('backtrack-witnessout-');
   const prevCwd = process.cwd();
