@@ -113,4 +113,5 @@ export interface NightReport {
   budget?: NightBudget;
   maxUsdPerNight?: number;
   maxUsdPerCase?: number;
+  tirionAttempts?: number;
 }
