@@ -1,0 +1,480 @@
+{
+  "night": "2026-12-25",
+  "status": "error",
+  "startedAt": "2026-12-25T08:05:14.831Z",
+  "shiftHours": 0,
+  "targets": [
+    {
+      "repo": "nishantsingh0101/dayjs",
+      "sonarProjectKey": "nishantsingh0101_dayjs"
+    }
+  ],
+  "counts": {
+    "found": 8,
+    "confirmed": 8,
+    "merged": 0,
+    "needsYou": 0,
+    "notReproduced": 0,
+    "failed": 8
+  },
+  "cases": [
+    {
+      "id": "ec798deddb96",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/constant.js",
+      "line": 30,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8ECQI5wpabIpoAWD",
+      "before": "\\[([^\\]]+)]|YYYY|YY|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS",
+      "after": "\\[([^\\]]+)]|YYYY|YY|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS",
+      "attackLength": 50000,
+      "beforeMs": 466.465,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.3758000000000017
+        },
+        {
+          "len": 5000,
+          "ms": 4.841299999999997
+        },
+        {
+          "len": 20000,
+          "ms": 68.02109999999999
+        },
+        {
+          "len": 50000,
+          "ms": 454.5986
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "git worktree add failed: Preparing worktree (checking out 'backtrack/ec798deddb96')\nfatal: 'backtrack/ec798deddb96' is already used by worktree at 'D:/backtrack-dryruns/drill/worktrees/dayjs/ec798deddb96'"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-25\\cases\\ec798deddb96"
+    },
+    {
+      "id": "4fe62fe93480",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/duration/index.js",
+      "line": 13,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8EBTI5wpabIpoAV_",
+      "before": "\\[([^\\]]+)]|YYYY|YY|Y|M{1,2}|D{1,2}|H{1,2}|m{1,2}|s{1,2}|SSS",
+      "after": "\\[([^\\]]+)]|YYYY|YY|Y|M{1,2}|D{1,2}|H{1,2}|m{1,2}|s{1,2}|SSS",
+      "attackLength": 50000,
+      "beforeMs": 921.6166,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.3689
+        },
+        {
+          "len": 5000,
+          "ms": 8.162200000000002
+        },
+        {
+          "len": 20000,
+          "ms": 165.7757
+        },
+        {
+          "len": 50000,
+          "ms": 888.7278
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (ctrl+c stops waiting and closes the session tirion: incomplete after 1m 35s, 5 tool calls, 1 failed, 1 file, gemini-2.5-flash, 108,362 input and 642 output tokens, $0.01, session sess_8b1a9f2c753c767c)"
+      ],
+      "tirionSessionId": "sess_8b1a9f2c753c767c",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25\\cases\\4fe62fe93480",
+      "decidedAt": "2026-12-25T08:08:42.225Z"
+    },
+    {
+      "id": "c32d39ae33a9",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/customParseFormat/index.js",
+      "line": 12,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8EABI5wpabIpoAV8",
+      "before": "\\d*[^-_:/,()\\s\\d]+",
+      "after": "\\d*[^-_:/,()\\s\\d]+",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.770699999999998
+        },
+        {
+          "len": 5000,
+          "ms": 21.9616
+        },
+        {
+          "len": 20000,
+          "ms": 367.2962
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (mat.test.js tirion: incomplete after 5m 39s, 46 tool calls, 5 failed, 1 file, gemini-2.5-flash, 886,701 input and 2,661 output tokens, $0.06, session sess_c4d56a0d0034994c warning: stopped early becau)"
+      ],
+      "tirionSessionId": "sess_c4d56a0d0034994c",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25\\cases\\c32d39ae33a9",
+      "decidedAt": "2026-12-25T08:19:49.808Z"
+    },
+    {
+      "id": "839bd12816a4",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/advancedFormat/index.js",
+      "line": 15,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8D-tI5wpabIpoAV7",
+      "before": "\\[([^\\]]+)]|Q|wo|ww|w|WW|W|zzz|z|gggg|GGGG|Do|X|x|k{1,2}|S",
+      "after": "\\[([^\\]]+)]|Q|wo|ww|w|WW|W|zzz|z|gggg|GGGG|Do|X|x|k{1,2}|S",
+      "attackLength": 50000,
+      "beforeMs": 560.2237,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.2881
+        },
+        {
+          "len": 5000,
+          "ms": 4.7742
+        },
+        {
+          "len": 20000,
+          "ms": 85.97370000000001
+        },
+        {
+          "len": 50000,
+          "ms": 493.5385
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (test.js tirion: incomplete after 3m 45s, 31 tool calls, 7 incomplete, 1 file, gemini-2.5-flash, 584,551 input and 3,402 output tokens, $0.06, session sess_7471d743054deaf9 warning: stopped early becau)"
+      ],
+      "tirionSessionId": "sess_7471d743054deaf9",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25\\cases\\839bd12816a4",
+      "decidedAt": "2026-12-25T08:25:28.482Z"
+    },
+    {
+      "id": "9af0501c21f9",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/localizedFormat/utils.js",
+      "line": 14,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8EAnI5wpabIpoAV-",
+      "before": "(\\[[^\\]]+])|(LTS?|l{1,4}|L{1,4})",
+      "after": "(\\[[^\\]]*])|(LTS?|l{1,4}|L{1,4})",
+      "attackLength": 50000,
+      "beforeMs": 1336.3799,
+      "afterMs": 1234.8923,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.46709999999999496
+        },
+        {
+          "len": 5000,
+          "ms": 15.836599999999997
+        },
+        {
+          "len": 20000,
+          "ms": 214.0385
+        },
+        {
+          "len": 50000,
+          "ms": 1117.7468
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "equivalent",
+        "examples": [],
+        "reason": "minimized DFAs are structurally equal"
+      },
+      "tests": "pass",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_8a5e0ed2327d6ea4",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-25\\cases\\9af0501c21f9",
+      "decidedAt": "2026-12-25T08:28:05.280Z"
+    },
+    {
+      "id": "dd9610f5785b",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/localizedFormat/utils.js",
+      "line": 3,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8EAnI5wpabIpoAV9",
+      "before": "(\\[[^\\]]+])|(MMMM|MM|DD|dddd)",
+      "after": "\\[[^\\]]+]|MMMM|MM|DD|dddd",
+      "attackLength": 50000,
+      "beforeMs": 422.4525,
+      "afterMs": 350.8556,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.3589999999999982
+        },
+        {
+          "len": 5000,
+          "ms": 3.3114999999999988
+        },
+        {
+          "len": 20000,
+          "ms": 75.38399999999999
+        },
+        {
+          "len": 50000,
+          "ms": 454.8732
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "equivalent",
+        "examples": [],
+        "reason": "minimized DFAs are structurally equal"
+      },
+      "tests": "pass",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_ef0e1ad50ed395a5",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-25\\cases\\dd9610f5785b",
+      "decidedAt": "2026-12-25T08:30:24.327Z"
+    },
+    {
+      "id": "d2561d623634",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/buddhistEra/index.js",
+      "line": 10,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8EB_I5wpabIpoAWC",
+      "before": "(\\[[^\\]]+])|BBBB|BB",
+      "after": "(\\[[^\\]]*])|BBBB|BB",
+      "attackLength": 50000,
+      "beforeMs": 730.7665,
+      "afterMs": 614.2758,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.6197000000000017
+        },
+        {
+          "len": 5000,
+          "ms": 10.4069
+        },
+        {
+          "len": 20000,
+          "ms": 167.4519
+        },
+        {
+          "len": 50000,
+          "ms": 576.5075999999999
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "equivalent",
+        "examples": [],
+        "reason": "minimized DFAs are structurally equal"
+      },
+      "tests": "pass",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_cf23cc0d735027ea",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25\\cases\\d2561d623634",
+      "decidedAt": "2026-12-25T08:36:14.035Z"
+    },
+    {
+      "id": "fbbad1593756",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "build/index.js",
+      "line": 14,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "\\/\\/ (.*) \\[",
+      "after": "\\/\\/ (.*) \\[",
+      "attackLength": 50000,
+      "beforeMs": 711.8421,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.2836999999999996
+        },
+        {
+          "len": 5000,
+          "ms": 8.150200000000002
+        },
+        {
+          "len": 20000,
+          "ms": 127.8424
+        },
+        {
+          "len": 50000,
+          "ms": 652.585
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (s --short tirion: incomplete after 7m 58s, 14 tool calls, 7 incomplete, 1 file, gemini-2.5-flash, 279,150 input and 672 output tokens, $0.05, session sess_3251122a1da40a51 warning: stopped early becau)"
+      ],
+      "tirionSessionId": "sess_3251122a1da40a51",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25\\cases\\fbbad1593756",
+      "decidedAt": "2026-12-25T08:46:31.799Z"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-25T08:05:21.409Z",
+      "kind": "failure",
+      "caseId": "ec798deddb96",
+      "text": "git worktree add failed: Preparing worktree (checking out 'backtrack/ec798deddb96')\nfatal: 'backtrack/ec798deddb96' is already used by worktree at 'D:/backtrack-dryruns/drill/worktrees/dayjs/ec798deddb96'"
+    },
+    {
+      "at": "2026-12-25T08:08:42.183Z",
+      "kind": "failure",
+      "caseId": "4fe62fe93480",
+      "text": "Tirion did not produce a fix (ctrl+c stops waiting and closes the session tirion: incomplete after 1m 35s, 5 tool calls, 1 failed, 1 file, gemini-2.5-flash, 108,362 input and 642 output tokens, $0.01, session sess_8b1a9f2c753c767c)"
+    },
+    {
+      "at": "2026-12-25T08:19:49.757Z",
+      "kind": "failure",
+      "caseId": "c32d39ae33a9",
+      "text": "Tirion did not produce a fix (mat.test.js tirion: incomplete after 5m 39s, 46 tool calls, 5 failed, 1 file, gemini-2.5-flash, 886,701 input and 2,661 output tokens, $0.06, session sess_c4d56a0d0034994c warning: stopped early becau)"
+    },
+    {
+      "at": "2026-12-25T08:25:28.440Z",
+      "kind": "failure",
+      "caseId": "839bd12816a4",
+      "text": "Tirion did not produce a fix (test.js tirion: incomplete after 3m 45s, 31 tool calls, 7 incomplete, 1 file, gemini-2.5-flash, 584,551 input and 3,402 output tokens, $0.06, session sess_7471d743054deaf9 warning: stopped early becau)"
+    },
+    {
+      "at": "2026-12-25T08:46:31.749Z",
+      "kind": "failure",
+      "caseId": "fbbad1593756",
+      "text": "Tirion did not produce a fix (s --short tirion: incomplete after 7m 58s, 14 tool calls, 7 incomplete, 1 file, gemini-2.5-flash, 279,150 input and 672 output tokens, $0.05, session sess_3251122a1da40a51 warning: stopped early becau)"
+    },
+    {
+      "at": "2026-12-25T09:01:35.690Z",
+      "kind": "note",
+      "caseId": "",
+      "text": "WATCH_TICK n=1 open_prs=0 retried=0 new_cases=0"
+    },
+    {
+      "at": "2026-12-25T09:16:52.736Z",
+      "kind": "note",
+      "caseId": "",
+      "text": "WATCH_TICK n=2 open_prs=0 retried=0 new_cases=0"
+    }
+  ],
+  "costUsd": 0,
+  "worst": {
+    "caseId": "c32d39ae33a9",
+    "inputLength": 50000,
+    "beforeMs": 2000,
+    "afterMs": 0
+  },
+  "error": {
+    "agent": "runner",
+    "message": "git worktree add failed: Preparing worktree (checking out 'backtrack/ec798deddb96')\nfatal: 'backtrack/ec798deddb96' is already used by worktree at 'D:/backtrack-dryruns/drill/worktrees/dayjs/ec798deddb96'",
+    "resumeCommand": "backtrack run --until 07:00"
+  }
+}

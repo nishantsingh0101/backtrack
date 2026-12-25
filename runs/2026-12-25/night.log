@@ -1,0 +1,34 @@
+2026-12-25T08:05:14.834Z NIGHT_START night=2026-12-25 dryRun=false
+2026-12-25T08:05:19.735Z TARGET_READY repo=nishantsingh0101/dayjs path=D:\backtrack-targets\dayjs branch=dev
+2026-12-25T08:05:21.412Z CASE_FAILED case=ec798deddb96 error=git worktree add failed: Preparing worktree (checking out 'backtrack/ec798deddb96')
+fatal: 'backtrack/ec798deddb96' is already used by worktree at 'D:/backtrack-dryruns/drill/worktrees/dayjs/ec798deddb96'
+2026-12-25T08:05:24.201Z WORKTREE_DEPS case=4fe62fe93480 linked=node_modules
+2026-12-25T08:05:24.202Z WORKTREE_READY case=4fe62fe93480 path=D:\backtrack-targets\.worktrees\dayjs\4fe62fe93480
+2026-12-25T08:08:42.183Z FIX_FAILED case=4fe62fe93480 attempts=2 reason=Tirion did not produce a fix (ctrl+c stops waiting and closes the session tirion: incomplete after 1m 35s, 5 tool calls, 1 failed, 1 file, gemini-2.5-flash, 108,362 input and 642 output tokens, $0.01, session sess_8b1a9f2c753c767c)
+2026-12-25T08:08:42.345Z WORKTREE_REMOVED case=4fe62fe93480 path=D:\backtrack-targets\.worktrees\dayjs\4fe62fe93480
+2026-12-25T08:08:48.059Z WORKTREE_DEPS case=c32d39ae33a9 linked=node_modules
+2026-12-25T08:08:48.059Z WORKTREE_READY case=c32d39ae33a9 path=D:\backtrack-targets\.worktrees\dayjs\c32d39ae33a9
+2026-12-25T08:19:49.756Z FIX_FAILED case=c32d39ae33a9 attempts=2 reason=Tirion did not produce a fix (mat.test.js tirion: incomplete after 5m 39s, 46 tool calls, 5 failed, 1 file, gemini-2.5-flash, 886,701 input and 2,661 output tokens, $0.06, session sess_c4d56a0d0034994c warning: stopped early becau)
+2026-12-25T08:19:50.292Z WORKTREE_REMOVED case=c32d39ae33a9 path=D:\backtrack-targets\.worktrees\dayjs\c32d39ae33a9
+2026-12-25T08:19:52.923Z WORKTREE_DEPS case=839bd12816a4 linked=node_modules
+2026-12-25T08:19:52.923Z WORKTREE_READY case=839bd12816a4 path=D:\backtrack-targets\.worktrees\dayjs\839bd12816a4
+2026-12-25T08:25:28.440Z FIX_FAILED case=839bd12816a4 attempts=2 reason=Tirion did not produce a fix (test.js tirion: incomplete after 3m 45s, 31 tool calls, 7 incomplete, 1 file, gemini-2.5-flash, 584,551 input and 3,402 output tokens, $0.06, session sess_7471d743054deaf9 warning: stopped early becau)
+2026-12-25T08:25:28.611Z WORKTREE_REMOVED case=839bd12816a4 path=D:\backtrack-targets\.worktrees\dayjs\839bd12816a4
+2026-12-25T08:25:32.148Z WORKTREE_DEPS case=9af0501c21f9 linked=node_modules
+2026-12-25T08:25:32.148Z WORKTREE_READY case=9af0501c21f9 path=D:\backtrack-targets\.worktrees\dayjs\9af0501c21f9
+2026-12-25T08:27:50.647Z WITNESS_START case=9af0501c21f9
+2026-12-25T08:28:05.397Z WORKTREE_REMOVED case=9af0501c21f9 path=D:\backtrack-targets\.worktrees\dayjs\9af0501c21f9
+2026-12-25T08:28:07.198Z WORKTREE_DEPS case=dd9610f5785b linked=node_modules
+2026-12-25T08:28:07.198Z WORKTREE_READY case=dd9610f5785b path=D:\backtrack-targets\.worktrees\dayjs\dd9610f5785b
+2026-12-25T08:30:12.656Z WITNESS_START case=dd9610f5785b
+2026-12-25T08:30:24.474Z WORKTREE_REMOVED case=dd9610f5785b path=D:\backtrack-targets\.worktrees\dayjs\dd9610f5785b
+2026-12-25T08:30:26.847Z WORKTREE_DEPS case=d2561d623634 linked=node_modules
+2026-12-25T08:30:26.848Z WORKTREE_READY case=d2561d623634 path=D:\backtrack-targets\.worktrees\dayjs\d2561d623634
+2026-12-25T08:36:01.617Z WITNESS_START case=d2561d623634
+2026-12-25T08:36:14.174Z WORKTREE_REMOVED case=d2561d623634 path=D:\backtrack-targets\.worktrees\dayjs\d2561d623634
+2026-12-25T08:36:16.443Z WORKTREE_DEPS case=fbbad1593756 linked=node_modules
+2026-12-25T08:36:16.443Z WORKTREE_READY case=fbbad1593756 path=D:\backtrack-targets\.worktrees\dayjs\fbbad1593756
+2026-12-25T08:46:31.749Z FIX_FAILED case=fbbad1593756 attempts=2 reason=Tirion did not produce a fix (s --short tirion: incomplete after 7m 58s, 14 tool calls, 7 incomplete, 1 file, gemini-2.5-flash, 279,150 input and 672 output tokens, $0.05, session sess_3251122a1da40a51 warning: stopped early becau)
+2026-12-25T08:46:31.979Z WORKTREE_REMOVED case=fbbad1593756 path=D:\backtrack-targets\.worktrees\dayjs\fbbad1593756
+2026-12-25T09:01:35.690Z WATCH_TICK n=1 open_prs=0 retried=0 new_cases=0
+2026-12-25T09:16:52.695Z WATCH_TICK n=2 open_prs=0 retried=0 new_cases=0
