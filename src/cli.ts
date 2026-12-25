@@ -8,8 +8,9 @@ import { runNight } from "./run/night.js";
 import { writeSite, writeMorningReport } from "./report/site.js";
 import { resolveBin } from "./util/bin.js";
 import { verifyLogFile } from "./run/verify-log.js";
+import { runDemo } from "./run/demo.js";
 
-const COMMANDS = ["run", "drill", "backtest", "report", "site", "doctor", "verify-log"] as const;
+const COMMANDS = ["run", "drill", "backtest", "report", "site", "doctor", "verify-log", "demo"] as const;
 export type Command = (typeof COMMANDS)[number];
 
 export type CommandOutcome =
@@ -18,10 +19,11 @@ export type CommandOutcome =
   | { kind: "doctor"; exitCode: number }
   | { kind: "run"; exitCode: number }
   | { kind: "drill"; exitCode: number }
+  | { kind: "demo"; exitCode: number }
   | { kind: "report"; exitCode: number }
   | { kind: "site"; exitCode: number }
   | { kind: "verify-log"; exitCode: number }
-  | { kind: "not-yet"; command: Exclude<Command, "doctor" | "run" | "drill" | "report" | "site" | "verify-log">; exitCode: number };
+  | { kind: "not-yet"; command: Exclude<Command, "doctor" | "run" | "drill" | "demo" | "report" | "site" | "verify-log">; exitCode: number };
 
 export function usage(): string {
   return [
@@ -34,6 +36,7 @@ export function usage(): string {
     "  report <night>                                                                  Render morning report for a night",
     "  site [--runs dir] [--out dir]                                                   Build static site from runs",
     "  verify-log [file | --all [runsDir]]   Check the hash chain of events.jsonl",
+    "  demo [--keep]                                                                   Run a keyless 2-minute demo (no network, no keys)",
     "  doctor                                                                          Check local environment",
   ].join("\n");
 }
@@ -59,6 +62,7 @@ export function getCommandOutcome(argv: string[]): CommandOutcome {
   if (command === "report") return { kind: "report", exitCode: 0 };
   if (command === "site") return { kind: "site", exitCode: 0 };
   if (command === "verify-log") return { kind: "verify-log", exitCode: 0 };
+  if (command === "demo") return { kind: "demo", exitCode: 0 };
 
   return { kind: "not-yet", command, exitCode: 0 };
 }
@@ -81,8 +85,14 @@ async function runCommand(argv: string[]): Promise<number> {
   const dryRun = hasFlag(argv, "--dry-run");
   const simulate = hasFlag(argv, "--simulate");
   if (simulate) process.env.BACKTRACK_SIMULATE = "1";
-  await runNight({ configPath, until, maxCases, dryRun });
-  return 0;
+  try {
+    await runNight({ configPath, until, maxCases, dryRun });
+    return 0;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(`backtrack run: ${message}`);
+    return 1;
+  }
 }
 
 async function reportCommand(argv: string[]): Promise<number> {
@@ -183,7 +193,7 @@ async function countOpenPrsForBranch(branch: string, cwd: string): Promise<numbe
 async function runNodeCli(args: string[], env: NodeJS.ProcessEnv): Promise<{ exitCode: number; stdout: string; stderr: string }> {
   const node = process.execPath;
   const cliEntrypoint = process.argv[1] ?? path.resolve("dist/cli.js");
-  const child = spawn(node, [cliEntrypoint, ...args], {
+  const child = spawn(node, cliSpawnArgs(cliEntrypoint, args), {
     cwd: process.cwd(),
     env,
     stdio: ["ignore", "pipe", "pipe"],
@@ -222,6 +232,15 @@ function formatVerifySingle(result: ReturnType<typeof verifyLogFile>): string {
     return `OK: ${result.lines} lines, chain intact (${result.chainedLines} chained, ${result.unchainedLines} written before hash chaining), first ${result.firstTime}, last ${result.lastTime}`;
   }
   return `OK: ${result.lines} lines, chain intact, first ${result.firstTime}, last ${result.lastTime}`;
+}
+
+function cliSpawnArgs(cliEntrypoint: string, commandArgs: string[]): string[] {
+  if (cliEntrypoint.endsWith(".ts")) {
+    // Running from source: re-use the current process exec args (e.g. --import tsx)
+    const execArgs = process.execArgv.filter((a) => a !== "--");
+    return [...execArgs, cliEntrypoint, ...commandArgs];
+  }
+  return [cliEntrypoint, ...commandArgs];
 }
 
 async function verifyLogCommand(argv: string[]): Promise<number> {
@@ -293,8 +312,9 @@ async function drillCommand(argv: string[]): Promise<number> {
 
   const node = process.execPath;
   const cliEntrypoint = process.argv[1] ?? path.resolve("dist/cli.js");
-  const runArgs = [cliEntrypoint, "run", "--config", configPath, "--max-cases", "1"];
-  if (simulate) runArgs.push("--simulate");
+  const runCliArgs = ["run", "--config", configPath, "--max-cases", "1"];
+  if (simulate) runCliArgs.push("--simulate");
+  const runArgs = cliSpawnArgs(cliEntrypoint, runCliArgs);
 
   // First run: real pipeline (simulate only when explicitly requested). Kill during witness.
   const child = spawn(node, runArgs, {
@@ -310,6 +330,7 @@ async function drillCommand(argv: string[]): Promise<number> {
   const deadline = Date.now() + waitMinutes * 60_000;
   let sawWitness = false;
   let sawDrillMarker = false;
+  let childExitedEarly: number | null = null;
   while (Date.now() < deadline) {
     const log = readTextIfExists(logPath);
     if (log.includes("DRILL_IN_WITNESS")) {
@@ -330,12 +351,25 @@ async function drillCommand(argv: string[]): Promise<number> {
       }
       break;
     }
+    if (child.exitCode !== null) {
+      childExitedEarly = child.exitCode;
+      break;
+    }
     await sleep(100);
   }
 
   if (!sawWitness) {
     killProcessTree(child.pid);
+    const nightLog = readTextIfExists(logPath);
+    const nightErrLine = nightLog.split(/\r?\n/).find((l) => l.includes("NIGHT_ERROR")) ?? "";
+    if (childExitedEarly !== null && childExitedEarly !== 0) {
+      const detail = nightErrLine.trim() || stderr.trim() || `child exited ${childExitedEarly}`;
+      console.error(`drill: night run failed before witness: ${detail}`);
+      if (stderr.trim() && stderr.trim() !== detail) console.error(stderr.trim());
+      return 1;
+    }
     console.error(`drill: did not observe witness step within ${waitMinutes} minute(s)`);
+    if (nightErrLine.trim()) console.error(nightErrLine.trim());
     if (stderr.trim()) console.error(stderr.trim());
     return 1;
   }
@@ -402,6 +436,10 @@ async function drillCommand(argv: string[]): Promise<number> {
   if (resumed.stderr.trim()) console.error(resumed.stderr.trim());
   if (resumed.stdout.trim()) console.log(resumed.stdout.trim());
   if (stderr.trim() && !pass) console.error(stderr.trim());
+  if (!pass) {
+    const failed = checks.filter((c) => !c.pass).map((c) => c.name).join(", ");
+    console.error(`drill: FAILED (${failed})`);
+  }
   return pass ? 0 : 1;
 }
 
@@ -430,6 +468,19 @@ async function main(argv: string[]): Promise<void> {
     case "drill":
       process.exitCode = await drillCommand(argv);
       return;
+    case "demo": {
+      const result = await runDemo({
+        keep: hasFlag(argv, "--keep"),
+        cliEntrypoint: process.argv[1] ?? path.resolve("dist/cli.js"),
+        nodeExec: process.execPath,
+        cwd: process.cwd(),
+        env: process.env,
+      });
+      process.stdout.write(result.stdout);
+      if (result.stderr.trim()) process.stderr.write(result.stderr.trim() + "\n");
+      process.exitCode = result.passed ? 0 : 1;
+      return;
+    }
     case "report":
       process.exitCode = await reportCommand(argv);
       return;
