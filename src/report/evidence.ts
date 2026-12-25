@@ -187,17 +187,24 @@ export function renderCaseTable(report: NightReport, opts: { casePageHref: (id: 
 </tr>`;
   });
 
+  // Helper to build chip HTML with zero-count styling
+  function makeChip(filter: string, label: string, count: number): string {
+    const emptyClass = count === 0 ? " evidence-filter-chip-empty" : "";
+    const ariaPressed = filter === "all" ? "true" : "false";
+    return `<button type="button" class="evidence-filter-chip${emptyClass}" data-filter="${filter}" aria-pressed="${ariaPressed}">${label} (${count})</button>`;
+  }
+  
   return `<div class="evidence-case-table-wrap">
   <div class="evidence-filter-bar">
     <div class="evidence-filter-chips">
-      <button type="button" class="evidence-filter-chip evidence-filter-chip-active" data-filter="all">All (${report.cases.length})</button>
-      <button type="button" class="evidence-filter-chip" data-filter="merged">Merged (${counts.merged})</button>
-      <button type="button" class="evidence-filter-chip" data-filter="needs-human">Needs you (${counts["needs-human"]})</button>
-      <button type="button" class="evidence-filter-chip" data-filter="failed">Failed (${counts.failed})</button>
-      <button type="button" class="evidence-filter-chip" data-filter="not-reproduced">Not reproduced (${counts["not-reproduced"]})</button>
-      <button type="button" class="evidence-filter-chip" data-filter="pending">In progress (${counts.pending})</button>
+      ${makeChip("all", "All", report.cases.length)}
+      ${makeChip("merged", "Merged", counts.merged)}
+      ${makeChip("needs-human", "Needs you", counts["needs-human"])}
+      ${makeChip("failed", "Failed", counts.failed)}
+      ${makeChip("not-reproduced", "Not reproduced", counts["not-reproduced"])}
+      ${makeChip("pending", "In progress", counts.pending)}
     </div>
-    <input type="text" class="evidence-filter-input" placeholder="Filter by file, regex or reason" />
+    <input type="text" class="evidence-filter-input" placeholder="Filter by file, regex or reason" aria-label="Filter cases" />
   </div>
   <table class="evidence-case-table">
     <thead>
@@ -216,6 +223,7 @@ export function renderCaseTable(report: NightReport, opts: { casePageHref: (id: 
       ${rows.join("\n")}
     </tbody>
   </table>
+  <p class="evidence-empty" hidden>No cases match this filter.</p>
 </div>
 
 <script>
@@ -223,9 +231,11 @@ export function renderCaseTable(report: NightReport, opts: { casePageHref: (id: 
   var chips = document.querySelectorAll('.evidence-filter-chip');
   var input = document.querySelector('.evidence-filter-input');
   var table = document.querySelector('.evidence-case-table tbody');
+  var emptyMsg = document.querySelector('.evidence-empty');
   
   function filterRows(filter, text) {
     var rows = table.querySelectorAll('tr');
+    var visibleCount = 0;
     rows.forEach(function(row){
       var decision = row.getAttribute('data-decision');
       var cells = row.querySelectorAll('[data-filter-cell="true"]');
@@ -237,13 +247,17 @@ export function renderCaseTable(report: NightReport, opts: { casePageHref: (id: 
         matchesText = cellText.toLowerCase().indexOf(text.toLowerCase()) >= 0;
       }
       row.style.display = (matchesDecision && matchesText) ? '' : 'none';
+      if (matchesDecision && matchesText) visibleCount++;
     });
+    emptyMsg.hidden = visibleCount > 0;
   }
   
   chips.forEach(function(chip){
+    chip.setAttribute('aria-pressed', 'false');
     chip.addEventListener('click', function(){
-      chips.forEach(function(c){ c.classList.remove('evidence-filter-chip-active'); });
+      chips.forEach(function(c){ c.classList.remove('evidence-filter-chip-active'); c.setAttribute('aria-pressed', 'false'); });
       this.classList.add('evidence-filter-chip-active');
+      this.setAttribute('aria-pressed', 'true');
       filterRows(this.getAttribute('data-filter'), input.value);
     });
   });
@@ -362,26 +376,38 @@ export const EVIDENCE_CSS = `
 
 .evidence-filter-chip {
   background: var(--panel-2);
-  border: 1px solid var(--panel-border);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius);
   padding: 4px 12px;
   font-size: 13px;
   cursor: pointer;
   font-family: var(--mono);
+  color: var(--ink);
 }
 
 .evidence-filter-chip:hover {
   background: var(--panel);
+  border-color: var(--muted);
+}
+
+.evidence-filter-chip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .evidence-filter-chip-active {
-  background: var(--panel);
+  background: var(--ink);
+  color: var(--bg);
   border-color: var(--ink);
+}
+
+.evidence-filter-chip-empty {
+  opacity: 0.6;
 }
 
 .evidence-filter-input {
   flex: 1;
-  min-width: 200px;
+  min-width: 280px;
   padding: 8px 12px;
   border: 1px solid var(--panel-border);
   border-radius: var(--radius);
@@ -389,6 +415,12 @@ export const EVIDENCE_CSS = `
   font-size: 14px;
   background: var(--panel);
   color: var(--ink);
+}
+
+.evidence-empty {
+  color: var(--muted);
+  padding: 16px 0;
+  font-family: var(--mono);
 }
 
 .evidence-filter-input::placeholder {

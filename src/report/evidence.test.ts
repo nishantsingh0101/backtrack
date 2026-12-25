@@ -226,6 +226,15 @@ test("EVIDENCE_CSS contains required styles and media query", () => {
   assert.ok(EVIDENCE_CSS.includes("--changed"), "should use --changed variable");
   assert.ok(EVIDENCE_CSS.includes("--froze"), "should use --froze variable");
   assert.ok(EVIDENCE_CSS.includes("--muted"), "should use --muted variable");
+  
+  // Check new filter chip styles
+  assert.ok(EVIDENCE_CSS.includes("color: var(--ink)"), "should have color: var(--ink) in filter chip");
+  assert.ok(EVIDENCE_CSS.includes("border: 1px solid var(--hairline)"), "should have hairline border in filter chip");
+  assert.ok(EVIDENCE_CSS.includes(".evidence-filter-chip:focus-visible"), "should have focus-visible style");
+  assert.ok(EVIDENCE_CSS.includes(".evidence-filter-chip-active"), "should have active chip style");
+  assert.ok(EVIDENCE_CSS.includes(".evidence-filter-chip-empty"), "should have empty chip style");
+  assert.ok(EVIDENCE_CSS.includes(".evidence-empty"), "should have empty message style");
+  assert.ok(EVIDENCE_CSS.includes("min-width: 280px"), "should have min-width 280px for filter input");
 });
 
 test("renderKpiTiles shows dash when shift calculation cannot be determined", async () => {
@@ -246,6 +255,59 @@ test("renderKpiTiles shows dash when shift calculation cannot be determined", as
   const html = renderKpiTiles(report);
   // Without endedAt, shift should show dash
   assert.ok(html.includes("Shift"), "should have Shift label");
+});
+
+test("renderCaseTable has aria-pressed on filter chips", async () => {
+  const report = await loadFixture("success");
+  const html = renderCaseTable(report, {
+    casePageHref: (id) => `/site/cases/${id}.html`,
+  });
+  
+  // Check aria-pressed attributes on chips
+  assert.ok(html.includes('aria-pressed="true"'), "should have aria-pressed on active chip");
+  assert.ok(html.includes('aria-pressed="false"'), "should have aria-pressed on inactive chips");
+  
+  // Check evidence-empty element is present
+  assert.ok(html.includes('<p class="evidence-empty" hidden>No cases match this filter.</p>'), "should have empty state element");
+});
+
+test("renderCaseTable shows evidence-filter-chip-empty for zero-count chips", async () => {
+  // Build a small report with specific counts: failed 2, merged 0, needs-human 1, not-reproduced 0, in progress 0
+  const report: NightReport = {
+    night: "2026-12-25",
+    status: "success",
+    startedAt: "2026-12-25T10:00:00Z",
+    shiftHours: 0,
+    counts: { found: 4, confirmed: 0, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 },
+    cases: [],
+    events: [],
+    costUsd: 0,
+    targets: [],
+    tirionAttempts: 0,
+  };
+  
+  // Add cases to get the right counts
+  report.cases = [
+    { id: "case1", file: "test/file1.js", repo: "test/repo", line: 10, sonarRule: "rule1", sonarIssueKey: "key1", before: "test", after: "test", attackLength: 4, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: "user-input", reason: "test" }, equivalence: { verdict: "equivalent", examples: ["a"], reason: "test" }, tests: "pass", gate: "OK", decision: "failed", reasons: ["reason1"], tirionSessionId: "session1", tirionAttempts: 1, evidenceDir: "/evidence" },
+    { id: "case2", file: "test/file2.js", repo: "test/repo", line: 20, sonarRule: "rule2", sonarIssueKey: "key2", before: "test", after: "test", attackLength: 4, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: "internal", reason: "test" }, equivalence: { verdict: "equivalent", examples: ["b"], reason: "test" }, tests: "pass", gate: "OK", decision: "failed", reasons: ["reason2"], tirionSessionId: "session2", tirionAttempts: 1, evidenceDir: "/evidence" },
+    { id: "case3", file: "test/file3.js", repo: "test/repo", line: 30, sonarRule: "rule3", sonarIssueKey: "key3", before: "test", after: "test", attackLength: 4, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: "user-input", reason: "test" }, equivalence: { verdict: "equivalent", examples: ["c"], reason: "test" }, tests: "pass", gate: "OK", decision: "needs-human", reasons: ["reason3"], tirionSessionId: "session3", tirionAttempts: 1, evidenceDir: "/evidence" },
+  ];
+  
+  const html = renderCaseTable(report, { casePageHref: (id) => `/site/cases/${id}.html` });
+  
+  // Find each chip by its data-filter attribute and check for empty class
+  const mergedChipMatch = html.match(/<button[^>]*data-filter="merged"[^>]*>/);
+  const notReproducedChipMatch = html.match(/<button[^>]*data-filter="not-reproduced"[^>]*>/);
+  const inProgressChipMatch = html.match(/<button[^>]*data-filter="pending"[^>]*>/);
+  const failedChipMatch = html.match(/<button[^>]*data-filter="failed"[^>]*>/);
+  const needsHumanChipMatch = html.match(/<button[^>]*data-filter="needs-human"[^>]*>/);
+  
+  assert.ok(mergedChipMatch !== null && mergedChipMatch[0].includes("evidence-filter-chip-empty"), "Merged chip (count 0) should have evidence-filter-chip-empty class");
+  assert.ok(notReproducedChipMatch !== null && notReproducedChipMatch[0].includes("evidence-filter-chip-empty"), "Not reproduced chip (count 0) should have evidence-filter-chip-empty class");
+  assert.ok(inProgressChipMatch !== null && inProgressChipMatch[0].includes("evidence-filter-chip-empty"), "In progress chip (count 0) should have evidence-filter-chip-empty class");
+  
+  assert.ok(failedChipMatch !== null && !failedChipMatch[0].includes("evidence-filter-chip-empty"), "Failed chip (count 2) should NOT have evidence-filter-chip-empty class");
+  assert.ok(needsHumanChipMatch !== null && !needsHumanChipMatch[0].includes("evidence-filter-chip-empty"), "Needs you chip (count 1) should NOT have evidence-filter-chip-empty class");
 });
 
 test("renderNightReportHtml and renderIndexHtml include judges bar and case rows", async () => {
