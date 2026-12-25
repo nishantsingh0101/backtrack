@@ -6,7 +6,7 @@ import { writeMorningReport } from '../report/site.js';
 import { decide } from '../gate/decide.js';
 import { scout, prosecute, witness } from '../agents/index.js';
 import { fixWithTirion } from '../fixer/index.js';
-import { GitClient } from '../git/client.js';
+import { GitClient, HookBlockedError } from '../git/client.js';
 import { SonarClient } from '../sonar/client.js';
 import type { Case } from '../cases/model.js';
 import type { NightReport, ReportCase, ReportEvent, ReportCounts } from '../report/types.js';
@@ -867,7 +867,23 @@ export async function runNight(opts: {
             const changed = Array.isArray(state.fix.changedFiles) && state.fix.changedFiles.length > 0
               ? state.fix.changedFiles
               : [c.file];
-            worktreeGit.commit(changed, `Fix ReDoS in ${c.file}:${c.line} (Backtrack case ${c.id})`);
+            try {
+              worktreeGit.commit(changed, `Fix ReDoS in ${c.file}:${c.line} (Backtrack case ${c.id})`);
+            } catch (err) {
+              if (err instanceof HookBlockedError) {
+                const firstLine = (err.outputTail.split(/\r?\n/).find((l) => l.trim().length > 0) ?? err.message).trim().slice(0, 160);
+                const hookReason = `the target's ${err.hookName} hook blocked the commit: ${firstLine}`;
+                caseEntry.decision = 'needs-human';
+                caseEntry.reasons = [hookReason, ...(caseEntry.reasons ?? [])];
+                caseEntry.decidedAt = nowFn().toISOString();
+                upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
+                writeNightLog(nightDir, `HOOK_BLOCKED case=${c.id} hook=${err.hookName}`);
+                writeDecided(caseEntry);
+                (state as any).hookBlocked = true;
+                return { result: { skipped: true, reason: 'hook-blocked', hook: err.hookName } };
+              }
+              throw err;
+            }
             await withNetworkRetry(() => { worktreeGit.push(branch, 'origin'); }, retryOpts());
             const pr = await withNetworkRetry(() => targetGit.openPr(
               branch,
@@ -888,6 +904,7 @@ export async function runNight(opts: {
           stepId: 'gate',
           handler: async () => {
             if ((state as any).budgetExceeded) return { result: { skipped: true, reason: 'case-budget' } };
+            if ((state as any).hookBlocked) return { result: { skipped: true, reason: 'hook-blocked' } };
             if (state.fix && !state.fix.ok) return { result: { skipped: true, reason: 'fix-not-ok' } };
             if (dryRun || isSimulateMode()) {
               state.gate = 'NONE';
@@ -910,6 +927,10 @@ export async function runNight(opts: {
           handler: async () => {
             if ((state as any).budgetExceeded) {
               // decision already recorded by budget enforcement
+              return { result: { decision: caseEntry.decision, reasons: caseEntry.reasons } };
+            }
+            if ((state as any).hookBlocked) {
+              // decision already recorded by the pr step when a repo hook blocked the commit
               return { result: { decision: caseEntry.decision, reasons: caseEntry.reasons } };
             }
             if (state.fix && !state.fix.ok) {

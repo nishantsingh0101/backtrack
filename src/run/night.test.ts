@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { loadConfig, ensureWorktreeDependencies, runNight, isTransientCaseFailure } from './night.js';
+import { HookBlockedError } from '../git/client.js';
 
 test('loadConfig applies defaults and reads targets', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtrack-night-'));
@@ -528,6 +529,73 @@ test('runNight records witness.json with testsOutput and exit code', async () =>
     assert.equal(witnessJson.testsPass, false);
     assert.equal(witnessJson.testsExitCode, 2);
     assert.match(String(witnessJson.testsOutput), /FAIL src\/x\.test\.ts/);
+  } finally {
+    process.chdir(prevCwd);
+    if (prevNight === undefined) delete process.env.BACKTRACK_NIGHT; else process.env.BACKTRACK_NIGHT = prevNight;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('pr step marks case needs-human when commit is blocked by a target hook', async () => {
+  const tmp = mkTmpDir('backtrack-hook-blocked-');
+  const prevCwd = process.cwd();
+  const prevNight = process.env.BACKTRACK_NIGHT;
+  delete process.env.BACKTRACK_SIMULATE;
+  delete process.env.BACKTRACK_DRILL;
+  process.env.BACKTRACK_NIGHT = 'night-hook-blocked';
+  process.chdir(tmp);
+  try {
+    const configPath = writeConfig(tmp, { watchIntervalMinutes: 15 });
+    let nowMs = Date.parse('2026-01-01T00:00:00Z');
+    const sleep = async (ms: number) => { nowMs += ms; };
+    const now = () => new Date(nowMs);
+    const scoutFn = async () => [makeCase('caseHook')];
+    const fixWithTirion = async ({ caseRecord }: any) => ({
+      ok: true, newSource: '(a)+$', newFlags: '', sessionId: 's1', outcome: 'fixed', exitCode: 0, attempts: 1, changedFiles: [caseRecord.file],
+    });
+    const prosecute = async () => ({ confirmed: true, beforeMs: 1200, attack: 'aaa!', attackLength: 4, growth: [{ len: 10, ms: 1 }], reachability: { label: 'internal', reason: 'test' } });
+    const witnessFn = async () => ({ safe: true, attackFixed: true, afterMs: 0.2, equivalence: { verdict: 'equivalent' as const, examples: [] as string[], reason: '' }, testsPass: true, newSource: '(a)+$' });
+    const createSonar = () => ({ issues: async () => [], gate: async () => 'NONE' as const, waitForAnalysis: async () => 'NONE' as const });
+    let openPrCalls = 0;
+    const createGit = () => ({
+      fetch() {},
+      checkout() {},
+      runGit() { return { status: 0, stdout: '', stderr: '' }; },
+      worktreeAdd(dir: string) { fs.mkdirSync(dir, { recursive: true }); return 'wt'; },
+      worktreeRemove() {},
+      forCwd() { return this; },
+      commit() {
+        throw new HookBlockedError(
+          "git commit blocked by pre-commit hook: '.' is not recognized as an internal or external command",
+          'pre-commit',
+          "'.' is not recognized as an internal or external command\npre-commit hook failed",
+        );
+      },
+      push() {},
+      openPr() { openPrCalls++; return { number: 1, url: 'u', headRefName: 'b', title: 't' }; },
+      merge() {},
+      label() {},
+      comment() {},
+    } as any);
+
+    await runNight({ configPath, dryRun: false }, {
+      now, sleep, scout: scoutFn as any, prosecute: prosecute as any, witness: witnessFn as any,
+      fixWithTirion: fixWithTirion as any, createSonar: createSonar as any, createGit: createGit as any,
+      writeMorningReport: async () => ({ htmlPath: '', mdPath: '' }) as any,
+    });
+
+    const report = JSON.parse(fs.readFileSync(path.join(tmp, 'runs', 'night-hook-blocked', 'report.json'), 'utf8'));
+    const c = report.cases.find((x: any) => x.id === 'caseHook');
+    assert.ok(c);
+    assert.strictEqual(c.decision, 'needs-human');
+    assert.ok(c.reasons.some((r: string) => r.includes("the target's pre-commit hook blocked the commit")));
+    assert.ok(c.reasons.some((r: string) => r.includes("not recognized as an internal or external command")));
+    assert.strictEqual(c.pr, undefined);
+    assert.strictEqual(openPrCalls, 0);
+
+    const log = fs.readFileSync(path.join(tmp, 'runs', 'night-hook-blocked', 'night.log'), 'utf8');
+    assert.match(log, /HOOK_BLOCKED case=caseHook hook=pre-commit/);
+    assert.match(log, /DECIDED case=caseHook decision=needs-human/);
   } finally {
     process.chdir(prevCwd);
     if (prevNight === undefined) delete process.env.BACKTRACK_NIGHT; else process.env.BACKTRACK_NIGHT = prevNight;

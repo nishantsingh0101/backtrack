@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, isAbsolute, resolve } from "node:path";
 
 export interface GitClientOptions {
   cwd?: string;
@@ -13,6 +13,18 @@ export interface PrInfo {
   url: string;
   headRefName: string;
   title: string;
+}
+
+export class HookBlockedError extends Error {
+  readonly hookName: string;
+  readonly outputTail: string;
+
+  constructor(message: string, hookName: string, outputTail: string) {
+    super(message);
+    this.name = "HookBlockedError";
+    this.hookName = hookName;
+    this.outputTail = outputTail;
+  }
 }
 
 export class GitClient {
@@ -154,6 +166,52 @@ export class GitClient {
     return this.worktreeAdd(wDir, bName, "HEAD");
   }
 
+  private resolveHooksDir(): string {
+    const res = this.run(["git", "rev-parse", "--git-path", "hooks"]);
+    if (res.status === 0 && res.stdout) {
+      const p = res.stdout.trim();
+      return isAbsolute(p) ? p : resolve(this.cwd, p);
+    }
+    return join(this.cwd, ".git", "hooks");
+  }
+
+  private detectHookName(output: string): string | undefined {
+    const lower = output.toLowerCase();
+    const hookNames = ["pre-commit", "commit-msg", "pre-push", "prepare-commit-msg", "post-commit"] as const;
+
+    const outputMentionsHook = hookNames.some((name) => lower.includes(name)) || lower.includes("hook");
+
+    const hooksDir = this.resolveHooksDir();
+    const hooksDirHasHook = hookNames.some((name) => existsSync(join(hooksDir, name)));
+
+    const hooksPathRes = this.run(["git", "config", "--get", "core.hooksPath"], {});
+    const configuredHooksPath = hooksPathRes.status === 0 ? hooksPathRes.stdout.trim() : "";
+    const customHooksPathHasHook = configuredHooksPath.length > 0
+      ? hookNames.some((name) => existsSync(join(configuredHooksPath, name)))
+      : false;
+    const customHooksPathConfigured = configuredHooksPath.length > 0;
+
+    // Per spec: output mentions a hook, or hook files exist in the real hooks dir
+    // (resolved via git rev-parse --git-path hooks, works in worktrees), or core.hooksPath is set.
+    if (!outputMentionsHook && !hooksDirHasHook && !customHooksPathHasHook && !customHooksPathConfigured) {
+      return undefined;
+    }
+
+    // Prefer the hook name the output mentions, when it is one we recognize.
+    for (const name of hookNames) {
+      if (lower.includes(name)) return name;
+    }
+    for (const name of hookNames) {
+      if (existsSync(join(hooksDir, name))) return name;
+    }
+    if (configuredHooksPath.length > 0) {
+      for (const name of hookNames) {
+        if (existsSync(join(configuredHooksPath, name))) return name;
+      }
+    }
+    return "hook";
+  }
+
   commit(paths: string[], message: string): void {
     if (paths.length > 0) {
       const addRes = this.run(["git", "add", ...paths]);
@@ -163,7 +221,17 @@ export class GitClient {
     }
     const res = this.run(["git", "commit", "-m", message]);
     if (res.status !== 0 && !res.stdout.includes("nothing to commit")) {
-      throw new Error(`git commit failed: ${res.stderr || res.stdout}`);
+      const combined = [res.stderr, res.stdout].filter((s) => s.length > 0).join("\n");
+      const hookName = this.detectHookName(combined);
+      if (hookName) {
+        const tail = combined.length > 400 ? combined.slice(-400) : combined;
+        throw new HookBlockedError(
+          `git commit blocked by ${hookName} hook: ${combined}`,
+          hookName,
+          tail,
+        );
+      }
+      throw new Error(`git commit failed: ${combined || "unknown error"}`);
     }
   }
 
