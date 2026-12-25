@@ -26,7 +26,7 @@ Built with **Tirion**, runs on **Omega**, gated by **SonarQube Cloud**. WeMakeDe
 | Use of Tirion and SonarQube (25) | [How Tirion built Backtrack and fixes at night](#tirion-it-built-backtrack-and-it-is-the-fixer-at-night), the [numbered prompts Tirion built it from](docs/tirion-prompts/) and [their logs](docs/tirion-build/logs/), the [SonarQube gate on `main`](https://sonarcloud.io/project/overview?id=nishantsingh0101_backtrack), and [a proven fix, end to end](#a-proven-fix-end-to-end) |
 | Use of Omega (25) | [Agents, handoffs and the durable journal](#omega-the-agents-the-handoffs-and-the-durable-journal): the crew in [`src/agents/index.ts`](src/agents/index.ts), the journal and resume in [`src/run/journal.ts`](src/run/journal.ts), each Tirion run as a supervised Omega session in [`src/fixer/tirion.ts`](src/fixer/tirion.ts) |
 | How the two work together (20) | [How they work together](#how-they-work-together): SonarQube finds the regex, Omega's crew proves the attack, Tirion rewrites it, the Witness proves the rewrite, and SonarQube's gate decides the merge |
-| Would a real team leave this running? (20) | The [official run log](runs/2026-12-23/night.log) with a real crash and resume, the [pull-the-plug test](#the-pull-the-plug-test), and the Witness that [refused every unproven rewrite](#a-second-run-24-dec-2026-after-the-submission-deadline) |
+| Would a real team leave this running? (20) | The [official run log](runs/2026-12-23/night.log) with a real crash and resume, the [pull-the-plug test](#the-pull-the-plug-test), [tamper-evident logs you can verify](#tamper-evident-logs), and the Witness that [refused every unproven rewrite](#a-second-run-24-dec-2026-after-the-submission-deadline) |
 | Demo video (10) | https://youtu.be/GhbOKkMqFXs |
 
 ---
@@ -264,8 +264,22 @@ SonarQube closed the `S5852` issue after this commit.
 - **Automated:** tests kill a worker mid-case and assert that the side-effect count stays the same after recovery
   (`src/run/journal.test.ts`, `src/run/claim.test.ts`, `src/run/drill.test.ts`).
 
+### Tamper-evident logs
+Every line Backtrack writes to `runs/<night>/events.jsonl` carries `seq`, `prev` and `hash`: the SHA-256 of the
+previous line's hash plus this line. Editing or deleting any line breaks the chain from that point on. Anyone can
+check it:
+
+```bash
+npm run build
+node dist/cli.js verify-log --all runs    # one line per night; exit code 1 if any chain is broken
+```
+
+Hash chaining was added on 25 Dec 2026, after the official run, so the logs of 23 and 24 Dec report
+`NOT CHAINED: N lines written before hash chaining`; nights from 25 Dec on are fully chained. Code:
+[`src/run/log.ts`](src/run/log.ts), [`src/run/verify-log.ts`](src/run/verify-log.ts).
+
 ### Tests
-174 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
+189 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
 journal and resume, claim waits, the fixer and its retry, the GitHub and SonarQube clients, the decision rules, and
 the report and website rendering. Run them with:
 
@@ -306,6 +320,7 @@ node dist/cli.js run --dry-run --max-cases 2   # try it: no push, no pull reques
 node dist/cli.js drill                         # pull-the-plug test: kills a run mid-case and resumes it
 node dist/cli.js report 2026-12-23             # rebuild the morning report for a night
 node dist/cli.js site                          # build the website from runs/ into site/
+node dist/cli.js verify-log --all runs         # check the hash chain of every night's events.jsonl
 ```
 
 ### Configuration
