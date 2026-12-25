@@ -8,6 +8,7 @@ import { fixWithTirion } from "./index.js";
 import { buildTaskMarkdown, parseTirionStdout, isAllowedChange, detectChangedFiles, pickEnv } from "./tirion.js";
 import type { Case } from "../cases/model.js";
 import { resolveBin } from "../util/bin.js";
+import { ModelRotation } from "./models.js";
 
 function makeCase(): Case {
   return {
@@ -398,6 +399,67 @@ test("fixWithTirion after two failed attempts reports real Tirion reason and att
     wt.cleanup();
     fs.rmSync(fakeDir, { recursive: true, force: true });
   }
+});
+
+test("fixWithTirion reports model and switches rotation on timeout-text failures", async () => {
+const wt = makeWorktree();
+const fakeDir = fs.mkdtempSync(path.join(os.tmpdir(), "backtrack-fake-tirion-timeout-"));
+const prev = process.env.TIRION_BIN;
+try {
+  const fake = writeFakeTirion(
+    fakeDir,
+    "fake-tirion-timeout.js",
+    [
+      "console.log(JSON.stringify({ final_text: 'timed out', outcome: 'failed', session_id: 'sess_timeout' }));",
+      "console.error('warning: --timeout elapsed; cancelling the run ... cancelled after 15m 01s');",
+      "process.exit(1);",
+    ].join("\n") + "\n",
+  );
+  process.env.TIRION_BIN = fake;
+
+  const rotation = new ModelRotation([
+    { profile: "p1", model: "m1" },
+    { profile: "p2", model: "m2" },
+  ]);
+  const switches: Array<{ from: string; to: string; reason: "quota" | "timeouts" }> = [];
+
+  const result = await fixWithTirion({
+    caseRecord: makeCase(),
+    worktree: wt.dir,
+    attackPreview: "aaa!",
+    attackLength: 10,
+    growth: [],
+    memoryHints: [],
+    rotation,
+    onModelSwitch: (info) => {
+      switches.push({
+        from: `${info.from.profile}/${info.from.model}`,
+        to: `${info.to.profile}/${info.to.model}`,
+        reason: info.reason,
+      });
+    },
+  });
+
+  assert.equal(result.ok, false);
+  assert.equal(result.attempts, 2);
+  assert.equal(result.model, "p1/m1");
+  assert.equal(rotation.current().model, "m2");
+  assert.deepEqual(switches, [{ from: "p1/m1", to: "p2/m2", reason: "timeouts" }]);
+
+  const stable = JSON.parse(
+    fs.readFileSync(path.join(wt.dir, ".backtrack", "cases", "abc123def456", "tirion-result.json"), "utf-8"),
+  ) as { attemptRecords: Array<{ attempt: number; error: string | null; stderr: string }> };
+  assert.equal(stable.attemptRecords.length, 2);
+  assert.match(stable.attemptRecords[0].stderr, /--timeout elapsed/);
+} finally {
+  if (prev === undefined) {
+    delete process.env.TIRION_BIN;
+  } else {
+    process.env.TIRION_BIN = prev;
+  }
+  wt.cleanup();
+  fs.rmSync(fakeDir, { recursive: true, force: true });
+}
 });
 
 test("buildTaskMarkdown includes Tools section with required guidance", () => {

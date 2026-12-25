@@ -158,6 +158,17 @@ suite('classifyOutcome', () => {
       'other'
     );
   });
+
+  test('timeout text in error is classified as timeout even when outcome is failed', () => {
+    assert.strictEqual(
+      classifyOutcome({
+        ok: false,
+        outcome: 'failed',
+        error: 'warning: --timeout elapsed; cancelling the run ... cancelled after 15m 01s',
+      }),
+      'timeout'
+    );
+  });
 });
 
 suite('ModelRotation', () => {
