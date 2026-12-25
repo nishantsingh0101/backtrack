@@ -429,6 +429,9 @@ export async function runNight(opts: {
   fs.mkdirSync(nightDir, { recursive: true });
   if (isDrillMode()) process.env.BACKTRACK_DRILL_NIGHT_DIR = nightDir;
 
+  const pidPath = path.join(nightDir, 'run.pid');
+  fs.writeFileSync(pidPath, String(process.pid), 'utf-8');
+
   const report = ensureReport(nightDir, night, config.targets, startedAt);
   report.status = 'in_progress';
   saveReport(nightDir, report);
@@ -1093,6 +1096,7 @@ export async function runNight(opts: {
     saveReport(nightDir, report);
     await writeMorningReport(nightDir);
     writeNightLog(nightDir, `NIGHT_END night=${night} status=${report.status} merged=${report.counts.merged}`);
+    try { fs.unlinkSync(pidPath); } catch { /* ignore */ }
   } catch (err) {
     const msg = safeError(err);
     report.status = 'error';

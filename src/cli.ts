@@ -9,8 +9,11 @@ import { writeSite, writeMorningReport } from "./report/site.js";
 import { resolveBin } from "./util/bin.js";
 import { verifyLogFile } from "./run/verify-log.js";
 import { runDemo } from "./run/demo.js";
+import { runSupervisor } from "./run/supervisor.js";
+import { runStatus } from "./run/status.js";
+import { killProcessTree as killProcessTreeImpl } from "./util/process.js";
 
-const COMMANDS = ["run", "drill", "backtest", "report", "site", "doctor", "verify-log", "demo"] as const;
+const COMMANDS = ["run", "night", "status", "drill", "backtest", "report", "site", "doctor", "verify-log", "demo"] as const;
 export type Command = (typeof COMMANDS)[number];
 
 export type CommandOutcome =
@@ -18,12 +21,14 @@ export type CommandOutcome =
   | { kind: "unknown"; command: string; exitCode: number }
   | { kind: "doctor"; exitCode: number }
   | { kind: "run"; exitCode: number }
+  | { kind: "night"; exitCode: number }
+  | { kind: "status"; exitCode: number }
   | { kind: "drill"; exitCode: number }
   | { kind: "demo"; exitCode: number }
   | { kind: "report"; exitCode: number }
   | { kind: "site"; exitCode: number }
   | { kind: "verify-log"; exitCode: number }
-  | { kind: "not-yet"; command: Exclude<Command, "doctor" | "run" | "drill" | "demo" | "report" | "site" | "verify-log">; exitCode: number };
+  | { kind: "not-yet"; command: Exclude<Command, "doctor" | "run" | "night" | "status" | "drill" | "demo" | "report" | "site" | "verify-log">; exitCode: number };
 
 export function usage(): string {
   return [
@@ -31,6 +36,8 @@ export function usage(): string {
     "",
     "Commands:",
     "  run [--until HH:MM] [--max-cases N] [--dry-run] [--config path] [--simulate]   Run the night shift",
+    "  night --until HH:MM [--config path] [--max-restarts N]                          Run the night with a supervisor that restarts on crash",
+    "  status [--night YYYY-MM-DD]                                                     Show live status of a night run",
     "  drill [--config path] [--simulate]                                              Pull-the-plug demo (kill during witness, resume)",
     "  backtest                                                                        Replay real advisories (not yet implemented)",
     "  report <night>                                                                  Render morning report for a night",
@@ -58,6 +65,8 @@ export function getCommandOutcome(argv: string[]): CommandOutcome {
 
   if (command === "doctor") return { kind: "doctor", exitCode: 0 };
   if (command === "run") return { kind: "run", exitCode: 0 };
+  if (command === "night") return { kind: "night", exitCode: 0 };
+  if (command === "status") return { kind: "status", exitCode: 0 };
   if (command === "drill") return { kind: "drill", exitCode: 0 };
   if (command === "report") return { kind: "report", exitCode: 0 };
   if (command === "site") return { kind: "site", exitCode: 0 };
@@ -95,6 +104,42 @@ async function runCommand(argv: string[]): Promise<number> {
   }
 }
 
+async function nightCommand(argv: string[]): Promise<number> {
+  const configPath = getArg(argv, "--config") ?? "backtrack.config.json";
+  const until = getArg(argv, "--until");
+  const maxRestartsRaw = getArg(argv, "--max-restarts");
+  const maxRestarts = maxRestartsRaw ? Number(maxRestartsRaw) : undefined;
+  if (!until) {
+    console.error("Usage: backtrack night --until HH:MM [--config path] [--max-restarts N]");
+    return 1;
+  }
+  if (maxRestartsRaw !== undefined && (!Number.isFinite(maxRestarts) || (maxRestarts as number) < 0)) {
+    console.error("backtrack night: --max-restarts must be a non-negative number");
+    return 1;
+  }
+  try {
+    return await runSupervisor({ until, configPath, maxRestarts });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(`backtrack night: ${message}`);
+    return 1;
+  }
+}
+
+async function statusCommand(argv: string[]): Promise<number> {
+  const night = getArg(argv, "--night");
+  const runsDir = path.resolve(process.cwd(), "runs");
+  try {
+    const out = runStatus({ runsDir, night });
+    console.log(out);
+    return 0;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(`backtrack status: ${message}`);
+    return 1;
+  }
+}
+
 async function reportCommand(argv: string[]): Promise<number> {
   const night = argv[3];
   if (!night) {
@@ -120,17 +165,8 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function killProcessTree(pid: number | undefined): void {
-  if (!pid) return;
-  if (process.platform === "win32") {
-    spawn(resolveBin("taskkill"), ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
-    return;
-  }
-  try {
-    process.kill(pid, "SIGKILL");
-  } catch {
-    // ignore
-  }
+export function killProcessTree(pid: number | undefined): void {
+  killProcessTreeImpl(pid);
 }
 
 function readTextIfExists(filePath: string): string {
@@ -464,6 +500,12 @@ async function main(argv: string[]): Promise<void> {
     }
     case "run":
       process.exitCode = await runCommand(argv);
+      return;
+    case "night":
+      process.exitCode = await nightCommand(argv);
+      return;
+    case "status":
+      process.exitCode = await statusCommand(argv);
       return;
     case "drill":
       process.exitCode = await drillCommand(argv);

@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
-export type BinName = "git" | "gh" | "taskkill";
+export type BinName = "git" | "gh" | "taskkill" | "powershell" | "caffeinate" | "systemd-inhibit";
 
 const cache = new Map<BinName, string>();
 
@@ -26,6 +26,11 @@ function whichAbsolute(): string {
 function taskkillSystemPath(): string {
   const systemRoot = process.env.SystemRoot || "C:\\Windows";
   return path.join(systemRoot, "System32", "taskkill.exe");
+}
+
+function powershellSystemPath(): string {
+  const systemRoot = process.env.SystemRoot || "C:\\Windows";
+  return path.join(systemRoot, "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
 }
 
 function lookupOnPath(name: BinName): string | null {
@@ -75,6 +80,15 @@ export function resolveBin(name: BinName): string {
 
   if (name === "taskkill") {
     const absolute = taskkillSystemPath();
+    if (existsSync(absolute)) {
+      cache.set(name, absolute);
+      return absolute;
+    }
+    // Fall through to lookup as a last resort.
+  }
+
+  if (name === "powershell") {
+    const absolute = powershellSystemPath();
     if (existsSync(absolute)) {
       cache.set(name, absolute);
       return absolute;
