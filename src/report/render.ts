@@ -23,6 +23,10 @@ export interface RenderOptions {
    * Pre-rendered pipeline strip HTML for a case page.
    */
   pipelineHtml?: string;
+  /**
+   * Optional link to the full night log page, shown on night report pages.
+   */
+  logPageHref?: string;
 }
 
 function esc(value: string): string {
@@ -284,6 +288,7 @@ function navLinks(options: RenderOptions): string {
   return `<nav class="nav" aria-label="Site">
   <a href="${r}/index.html">Latest night</a>
   <a href="${r}/nights/index.html">Archive</a>
+  <a href="${r}/tirion-omega.html">Tirion and Omega</a>
   <a href="${r}/about.html">About</a>
 </nav>`;
 }
@@ -1455,6 +1460,9 @@ function renderReportBody(report: NightReport, options: RenderOptions): string {
   const label = nightLabel(report.night);
   const nightLabelHtml = label ? ` <span class="night-label">${esc(label)}</span>` : "";
 
+  const logLink = options.logPageHref
+    ? `<p style="margin-top:10px;"><a href="${esc(options.logPageHref)}">Full log</a></p>`
+    : "";
   const intro = `<div class="report-intro sheet-section">
   <p class="kicker">Regex Autopsy</p>
   <p class="report-night-id" style="margin:6px 0 0;color:var(--muted);font-size:13px;"><code>${esc(report.night)}</code>${nightLabelHtml}</p>
@@ -1463,6 +1471,7 @@ function renderReportBody(report: NightReport, options: RenderOptions): string {
   ${personal ? `<p class="deck">${esc(personal)}</p>` : ""}
   ${renderStatusLine(report)}
   ${renderKpiBand(report)}
+  ${logLink}
 </div>`;
 
   const sections: string[] = [];
