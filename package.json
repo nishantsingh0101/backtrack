@@ -15,7 +15,9 @@
     "lint": "tsc --noEmit",
     "start": "node dist/cli.js",
     "demo": "npm run build && node dist/cli.js demo",
-    "verify-log": "node dist/cli.js verify-log --all"
+    "verify-log": "node dist/cli.js verify-log --all",
+    "night": "npm run build && node dist/cli.js night",
+    "status": "node dist/cli.js status"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.9.0",
