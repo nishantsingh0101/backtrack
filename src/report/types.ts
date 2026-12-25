@@ -77,6 +77,7 @@ export interface ReportCase {
   tirionSessionId: string;
   tirionAttempts: number;
   evidenceDir: string;
+  refixRounds?: number;
   decidedAt?: string;
 }
 
