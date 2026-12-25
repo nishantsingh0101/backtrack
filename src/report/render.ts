@@ -400,6 +400,7 @@ function renderSiteMasthead(report: NightReport, options: RenderOptions): string
     <nav class="nav" aria-label="Site">
       <a href="${r}/index.html">Last night</a>
       <a href="${r}/nights/index.html">Archive</a>
+      <a href="${r}/tirion-omega.html">Tirion and Omega</a>
       <a href="${r}/about.html">How it works</a>
       <a href="https://github.com/nishantsingh0101/backtrack">GitHub</a>
     </nav>
