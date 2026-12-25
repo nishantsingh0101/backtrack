@@ -30,7 +30,7 @@
 ## Retry facts (previous attempt failed)
 previous outcome: failed
 previous exitCode: 1
-previous error: The subagent-sessions store at D:\backtrack-targets\.worktrees\marked\5bc9375bc663\.backtrack\cases\5bc9375bc663\attempt-1\tirion-session.json is encrypted with a different store key than this process has (OMEGA_STORE_KEY, else C:\Users\RAJDEEP SINGH\.omega\store.key). Nothing was changed. Set OMEGA_STORE_KEY to the key the store was written with (32 random bytes as base64, for example from `openssl rand -base64 32`), or restore the key file it was written with.
+previous error: The subagent-sessions store at D:\backtrack-targets\.worktrees\marked\5bc9375bc663\.backtrack\cases\5bc9375bc663\attempt-1\tirion-session.json is encrypted with a different store key than this process has (OMEGA_STORE_KEY, else C:\Users\<user>\.omega\store.key). Nothing was changed. Set OMEGA_STORE_KEY to the key the store was written with (32 random bytes as base64, for example from `openssl rand -base64 32`), or restore the key file it was written with.
 previous changedFiles: (none)
 previous attempt did not produce a detectable new regex source.
 

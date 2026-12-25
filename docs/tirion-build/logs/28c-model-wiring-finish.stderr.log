@@ -1,0 +1,53 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+tirion: session sess_f124575dc98b99eb
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/report/types.ts
+tool: read_slice, src/fixer/index.ts
+tool: read_slice, src/fixer/tirion.ts
+tool: read_slice, src/fixer/models.ts
+tool: read_slice, src/run/refix-night.test.ts
+tool: read_slice, backtrack.config.example.json
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/run/refix.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/fixer/tirion.ts
+tool: read_slice, src/fixer/tirion.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/fixer/tirion.ts
+tool: read_slice, src/fixer/models.test.ts
+tool: read_slice, src/fixer/models.test.ts
+tool: read_slice, src/run/night.ts
+tool: apply_patch, src/report/types.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/fixer/tirion.ts
+tool: apply_patch, src/fixer/tirion.ts
+tool: apply_patch, src/fixer/tirion.ts
+tool: apply_patch, src/fixer/tirion.ts
+tool: read_slice, src/fixer/index.ts
+tool: apply_patch, backtrack.config.example.json
+tool: write_file, src/run/models-night.test.ts
+tool: glob, src/fixer/*.test.ts
+tool: shell, Get-Content -Path "src/fixer/tirion.test.ts" -TotalCount 120
+tool: shell, Add-Content -Path "src/fixer/tirion.test.ts" -Value @" test('modelArgs returns empty array when rotation is undefined', () => { assert.deepEqual(modelArgs(undefined), []); }); test('modelArgs returns provider profile and model from current rotation entry', () => { const rotation = new ModelRotation([{ profile: 'nvidia', model: 'poolside/laguna-xs-2.1' }]); assert.deepEqual(modelArgs(rotation), ['--build-provider-profile', 'nvidia', '--build-base-model', 'poolside/laguna-xs-2.1']); }); "@
+tool: apply_patch, src/fixer/tirion.test.ts
+tool: apply_patch, src/fixer/tirion.test.ts, failed: expected_sha256 not provided and no read_slice snapshot found; call read_slice first for search-replace patches
+tool: shell, Get-Content -Path "src/fixer/tirion.test.ts" -Tail 40
+tool: read_slice, src/fixer/tirion.test.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/fixer/tirion.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, $env:npm_config_cache = (Join-Path $env:TEMP 'npm-cache'); npm test
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 10m 02s, 42 tool calls, 12 files, cheaperinference/glyph-cluster, 1,220,040 input and 24,710 output tokens, $0.00, session sess_f124575dc98b99eb

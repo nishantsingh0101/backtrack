@@ -1,0 +1,133 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+tirion: session sess_396bb0003b48601b
+tool: shell
+tool: shell, failed: EOF while parsing a string at line 1 column 60889
+tool: shell
+tool: shell, failed: EOF while parsing a string at line 1 column 57294
+tool: shell
+tool: shell, failed: EOF while parsing a string at line 1 column 52892
+tool: shell
+tool: shell, failed: EOF while parsing a string at line 1 column 63168
+tool: shell, Get-ChildItem -Path "docs/tirion-prompts" -Name
+tool: shell
+tool: shell, failed: invalid tool arguments: stopped while streaming after 4300 bytes, because `workdir` passed 4096 bytes, longer than any path, id or handle can be
+tool: shell
+tool: shell, failed: invalid tool arguments: stopped while streaming after 4563 bytes, because `workdir` passed 4096 bytes, longer than any path, id or handle can be
+tool: shell
+tool: shell, failed: invalid tool arguments: stopped while streaming after 4573 bytes, because `workdir` passed 4096 bytes, longer than any path, id or handle can be
+tool: read_slice, docs/SPEC.md
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/fixer/tirion.ts
+tool: read_slice, backtrack.config.example.json
+tool: read_slice, package.json
+tool: read_slice, src/config.ts
+tool: read_slice, src/config.ts, failed: path does not exist or is inaccessible: src/config.ts (did you mean: src/cli.ts?)
+tool: shell, $lines = Get-Content -Path "src/run/night.ts"; "TOTAL=$($lines.Count)"; "---"; $lines[0..120] -join "`n"
+tool: shell, $lines = Get-Content -Path "src/run/night.ts"; "TOTAL=$($lines.Count)"; "---"; $lines[0..120] -join "`n", failed: invalid tool arguments: `workdir` path does not exist or is inaccessible: The filename, directory name, or volume label syntax is incorrect. (os error 123); requested path: \\?\D:\backtrack-wt\t31\. ". The command did not run because `workdir` is missing, inaccessible, or not a directory. Check it with `glob` or `ls`, or omit `workdir` to use the Session's execution directory, then try again. Permissions and sandbox settings cannot make a missing directory exist.
+tool: shell, $lines = Get-Content -Path "src/run/night.ts"; $lines[390..520] -join "`n"
+tool: shell, $lines = Get-Content -Path "src/run/night.ts"; $lines[390..520] -join "`n", failed: invalid tool arguments: `workdir` path does not exist or is inaccessible: The filename, directory name, or volume label syntax is incorrect. (os error 123); requested path: \\?\D:\backtrack-wt\t31\. ". The command did not run because `workdir` is missing, inaccessible, or not a directory. Check it with `glob` or `ls`, or omit `workdir` to use the Session's execution directory, then try again. Permissions and sandbox settings cannot make a missing directory exist.
+tool: shell, $lines = Get-Content -Path "src/fixer/tirion.ts"; "TOTAL=$($lines.Count)"; "---"; $lines[200..260] -join "`n"
+tool: shell, $lines = Get-Content -Path "src/fixer/tirion.ts"; "TOTAL=$($lines.Count)"; "---"; $lines[200..260] -join "`n", failed: invalid tool arguments: `workdir` path does not exist or is inaccessible: The filename, directory name, or volume label syntax is incorrect. (os error 123); requested path: \\?\D:\backtrack-wt\t31\. ". The command did not run because `workdir` is missing, inaccessible, or not a directory. Check it with `glob` or `ls`, or omit `workdir` to use the Session's execution directory, then try again. Permissions and sandbox settings cannot make a missing directory exist.
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; "TOTAL=$($lines.Count)"; "---"; $lines[0..120] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; "TOTAL=$($lines.Count)"; "---"; $lines[0..120] -join "`n", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; "TOTAL=$($lines.Count)"; "---"; $lines[0..140] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; $lines[390..560] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\fixer\tirion.ts"; $lines[200..280] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; $lines[560..760] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; $lines[760..980] -join "`n"
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\src\report\types.ts" -Raw
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; $lines[980..1115] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\fixer\tirion.ts"; $lines[660..760] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; $lines[520..580] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; $lines[600..700] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\fixer\tirion.ts"; $lines[760..887] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; $lines[480..540] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; $lines[700..780] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; $lines[150..220] -join "`n"
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\src\report\site.ts" -Raw | Select-Object -First 1
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\report\render.ts"; "TOTAL=$($lines.Count)"; "---"; $lines[0..120] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\report\render.ts"; $lines[120..260] -join "`n"
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\sonar-project.properties" -Raw
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\report\render.ts"; $lines[260..360] -join "`n"
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\.github\workflows\ci.yml" -Raw -ErrorAction SilentlyContinue; if (-not $?) { Write-Output "NO_CI" }
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\scripts\check-coverage.mjs" -Raw -ErrorAction SilentlyContinue; if (-not $?) { Write-Output "NO_SCRIPT" }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\report\render.ts"; $lines[360..470] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\report\render.ts"; $lines[470..560] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; $lines[1005..1075] -join "`n"
+tool: shell, Select-String -Path "D:\backtrack-wt\t31\src\run\night.ts" -Pattern "costUsd|maxUsd|budget" -SimpleMatch | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() }
+tool: shell, Select-String -Path "D:\backtrack-wt\t31\src\fixer\tirion.ts" -Pattern "cost|usage|usd|estimated" -SimpleMatch | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() }
+tool: shell, Select-String -Path "D:\backtrack-wt\t31\src\report\render.ts" -Pattern "costUsd|spent|cap|budget" -SimpleMatch | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() }
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\fixer\tirion.ts"; $lines[0..60] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\fixer\tirion.ts"; $lines[800..887] -join "`n"
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\src\run\night.test.ts" -TotalCount 120
+tool: shell, Select-String -Path "D:\backtrack-wt\t31\src\run\night.ts" -Pattern "ensureCaseEntry|caseEntry =|costUsd|report.costUsd" -SimpleMatch | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() }
+tool: shell, Select-String -Path "D:\backtrack-wt\t31\src\fixer\tirion.ts" -Pattern "usage|estimated|usd|cost" -SimpleMatch | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() }
+tool: shell, Get-ChildItem -Path "D:\backtrack-wt\t31" -Force -Name | Select-String "sonar"
+permission: shell, allowed once without asking
+tool: shell, Get-ChildItem -Path "D:\backtrack-wt\t31\src" -Recurse -Filter "*.test.ts" | Select-String "TIRION_BIN|SONAR_TOKEN|skip" | Select-Object -First 20 | ForEach-Object { "{0}:{1}" -f $_.Path.Replace("D:\backtrack-wt\t31\",""), $_.Line.Trim() }
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\.gitignore" -Raw
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\.sonarcloud.properties" -Raw
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\fixer\index.ts" -Raw
+tool: shell, Select-String -Path "D:\backtrack-wt\t31\src\report\render.ts" -Pattern "cost|spent|cap|budget|header" -SimpleMatch | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() } | Select-Object -First 60
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts"; $lines[20..60] -join "`n"
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\src\fixer\index.ts" -Raw
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\report\render.ts"; $lines[520..620] -join "`n"
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\src\run\night.ts" -Raw | Select-String -Pattern "const ensureCaseEntry|function ensureCaseEntry" -Context 0,60 | ForEach-Object { $_.Context.PostContext -join "`n" } | Select-Object -First 1
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\report\types.ts"; $lines[60..110] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\report\render.ts"; $lines[1..80] -join "`n"
+tool: shell, Select-String -Path "D:\backtrack-wt\t31\src\report\render.ts" -Pattern "costUsd|renderNightReportHtml|Morning report|Shift" -SimpleMatch | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() } | Select-Object -First 40
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\fixer\tirion.ts"; $lines[200..240] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\report\render.ts"; $lines[900..980] -join "`n"
+tool: shell, $null
+tool: write_file, D:\backtrack-wt\t31\.github\workflows\ci.yml
+tool: shell, echo "CI workflow created"
+tool: shell, $ErrorActionPreference="Stop"; New-Item -ItemType Directory -Force -Path "D:\backtrack-wt\t31\scripts" | Out-Null; New-Item -ItemType Directory -Force -Path "D:\backtrack-wt\t31\.github\workflows" | Out-Null; "ok"
+tool: write_file, D:\backtrack-wt\t31\scripts\check-coverage.mjs
+tool: shell, node --check "D:\backtrack-wt\t31\scripts\check-coverage.mjs"
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\src\fixer\models.ts" -Raw | Select-Object -First 1
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\report\render.ts"; $lines[620..720] -join "`n"
+tool: shell, $lines = Get-Content -Path "D:\backtrack-wt\t31\src\report\render.ts"; $lines[980..1060] -join "`n"
+tool: shell, @' name: Backtrack CI on: push: branches: [main] pull_request: permissions: contents: read jobs: test: name: Test and Typecheck runs-on: ${{ matrix.os }} strategy: matrix: os: [ubuntu-latest, windows-latest] node-version: [22.x] steps: - name: Checkout code uses: actions/checkout@v4 - name: Setup Node.js uses: actions/setup-node@v4 with: node-version: ${{ matrix.node-version }} cache: npm - name: Install dependencies run: npm ci - name: Typecheck run: npx tsc --noEmit - name: Run tests run: npm test - name: Coverage (ubuntu only) if: matrix.os == 'ubuntu-latest' shell: bash run: | set -o pipefail node --import tsx --test --experimental-test-coverage --test-coverage-exclude='**/*.test.ts' --test-coverage-exclude='**/node_modules/**' "src/**/*.test.ts" 2>&1 | node scripts/check-covera …[cut]
+tool: apply_patch
+tool: apply_patch, failed: invalid tool arguments: `operations` arrived as JSON text that breaks at line 1 column 58, after `…replace", "path": "D:\backtrack-wt\t31\p`, so nothing was applied. Send `operations` as a native JSON array of operation objects, not a quoted string
+tool: shell, @' import fs from "node:fs"; const p = "D:/backtrack-wt/t31/package.json"; const pkg = JSON.parse(fs.readFileSync(p, "utf8")); pkg.scripts["coverage:lcov"] = "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --import tsx --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-reporter-destination=stdout --test-coverage-exclude=\"**/*.test.ts\" --test-coverage-exclude=\"**/node_modules/**\" \"src/**/*.test.ts\""; fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + "\n"); console.log("ok"); '@ | Set-Content -Path "D:\backtrack-wt\t31\tmp-fix.cjs" -Encoding UTF8 node "D:\backtrack-wt\t31\tmp-fix.cjs" Remove-Item "D:\backtrack-wt\t31\tmp-fix.cjs" -Force
+tool: shell, @' const fs = require("fs"); const p = "D:/backtrack-wt/t31/package.json"; const pkg = JSON.parse(fs.readFileSync(p, "utf8")); pkg.scripts["coverage:lcov"] = "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --import tsx --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-reporter-destination=stdout --test-coverage-exclude=\"**/*.test.ts\" --test-coverage-exclude=\"**/node_modules/**\" \"src/**/*.test.ts\""; fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + "\n"); console.log("ok"); '@ | Set-Content -Path "D:\backtrack-wt\t31\tmp-fix.cjs" -Encoding UTF8 node "D:\backtrack-wt\t31\tmp-fix.cjs" Remove-Item "D:\backtrack-wt\t31\tmp-fix.cjs" -Force
+permission: shell, allowed once without asking
+tool: shell, @' const fs = require('fs'); function replace(file, oldStr, newStr) { const s = fs.readFileSync(file, 'utf8'); if (!s.includes(oldStr)) throw new Error('not found in ' + file + ': ' + oldStr.slice(0, 80)); fs.writeFileSync(file, s.replace(oldStr, newStr)); } // gitignore replace('D:/backtrack-wt/t31/.gitignore', "runs/*/tmp\n", "runs/*/tmp\ncoverage/\n"); // backtrack.config.example.json replace('D:/backtrack-wt/t31/backtrack.config.example.json', ` "fuzzCount": 20000, "refixRounds": 2,`, ` "fuzzCount": 20000, "refixRounds": 2, "maxUsdPerNight": 20, "maxUsdPerCase": 1,`); console.log('ok'); '@ | Set-Content -Path "D:\backtrack-wt\t31\tmp-patch.cjs" -Encoding UTF8 node "D:\backtrack-wt\t31\tmp-patch.cjs" Remove-Item "D:\backtrack-wt\t31\tmp-patch.cjs" -Force
+tool: shell, @' const fs = require("fs"); const p = "D:/backtrack-wt/t31/package.json"; const pkg = JSON.parse(fs.readFileSync(p, "utf8")); console.log(JSON.stringify(pkg.scripts.coverage:lcov, null, 2)); '@ | Set-Content -Path "D:\backtrack-wt\t31\tmp-check.js" -Encoding UTF8 node "D:\backtrack-wt\t31\tmp-check.js" Remove-Item "D:\backtrack-wt\t31\tmp-check.js" -Force
+tool: shell, @' const fs = require("fs"); const p = "D:/backtrack-wt/t31/package.json"; const pkg = JSON.parse(fs.readFileSync(p, "utf8")); console.log(JSON.stringify(pkg.scripts.coverage:lcov, null, 2)); '@ | Set-Content -Path "D:\backtrack-wt\t31\tmp-check.js" -Encoding UTF8 node "D:\backtrack-wt\t31\tmp-check.js" Remove-Item "D:\backtrack-wt\t31\tmp-check.js" -Force, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\package.json"
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\package.json", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\package.json"
+permission: shell, allowed once without asking
+tool: shell, @' const fs = require('fs'); function replace(file, oldStr, newStr, label) { let s = fs.readFileSync(file, 'utf8'); if (!s.includes(oldStr)) throw new Error('NOT FOUND [' + (label||'') + '] in ' + file + ' :: ' + oldStr.slice(0,120)); if (s.indexOf(oldStr) !== s.lastIndexOf(oldStr)) throw new Error('MULTIPLE [' + (label||'') + ']'); fs.writeFileSync(file, s.replace(oldStr, newStr)); } // --- report types --- replace('D:/backtrack-wt/t31/src/report/types.ts', ` evidenceDir: string; refixRounds?: number; decidedAt?: string; models?: string[]; }`, ` evidenceDir: string; refixRounds?: number; decidedAt?: string; models?: string[]; costUsd?: number; }`, 'case costUsd'); replace('D:/backtrack-wt/t31/src/report/types.ts', `export interface NightReport { night: string; status: NightStatus;  …[cut]
+permission: shell, allowed once without asking
+tool: shell, @' const fs = require('fs'); function replace(file, oldStr, newStr, label) { let s = fs.readFileSync(file, 'utf8'); if (!s.includes(oldStr)) throw new Error('NOT FOUND [' + (label||'') + '] in ' + file + ' :: ' + oldStr.slice(0,120)); if (s.indexOf(oldStr) !== s.lastIndexOf(oldStr)) throw new Error('MULTIPLE [' + (label||'') + ']'); fs.writeFileSync(file, s.replace(oldStr, newStr)); } // --- tirion.ts: add costUsd extraction --- replace('D:/backtrack-wt/t31/src/fixer/tirion.ts', `export interface FixResultShape { ok: boolean; newSource?: string; newFlags?: string; sessionId?: string; outcome: string; exitCode: number; attempts: number; changedFiles: string[]; error?: string; model?: string; }`, `export interface FixResultShape { ok: boolean; newSource?: string; newFlags?: string; se …[cut]
+permission: shell, allowed once without asking
+tool: shell, @' const fs = require('fs'); function replace(file, oldStr, newStr, label) { let s = fs.readFileSync(file, 'utf8'); if (!s.includes(oldStr)) throw new Error('NOT FOUND [' + (label||'') + '] in ' + file + ' :: ' + oldStr.slice(0,120)); if (s.indexOf(oldStr) !== s.lastIndexOf(oldStr)) throw new Error('MULTIPLE [' + (label||'') + ']'); fs.writeFileSync(file, s.replace(oldStr, newStr)); } // --- fixer/index.ts: pass through costUsd --- replace('D:/backtrack-wt/t31/src/fixer/index.ts', `export interface FixResult { ok: boolean; // Tirion completed and changed exactly the flagged regex newSource?: string; newFlags?: string; sessionId?: string; outcome: string; exitCode: number; attempts: number; changedFiles: string[]; error?: string; model?: string; // label of the model used for this re …[cut]
+tool: shell, Select-String -Path "D:\backtrack-wt\t31\src\fixer\index.ts" -Pattern "interface TirionResultRecord|costUsd|TirionResultRecord" -SimpleMatch | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() }
+tool: shell, Get-Content -Path "D:\backtrack-wt\t31\src\fixer\index.ts" -Raw
+permission: shell, allowed once without asking
+tool: shell, @' const fs = require('fs'); function replace(file, oldStr, newStr, label) { let s = fs.readFileSync(file, 'utf8'); if (!s.includes(oldStr)) throw new Error('NOT FOUND [' + (label||'') + '] in ' + file); if (s.indexOf(oldStr) !== s.lastIndexOf(oldStr)) throw new Error('MULTIPLE [' + (label||'') + '] in ' + file); fs.writeFileSync(file, s.replace(oldStr, newStr)); } // fixer/index.ts: preserve costUsd in final results replace('D:/backtrack-wt/t31/src/fixer/index.ts', ` if (first.ok || !isRetryable(first) || input.retryFacts) { const finalResult: FixResult = { ...first, attempts: 1 }; await persistStableResult(input, finalResult, attempts); return finalResult; }`, ` if (first.ok || !isRetryable(first) || input.retryFacts) { const finalResult: FixResult = { ...first, attempts: 1, costU …[cut]
+permission: shell, allowed once without asking
+tool: shell, @' const fs = require('fs'); function replace(file, oldStr, newStr, label) { let s = fs.readFileSync(file, 'utf8'); if (!s.includes(oldStr)) throw new Error('NOT FOUND [' + (label||'') + '] in ' + file); if (s.indexOf(oldStr) !== s.lastIndexOf(oldStr)) throw new Error('MULTIPLE [' + (label||'') + '] in ' + file); fs.writeFileSync(file, s.replace(oldStr, newStr)); } const f = 'D:/backtrack-wt/t31/src/run/night.ts'; // config type replace(f, `type Config = { targets: TargetConfig[]; attackTimeoutMs: number; slowMs: number; fixedMs: number; fuzzCount: number; models?: ModelEntry[]; refixRounds?: number; worktreesRoot?: string; watchIntervalMinutes?: number; };`, `type Config = { targets: TargetConfig[]; attackTimeoutMs: number; slowMs: number; fixedMs: number; fuzzCount: number; models …[cut]
+permission: shell, allowed once without asking
+tool: shell, @' const fs = require('fs'); function replace(file, oldStr, newStr, label) { let s = fs.readFileSync(file, 'utf8'); if (!s.includes(oldStr)) throw new Error('NOT FOUND [' + (label||'') + '] in ' + file); if (s.indexOf(oldStr) !== s.lastIndexOf(oldStr)) throw new Error('MULTIPLE [' + (label||'') + '] in ' + file); fs.writeFileSync(file, s.replace(oldStr, newStr)); } const f = 'D:/backtrack-wt/t31/src/run/night.ts'; // fix ensureReport actual signature replace(f, `function ensureReport(nightDir: string, night: string, targets: TargetConfig[], startedAt: string): NightReport { const reportPath = path.join(nightDir, 'report.json'); if (fs.existsSync(reportPath)) { return JSON.parse(fs.readFileSync(reportPath, 'utf8')) as NightReport; } const report: NightReport = { night, status: 'in_pr …[cut]
+tirion: provider retry 1, stream reconnect, retrying in 0s
+tool: shell, Select-String -Path "D:\backtrack-wt\t31\src\run\night.ts" -Pattern "maxUsdPerNight|budgetStop|recordFixCost|ensureReport" -SimpleMatch | ForEach-Object { "{0}:{1}" -f $_.LineNumber, $_.Line.Trim() }
+permission: shell, allowed once without asking
+tool: shell, @' const fs = require('fs'); let s = fs.readFileSync('D:/backtrack-wt/t31/src/run/night.ts', 'utf8'); function rep(oldStr, newStr, label) { if (!s.includes(oldStr)) throw new Error('NOT FOUND ' + label); if (s.indexOf(oldStr) !== s.lastIndexOf(oldStr)) throw new Error('MULTI ' + label); s = s.replace(oldStr, newStr); } // ensureReport rep( `function ensureReport(nightDir: string, night: string, targets: TargetConfig[], startedAt: string): NightReport { const reportPath = path.join(nightDir, 'report.json'); if (fs.existsSync(reportPath)) { return JSON.parse(fs.readFileSync(reportPath, 'utf8')) as NightReport; } const report: NightReport = { night, status: 'in_progress', startedAt, shiftHours: 0, targets: targets.map((t) => ({ repo: t.repo, sonarProjectKey: t.sonarProjectKey })), coun …[cut]
+tool: shell, @' const fs = require('fs'); let s = fs.readFileSync('D:/backtrack-wt/t31/src/run/night.ts', 'utf8'); // check state console.log('has maxUsdPerNight=', s.includes('maxUsdPerNight')); console.log('has budgetStop=', s.includes('budgetStop')); console.log('has recordFixCost=', s.includes('recordFixCost')); console.log('has ensureReport caps=', s.includes("caps?: { maxUsdPerNight")); '@ | Set-Content -Path "D:\backtrack-wt\t31\tmp-chk.cjs" -Encoding UTF8 node "D:\backtrack-wt\t31\tmp-chk.cjs" Remove-Item "D:\backtrack-wt\t31\tmp-chk.cjs" -Force
+permission: shell, allowed once without asking
+tool: shell, @' const fs = require('fs'); function replace(file, oldStr, newStr, label) { let s = fs.readFileSync(file, 'utf8'); if (!s.includes(oldStr)) throw new Error('NOT FOUND [' + label + '] in ' + file); if (s.indexOf(oldStr) !== s.lastIndexOf(oldStr)) throw new Error('MULTIPLE [' + label + ']'); fs.writeFileSync(file, s.replace(oldStr, newStr)); console.log('ok ' + label); } const f = 'D:/backtrack-wt/t31/src/run/night.ts'; // ensureReport caps replace(f, `function ensureReport(nightDir: string, night: string, targets: TargetConfig[], startedAt: string): NightReport { const reportPath = path.join(nightDir, 'report.json'); if (fs.existsSync(reportPath)) { return JSON.parse(fs.readFileSync(reportPath, 'utf8')) as NightReport; } const report: NightReport = { night, status: 'in_progress', st …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit 2>&1 | Select-Object -Last 30
+permission: shell, allowed once without asking
+tool: shell, @' const fs = require('fs'); function replace(file, oldStr, newStr, label) { let s = fs.readFileSync(file, 'utf8'); if (!s.includes(oldStr)) throw new Error('NOT FOUND [' + label + '] in ' + file); if (s.indexOf(oldStr) !== s.lastIndexOf(oldStr)) throw new Error('MULTIPLE [' + label + ']'); fs.writeFileSync(file, s.replace(oldStr, newStr)); console.log('ok ' + label); } // sonar-project.properties const sonar = `sonar.organization=nishantsingh0101 sonar.projectKey=nishantsingh0101_backtrack sonar.sources=src,examples,scripts sonar.tests=src,examples sonar.test.inclusions=**/*.test.ts,**/*.test.mjs,examples/**/test/** sonar.exclusions=**/*.test.ts,**/*.test.mjs,**/fixtures/** sonar.javascript.lcov.reportPaths=coverage/lcov.info sonar.coverage.exclusions=examples/**,scripts/**,src/**/ …[cut]
+
+warning: --timeout elapsed; cancelling the run and finalizing the session
+tirion: cancelled after 50m 01s, 95 tool calls, 19 incomplete, 9 files, cheaperinference/glyph-cluster, 2,832,334 input and 110,359 output tokens, $0.00, session sess_396bb0003b48601b
+error: interrupted by termination signal (SIGTERM)
+  next: continue it in the session with `tirion --resume sess_396bb0003b48601b`

@@ -1,0 +1,121 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+tirion: session sess_119dc0749e4faa9e
+tool: read_slice, src/cli.ts difficile difficile moeilijke moeilijk
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/run/journal.ts
+tool: read_slice, src/util/bin.ts
+tool: read_slice, docs/SPEC.md
+tool: read_slice, src/cli.ts difficile difficile moeilijke moeilijk, failed: path does not exist or is inaccessible: The system cannot find the file specified. (os error 2); requested path: src/cli.ts difficile difficile moeilijke moeilijk; correct or locate the path with glob or grep, then retry
+tool: glob
+tool: glob, failed: EOF while parsing a string at line 1 column 48490
+tool: glob, src/**/*.ts
+tool: read_slice, package.json
+tool: read_slice, src/cli.ts
+tool: read_slice, src/cli.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: read_slice, src/cli.ts
+tool: read_slice, src/run/log.ts
+tool: read_slice, src/doctor.ts
+tool: read_slice, src/cli.ts
+tool: read_slice, src/cli.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: read_slice, src/cli.ts
+tool: glob, src/run/*test*
+tool: glob, src/run/*test*, failed: invalid tool arguments: invalid type: string "None", expected a boolean at `include_ignored`
+tool: glob, src/run/*test*
+tool: read_slice, src/cli.test.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/report/types.ts
+tool: read_slice, src/doctor.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/doctor.ts
+tool: read_slice, src/run/log.test.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/report/render.ts
+tool: grep, run\.pid|pidFile|BACKTRACK_NIGHT
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/run/night.test.ts
+tool: read_slice, src/run/retry.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/run/demo.ts
+tool: grep, run\.pid|pidfile|process\.pid
+tool: read_slice, src/doctor.ts
+tool: read_slice, src/run/night.ts
+tool: shell, Get-Content -Path "src/cli.ts" -TotalCount 120
+tool: shell, Get-Content -Path "src/run/night.test.ts" -TotalCount 80
+tool: shell, Get-Content -Path "src/run/drill.test.ts" -TotalCount 120
+tool: shell, Get-Content -Path "src/doctor.test.ts" -TotalCount 140
+tool: shell, Get-Content -Path "src/util/bin.ts"
+tool: shell, Get-Content -Path "src/run/night.ts" -Tail 60
+tool: shell, Get-Content -Path "src/run/demo.ts" -Tail 120
+tool: shell, Get-Content -Path "package.json"
+tool: shell, Get-Content -Path "package.json", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Get-Content -Path "package.json"
+tool: shell, mkdir -p src/run
+tool: shell, mkdir -p src/run, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, New-Item -ItemType Directory -Force -Path "src/run" | Out-Null
+tool: apply_patch, src/run/supervisor.ts
+tool: shell, Select-String -Path "src/doctor.ts" -Pattern "export function collectDoctorChecks|export function formatDoctorTable|export function loadDotEnvIfPresent"
+tool: shell, Select-String -Path "src/cli.ts" -Pattern "function killProcessTree"
+tool: apply_patch, src/util/process.ts
+tool: apply_patch, src/cli.ts
+tool: apply_patch, src/cli.ts
+tool: apply_patch, src/cli.ts
+tool: apply_patch, src/cli.ts
+tool: apply_patch, src/cli.ts
+tool: apply_patch, src/cli.ts
+tool: shell, Select-String -Path "src/cli.ts" -Pattern "case \"run\".*process\.exitCode = await runCommand"
+tool: shell, Select-String -Path "src/cli.ts" -Pattern "case \"run\".*process\.exitCode = await runCommand", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Select-String -Path "src/cli.ts" -Pattern "case \`"run\`""
+tool: shell, Get-Content -Path "src/cli.ts" | Select-Object -Skip 480 -First 40
+tool: shell, Get-Content -Path "src/cli.ts" | Select-Object -Skip 495 -First 30
+tool: shell, Get-Content -Path "src/cli.ts" | Select-Object -Skip 495 -First 30, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Get-Content -Path "src/cli.ts" | Select-Object -Skip 495 -First 30
+tool: apply_patch, src/cli.ts
+tool: shell, Get-Content -Path "src/cli.ts" | Select-Object -Skip 520 -First 20
+tool: read_slice, src/cli.ts
+tool: apply_patch, src/run/supervisor.ts
+tool: apply_patch, src/run/supervisor.ts
+tool: apply_patch, src/run/supervisor.ts
+tool: apply_patch, src/run/supervisor.ts
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/night.ts
+tool: write_file, src/run/status.ts
+tool: shell, None
+tool: shell, None, failed: exit 1
+tool: shell, Select-String -Path "src/cli.ts" -Pattern "export function readTextIfExists|function readTextIfExists"
+tool: shell, Get-Content -Path "src/util/bin.ts"
+tool: apply_patch, src/run/status.ts
+tool: shell, Select-String -Path "src/util/bin.ts" -Pattern "BinName"
+tool: apply_patch, src/util/bin.ts
+tool: shell, Get-Content -Path "src/util/bin.ts" -TotalCount 40
+tool: apply_patch, src/util/bin.ts
+tool: apply_patch, src/util/bin.ts
+tool: shell, Get-Content -Path "src/util/bin.test.ts"
+tool: apply_patch, src/run/supervisor.ts
+tool: apply_patch, src/run/supervisor.ts
+tool: apply_patch, src/run/supervisor.ts
+tool: shell, Select-String -Path "src/run/supervisor.ts" -Pattern "AWAKE_POLL_MS"
+tool: apply_patch, src/run/supervisor.ts
+tool: shell, Select-String -Path "src/run/night.ts" -Pattern "unlinkSync\(pidPath\)|pidPath"
+tool: shell, Get-Content -Path "src/run/night.ts" | Select-Object -Skip 1095 -First 20
+tool: shell, Get-Content -Path "src/cli.test.ts"
+tool: shell, Get-Content -Path "src/cli.test.ts"
+tool: shell, Get-Content -Path "src/run/night.ts" | Select-Object -Skip 1040 -First 80
+tool: apply_patch, src/run/night.ts
+tool: apply_patch, src/run/status.ts
+tool: apply_patch, src/run/status.ts
+tool: shell, Get-Content -Path "src/run/verify-log.test.ts" -TotalCount 60
+tool: shell, @' import { test } from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { EventEmitter } from "node:events"; import type { ChildProcess } from "node:child_process"; import { runSupervisor, DEFAULT_MAX_RESTARTS, RESTART_DELAY_MS, nightNameLocal, untilDeadlineLocal } from "./supervisor.js"; type FakeChild = ChildProcess & { emitExit: (code: number | null, signal?: NodeJS.Signals | null) => void }; function makeFakeChild(): FakeChild { const child = new EventEmitter() as FakeChild; (child as any).pid = 4242; (child as any).exitCode = null; (child as any).signalCode = null; (child as any).kill = () => true; (child as any).unref = () => undefined; child.emitExit = (code, signal = null) => { (ch …[cut]
+tool: shell, @' import { test } from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { runStatus } from "./status.js"; function mkTmp(): string { return fs.mkdtempSync(path.join(os.tmpdir(), "backtrack-status-")); } test("status reads a sample runs/<night>/ folder and prints counts and the in-progress case", () => { const tmp = mkTmp(); try { const night = "2026-01-02"; const nightDir = path.join(tmp, night); const caseDir = path.join(nightDir, "cases", "caseA"); fs.mkdirSync(caseDir, { recursive: true }); const report = { night, status: "in_progress", startedAt: "2026-01-02T00:00:00.000Z", shiftHours: 0, targets: [{ repo: "owner/repo", sonarProjectKey: "owner_repo" }], counts: { found: 2, confirmed: 1 …[cut]
+tool: shell, @' import assert from "node:assert/strict"; import test from "node:test"; import { getCommandOutcome, usage } from "./cli.js"; test("getCommandOutcome returns usage for missing command", () => { const outcome = getCommandOutcome([]); assert.equal(outcome.kind, "usage"); assert.equal(outcome.exitCode, 1); }); test("getCommandOutcome returns help for --help", () => { const outcome = getCommandOutcome(["node", "backtrack", "--help"]); assert.equal(outcome.kind, "usage"); assert.equal(outcome.exitCode, 0); }); test("getCommandOutcome returns run for run command", () => { const outcome = getCommandOutcome(["node", "backtrack", "run"]); assert.deepEqual(outcome, { kind: "run", exitCode: 0 }); }); test("getCommandOutcome returns night for night command", () => { const outcome = getCommandO …[cut]
+tool: shell, @' { "name": "backtrack", "version": "0.1.0", "description": "A security night shift that stops one input from freezing your server.", "type": "module", "engines": { "node": ">=22.18" }, "bin": { "backtrack": "dist/cli.js" }, "scripts": { "build": "tsc && node scripts/copy-assets.mjs", "test": "node --import tsx --test \"src/**/*.test.ts\"", "lint": "tsc --noEmit", "start": "node dist/cli.js", "demo": "npm run build && node dist/cli.js demo", "verify-log": "node dist/cli.js verify-log --all", "night": "npm run build && node dist/cli.js night", "status": "node dist/cli.js status" }, "dependencies": { "@future-agi/omega-core": "^1.9.0", "@future-agi/omega-memory": "^1.9.0", "@future-agi/omega-sdk": "^1.9.0", "acorn": "^8.19.2", "recheck": "^4.6.2", "refa": "^0.12.1", "regexp-ast-analy …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 29m 06s, 102 tool calls, 8 incomplete, 19 files, cheaperinference/glyph-cluster, 5,093,621 input and 69,295 output tokens, $0.00, session sess_119dc0749e4faa9e
+error: provider request failed: vLLM 400 Bad Request: The model rejected this request. Check the request fields and try again. (type=request_rejected, code=request_rejected)
+  next: retry it in the session with `tirion --resume sess_119dc0749e4faa9e`

@@ -1,0 +1,343 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+warning: Custom provider profile "nvidia" bypasses the URL allow-list; verify base_url=https://integrate.api.nvidia.com is trusted before credentials are sent to it. (provider_profiles.nvidia)
+tirion: session sess_273e5ab72a1d1a2a
+tool: read_slice, src/run/log.ts
+tool: read_slice, src/run/log.ts, failed: invalid tool arguments: Give pages as a string such as "3" or "3-7", or omit it.
+tool: read_slice, src/run/log.ts
+tool: read_slice, src/cli.ts
+tool: read_slice, src/run/log.test.ts
+tool: read_slice, package.json
+tool: grep, writeEventJsonl
+tool: read_slice, src/run/journal.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, src/run/night.ts
+tool: read_slice, docs/SPEC.md
+tool: apply_patch, src/run/log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd /D:/backtrack-wt/t30 && npx tsc --noEmit 2>&1 | head -100
+tool: shell, cd /D:/backtrack-wt/t30 && npx tsc --noEmit 2>&1 | head -100, failed: exit 1
+tool: shell, pwd && ls -la
+tool: shell, pwd && ls -la, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t30; Get-ChildItem -File
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -100
+tool: read_slice, src/run/log.ts
+tool: write_file, src/run/verify-log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+tool: read_slice, src/cli.ts
+tool: apply_patch, src/cli.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20, failed: exit 1
+tool: read_slice, src/cli.ts
+tool: apply_patch, src/cli.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+tool: read_slice, package.json
+tool: apply_patch, package.json
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+tool: read_slice, src/run/log.test.ts
+tool: write_file, src/run/log.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | head -100
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | head -100, failed: exit 1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -50
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -50, failed: exit 1
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; cat > /tmp/test_log.mjs << 'EOF' import { writeEventJsonl } from './dist/run/log.js'; import { verifyLogFile } from './dist/run/verify-log.js'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtrack-log-')); console.log('tmp dir:', tmp); // Write first 3 events for (let i = 0; i < 3; i++) { writeEventJsonl(tmp, { event: `EVENT_${i}`, data: `value_${i}` }); } let content = fs.readFileSync(path.join(tmp, 'events.jsonl'), 'utf-8'); console.log('Content after 3 writes:'); console.log(content); const result = verifyLogFile(path.join(tmp, 'events.jsonl')); console.log('Verify result:', JSON.stringify(result, null, 2)); // Clean up fs.rmSync(tmp, { recursive: true, force: true }) …[cut]
+tool: shell, cd D:\backtrack-wt\t30; cat > /tmp/test_log.mjs << 'EOF' import { writeEventJsonl } from './dist/run/log.js'; import { verifyLogFile } from './dist/run/verify-log.js'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtrack-log-')); console.log('tmp dir:', tmp); // Write first 3 events for (let i = 0; i < 3; i++) { writeEventJsonl(tmp, { event: `EVENT_${i}`, data: `value_${i}` }); } let content = fs.readFileSync(path.join(tmp, 'events.jsonl'), 'utf-8'); console.log('Content after 3 writes:'); console.log(content); const result = verifyLogFile(path.join(tmp, 'events.jsonl')); console.log('Verify result:', JSON.stringify(result, null, 2)); // Clean up fs.rmSync(tmp, { recursive: true, force: true }) …[cut], failed: exit 1
+tool: write_file, scripts/test-log.mjs
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run build 2>&1 | tail -20
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-log.mjs 2>&1
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; $tmp = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "backtrack-test-$(Get-Random)"); New-Item -ItemType Directory -Path $tmp -Force | Out-Null; Write-Host "tmp: $tmp"; Import-Module -DisableNameMatching -Force $null
+tool: shell, cd D:\backtrack-wt\t30; $tmp = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "backtrack-test-$(Get-Random)"); New-Item -ItemType Directory -Path $tmp -Force | Out-Null; Write-Host "tmp: $tmp"; Import-Module -DisableNameMatching -Force $null, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t30; $tmp = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "backtrack-test-$(Get-Random)")
+tool: shell, cd D:\backtrack-wt\t30; $tmp = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "backtrack-test-$(Get-Random)")
+tool: shell, cd D:\backtrack-wt\t30; $tmp = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "backtrack-test-$(Get-Random)")
+tool: write_file, scripts/test-log2.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-log2.mjs 2>&1
+tool: shell, cd D:\backtrack-wt\t30; $out = node -e " import { writeEventJsonl } from './dist/run/log.js'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtrack-test-')); console.log('tmp:', tmp); // Write first event writeEventJsonl(tmp, { event: 'EVENT_0' }); console.log('After first write:'); console.log(fs.readFileSync(path.join(tmp, 'events.jsonl'), 'utf-8')); // Write second event writeEventJsonl(tmp, { event: 'EVENT_1' }); console.log('After second write:'); console.log(fs.readFileSync(path.join(tmp, 'events.jsonl'), 'utf-8')); fs.rmSync(tmp, { recursive: true, force: true }); " echo "Exit code: $LASTEXITCODE"
+tool: shell, cd D:\backtrack-wt\t30; node -e " import { writeEventJsonl } from './dist/run/log.js'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtrack-test-')); console.log('tmp:', tmp); // Write first event writeEventJsonl(tmp, { event: 'EVENT_0' }); console.log('After first write:'); console.log(fs.readFileSync(path.join(tmp, 'events.jsonl'), 'utf-8')); // Write second event writeEventJsonl(tmp, { event: 'EVENT_1' }); console.log('After second write:'); console.log(fs.readFileSync(path.join(tmp, 'events.jsonl'), 'utf-8')); fs.rmSync(tmp, { recursive: true, force: true }); " 2>&1
+tool: read_slice, src/run/log.ts
+tool: read_slice, src/run/log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; rm -f scripts/test-log*.mjs 2>/dev/null; npm run build 2>&1 | tail -5
+tool: shell, cd D:\backtrack-wt\t30; ls -la dist/run/ 2>&1 | head -20
+tool: shell, cd D:\backtrack-wt\t30; ls -la dist/run/ 2>&1 | head -20, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t30; Get-ChildItem -File dist/run/ 2>&1 | head -20
+warning: head couldn't start in the Windows sandbox and was skipped
+tool: shell, cd D:\backtrack-wt\t30; Get-ChildItem -File dist/run/ 2>&1 | head -20, failed: exit 1
+tool: glob, dist/**/*.js
+tool: read_slice, dist/run/log.js
+tool: write_file, scripts/test-log3.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-log3.mjs 2>&1
+tool: write_file, scripts/test-log4.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-log4.mjs 2>&1
+tool: write_file, scripts/test-log5.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-log5.mjs 2>&1
+tool: shell, cd D:\backtrack-wt\t30; $out = node -e " const str = '3f133e632445f80e670511cf4bef1ecff5f7cb9ac051bfbcd32372f28038381d'; console.log('String length:', str.length); console.log('Regex test:', /^[a-fA-F]{64}$/.test(str)); console.log('Chars:', [...str].map(c => c.charCodeAt(0))); "
+tool: write_file, scripts/test-regex.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-regex.mjs 2>&1
+tool: shell, cd D:\backtrack-wt\t30; $out = node -e " const str = '3f133e632445f80e670511cf4bef1ecff5f7cb9ac051bfbcd32372f28038381d'; console.log('Testing regex...'); const regex = /^[a-fA-F]{64}$/; const match = str.match(regex); console.log('Match:', match); console.log('Test:', regex.test(str)); // Test simpler strings console.log('Simple test a-f:', /^[a-f]{64}$/.test(str)); console.log('Simple test A-F:', /^[A-F]{64}$/.test(str)); "
+tool: write_file, scripts/test-regex2.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-regex2.mjs 2>&1
+tool: shell, cd D:\backtrack-wt\t30; $out = node -e " const str = '3f133e632445f80e670511cf4bef1ecff5f7cb9ac051bfbcd32372f28038381d'; console.log('String:', str); console.log('Length:', str.length); // Test if it's all hex const isHex = /^[0-9a-fA-F]+$/; console.log('Is hex (with 0-9):', isHex.test(str)); // Test exact 64 const exact64 = /^[0-9a-fA-F]{64}$/; console.log('Is exactly 64 hex chars:', exact64.test(str)); "
+tool: write_file, scripts/test-regex3.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-regex3.mjs 2>&1
+tool: shell, cd D:\backtrack-wt\t30; $out = node -e " const str = '3f133e632445f80e670511cf4bef1ecff5f7cb9ac051bfbcd32372f28038381d'; const chars = '0123456789abcdef'; // Check each character for (let i = 0; i < str.length; i++) { const c = str[i]; const inHex = chars.includes(c.toLowerCase()); if (!inHex) { console.log('Char at', i, 'is not hex:', c, 'code:', c.charCodeAt(0)); } } console.log('All chars are hex'); "
+tool: write_file, scripts/test-regex4.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-regex4.mjs 2>&1
+tool: shell, cd D:\backtrack-wt\t30; $out = node -e " const str = '3f133e632445f80e670511cf4bef1ecff5f7cb9ac051bfbcd32372f28038381d'; const charsToCheck = '0123456789abcdef'; for (const c of str) { const inClass = /[a-fA-F]/.test(c); console.log('Char:', c, 'in [a-fA-F]:', inClass); } "
+tool: write_file, scripts/test-regex5.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-regex5.mjs 2>&1 | head -20
+warning: head couldn't start in the Windows sandbox and was skipped
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-regex5.mjs 2>&1 | head -20, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-regex5.mjs 2>&1
+tool: read_slice, src/run/log.ts
+tool: apply_patch, src/run/log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+tool: read_slice, src/run/verify-log.ts
+tool: apply_patch, src/run/verify-log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run build 2>&1 | tail -5
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-log4.mjs 2>&1
+tool: read_slice, src/run/log.ts
+tool: read_slice, src/run/verify-log.ts
+tool: write_file, scripts/test-hash.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-hash.mjs 2>&1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run build 2>&1 | tail -5
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80, failed: exit 1
+tool: read_slice, src/run/verify-log.ts
+tool: apply_patch, src/run/verify-log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+tool: shell, cd D:\backtrack-wt\t30; $out = node -e " import crypto from 'node:crypto'; const ZERO_HASH = '0000000000000000000000000000000000000000000000000000000000000000'; // Test what writeEventJsonl does for CHAIN_START const event = { event: 'CHAIN_START', seq: 1, prev: ZERO_HASH, timestamp: '2026-01-01T00:00:00.000Z' }; const eventJson = JSON.stringify(event); console.log('eventJson:', eventJson); const hash = crypto.createHash('sha256').update(ZERO_HASH + '\\n' + eventJson).digest('hex'); console.log('hash:', hash); "
+tool: shell, cd D:\backtrack-wt\t30; $out = node -e " import crypto from 'node:crypto'; const ZERO_HASH = '0000000000000000000000000000000000000000000000000000000000000000'; // Test what writeEventJsonl does for CHAIN_START const event = { event: 'CHAIN_START', seq: 1, prev: ZERO_HASH, timestamp: '2026-01-01T00:00:00.000Z' }; const eventJson = JSON.stringify(event); console.log('eventJson:', eventJson); const hash = crypto.createHash('sha256').update(ZERO_HASH + '\\n' + eventJson).digest('hex'); console.log('hash:', hash); ", failed: exit 1
+tool: write_file, scripts/test-chain-start.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-chain-start.mjs 2>&1
+tool: read_slice, src/run/log.ts
+tool: apply_patch, src/run/log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+tool: read_slice, src/run/verify-log.ts
+tool: apply_patch, src/run/verify-log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run build 2>&1 | tail -5
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80, failed: exit 1
+tool: write_file, scripts/test-verify.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-verify.mjs 2>&1
+tool: write_file, scripts/test-verify2.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-verify2.mjs 2>&1
+tool: write_file, src/run/verify-log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run build 2>&1 | tail -5
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-verify.mjs 2>&1
+tool: read_slice, src/run/verify-log.ts
+tool: write_file, src/run/verify-log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run build 2>&1 | tail -5
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-verify.mjs 2>&1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80, failed: exit 1
+tool: read_slice, src/run/log.test.ts
+tool: read_slice, src/run/log.ts
+tool: apply_patch, src/run/log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+tool: apply_patch, src/run/log.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run build 2>&1 | tail -5
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80, failed: exit 1
+tool: write_file, scripts/test-old-lines.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-old-lines.mjs 2>&1
+tool: read_slice, src/run/verify-log.ts
+tool: apply_patch, src/run/verify-log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run build 2>&1 | tail -5
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-old-lines.mjs 2>&1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80, failed: exit 1
+tool: write_file, scripts/test-delete-line.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-delete-line.mjs 2>&1
+tool: read_slice, src/run/log.test.ts
+tool: write_file, scripts/test-unparsable.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-unparsable.mjs 2>&1
+tool: read_slice, src/run/verify-log.ts
+tool: apply_patch, src/run/verify-log.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run build 2>&1 | tail -5
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-unparsable.mjs 2>&1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -80, failed: exit 1
+tool: read_slice, src/run/log.test.ts
+tool: apply_patch, src/run/log.test.ts
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, src/run/log.test.ts, failed: search text was not found
+tool: read_slice, src/run/log.test.ts
+tool: apply_patch, src/run/log.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | head -20
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run build 2>&1 | tail -5
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -50
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -50, failed: exit 1
+tool: read_slice, src/run/log.test.ts
+tool: apply_patch, src/run/log.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -30
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | tail -5
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run build 2>&1 | tail -5
+tool: shell, cd D:\backtrack-wt\t30; node dist/cli.js verify-log 2>&1
+tool: shell, cd D:\backtrack-wt\t30; node dist/cli.js verify-log 2>&1, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t30; node dist/cli.js --help 2>&1
+tool: write_file, scripts/test-cli.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-cli.mjs 2>&1
+tool: shell, cd D:\backtrack-wt\t30; $tmp = node -e " import { writeEventJsonl } from './dist/run/log.js'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtrack-test-')); for (let i = 0; i < 5; i++) { writeEventJsonl(tmp, { event: 'EVENT_' + i, data: 'value_' + i }); } console.log(tmp); " 2>&1 | Select-String -Pattern 'tmp'
+tool: write_file, scripts/test-cli2.mjs
+tool: shell, cd D:\backtrack-wt\t30; node scripts/test-cli2.mjs 2>&1
+tool: shell, cd D:\backtrack-wt\t30; node dist/cli.js verify-log "<user>\AppData\Local\Temp\tirion-sandbox-temp-80e08186787c9d48\backtrack-test-F3Rcot\events.jsonl" 2>&1
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; rm -f scripts/test-*.mjs 2>/dev/null; Get-ChildItem scripts\*.mjs -ErrorAction SilentlyContinue
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; Remove-Item -Path scripts\*.mjs -Force
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm test 2>&1 | tail -20
+tool: shell, cd D:\backtrack-wt\t30; Get-Clipboard
+tool: shell, cd D:\backtrack-wt\t30; git status --short 2>&1
+tool: shell, cd D:\backtrack-wt\t30; git checkout -- scripts/copy-assets.mjs 2>&1
+tool: shell, cd D:\backtrack-wt\t30; git status --short 2>&1
+tool: shell, cd D:\backtrack-wt\t30; git add src/run/verify-log.ts && git status --short 2>&1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npx tsc --noEmit 2>&1 | tail -5; echo "---"; npm test 2>&1 | tail -10
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run verify-log 2>&1 | head -20
+tool: shell, cd D:\backtrack-wt\t30; node dist/cli.js --help 2>&1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t30; npm run verify-log; echo "Exit code: $LASTEXITCODE"
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 49m 45s, 174 tool calls, 18 failed, 49 files, poolside/laguna-xs-2.1, 10,924,327 input and 44,038 output tokens, session sess_273e5ab72a1d1a2a

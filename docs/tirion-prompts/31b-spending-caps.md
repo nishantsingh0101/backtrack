@@ -1,0 +1,9 @@
+Finish the spending caps. Already done: src/run/night.ts loadConfig reads maxUsdPerNight and maxUsdPerCase (readPositiveNumber), src/fixer/tirion.ts captures each Tirion run's reported cost, backtrack.config.example.json lists both fields. What is missing is the enforcement and the report.
+
+In src/run/night.ts:
+1. After every fixFn call (fix step, quota retry, and each refix round), add that fix result's cost (the field tirion.ts/index.ts now return for cost; read the code to find its name, 0 when absent) to caseEntry.costUsd and to report.costUsd. Save the report as the code already does.
+2. Per-case cap: if config.maxUsdPerCase is set and caseEntry.costUsd > maxUsdPerCase, stop working on the case: decision 'needs-human', reason `budget: case spent $<x.xx> of $<cap>`, log `CASE_BUDGET case=<id> spent=<x> cap=<cap>`, and do not start further refix rounds or a quota retry for it.
+3. Per-night cap: before starting a new case, if config.maxUsdPerNight is set and report.costUsd >= maxUsdPerNight, start no new case, log `NIGHT_STOP reason=budget spent=<x> cap=<cap>` and finish the night normally (still write NIGHT_END and the morning report). Use the same mechanism the --until deadline uses to stop between cases.
+4. Morning report (src/report/render.ts): in the header where the night's summary is shown, add "Spent $X of $Y" when maxUsdPerNight is set (store the caps in the report as report.budget = { night?: number, case?: number } in src/report/types.ts so the renderer can read them).
+Tests (src/run/budget.test.ts, copy the setup pattern of src/run/refix-night.test.ts with injected fakes): costs accumulate from fake fix results; the per-case cap marks the case needs-human with the budget reason; the night cap stops new cases and NIGHT_END is still written; with no caps nothing changes.
+Run `npx tsc --noEmit` and `npm test`; both must pass with 0 failures. Do not edit README.md, docs/ or runs/. Do not commit.

@@ -48,7 +48,7 @@ tool: shell, git status --short, failed: invalid tool arguments: sandbox_write_p
 tool: shell, git status --short
 tool: shell, git status --short, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
 tool: shell, git status --short
-tool: shell, git status --short, failed: invalid tool arguments: `c:\Users\RAJDEEP~1\AppData\Local\Tirion` names no grant kind and does not exist yet: send `dir:c:\Users\RAJDEEP~1\AppData\Local\Tirion` to write inside a folder made there, or `file:c:\Users\RAJDEEP~1\AppData\Local\Tirion` for that one file
+tool: shell, git status --short, failed: invalid tool arguments: `c:\Users\<user>\AppData\Local\Tirion` names no grant kind and does not exist yet: send `dir:c:\Users\<user>\AppData\Local\Tirion` to write inside a folder made there, or `file:c:\Users\<user>\AppData\Local\Tirion` for that one file
 warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
 warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
 permission: shell, allowed once without asking

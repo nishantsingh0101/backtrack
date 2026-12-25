@@ -1,0 +1,180 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+tirion: session sess_304ab75a75a6aea8
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\report\types.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\report\render.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\fixer\tirion.ts
+tool: grep, fixFn\(
+tool: grep, CASE_BUDGET|NIGHT_STOP|NIGHT_END|budget|costUsd|untilDeadline
+tool: grep, maxUsdPerNight|maxUsdPerCase|costUsd|Spent|budget
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: glob, src/run/*budget*
+tool: glob, src/run/*refix*test*
+tool: read_slice, D:\backtrack-wt\t31b\src\run\refix-night.test.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: grep, costUsd|FixResult
+tool: grep, report\\.budget|maxUsdPerNight|maxUsdPerCase|Spent \\$
+tool: read_slice, D:\backtrack-wt\t31b\src\report\render.ts
+tool: grep, Spent|costUsd|budget|shift hours|The night in numbers|Model cost
+tool: read_slice, D:\backtrack-wt\t31b\src\report\render.ts
+tool: grep, terminal|runCaseSteps
+tool: read_slice, D:\backtrack-wt\t31b\src\run\journal.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\report\types.ts
+tool: apply_patch
+tool: shell, None
+tool: shell, None, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, failed: invalid tool arguments: `operations` arrived as JSON text that breaks at line 1 column 815, after `…lass=\"deck\">${esc(personal)}</p>` : ""`, so nothing was applied. Send `operations` as a native JSON array of operation objects, not a quoted string
+tool: apply_patch
+tool: shell, None
+tool: shell, None, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, failed: invalid tool arguments: `operations` arrived as JSON text that breaks at line 1 column 837, after `…lass=\"deck\">${esc(personal)}</p>` : ""`, so nothing was applied. Send `operations` as a native JSON array of operation objects, not a quoted string
+tool: shell, cd D:\backtrack-wt\t31b && grep -n "function renderReportMasthead" src/report/render.ts
+warning: grep couldn't start in the Windows sandbox and was skipped
+tool: shell, cd D:\backtrack-wt\t31b && grep -n "function renderReportMasthead" src/report/render.ts, failed: exit 1
+tool: grep, function renderReportMasthead
+tool: read_slice, D:\backtrack-wt\t31b\src\report\render.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\report\render.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: read_slice, D:\backtrack-wt\t31b\src\report\render.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\report\render.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\report\render.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\report\render.ts, failed: search text was not found
+tool: apply_patch, D:\backtrack-wt\t31b\src\report\render.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\report\render.ts, failed: search text was not found
+tool: apply_patch, D:\backtrack-wt\t31b\src\report\render.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\report\render.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\report\render.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: shell, None
+tool: shell, None, failed: exit 1
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: shell, None
+tool: shell, None, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts, failed: search text was not found
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npx tsc --noEmit
+tool: shell, @' import { test } from 'node:test'; import assert from 'node:assert'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { runNight } from './night.js'; function mkTmpDir(prefix: string): string { return fs.mkdtempSync(path.join(os.tmpdir(), prefix)); } function writeConfig(dir: string, extra: Record<string, unknown> = {}): string { const configPath = path.join(dir, 'backtrack.config.json'); fs.writeFileSync(configPath, JSON.stringify({ targets: [{ repo: 'owner/fork', sonarProjectKey: 'owner_fork', branch: 'main', testCmd: 'npm test', localPath: dir }], watchIntervalMinutes: 15, ...extra, })); return configPath; } function makeCase(id: string) { return { id, repo: 'owner/fork', file: 'src/a.ts', line: 1, pattern: '(a+)+$', flags: '', sonarIssue …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npm test 2>&1 | Select-Object -Last 60
+tool: shell, cd D:\backtrack-wt\t31b; npm test 2>&1 | Select-Object -Last 60, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t31b; Select-String -Path src/run/night.ts -Pattern "caseBudgetExceeded|addFixCost|CASE_BUDGET|NIGHT_STOP reason=budget" | Select-Object -First 40 | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }
+tool: shell, cd D:\backtrack-wt\t31b; Select-String -Path src/run/journal.ts -Pattern "terminal|kind.*failed" -Context 2,8 | Select-Object -First 80 | ForEach-Object { $_.Line }
+tool: read_slice, D:\backtrack-wt\t31b\src\run\journal.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+tool: shell, cd D:\backtrack-wt\t31b; @' import { loadConfig } from './src/run/night.ts'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bt-debug-')); const configPath = path.join(dir, 'backtrack.config.json'); fs.writeFileSync(configPath, JSON.stringify({ targets: [{ repo: 'owner/fork', sonarProjectKey: 'owner_fork', branch: 'main', testCmd: 'npm test', localPath: dir }], watchIntervalMinutes: 15, maxUsdPerCase: 1.0, })); const cfg = loadConfig(configPath); console.log(cfg.maxUsdPerCase); console.log(cfg.maxUsdPerNight); fs.rmSync(dir, {recursive:true,force:true}); '@ | Set-Content -Path 'D:\backtrack-wt\t31b\tmp-debug.mjs' -Encoding UTF8; node --input-type=module -e "import {pathToFileURL} from 'node:url'; co …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget.test.ts 2>&1 | Select-Object -Last 80
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget.test.ts 2>&1 | Select-Object -Last 80, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t31b; @' import { decide } from './src/gate/decide.ts'; console.log(decide({ attackFixed: true, equivalence: 'equivalent', testsPass: true, gate: 'NONE' })); '@ | Set-Content -Path 'D:\backtrack-wt\t31b\tmp-debug2.mjs' -Encoding UTF8
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx -e "import { decide } from './src/gate/decide.ts'; console.log(JSON.stringify(decide({ attackFixed: true, equivalence: 'equivalent', testsPass: true, gate: 'NONE' })))" 2>&1 | Select-Object -Last 20
+tool: shell, cd D:\backtrack-wt\t31b; @' import { test } from "node:test"; import assert from "node:assert"; import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { runNight } from "./src/run/night.js"; function mkTmpDir(prefix: string): string { return fs.mkdtempSync(path.join(os.tmpdir(), prefix)); } function writeConfig(dir: string, extra: Record<string, unknown> = {}): string { const configPath = path.join(dir, "backtrack.config.json"); fs.writeFileSync(configPath, JSON.stringify({ targets: [{ repo: "owner/fork", sonarProjectKey: "owner_fork", branch: "main", testCmd: "npm test", localPath: dir }], watchIntervalMinutes: 15, ...extra, })); return configPath; } function makeCase(id: string) { return { id, repo: "owner/fork", file: "src/a.ts", line: 1, pattern …[cut]
+tool: shell, cd D:\backtrack-wt\t31b; @' import { test } from "node:test"; import assert from "node:assert"; import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { runNight } from "./src/run/night.js"; function mkTmpDir(prefix: string): string { return fs.mkdtempSync(path.join(os.tmpdir(), prefix)); } function writeConfig(dir: string, extra: Record<string, unknown> = {}): string { const configPath = path.join(dir, "backtrack.config.json"); fs.writeFileSync(configPath, JSON.stringify({ targets: [{ repo: "owner/fork", sonarProjectKey: "owner_fork", branch: "main", testCmd: "npm test", localPath: dir }], watchIntervalMinutes: 15, ...extra, })); return configPath; } function makeCase(id: string) { return { id, repo: "owner/fork", file: "src/a.ts", line: 1, pattern …[cut], failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, cd D:\backtrack-wt\t31b; @' import { test } from "node:test"; import assert from "node:assert"; import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { runNight } from "./src/run/night.js"; function mkTmpDir(prefix: string): string { return fs.mkdtempSync(path.join(os.tmpdir(), prefix)); } function writeConfig(dir: string, extra: Record<string, unknown> = {}): string { const configPath = path.join(dir, "backtrack.config.json"); fs.writeFileSync(configPath, JSON.stringify({ targets: [{ repo: "owner/fork", sonarProjectKey: "owner_fork", branch: "main", testCmd: "npm test", localPath: dir }], watchIntervalMinutes: 15, ...extra, })); return configPath; } function makeCase(id: string) { return { id, repo: "owner/fork", file: "src/a.ts", line: 1, pattern …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget-nocaps.test.ts 2>&1 | Select-Object -Last 40
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget-nocaps.test.ts 2>&1 | Select-Object -Last 40, failed: exit 1
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; Remove-Item -Force src/run/budget-nocaps.test.ts, tmp-debug.mjs, tmp-debug2.mjs -ErrorAction SilentlyContinue; Get-ChildItem src/run/budget-nocaps.test.ts,tmp-debug.mjs,tmp-debug2.mjs -ErrorAction SilentlyContinue
+tool: shell, cd D:\backtrack-wt\t31b; Remove-Item -Force src/run/budget-nocaps.test.ts, tmp-debug.mjs, tmp-debug2.mjs -ErrorAction SilentlyContinue; Get-ChildItem src/run/budget-nocaps.test.ts,tmp-debug.mjs,tmp-debug2.mjs -ErrorAction SilentlyContinue, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t31b; Get-ChildItem -Name tmp-debug.mjs,tmp-debug2.mjs,src/run/budget-nocaps.test.ts -ErrorAction SilentlyContinue
+tool: shell, cd D:\backtrack-wt\t31b; Get-ChildItem -Name tmp-debug.mjs,tmp-debug2.mjs,src/run/budget-nocaps.test.ts -ErrorAction SilentlyContinue, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t31b; @" import { test } from 'node:test'; import assert from 'node:assert'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { runNight } from './night.js'; function mkTmpDir(prefix: string): string { return fs.mkdtempSync(path.join(os.tmpdir(), prefix)); } function writeConfig(dir: string, extra: Record<string, unknown> = {}): string { const configPath = path.join(dir, 'backtrack.config.json'); fs.writeFileSync(configPath, JSON.stringify({ targets: [{ repo: 'owner/fork', sonarProjectKey: 'owner_fork', branch: 'main', testCmd: 'npm test', localPath: dir }], watchIntervalMinutes: 15, ...extra, })); return configPath; } function makeCase(id: string) { return { id, repo: 'owner/fork', file: 'src/a.ts', line: 1, pattern: '(a+)+ …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget.test.ts 2>&1 | Select-Object -Last 30
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget.test.ts 2>&1 | Select-Object -Last 30, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t31b; Select-String -Path src/run/budget.test.ts -LineNumber -Context 2 | head -40
+tool: shell, cd D:\backtrack-wt\t31b; Select-String -Path src/run/budget.test.ts -LineNumber -Context 2 | head -40, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, cd D:\backtrack-wt\t31b; Get-Content -Path src/run/budget.test.ts -TotalCount 45
+tool: shell, cd D:\backtrack-wt\t31b; Remove-Item -Force src/run/budget.test.ts -ErrorAction SilentlyContinue
+tool: shell, cd D:\backtrack-wt\t31b; Remove-Item -Force src/run/budget.test.ts -ErrorAction SilentlyContinue, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, cd D:\backtrack-wt\t31b; npx tsc --noEmit 2>&1 | tail -20
+tool: shell, cd D:\backtrack-wt\t31b; npx tsc --noEmit 2>&1 | tail -20, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npx tsc --noEmit 2>&1 | Select-Object -Last 20
+tool: shell, cd D:\backtrack-wt\t31b; npx tsc --noEmit 2>&1 | Select-Object -Last 20, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t31b; Remove-Item -Force src/run/budget.test.ts -ErrorAction SilentlyContinue
+tool: shell, cd D:\backtrack-wt\t31b; Remove-Item -Force src/run/budget.test.ts -ErrorAction SilentlyContinue, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Remove-Item -Force 'D:\backtrack-wt\t31b\src\run\budget.test.ts' -ErrorAction SilentlyContinue; Remove-Item -Force 'D:\backtrack-wt\t31b\tmp-debug.mjs','D:\backtrack-wt\t31b\tmp-debug2.mjs','D:\backtrack-wt\t31b\src\run\budget-nocaps.test.ts' -ErrorAction SilentlyContinue; 'cleaned'
+tool: shell, @' import { test } from 'node:test'; import assert from 'node:assert'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { runNight } from './night.js'; function mkTmpDir(prefix: string): string { return fs.mkdtempSync(path.join(os.tmpdir(), prefix)); } function writeConfig(dir: string, extra: Record<string, unknown> = {}): string { const configPath = path.join(dir, 'backtrack.config.json'); fs.writeFileSync(configPath, JSON.stringify({ targets: [{ repo: 'owner/fork', sonarProjectKey: 'owner_fork', branch: 'main', testCmd: 'npm test', localPath: dir }], watchIntervalMinutes: 15, ...extra, })); return configPath; } function makeCase(id: string) { return { id, repo: 'owner/fork', file: 'src/a.ts', line: 1, pattern: '(a+)+$', flags: '', sonarIssue …[cut]
+tool: shell, @' function baseDeps(overrides: Record<string, unknown> = {}) { return { createSonar: () => ({ issues: async () => [], gate: async () => 'NONE' as const, waitForAnalysis: async () => 'NONE' as const, }), createGit: () => ({ fetch() {}, checkout() {}, runGit() { return { status: 0, stdout: '', stderr: '' }; }, worktreeAdd(dir: string) { fs.mkdirSync(dir, { recursive: true }); return 'wt'; }, worktreeRemove() {}, forCwd() { return this; }, commit() {}, push() {}, openPr() { return { number: 1, url: 'u', headRefName: 'b', title: 't' }; }, merge() {}, label() {}, comment() {}, } as any), writeMorningReport: async () => ({ htmlPath: '', mdPath: '' }) as any, prosecute: async () => ({ confirmed: true, beforeMs: 1200, attack: 'aaa!', attackLength: 4, growth: [{ len: 10, ms: 1 }], reachabil …[cut]
+tool: shell, @' function baseDeps(overrides: Record<string, unknown> = {}) { return { createSonar: () => ({ issues: async () => [], gate: async () => 'NONE' as const, waitForAnalysis: async () => 'NONE' as const, }), createGit: () => ({ fetch() {}, checkout() {}, runGit() { return { status: 0, stdout: '', stderr: '' }; }, worktreeAdd(dir: string) { fs.mkdirSync(dir, { recursive: true }); return 'wt'; }, worktreeRemove() {}, forCwd() { return this; }, commit() {}, push() {}, openPr() { return { number: 1, url: 'u', headRefName: 'b', title: 't' }; }, merge() {}, label() {}, comment() {}, } as any), writeMorningReport: async () => ({ htmlPath: '', mdPath: '' }) as any, prosecute: async () => ({ confirmed: true, beforeMs: 1200, attack: 'aaa!', attackLength: 4, growth: [{ len: 10, ms: 1 }], reachabil …[cut]
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget.test.ts 2>&1 | Select-Object -Last 30
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget.test.ts 2>&1 | Select-Object -Last 30, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget.test.ts 2>&1 | Select-Object -Last 30
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget.test.ts 2>&1 | Select-Object -Last 30, failed: exit 1
+tool: shell, cd D:\backtrack-wt\t31b; Remove-Item -Force 'src\run\budget.test.ts' -ErrorAction SilentlyContinue; echo "removed"
+tool: shell, cd D:\backtrack-wt\t31b; Remove-Item -Force 'src\run\budget.test.ts' -ErrorAction SilentlyContinue; echo "removed", failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Remove-Item -Force 'D:\backtrack-wt\t31b\src\run\budget.test.ts' -ErrorAction SilentlyContinue; 'removed'
+tool: shell, @' import { test } from 'node:test'; import assert from 'node:assert'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { runNight } from './night.js'; function mkTmpDir(prefix: string): string { return fs.mkdtempSync(path.join(os.tmpdir(), prefix)); } function writeConfig(dir: string, extra: Record<string, unknown> = {}): string { const configPath = path.join(dir, 'backtrack.config.json'); fs.writeFileSync(configPath, JSON.stringify({ targets: [{ repo: 'owner/fork', sonarProjectKey: 'owner_fork', branch: 'main', testCmd: 'npm test', localPath: dir }], watchIntervalMinutes: 15, ...extra, })); return configPath; } function makeCase(id: string) { return { id, repo: 'owner/fork', file: 'src/a.ts', line: 1, pattern: '(a+)+$', flags: '', sonarIssue …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget.test.ts 2>&1 | Select-Object -Last 20
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget.test.ts 2>&1 | Select-Object -Last 20, failed: exit 1
+tool: apply_patch, D:\backtrack-wt\t31b\src\run\night.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npx tsx --test src/run/budget.test.ts 2>&1 | Select-Object -Last 12
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npx tsc --noEmit 2>&1 | Select-Object -Last 10
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npm test 2>&1 | Select-Object -Last 12
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:\backtrack-wt\t31b; npm test
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 34m 25s, 105 tool calls, 15 failed, 9 files, cheaperinference/glyph-cluster, 4,849,702 input and 76,750 output tokens, $0.00, session sess_304ab75a75a6aea8
