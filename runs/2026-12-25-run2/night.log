@@ -1,0 +1,165 @@
+2026-12-25T09:30:35.972Z NIGHT_START night=2026-12-25-run2 dryRun=false
+2026-12-25T09:31:28.853Z TARGET_READY repo=nishantsingh0101/marked path=D:\backtrack-targets\marked branch=master
+2026-12-25T09:31:41.110Z WORKTREE_DEPS case=5bc9375bc663 linked=node_modules
+2026-12-25T09:31:41.110Z WORKTREE_READY case=5bc9375bc663 path=D:\backtrack-targets\.worktrees\marked\5bc9375bc663
+2026-12-25T09:46:47.327Z FIX_FAILED case=5bc9375bc663 attempts=1 reason=Tirion did not produce a fix (timeout)
+2026-12-25T09:46:47.540Z WORKTREE_REMOVED case=5bc9375bc663 path=D:\backtrack-targets\.worktrees\marked\5bc9375bc663
+2026-12-25T09:46:59.563Z WORKTREE_DEPS case=bfe7e7e7bd60 linked=node_modules
+2026-12-25T09:46:59.564Z WORKTREE_READY case=bfe7e7e7bd60 path=D:\backtrack-targets\.worktrees\marked\bfe7e7e7bd60
+2026-12-25T10:02:04.182Z FIX_FAILED case=bfe7e7e7bd60 attempts=1 reason=Tirion did not produce a fix (timeout)
+2026-12-25T10:02:04.386Z WORKTREE_REMOVED case=bfe7e7e7bd60 path=D:\backtrack-targets\.worktrees\marked\bfe7e7e7bd60
+2026-12-25T10:02:12.288Z WORKTREE_DEPS case=0cfc552c7826 linked=node_modules
+2026-12-25T10:02:12.289Z WORKTREE_READY case=0cfc552c7826 path=D:\backtrack-targets\.worktrees\marked\0cfc552c7826
+2026-12-25T10:14:42.786Z NIGHT_START night=2026-12-25-run2 dryRun=false
+2026-12-25T10:16:45.459Z TARGET_READY repo=nishantsingh0101/marked path=D:\backtrack-targets\marked branch=master
+2026-12-25T10:16:45.917Z RESUMED case=0cfc552c7826 at step=fix skipped=1
+2026-12-25T10:31:56.758Z FIX_FAILED case=0cfc552c7826 attempts=2 reason=Tirion did not produce a fix (timeout)
+2026-12-25T10:31:57.225Z WORKTREE_REMOVED case=0cfc552c7826 path=D:\backtrack-targets\.worktrees\marked\0cfc552c7826
+2026-12-25T10:32:09.611Z WORKTREE_DEPS case=b5f0d61fdc79 linked=node_modules
+2026-12-25T10:32:09.611Z WORKTREE_READY case=b5f0d61fdc79 path=D:\backtrack-targets\.worktrees\marked\b5f0d61fdc79
+2026-12-25T10:47:27.575Z MODEL_SWITCH from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster reason=timeouts
+2026-12-25T10:47:28.585Z FIX_FAILED case=b5f0d61fdc79 attempts=1 reason=Tirion did not produce a fix (timeout)
+2026-12-25T10:47:37.040Z WORKTREE_REMOVED case=b5f0d61fdc79 path=D:\backtrack-targets\.worktrees\marked\b5f0d61fdc79
+2026-12-25T10:48:14.897Z WORKTREE_DEPS case=a0183234e8ae linked=node_modules
+2026-12-25T10:48:14.898Z WORKTREE_READY case=a0183234e8ae path=D:\backtrack-targets\.worktrees\marked\a0183234e8ae
+2026-12-25T11:02:18.434Z WITNESS_START case=a0183234e8ae
+2026-12-25T11:02:34.257Z REFIX case=a0183234e8ae round=1 reason=still-slow
+2026-12-25T11:17:38.397Z WORKTREE_REMOVED case=a0183234e8ae path=D:\backtrack-targets\.worktrees\marked\a0183234e8ae
+2026-12-25T11:17:44.935Z WORKTREE_DEPS case=d6d97c36d33d linked=node_modules
+2026-12-25T11:17:44.935Z WORKTREE_READY case=d6d97c36d33d path=D:\backtrack-targets\.worktrees\marked\d6d97c36d33d
+2026-12-25T11:47:42.676Z MODEL_SWITCH from=freeai/cheaperinference/glyph-cluster to=nvidia/poolside/laguna-xs-2.1 reason=timeouts
+2026-12-25T11:47:42.735Z FIX_FAILED case=d6d97c36d33d attempts=2 reason=Tirion did not produce a fix (timeout)
+2026-12-25T11:47:42.955Z WORKTREE_REMOVED case=d6d97c36d33d path=D:\backtrack-targets\.worktrees\marked\d6d97c36d33d
+2026-12-25T11:47:50.507Z WORKTREE_DEPS case=15f3a005cdde linked=node_modules
+2026-12-25T11:47:50.507Z WORKTREE_READY case=15f3a005cdde path=D:\backtrack-targets\.worktrees\marked\15f3a005cdde
+2026-12-25T12:02:56.270Z FIX_FAILED case=15f3a005cdde attempts=1 reason=Tirion did not produce a fix (timeout)
+2026-12-25T12:02:56.511Z WORKTREE_REMOVED case=15f3a005cdde path=D:\backtrack-targets\.worktrees\marked\15f3a005cdde
+2026-12-25T12:03:01.999Z WORKTREE_DEPS case=ef7076a8d806 linked=node_modules
+2026-12-25T12:03:02.000Z WORKTREE_READY case=ef7076a8d806 path=D:\backtrack-targets\.worktrees\marked\ef7076a8d806
+2026-12-25T12:18:07.231Z MODEL_SWITCH from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster reason=timeouts
+2026-12-25T12:29:41.647Z FIX_FAILED case=ef7076a8d806 attempts=2 reason=Tirion did not produce a fix (failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 11m 31s, 7 tool calls, 1 failed, 1 file, cheaperinference/glyph-cluster, 113,990 in)
+2026-12-25T12:29:41.861Z WORKTREE_REMOVED case=ef7076a8d806 path=D:\backtrack-targets\.worktrees\marked\ef7076a8d806
+2026-12-25T12:29:49.576Z WORKTREE_DEPS case=14dc16a6a44d linked=node_modules
+2026-12-25T12:29:49.576Z WORKTREE_READY case=14dc16a6a44d path=D:\backtrack-targets\.worktrees\marked\14dc16a6a44d
+2026-12-25T12:46:06.427Z FIX_FAILED case=14dc16a6a44d attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 05s, no tool calls, che)
+2026-12-25T12:46:06.654Z WORKTREE_REMOVED case=14dc16a6a44d path=D:\backtrack-targets\.worktrees\marked\14dc16a6a44d
+2026-12-25T12:46:13.283Z WORKTREE_DEPS case=25520299be86 linked=node_modules
+2026-12-25T12:46:13.283Z WORKTREE_READY case=25520299be86 path=D:\backtrack-targets\.worktrees\marked\25520299be86
+2026-12-25T13:02:33.960Z FIX_FAILED case=25520299be86 attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 09s, no tool calls, che)
+2026-12-25T13:02:34.179Z WORKTREE_REMOVED case=25520299be86 path=D:\backtrack-targets\.worktrees\marked\25520299be86
+2026-12-25T13:02:40.375Z WORKTREE_DEPS case=1f5b89f9369f linked=node_modules
+2026-12-25T13:02:40.375Z WORKTREE_READY case=1f5b89f9369f path=D:\backtrack-targets\.worktrees\marked\1f5b89f9369f
+2026-12-25T13:19:03.185Z FIX_FAILED case=1f5b89f9369f attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 07s, no tool calls, che)
+2026-12-25T13:19:03.407Z WORKTREE_REMOVED case=1f5b89f9369f path=D:\backtrack-targets\.worktrees\marked\1f5b89f9369f
+2026-12-25T13:19:22.106Z WORKTREE_DEPS case=161ce95e78d4 linked=node_modules
+2026-12-25T13:19:22.106Z WORKTREE_READY case=161ce95e78d4 path=D:\backtrack-targets\.worktrees\marked\161ce95e78d4
+2026-12-25T13:35:38.629Z FIX_FAILED case=161ce95e78d4 attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 05s, no tool calls, che)
+2026-12-25T13:35:38.849Z WORKTREE_REMOVED case=161ce95e78d4 path=D:\backtrack-targets\.worktrees\marked\161ce95e78d4
+2026-12-25T13:35:42.835Z WORKTREE_DEPS case=7c4d445ff396 linked=node_modules
+2026-12-25T13:35:42.835Z WORKTREE_READY case=7c4d445ff396 path=D:\backtrack-targets\.worktrees\marked\7c4d445ff396
+2026-12-25T13:52:05.477Z FIX_FAILED case=7c4d445ff396 attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 08s, no tool calls, che)
+2026-12-25T13:52:05.703Z WORKTREE_REMOVED case=7c4d445ff396 path=D:\backtrack-targets\.worktrees\marked\7c4d445ff396
+2026-12-25T13:52:08.844Z WORKTREE_DEPS case=c98fbfb85002 linked=node_modules
+2026-12-25T13:52:08.844Z WORKTREE_READY case=c98fbfb85002 path=D:\backtrack-targets\.worktrees\marked\c98fbfb85002
+2026-12-25T14:08:30.130Z FIX_FAILED case=c98fbfb85002 attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 06s, no tool calls, che)
+2026-12-25T14:08:30.350Z WORKTREE_REMOVED case=c98fbfb85002 path=D:\backtrack-targets\.worktrees\marked\c98fbfb85002
+2026-12-25T14:08:35.350Z WORKTREE_DEPS case=66d78d2d6acc linked=node_modules
+2026-12-25T14:08:35.350Z WORKTREE_READY case=66d78d2d6acc path=D:\backtrack-targets\.worktrees\marked\66d78d2d6acc
+2026-12-25T14:24:54.971Z FIX_FAILED case=66d78d2d6acc attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 05s, no tool calls, che)
+2026-12-25T14:24:55.195Z WORKTREE_REMOVED case=66d78d2d6acc path=D:\backtrack-targets\.worktrees\marked\66d78d2d6acc
+2026-12-25T14:24:57.711Z WORKTREE_DEPS case=e1dedc6ce2a1 linked=node_modules
+2026-12-25T14:24:57.711Z WORKTREE_READY case=e1dedc6ce2a1 path=D:\backtrack-targets\.worktrees\marked\e1dedc6ce2a1
+2026-12-25T14:41:19.684Z FIX_FAILED case=e1dedc6ce2a1 attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 08s, no tool calls, che)
+2026-12-25T14:41:19.901Z WORKTREE_REMOVED case=e1dedc6ce2a1 path=D:\backtrack-targets\.worktrees\marked\e1dedc6ce2a1
+2026-12-25T14:41:26.372Z WORKTREE_DEPS case=6f925db88722 linked=node_modules
+2026-12-25T14:41:26.372Z WORKTREE_READY case=6f925db88722 path=D:\backtrack-targets\.worktrees\marked\6f925db88722
+2026-12-25T14:57:47.561Z FIX_FAILED case=6f925db88722 attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 07s, no tool calls, che)
+2026-12-25T14:57:48.100Z WORKTREE_REMOVED case=6f925db88722 path=D:\backtrack-targets\.worktrees\marked\6f925db88722
+2026-12-25T14:57:56.896Z WORKTREE_DEPS case=4a0ea2201dff linked=node_modules
+2026-12-25T14:57:56.896Z WORKTREE_READY case=4a0ea2201dff path=D:\backtrack-targets\.worktrees\marked\4a0ea2201dff
+2026-12-25T15:14:24.044Z FIX_FAILED case=4a0ea2201dff attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 06s, no tool calls, che)
+2026-12-25T15:14:24.552Z WORKTREE_REMOVED case=4a0ea2201dff path=D:\backtrack-targets\.worktrees\marked\4a0ea2201dff
+2026-12-25T15:14:34.295Z WORKTREE_DEPS case=0d5852a7cd11 linked=node_modules
+2026-12-25T15:14:34.295Z WORKTREE_READY case=0d5852a7cd11 path=D:\backtrack-targets\.worktrees\marked\0d5852a7cd11
+2026-12-25T15:31:04.509Z FIX_FAILED case=0d5852a7cd11 attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 07s, no tool calls, che)
+2026-12-25T15:31:05.043Z WORKTREE_REMOVED case=0d5852a7cd11 path=D:\backtrack-targets\.worktrees\marked\0d5852a7cd11
+2026-12-25T15:31:14.262Z WORKTREE_DEPS case=50bf3831ba5e linked=node_modules
+2026-12-25T15:31:14.263Z WORKTREE_READY case=50bf3831ba5e path=D:\backtrack-targets\.worktrees\marked\50bf3831ba5e
+2026-12-25T15:47:45.658Z FIX_FAILED case=50bf3831ba5e attempts=2 reason=Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 10s, no tool calls, che)
+2026-12-25T15:47:46.189Z WORKTREE_REMOVED case=50bf3831ba5e path=D:\backtrack-targets\.worktrees\marked\50bf3831ba5e
+2026-12-25T15:48:01.995Z WORKTREE_DEPS case=e5c6316fff52 linked=node_modules
+2026-12-25T15:48:01.995Z WORKTREE_READY case=e5c6316fff52 path=D:\backtrack-targets\.worktrees\marked\e5c6316fff52
+2026-12-25T15:56:18.580Z CASE_FAILED case=e5c6316fff52 error=git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git
+2026-12-25T15:56:19.016Z WORKTREE_REMOVED case=e5c6316fff52 path=D:\backtrack-targets\.worktrees\marked\e5c6316fff52
+2026-12-25T15:56:33.978Z WORKTREE_DEPS case=0d220772b4f7 linked=node_modules
+2026-12-25T15:56:33.979Z WORKTREE_READY case=0d220772b4f7 path=D:\backtrack-targets\.worktrees\marked\0d220772b4f7
+2026-12-25T16:11:42.942Z FIX_FAILED case=0d220772b4f7 attempts=1 reason=Tirion did not produce a fix (timeout)
+2026-12-25T16:11:43.496Z WORKTREE_REMOVED case=0d220772b4f7 path=D:\backtrack-targets\.worktrees\marked\0d220772b4f7
+2026-12-25T16:11:56.456Z WORKTREE_DEPS case=d6c50dff2330 linked=node_modules
+2026-12-25T16:11:56.456Z WORKTREE_READY case=d6c50dff2330 path=D:\backtrack-targets\.worktrees\marked\d6c50dff2330
+2026-12-25T16:24:23.541Z FIX_FAILED case=d6c50dff2330 attempts=1 reason=Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.esm.js))
+2026-12-25T16:24:24.087Z WORKTREE_REMOVED case=d6c50dff2330 path=D:\backtrack-targets\.worktrees\marked\d6c50dff2330
+2026-12-25T16:24:24.099Z NIGHT_STOP reason=until deadline=2026-12-25T16:14:00.000Z
+2026-12-25T16:24:24.111Z NIGHT_END night=2026-12-25-run2 status=error merged=0
+2026-12-25T16:26:11.677Z NIGHT_START night=2026-12-25-run2 dryRun=false
+2026-12-25T16:26:22.111Z TARGET_READY repo=nishantsingh0101/dayjs path=D:\backtrack-targets\dayjs branch=dev
+2026-12-25T16:26:28.068Z WORKTREE_DEPS case=ec798deddb96 linked=node_modules
+2026-12-25T16:26:28.068Z WORKTREE_READY case=ec798deddb96 path=D:\backtrack-targets\.worktrees\dayjs\ec798deddb96
+2026-12-25T16:56:38.247Z MODEL_SWITCH from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster reason=timeouts
+2026-12-25T16:56:38.313Z FIX_FAILED case=ec798deddb96 attempts=2 reason=Tirion did not produce a fix (timeout)
+2026-12-25T16:56:38.487Z WORKTREE_REMOVED case=ec798deddb96 path=D:\backtrack-targets\.worktrees\dayjs\ec798deddb96
+2026-12-25T16:56:42.020Z WORKTREE_DEPS case=4fe62fe93480 linked=node_modules
+2026-12-25T16:56:42.020Z WORKTREE_READY case=4fe62fe93480 path=D:\backtrack-targets\.worktrees\dayjs\4fe62fe93480
+2026-12-25T17:26:49.865Z MODEL_SWITCH from=freeai/cheaperinference/glyph-cluster to=nvidia/poolside/laguna-xs-2.1 reason=timeouts
+2026-12-25T17:26:49.919Z FIX_FAILED case=4fe62fe93480 attempts=2 reason=Tirion did not produce a fix (timeout)
+2026-12-25T17:26:50.074Z WORKTREE_REMOVED case=4fe62fe93480 path=D:\backtrack-targets\.worktrees\dayjs\4fe62fe93480
+2026-12-25T17:26:58.428Z WORKTREE_DEPS case=c32d39ae33a9 linked=node_modules
+2026-12-25T17:26:58.428Z WORKTREE_READY case=c32d39ae33a9 path=D:\backtrack-targets\.worktrees\dayjs\c32d39ae33a9
+2026-12-25T17:57:06.368Z MODEL_SWITCH from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster reason=timeouts
+2026-12-25T17:57:06.425Z FIX_FAILED case=c32d39ae33a9 attempts=2 reason=Tirion did not produce a fix (timeout)
+2026-12-25T17:57:06.587Z WORKTREE_REMOVED case=c32d39ae33a9 path=D:\backtrack-targets\.worktrees\dayjs\c32d39ae33a9
+2026-12-25T17:57:08.647Z WORKTREE_DEPS case=839bd12816a4 linked=node_modules
+2026-12-25T17:57:08.647Z WORKTREE_READY case=839bd12816a4 path=D:\backtrack-targets\.worktrees\dayjs\839bd12816a4
+2026-12-25T18:05:57.335Z NIGHT_START night=2026-12-25-run2 dryRun=false
+2026-12-25T18:06:02.304Z TARGET_READY repo=nishantsingh0101/dayjs path=D:\backtrack-targets\dayjs branch=dev
+2026-12-25T18:06:02.370Z RESUMED case=839bd12816a4 at step=fix skipped=1
+2026-12-25T18:36:09.665Z MODEL_SWITCH from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster reason=timeouts
+2026-12-25T18:36:09.721Z DECIDED case=839bd12816a4 decision=failed reasons=Tirion did not produce a fix (timeout)
+2026-12-25T18:36:09.722Z FIX_FAILED case=839bd12816a4 attempts=2 reason=Tirion did not produce a fix (timeout)
+2026-12-25T18:36:09.884Z WORKTREE_REMOVED case=839bd12816a4 path=D:\backtrack-targets\.worktrees\dayjs\839bd12816a4
+2026-12-25T18:36:12.549Z WORKTREE_DEPS case=9af0501c21f9 linked=node_modules
+2026-12-25T18:36:12.549Z WORKTREE_READY case=9af0501c21f9 path=D:\backtrack-targets\.worktrees\dayjs\9af0501c21f9
+2026-12-25T18:50:14.991Z WITNESS_START case=9af0501c21f9
+2026-12-25T18:50:22.234Z REFIX case=9af0501c21f9 round=1 reason=different
+2026-12-25T19:05:27.138Z DECIDED case=9af0501c21f9 decision=failed reasons=git commit failed: '.' is not recognized as an internal or external command,
+operable program or batch file.
+pre-commit: 
+pre-commit: We've failed to pass the specified git pre-commit hooks as the `
+2026-12-25T19:05:27.151Z CASE_FAILED case=9af0501c21f9 error=git commit failed: '.' is not recognized as an internal or external command,
+operable program or batch file.
+pre-commit: 
+pre-commit: We've failed to pass the specified git pre-commit hooks as the `lint`
+pre-commit: hook returned an exit code (1). If you're feeling adventurous you can
+pre-commit: skip the git pre-commit hooks by adding the following flags to your commit:
+pre-commit: 
+pre-commit:   git commit -n (or --no-verify)
+pre-commit: 
+pre-commit: This is ill-advised since the commit is broken.
+pre-commit:
+2026-12-25T19:05:27.270Z WORKTREE_REMOVED case=9af0501c21f9 path=D:\backtrack-targets\.worktrees\dayjs\9af0501c21f9
+2026-12-25T19:05:29.136Z WORKTREE_DEPS case=dd9610f5785b linked=node_modules
+2026-12-25T19:05:29.136Z WORKTREE_READY case=dd9610f5785b path=D:\backtrack-targets\.worktrees\dayjs\dd9610f5785b
+2026-12-25T19:20:33.316Z MODEL_SWITCH from=freeai/cheaperinference/glyph-cluster to=nvidia/poolside/laguna-xs-2.1 reason=timeouts
+2026-12-25T19:35:36.955Z DECIDED case=dd9610f5785b decision=failed reasons=Tirion did not produce a fix (timeout)
+2026-12-25T19:35:36.957Z FIX_FAILED case=dd9610f5785b attempts=2 reason=Tirion did not produce a fix (timeout)
+2026-12-25T19:35:37.105Z WORKTREE_REMOVED case=dd9610f5785b path=D:\backtrack-targets\.worktrees\dayjs\dd9610f5785b
+2026-12-25T19:35:39.881Z WORKTREE_DEPS case=d2561d623634 linked=node_modules
+2026-12-25T19:35:39.882Z WORKTREE_READY case=d2561d623634 path=D:\backtrack-targets\.worktrees\dayjs\d2561d623634
+2026-12-25T19:50:44.862Z MODEL_SWITCH from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster reason=timeouts
+2026-12-25T20:03:39.193Z WITNESS_START case=d2561d623634
+2026-12-25T20:03:56.535Z REFIX case=d2561d623634 round=1 reason=different
+2026-12-25T20:12:02.637Z REFIX case=d2561d623634 round=2 reason=still-slow
+2026-12-25T20:27:08.989Z DECIDED case=d2561d623634 decision=failed reasons=attack not fixed; equivalence verdict is unprovable; SonarQube quality gate missing
+2026-12-25T20:27:09.293Z WORKTREE_REMOVED case=d2561d623634 path=D:\backtrack-targets\.worktrees\dayjs\d2561d623634
+2026-12-25T20:27:09.312Z NIGHT_STOP reason=until deadline=2026-12-25T20:26:00.000Z
+2026-12-25T20:27:09.326Z NIGHT_END night=2026-12-25-run2 status=error merged=0

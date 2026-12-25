@@ -1,0 +1,2209 @@
+{
+  "night": "2026-12-25-run2",
+  "status": "error",
+  "startedAt": "2026-12-25T09:30:35.970Z",
+  "shiftHours": 10.9,
+  "targets": [
+    {
+      "repo": "nishantsingh0101/marked",
+      "sonarProjectKey": "nishantsingh0101_marked"
+    },
+    {
+      "repo": "nishantsingh0101/dayjs",
+      "sonarProjectKey": "nishantsingh0101_dayjs"
+    }
+  ],
+  "counts": {
+    "found": 38,
+    "confirmed": 30,
+    "merged": 0,
+    "needsYou": 0,
+    "notReproduced": 8,
+    "failed": 30
+  },
+  "cases": [
+    {
+      "id": "5bc9375bc663",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 176,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYq",
+      "before": " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~{3,})",
+      "after": " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~{3,})",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.8669999999999973
+        },
+        {
+          "len": 5000,
+          "ms": 44.2589
+        },
+        {
+          "len": 20000,
+          "ms": 742.4535
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_878ba801e615736e",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\5bc9375bc663",
+      "models": [
+        "nvidia/poolside/laguna-xs-2.1"
+      ],
+      "decidedAt": "2026-12-25T09:46:47.367Z"
+    },
+    {
+      "id": "bfe7e7e7bd60",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 179,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYr",
+      "before": " {0,3}(?:(?:-[\\t ]*){3,}|(?:_[ \\t]*){3,}|(?:\\*[ \\t]*){3,})(?:\\n+|$)",
+      "after": " {0,3}(?:(?:-[\\t ]*){3,}|(?:_[ \\t]*){3,}|(?:\\*[ \\t]*){3,})(?:\\n+|$)",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2.5318000000000005
+        },
+        {
+          "len": 5000,
+          "ms": 63.5096
+        },
+        {
+          "len": 20000,
+          "ms": 1000.0116999999999
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_ad553702c542da5e",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\bfe7e7e7bd60",
+      "models": [
+        "nvidia/poolside/laguna-xs-2.1"
+      ],
+      "decidedAt": "2026-12-25T10:02:04.214Z"
+    },
+    {
+      "id": "0cfc552c7826",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 599,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY4",
+      "before": "[a-zA-Z0-9-_]+(?:\\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\\w-])",
+      "after": "[a-zA-Z0-9-_]+(?:\\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\\w-])",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.509999999999998
+        },
+        {
+          "len": 5000,
+          "ms": 25.816099999999995
+        },
+        {
+          "len": 20000,
+          "ms": 420.2476
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_f508c8698dcf2c17",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\0cfc552c7826",
+      "models": [
+        "nvidia/poolside/laguna-xs-2.1"
+      ],
+      "decidedAt": "2026-12-25T10:31:56.844Z"
+    },
+    {
+      "id": "b5f0d61fdc79",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 600,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY5",
+      "before": "[A-Za-z0-9._+-]+@domain",
+      "after": "[A-Za-z0-9._+-]+@domain",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2.172700000000006
+        },
+        {
+          "len": 5000,
+          "ms": 60.64919999999999
+        },
+        {
+          "len": 20000,
+          "ms": 1002.3341999999999
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_75f89a491d44f32f",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\b5f0d61fdc79",
+      "models": [
+        "nvidia/poolside/laguna-xs-2.1"
+      ],
+      "decidedAt": "2026-12-25T10:47:32.603Z"
+    },
+    {
+      "id": "29c501c7f04d",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 661,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY6",
+      "before": "[A-Za-z0-9.+-]+(?=@)|",
+      "after": "[A-Za-z0-9.+-]+(?=@)|",
+      "attackLength": 50000,
+      "beforeMs": 17.15719999999999,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.1411000000000513
+        },
+        {
+          "len": 5000,
+          "ms": 0.21420000000011896
+        },
+        {
+          "len": 20000,
+          "ms": 0.4259999999999877
+        },
+        {
+          "len": 50000,
+          "ms": 0.7780999999999949
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\29c501c7f04d",
+      "decidedAt": "2026-12-25T10:47:48.275Z"
+    },
+    {
+      "id": "aaafddad738d",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 662,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY8",
+      "before": "(?=[a-zA-Z0-9.!#$%&'*+\\/=?_`{\\|}~-]+@)|",
+      "after": "(?=[a-zA-Z0-9.!#$%&'*+\\/=?_`{\\|}~-]+@)|",
+      "attackLength": 50000,
+      "beforeMs": 0.5109999999999673,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.14060000000000628
+        },
+        {
+          "len": 5000,
+          "ms": 0.522199999999998
+        },
+        {
+          "len": 20000,
+          "ms": 0.26900000000000546
+        },
+        {
+          "len": 50000,
+          "ms": 0.42349999999999
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\aaafddad738d",
+      "decidedAt": "2026-12-25T10:47:54.672Z"
+    },
+    {
+      "id": "264a88dcfc4a",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 151,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYo",
+      "before": "^ {0,3}(`{3,}(?=[^`\\n]*(?:\\n|$))|~{3,})([^\\n]*)(?:\\n|$)(?:|([\\s\\S]*?)(?:\\n|$))(?: {0,3}(?:(?=`)\\1`*|(?=~)\\1~*)[ \\t]*(?=\\n|$)|$)",
+      "after": "^ {0,3}(`{3,}(?=[^`\\n]*(?:\\n|$))|~{3,})([^\\n]*)(?:\\n|$)(?:|([\\s\\S]*?)(?:\\n|$))(?: {0,3}(?:(?=`)\\1`*|(?=~)\\1~*)[ \\t]*(?=\\n|$)|$)",
+      "attackLength": 50000,
+      "beforeMs": 0.39869999999996253,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.27179999999999893
+        },
+        {
+          "len": 5000,
+          "ms": 0.29309999999998126
+        },
+        {
+          "len": 20000,
+          "ms": 0.4607999999999919
+        },
+        {
+          "len": 50000,
+          "ms": 0.9309999999999974
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\264a88dcfc4a",
+      "decidedAt": "2026-12-25T10:47:58.226Z"
+    },
+    {
+      "id": "2583be18ba45",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 257,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYu",
+      "before": " {0,3}> ?(?:(?!blank)(paragraph)|[^\\n]*)(?:\\n|$)",
+      "after": " {0,3}> ?(?:(?!blank)(paragraph)|[^\\n]*)(?:\\n|$)",
+      "attackLength": 50000,
+      "beforeMs": 0.32670000000000243,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.1477000000000004
+        },
+        {
+          "len": 5000,
+          "ms": 0.1991000000000014
+        },
+        {
+          "len": 20000,
+          "ms": 0.23879999999999768
+        },
+        {
+          "len": 50000,
+          "ms": 0.27949999999999875
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\2583be18ba45",
+      "decidedAt": "2026-12-25T10:48:01.654Z"
+    },
+    {
+      "id": "a0183234e8ae",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 259,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYv",
+      "before": "[ \\t]*(?:\\n|$)| {4}",
+      "after": "(?:(?=([ \\t]*))\\1(?:\\n|$))| {4}",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 1205.7418,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2.8301000000000016
+        },
+        {
+          "len": 5000,
+          "ms": 79.92799999999998
+        },
+        {
+          "len": 20000,
+          "ms": 1454.9124
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "backreferences are not supported for equivalence (refa can mis-model them)"
+      },
+      "tests": "fail",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "equivalence verdict is unprovable",
+        "tests failed",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_8ace741248512ce5",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\a0183234e8ae",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "refixRounds": 1,
+      "decidedAt": "2026-12-25T11:17:38.201Z"
+    },
+    {
+      "id": "d6d97c36d33d",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 260,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYw",
+      "before": "[ \\t]*(?:\\n|$)",
+      "after": "[ \\t]*(?:\\n|$)",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.9267000000000003
+        },
+        {
+          "len": 5000,
+          "ms": 23.1633
+        },
+        {
+          "len": 20000,
+          "ms": 370.1158
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_fa7b7193e6b6c96a",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\d6d97c36d33d",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T11:47:42.771Z"
+    },
+    {
+      "id": "15f3a005cdde",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 222,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYt",
+      "before": "[ \\t]+[a-zA-Z:_][\\w.:-]*(?:[ \\t]*=[ \\t]*\"[^\"\\n]*\"|[ \\t]*=[ \\t]*'[^'\\n]*'|[ \\t]*=[ \\t]*[^\\s\"'=<>`]+)?",
+      "after": "[ \\t]+[a-zA-Z:_][\\w.:-]*(?:[ \\t]*=[ \\t]*\"[^\"\\n]*\"|[ \\t]*=[ \\t]*'[^'\\n]*'|[ \\t]*=[ \\t]*[^\\s\"'=<>`]+)?",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.9765000000000015
+        },
+        {
+          "len": 5000,
+          "ms": 22.808199999999996
+        },
+        {
+          "len": 20000,
+          "ms": 379.43240000000003
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_43816367217f9639",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\15f3a005cdde",
+      "models": [
+        "nvidia/poolside/laguna-xs-2.1"
+      ],
+      "decidedAt": "2026-12-25T12:02:56.308Z"
+    },
+    {
+      "id": "ef7076a8d806",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 195,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYs",
+      "before": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\\\n]|\\n(?![ \\t]*\\n))+",
+      "after": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\\\n]|\\n(?![ \\t]*\\n))+",
+      "attackLength": 50000,
+      "beforeMs": 1873.7901,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.7571000000000012
+        },
+        {
+          "len": 5000,
+          "ms": 16.5308
+        },
+        {
+          "len": 20000,
+          "ms": 312.3567
+        },
+        {
+          "len": 50000,
+          "ms": 1762.0303000000001
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 11m 31s, 7 tool calls, 1 failed, 1 file, cheaperinference/glyph-cluster, 113,990 in)"
+      ],
+      "tirionSessionId": "sess_3686d553330f4599",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\ef7076a8d806",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T12:29:41.684Z"
+    },
+    {
+      "id": "bf8eaffc446c",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 503,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYy",
+      "before": "(`+)(?:[^`]|[^`][\\s\\S]*?[^`])\\1(?!`)|`+|\\\\(punct)",
+      "after": "(`+)(?:[^`]|[^`][\\s\\S]*?[^`])\\1(?!`)|`+|\\\\(punct)",
+      "attackLength": 50000,
+      "beforeMs": 0.07209999999999894,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.06640000000000157
+        },
+        {
+          "len": 5000,
+          "ms": 0.07330000000000325
+        },
+        {
+          "len": 20000,
+          "ms": 0.18610000000000326
+        },
+        {
+          "len": 50000,
+          "ms": 0.20299999999999585
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\bf8eaffc446c",
+      "decidedAt": "2026-12-25T12:29:42.561Z"
+    },
+    {
+      "id": "2ab31796612a",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 583,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY2",
+      "before": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\]){1,999}",
+      "after": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\]){1,999}",
+      "attackLength": 50000,
+      "beforeMs": 0.06460000000000576,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.06900000000000261
+        },
+        {
+          "len": 5000,
+          "ms": 0.07019999999999982
+        },
+        {
+          "len": 20000,
+          "ms": 0.08809999999999718
+        },
+        {
+          "len": 50000,
+          "ms": 0.06400000000000006
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\2ab31796612a",
+      "decidedAt": "2026-12-25T12:29:43.513Z"
+    },
+    {
+      "id": "73bdee50e072",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 584,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY3",
+      "before": "(?:[^\\[\\]\\\\`]*(?:\\[(?:brackets|\\\\[\\s\\S]|[^\\[\\]\\\\])*\\]|\\\\[\\s\\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\\]))){0,999}?[^\\[\\]\\\\`]*?",
+      "after": "(?:[^\\[\\]\\\\`]*(?:\\[(?:brackets|\\\\[\\s\\S]|[^\\[\\]\\\\])*\\]|\\\\[\\s\\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\\]))){0,999}?[^\\[\\]\\\\`]*?",
+      "attackLength": 50000,
+      "beforeMs": 0.10099999999999909,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.09219999999999828
+        },
+        {
+          "len": 5000,
+          "ms": 0.11350000000000193
+        },
+        {
+          "len": 20000,
+          "ms": 0.08650000000000091
+        },
+        {
+          "len": 50000,
+          "ms": 0.14860000000000184
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\73bdee50e072",
+      "decidedAt": "2026-12-25T12:29:44.074Z"
+    },
+    {
+      "id": "4dadb6ca5b18",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 529,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY1",
+      "before": "(?:\\[(?:brackets|\\\\[\\s\\S]|[^\\[\\]\\\\])*\\]|\\\\[\\s\\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\\])|[^\\[\\]\\\\`])*?",
+      "after": "(?:\\[(?:brackets|\\\\[\\s\\S]|[^\\[\\]\\\\])*\\]|\\\\[\\s\\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\\])|[^\\[\\]\\\\`])*?",
+      "attackLength": 50000,
+      "beforeMs": 0.09940000000000282,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.1606999999999985
+        },
+        {
+          "len": 5000,
+          "ms": 0.09380000000000166
+        },
+        {
+          "len": 20000,
+          "ms": 0.06869999999999976
+        },
+        {
+          "len": 50000,
+          "ms": 0.11990000000000123
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "not-reproduced",
+      "reasons": [
+        "attack not reproduced"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\4dadb6ca5b18",
+      "decidedAt": "2026-12-25T12:29:44.521Z"
+    },
+    {
+      "id": "14dc16a6a44d",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 376,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYx",
+      "before": "(?<b>`+)[^`]+\\k<b>(?!`)",
+      "after": "(?<b>`+)[^`]+\\k<b>(?!`)",
+      "attackLength": 50000,
+      "beforeMs": 1385.0792999999999,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.1508000000000038
+        },
+        {
+          "len": 5000,
+          "ms": 14.1144
+        },
+        {
+          "len": 20000,
+          "ms": 211.18050000000002
+        },
+        {
+          "len": 50000,
+          "ms": 1360.4274
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 05s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_488ce1746dd8fc74",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\14dc16a6a44d",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T12:46:06.463Z"
+    },
+    {
+      "id": "25520299be86",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 509,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGYz",
+      "before": "[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])",
+      "after": "[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.9544999999999995
+        },
+        {
+          "len": 5000,
+          "ms": 22.943399999999997
+        },
+        {
+          "len": 20000,
+          "ms": 411.05960000000005
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 09s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_a4ac82acda4700ab",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\25520299be86",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T13:02:33.996Z"
+    },
+    {
+      "id": "1f5b89f9369f",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 521,
+      "sonarRule": "typescript:S8786",
+      "sonarIssueKey": "AaKc8CHYuq-TZsyQTGY0",
+      "before": "\\s+[a-zA-Z:_][\\w.:-]*(?:\\s*=\\s*\"[^\"]*\"|\\s*=\\s*'[^']*'|\\s*=\\s*[^\\s\"'=<>`]+)?",
+      "after": "\\s+[a-zA-Z:_][\\w.:-]*(?:\\s*=\\s*\"[^\"]*\"|\\s*=\\s*'[^']*'|\\s*=\\s*[^\\s\"'=<>`]+)?",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.952300000000001
+        },
+        {
+          "len": 5000,
+          "ms": 22.987999999999996
+        },
+        {
+          "len": 20000,
+          "ms": 378.7746
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 07s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_23ac114a6a2cb1b0",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\1f5b89f9369f",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T13:19:03.219Z"
+    },
+    {
+      "id": "161ce95e78d4",
+      "repo": "nishantsingh0101/marked",
+      "file": "test/rules.js",
+      "line": 74,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8CF5uq-TZsyQTGYd",
+      "before": "^(\\s*)\"(.*)\": \"(.*)\",?$",
+      "after": "^(\\s*)\"(.*)\": \"(.*)\",?$",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 22.136799999999997
+        },
+        {
+          "len": 5000,
+          "ms": 2000
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 05s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_8ddf7211f1616788",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\161ce95e78d4",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T13:35:38.664Z"
+    },
+    {
+      "id": "7c4d445ff396",
+      "repo": "nishantsingh0101/marked",
+      "file": "test/rules.js",
+      "line": 72,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8CF5uq-TZsyQTGYb",
+      "before": "^(\\s*)\"(.*)\": null,?$",
+      "after": "^(\\s*)\"(.*)\": null,?$",
+      "attackLength": 50000,
+      "beforeMs": 1603.1839,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.4869999999999983
+        },
+        {
+          "len": 5000,
+          "ms": 11.476299999999998
+        },
+        {
+          "len": 20000,
+          "ms": 202.02910000000003
+        },
+        {
+          "len": 50000,
+          "ms": 1252.4883
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 08s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_1bdd95576c258046",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\7c4d445ff396",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T13:52:05.514Z"
+    },
+    {
+      "id": "c98fbfb85002",
+      "repo": "nishantsingh0101/marked",
+      "file": "test/rules.js",
+      "line": 73,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8CF5uq-TZsyQTGYc",
+      "before": "^(\\s*)\"(.*)\": {$",
+      "after": "^(\\s*)\"(.*)\": {$",
+      "attackLength": 50000,
+      "beforeMs": 1155.2142,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.8704999999999998
+        },
+        {
+          "len": 5000,
+          "ms": 8.503300000000003
+        },
+        {
+          "len": 20000,
+          "ms": 140.0081
+        },
+        {
+          "len": 50000,
+          "ms": 962.4595
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 06s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_9869beb3c11f8d74",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\c98fbfb85002",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T14:08:30.164Z"
+    },
+    {
+      "id": "66d78d2d6acc",
+      "repo": "nishantsingh0101/marked",
+      "file": "test/update-specs.js",
+      "line": 44,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8CFhuq-TZsyQTGYS",
+      "before": "\\d+\\.\\d+",
+      "after": "\\d+\\.\\d+",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.1058000000000021
+        },
+        {
+          "len": 5000,
+          "ms": 17.539900000000003
+        },
+        {
+          "len": 20000,
+          "ms": 287.48159999999996
+        },
+        {
+          "len": 50000,
+          "ms": 1896.9553
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 05s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_1f5f3d376f4e3d93",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\66d78d2d6acc",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T14:24:55.006Z"
+    },
+    {
+      "id": "e1dedc6ce2a1",
+      "repo": "nishantsingh0101/marked",
+      "file": "test/update-specs.js",
+      "line": 50,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8CFhuq-TZsyQTGYT",
+      "before": "^\\d+\\.\\d+(.*?) \\(extension\\)[\\s\\S]*$",
+      "after": "^\\d+\\.\\d+(.*?) \\(extension\\)[\\s\\S]*$",
+      "attackLength": 50000,
+      "beforeMs": 812.3634,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.48779999999999646
+        },
+        {
+          "len": 5000,
+          "ms": 10.610200000000003
+        },
+        {
+          "len": 20000,
+          "ms": 133.6246
+        },
+        {
+          "len": 50000,
+          "ms": 687.6305
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 08s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_a526dd5553b7e483",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\e1dedc6ce2a1",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T14:41:19.719Z"
+    },
+    {
+      "id": "6f925db88722",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 201,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "(?:\"(?:\\\\[^\\n]|\\\\(?=\\n)|[^\"\\\\\\n]|\\n(?![ \\t]*\\n))*\"|'(?:\\\\[^\\n]|\\\\(?=\\n)|[^'\\\\\\n]|\\n(?![ \\t]*\\n))*'|\\((?:\\\\[^\\n]|\\\\(?=\\n)|[^()\\\\\\n]|\\n(?![ \\t]*\\n))*\\))",
+      "after": "(?:\"(?:\\\\[^\\n]|\\\\(?=\\n)|[^\"\\\\\\n]|\\n(?![ \\t]*\\n))*\"|'(?:\\\\[^\\n]|\\\\(?=\\n)|[^'\\\\\\n]|\\n(?![ \\t]*\\n))*'|\\((?:\\\\[^\\n]|\\\\(?=\\n)|[^()\\\\\\n]|\\n(?![ \\t]*\\n))*\\))",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.9574999999999996
+        },
+        {
+          "len": 5000,
+          "ms": 20.213700000000003
+        },
+        {
+          "len": 20000,
+          "ms": 324.0923
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 07s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_3bf6cc81d2e1873c",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\6f925db88722",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T14:57:47.643Z"
+    },
+    {
+      "id": "4a0ea2201dff",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 525,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "\\[(?:\\\\[\\s\\S]|[^\\[\\]\\\\])*\\]",
+      "after": "\\[(?:\\\\[\\s\\S]|[^\\[\\]\\\\])*\\]",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.8105000000000047
+        },
+        {
+          "len": 5000,
+          "ms": 29.386200000000002
+        },
+        {
+          "len": 20000,
+          "ms": 642.0752
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 06s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_152151404ad53834",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\4a0ea2201dff",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T15:14:24.128Z"
+    },
+    {
+      "id": "0d5852a7cd11",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 556,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "<(?:\\\\.|[^\\n<>\\\\])*>|bareHref|(?=\\))",
+      "after": "<(?:\\\\.|[^\\n<>\\\\])*>|bareHref|(?=\\))",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.8541999999999916
+        },
+        {
+          "len": 5000,
+          "ms": 32.9541
+        },
+        {
+          "len": 20000,
+          "ms": 484.86269999999996
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 07s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_35b967de0460767c",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\0d5852a7cd11",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T15:31:04.591Z"
+    },
+    {
+      "id": "50bf3831ba5e",
+      "repo": "nishantsingh0101/marked",
+      "file": "src/rules.ts",
+      "line": 558,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "\"(?:\\\\[\\s\\S]|[^\"\\\\])*\"|'(?:\\\\[\\s\\S]|[^'\\\\])*'|\\((?:\\\\[\\s\\S]|[^()\\\\])*\\)",
+      "after": "\"(?:\\\\[\\s\\S]|[^\"\\\\])*\"|'(?:\\\\[\\s\\S]|[^'\\\\])*'|\\((?:\\\\[\\s\\S]|[^()\\\\])*\\)",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.1355999999999966
+        },
+        {
+          "len": 5000,
+          "ms": 29.8292
+        },
+        {
+          "len": 20000,
+          "ms": 526.4607000000001
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 10s, no tool calls, che)"
+      ],
+      "tirionSessionId": "sess_dfcbc36ceefc726c",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\50bf3831ba5e",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T15:47:45.739Z"
+    },
+    {
+      "id": "e5c6316fff52",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.esm.js",
+      "line": 13,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~{3,})",
+      "after": " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~{3,})",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 4.431300000000007
+        },
+        {
+          "len": 5000,
+          "ms": 110.6959
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git"
+      ],
+      "tirionSessionId": "",
+      "tirionAttempts": 0,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\e5c6316fff52"
+    },
+    {
+      "id": "0d220772b4f7",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.esm.js",
+      "line": 13,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": " {0,3}(?:(?:-[\\t ]*){3,}|(?:_[ \\t]*){3,}|(?:\\*[ \\t]*){3,})(?:\\n+|$)",
+      "after": " {0,3}(?:(?:-[\\t ]*){3,}|(?:_[ \\t]*){3,}|(?:\\*[ \\t]*){3,})(?:\\n+|$)",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 5.577700000000007
+        },
+        {
+          "len": 5000,
+          "ms": 147.4828
+        },
+        {
+          "len": 20000,
+          "ms": 2000
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_c5089002d446614e",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\0d220772b4f7",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T16:11:43.030Z"
+    },
+    {
+      "id": "d6c50dff2330",
+      "repo": "nishantsingh0101/marked",
+      "file": "lib/marked.esm.js",
+      "line": 13,
+      "sonarRule": "S5852/S8786",
+      "sonarIssueKey": "",
+      "before": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\\\n]|\\n(?![ \\t]*\\n))+",
+      "after": "(?!\\s*\\])(?:\\\\[\\s\\S]|[^\\[\\]\\\\\\n]|\\n(?![ \\t]*\\n))+",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 1.7083999999999975
+        },
+        {
+          "len": 5000,
+          "ms": 40.01230000000001
+        },
+        {
+          "len": 20000,
+          "ms": 647.4111
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.esm.js))"
+      ],
+      "tirionSessionId": "sess_8e0460659e0b56a0",
+      "tirionAttempts": 1,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\d6c50dff2330",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T16:24:23.632Z"
+    },
+    {
+      "id": "ec798deddb96",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/constant.js",
+      "line": 30,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8ECQI5wpabIpoAWD",
+      "before": "\\[([^\\]]+)]|YYYY|YY|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS",
+      "after": "\\[([^\\]]+)]|YYYY|YY|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS",
+      "attackLength": 50000,
+      "beforeMs": 1792.9682,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.4884000000000128
+        },
+        {
+          "len": 5000,
+          "ms": 14.738600000000005
+        },
+        {
+          "len": 20000,
+          "ms": 211.92980000000003
+        },
+        {
+          "len": 50000,
+          "ms": 1710.491
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_51eb916ec02863b8",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\ec798deddb96",
+      "models": [
+        "nvidia/poolside/laguna-xs-2.1"
+      ],
+      "decidedAt": "2026-12-25T16:56:38.368Z"
+    },
+    {
+      "id": "4fe62fe93480",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/duration/index.js",
+      "line": 13,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8EBTI5wpabIpoAV_",
+      "before": "\\[([^\\]]+)]|YYYY|YY|Y|M{1,2}|D{1,2}|H{1,2}|m{1,2}|s{1,2}|SSS",
+      "after": "\\[([^\\]]+)]|YYYY|YY|Y|M{1,2}|D{1,2}|H{1,2}|m{1,2}|s{1,2}|SSS",
+      "attackLength": 50000,
+      "beforeMs": 1167.3905,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.382200000000001
+        },
+        {
+          "len": 5000,
+          "ms": 11.009999999999998
+        },
+        {
+          "len": 20000,
+          "ms": 169.788
+        },
+        {
+          "len": 50000,
+          "ms": 1312.8536
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_f67c7a97d9615dc6",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\4fe62fe93480",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "decidedAt": "2026-12-25T17:26:49.961Z"
+    },
+    {
+      "id": "c32d39ae33a9",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/customParseFormat/index.js",
+      "line": 12,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8EABI5wpabIpoAV8",
+      "before": "\\d*[^-_:/,()\\s\\d]+",
+      "after": "\\d*[^-_:/,()\\s\\d]+",
+      "attackLength": 50000,
+      "beforeMs": 2000,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 2.142800000000001
+        },
+        {
+          "len": 5000,
+          "ms": 38.6334
+        },
+        {
+          "len": 20000,
+          "ms": 582.8687
+        },
+        {
+          "len": 50000,
+          "ms": 2000
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_932dc41049c8ccda",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\c32d39ae33a9",
+      "models": [
+        "nvidia/poolside/laguna-xs-2.1"
+      ],
+      "decidedAt": "2026-12-25T17:57:06.469Z"
+    },
+    {
+      "id": "839bd12816a4",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/advancedFormat/index.js",
+      "line": 15,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8D-tI5wpabIpoAV7",
+      "before": "\\[([^\\]]+)]|Q|wo|ww|w|WW|W|zzz|z|gggg|GGGG|Do|X|x|k{1,2}|S",
+      "after": "\\[([^\\]]+)]|Q|wo|ww|w|WW|W|zzz|z|gggg|GGGG|Do|X|x|k{1,2}|S",
+      "attackLength": 50000,
+      "beforeMs": 499.2407,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.3433999999999955
+        },
+        {
+          "len": 5000,
+          "ms": 5.5807
+        },
+        {
+          "len": 20000,
+          "ms": 86.2123
+        },
+        {
+          "len": 50000,
+          "ms": 524.3639000000001
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_35ce4db5db979a20",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\839bd12816a4",
+      "models": [
+        "nvidia/poolside/laguna-xs-2.1"
+      ],
+      "decidedAt": "2026-12-25T18:36:09.769Z"
+    },
+    {
+      "id": "9af0501c21f9",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/localizedFormat/utils.js",
+      "line": 14,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8EAnI5wpabIpoAV-",
+      "before": "(\\[[^\\]]+])|(LTS?|l{1,4}|L{1,4})",
+      "after": "(\\[[^\\[\\]]+])|(LTS?|l{1,4}|L{1,4})",
+      "attackLength": 50000,
+      "beforeMs": 932.6079000000001,
+      "afterMs": 0.17180000000000106,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.3796999999999997
+        },
+        {
+          "len": 5000,
+          "ms": 8.318199999999997
+        },
+        {
+          "len": 20000,
+          "ms": 138.1227
+        },
+        {
+          "len": 50000,
+          "ms": 860.7729
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "different",
+        "examples": [
+          "[[]",
+          "\u0000[[]",
+          "\u0001[[]",
+          "\u0002[[]",
+          "\u0003[[]"
+        ],
+        "reason": "minimized DFAs differ; counterexample(s) from symmetric difference"
+      },
+      "tests": "pass",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "git commit failed: '.' is not recognized as an internal or external command,\r\noperable program or batch file.\r\npre-commit: \npre-commit: We've failed to pass the specified git pre-commit hooks as the `lint`\npre-commit: hook returned an exit code (1). If you're feeling adventurous you can\npre-commit: skip the git pre-commit hooks by adding the following flags to your commit:\npre-commit: \npre-commit:   git commit -n (or --no-verify)\npre-commit: \npre-commit: This is ill-advised since the commit is broken.\npre-commit:"
+      ],
+      "tirionSessionId": "sess_d9f1a362e3e0ff3c",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\9af0501c21f9",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "refixRounds": 1,
+      "decidedAt": "2026-12-25T19:05:27.137Z"
+    },
+    {
+      "id": "dd9610f5785b",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/localizedFormat/utils.js",
+      "line": 3,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8EAnI5wpabIpoAV9",
+      "before": "(\\[[^\\]]+])|(MMMM|MM|DD|dddd)",
+      "after": "(\\[[^\\]]+])|(MMMM|MM|DD|dddd)",
+      "attackLength": 50000,
+      "beforeMs": 520.8069999999999,
+      "afterMs": 0,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.18939999999999912
+        },
+        {
+          "len": 5000,
+          "ms": 3.381899999999998
+        },
+        {
+          "len": 20000,
+          "ms": 89.0669
+        },
+        {
+          "len": 50000,
+          "ms": 466.1812
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "not analyzed"
+      },
+      "tests": "skipped",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "Tirion did not produce a fix (timeout)"
+      ],
+      "tirionSessionId": "sess_bd1965f2000ceb39",
+      "tirionAttempts": 2,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\dd9610f5785b",
+      "models": [
+        "nvidia/poolside/laguna-xs-2.1"
+      ],
+      "decidedAt": "2026-12-25T19:35:36.995Z"
+    },
+    {
+      "id": "d2561d623634",
+      "repo": "nishantsingh0101/dayjs",
+      "file": "src/plugin/buddhistEra/index.js",
+      "line": 10,
+      "sonarRule": "javascript:S8786",
+      "sonarIssueKey": "AaKc8EB_I5wpabIpoAWC",
+      "before": "(\\[[^\\]]+])|BBBB|BB",
+      "after": "(\\[(?=([^\\]]+)\\])\\2\\])|BBBB|BB",
+      "attackLength": 50000,
+      "beforeMs": 690.0921000000001,
+      "afterMs": 1512.9012,
+      "growth": [
+        {
+          "len": 1000,
+          "ms": 0.49499999999999744
+        },
+        {
+          "len": 5000,
+          "ms": 9.0227
+        },
+        {
+          "len": 20000,
+          "ms": 146.029
+        },
+        {
+          "len": 50000,
+          "ms": 850.6524
+        }
+      ],
+      "reachability": {
+        "label": "unknown",
+        "reason": "no source text provided to prosecutor; reachability not computed"
+      },
+      "equivalence": {
+        "verdict": "unprovable",
+        "examples": [],
+        "reason": "backreferences are not supported for equivalence (refa can mis-model them)"
+      },
+      "tests": "pass",
+      "gate": "NONE",
+      "decision": "failed",
+      "reasons": [
+        "attack not fixed",
+        "equivalence verdict is unprovable",
+        "SonarQube quality gate missing"
+      ],
+      "tirionSessionId": "sess_beb98fcadb7feee0",
+      "tirionAttempts": 4,
+      "evidenceDir": "runs\\2026-12-25-run2\\cases\\d2561d623634",
+      "models": [
+        "freeai/cheaperinference/glyph-cluster"
+      ],
+      "refixRounds": 2,
+      "decidedAt": "2026-12-25T20:27:08.987Z"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-25T09:46:47.327Z",
+      "kind": "failure",
+      "caseId": "5bc9375bc663",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-25T10:02:04.182Z",
+      "kind": "failure",
+      "caseId": "bfe7e7e7bd60",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-25T10:31:56.758Z",
+      "kind": "failure",
+      "caseId": "0cfc552c7826",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-25T10:47:28.586Z",
+      "kind": "failure",
+      "caseId": "b5f0d61fdc79",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-25T11:47:42.736Z",
+      "kind": "failure",
+      "caseId": "d6d97c36d33d",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-25T12:02:56.270Z",
+      "kind": "failure",
+      "caseId": "15f3a005cdde",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-25T12:29:41.648Z",
+      "kind": "failure",
+      "caseId": "ef7076a8d806",
+      "text": "Tirion did not produce a fix (failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 11m 31s, 7 tool calls, 1 failed, 1 file, cheaperinference/glyph-cluster, 113,990 in)"
+    },
+    {
+      "at": "2026-12-25T12:46:06.427Z",
+      "kind": "failure",
+      "caseId": "14dc16a6a44d",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 05s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T13:02:33.960Z",
+      "kind": "failure",
+      "caseId": "25520299be86",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 09s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T13:19:03.185Z",
+      "kind": "failure",
+      "caseId": "1f5b89f9369f",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 07s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T13:35:38.630Z",
+      "kind": "failure",
+      "caseId": "161ce95e78d4",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 05s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T13:52:05.477Z",
+      "kind": "failure",
+      "caseId": "7c4d445ff396",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 08s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T14:08:30.130Z",
+      "kind": "failure",
+      "caseId": "c98fbfb85002",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 06s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T14:24:54.971Z",
+      "kind": "failure",
+      "caseId": "66d78d2d6acc",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 05s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T14:41:19.684Z",
+      "kind": "failure",
+      "caseId": "e1dedc6ce2a1",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 08s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T14:57:47.561Z",
+      "kind": "failure",
+      "caseId": "6f925db88722",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 07s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T15:14:24.044Z",
+      "kind": "failure",
+      "caseId": "4a0ea2201dff",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 06s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T15:31:04.510Z",
+      "kind": "failure",
+      "caseId": "0d5852a7cd11",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 07s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T15:47:45.659Z",
+      "kind": "failure",
+      "caseId": "50bf3831ba5e",
+      "text": "Tirion did not produce a fix (retrying in 0s, <urlopen error [Errno 11001] getaddrinfo failed> tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session tirion: failed after 8m 10s, no tool calls, che)"
+    },
+    {
+      "at": "2026-12-25T15:56:18.567Z",
+      "kind": "failure",
+      "caseId": "e5c6316fff52",
+      "text": "git checkout -- lib/marked.esm.js failed: error: pathspec 'lib/marked.esm.js' did not match any file(s) known to git"
+    },
+    {
+      "at": "2026-12-25T16:11:42.942Z",
+      "kind": "failure",
+      "caseId": "0d220772b4f7",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-25T16:24:23.541Z",
+      "kind": "failure",
+      "caseId": "d6c50dff2330",
+      "text": "Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.esm.js))"
+    },
+    {
+      "at": "2026-12-25T16:56:38.313Z",
+      "kind": "failure",
+      "caseId": "ec798deddb96",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-25T17:26:49.919Z",
+      "kind": "failure",
+      "caseId": "4fe62fe93480",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-25T17:57:06.425Z",
+      "kind": "failure",
+      "caseId": "c32d39ae33a9",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-25T18:36:09.722Z",
+      "kind": "failure",
+      "caseId": "839bd12816a4",
+      "text": "Tirion did not produce a fix (timeout)"
+    },
+    {
+      "at": "2026-12-25T19:05:27.140Z",
+      "kind": "failure",
+      "caseId": "9af0501c21f9",
+      "text": "git commit failed: '.' is not recognized as an internal or external command,\r\noperable program or batch file.\r\npre-commit: \npre-commit: We've failed to pass the specified git pre-commit hooks as the `lint`\npre-commit: hook returned an exit code (1). If you're feeling adventurous you can\npre-commit: skip the git pre-commit hooks by adding the following flags to your commit:\npre-commit: \npre-commit:   git commit -n (or --no-verify)\npre-commit: \npre-commit: This is ill-advised since the commit is broken.\npre-commit:"
+    },
+    {
+      "at": "2026-12-25T19:35:36.957Z",
+      "kind": "failure",
+      "caseId": "dd9610f5785b",
+      "text": "Tirion did not produce a fix (timeout)"
+    }
+  ],
+  "costUsd": 0,
+  "worst": {
+    "caseId": "5bc9375bc663",
+    "inputLength": 50000,
+    "beforeMs": 2000,
+    "afterMs": 0
+  },
+  "error": {
+    "agent": "runner",
+    "message": "git commit failed: '.' is not recognized as an internal or external command,\r\noperable program or batch file.\r\npre-commit: \npre-commit: We've failed to pass the specified git pre-commit hooks as the `lint`\npre-commit: hook returned an exit code (1). If you're feeling adventurous you can\npre-commit: skip the git pre-commit hooks by adding the following flags to your commit:\npre-commit: \npre-commit:   git commit -n (or --no-verify)\npre-commit: \npre-commit: This is ill-advised since the commit is broken.\npre-commit:",
+    "resumeCommand": "backtrack run --until 07:00"
+  },
+  "endedAt": "2026-12-25T20:27:09.312Z"
+}
