@@ -30,7 +30,9 @@ export function validateModels(value: unknown): ModelEntry[] | undefined {
   return value.map((entry) => ({ ...entry as ModelEntry }));
 }
 
-export function classifyOutcome(r: { ok: boolean; outcome: string; stdout?: string; stderr?: string; error?: string }): RunOutcome {
+export interface ClassifyOutcomeInput { ok: boolean; outcome?: string; stdout?: string; stderr?: string; error?: string; exitCode?: number }
+
+export function classifyOutcome(r: ClassifyOutcomeInput): RunOutcome {
   if (r.ok) {
     return 'ok';
   }
@@ -42,6 +44,12 @@ export function classifyOutcome(r: { ok: boolean; outcome: string; stdout?: stri
     }
   }
   if (lowerCombined.includes('--timeout elapsed') || lowerCombined.includes('time limit ended') || lowerCombined.includes('cancelled after')) {
+    return 'timeout';
+  }
+  if (lowerCombined.includes('interrupted by termination signal')) {
+    return 'timeout';
+  }
+  if (r.exitCode === 143) {
     return 'timeout';
   }
   if (r.outcome === 'timeout') {
