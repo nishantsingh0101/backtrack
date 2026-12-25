@@ -216,6 +216,12 @@ test("renders index and nights archive", async () => {
   assert.match(nights, /2026-12-23/);
 });
 
+test("index page links to Tirion and Omega page", async () => {
+  const sampleReport = await loadFixture("success");
+  const html = renderIndexHtml(sampleReport, { rootPath: ".", css: "" });
+  assert.ok(html.includes('href="./tirion-omega.html"'));
+});
+
 test("event sections split failure/retry from crash/resume and keep note out", async () => {
   const report = await loadFixture("success");
   const html = renderNightReportHtml(report, { rootPath: ".", css: "" });
