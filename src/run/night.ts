@@ -11,6 +11,7 @@ import { SonarClient } from '../sonar/client.js';
 import type { Case } from '../cases/model.js';
 import type { NightReport, ReportCase, ReportEvent, ReportCounts } from '../report/types.js';
 import { withNetworkRetry, isTransientError, isNetworkError, NetworkRetryDeadlineError, type RetryOptions } from './retry.js';
+import { refixReason, maxRefixRounds, buildRetryFacts } from './refix.js';
 
 type TargetConfig = { repo: string; branch?: string; sonarProjectKey: string; testCmd?: string; localPath?: string };
 
@@ -667,14 +668,49 @@ export async function runNight(opts: {
             const newSource = state.fix?.newSource ?? c.pattern;
             const newFlags = state.fix?.newFlags ?? c.flags;
             const witnessResult = await witnessFn(c, newSource, newFlags, state.prosecution!, { worktree: wt, testCmd: target?.testCmd });
-            state.witness = witnessResult;
+            const rounds = maxRefixRounds((config as any).refixRounds);
+            let current = witnessResult;
+            let round = 0;
+            while (round < rounds && !dryRun && !shouldStop()) {
+              const reason = refixReason(current);
+              if (!reason) break;
+              round += 1;
+              writeNightLog(nightDir, `REFIX case=${c.id} round=${round} reason=${reason}`);
+              writeEventJsonl(nightDir, { event: 'REFIX', caseId: c.id, round, reason });
+              fs.writeFileSync(path.join(caseDirAbs, `witness-round-${round - 1}.json`), JSON.stringify(current, null, 2) + '\n');
+              try {
+                targetGit.forCwd(wt).runGit(['checkout', '--', c.file]);
+              } catch {
+                // best effort: the worktree is throwaway and will be removed later
+              }
+              const retryFacts = buildRetryFacts({ reason, oldSource: c.pattern, newSource: (current as any).newSource ?? newSource, flags: newFlags, afterMs: current.afterMs, attack: state.prosecution?.attack ?? '', attackLength: state.prosecution?.attackLength ?? 0, examples: (current.equivalence as { examples: string[] }).examples, testsOutputTail: (current as any).testsOutputTail });
+              const refix = await withNetworkRetry(() => fixFn({
+                caseRecord: c,
+                worktree: wt,
+                attackPreview: (state.prosecution?.attack ?? '').slice(0, 120),
+                attackLength: state.prosecution?.attackLength ?? 0,
+                growth: state.prosecution?.growth ?? [],
+                memoryHints: [],
+                retryFacts,
+                sonarRule: c.sonarRule ?? 'S5852/S8786',
+                sonarIssueKey: c.sonarIssueKey ?? '',
+              }), retryOpts());
+              copyTirionArtifacts(wt, c.id, caseDirAbs);
+              caseEntry.tirionAttempts = (caseEntry.tirionAttempts ?? 0) + (refix.attempts ?? 1);
+              if (!refix.ok || !refix.newSource) break;
+              state.fix = refix;
+              caseEntry.after = refix.newSource;
+              current = await witnessFn(c, refix.newSource, refix.newFlags ?? newFlags, state.prosecution!, { worktree: wt, testCmd: target?.testCmd });
+            }
+            caseEntry.refixRounds = round;
+            state.witness = current;
             fs.mkdirSync(caseDirAbs, { recursive: true });
-            fs.writeFileSync(path.join(caseDirAbs, 'witness.json'), JSON.stringify(witnessResult, null, 2) + '\n');
-            caseEntry.afterMs = witnessResult.afterMs === 'timeout' ? config.attackTimeoutMs : witnessResult.afterMs;
-            caseEntry.equivalence = witnessResult.equivalence;
-            caseEntry.tests = witnessResult.testsPass === null ? 'skipped' : witnessResult.testsPass ? 'pass' : 'fail';
+            fs.writeFileSync(path.join(caseDirAbs, 'witness.json'), JSON.stringify(current, null, 2) + '\n');
+            caseEntry.afterMs = current.afterMs === 'timeout' ? config.attackTimeoutMs : current.afterMs;
+            caseEntry.equivalence = current.equivalence;
+            caseEntry.tests = current.testsPass === null ? 'skipped' : current.testsPass ? 'pass' : 'fail';
             upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
-            return { result: witnessResult };
+            return { result: current };
           },
         },
         {
