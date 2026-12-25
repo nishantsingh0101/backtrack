@@ -26,7 +26,7 @@ Built with **Tirion**, runs on **Omega**, gated by **SonarQube Cloud**. WeMakeDe
 | Use of Tirion and SonarQube (25) | [How Tirion built Backtrack and fixes at night](#tirion-it-built-backtrack-and-it-is-the-fixer-at-night), the [numbered prompts Tirion built it from](docs/tirion-prompts/) and [their logs](docs/tirion-build/logs/), the [SonarQube gate on `main`](https://sonarcloud.io/project/overview?id=nishantsingh0101_backtrack), and [a proven fix, end to end](#a-proven-fix-end-to-end) |
 | Use of Omega (25) | [Agents, handoffs and the durable journal](#omega-the-agents-the-handoffs-and-the-durable-journal): the crew in [`src/agents/index.ts`](src/agents/index.ts), the journal and resume in [`src/run/journal.ts`](src/run/journal.ts), each Tirion run as a supervised Omega session in [`src/fixer/tirion.ts`](src/fixer/tirion.ts) |
 | How the two work together (20) | [How they work together](#how-they-work-together): SonarQube finds the regex, Omega's crew proves the attack, Tirion rewrites it, the Witness proves the rewrite, and SonarQube's gate decides the merge |
-| Would a real team leave this running? (20) | The [official run log](runs/2026-12-23/night.log) with a real crash and resume, the [pull-the-plug test](#the-pull-the-plug-test), [tamper-evident logs you can verify](#tamper-evident-logs), and the Witness that [refused every unproven rewrite](#a-second-run-24-dec-2026-after-the-submission-deadline) |
+| Would a real team leave this running? (20) | [`npm run demo`](#quickstart) (pull the plug yourself, no keys), the [official run log](runs/2026-12-23/night.log) with a real crash and resume, the [pull-the-plug test](#the-pull-the-plug-test), [tamper-evident logs you can verify](#tamper-evident-logs), and the Witness that [refused every unproven rewrite](#a-second-run-24-dec-2026-after-the-submission-deadline) |
 | Demo video (10) | https://youtu.be/GhbOKkMqFXs |
 
 ---
@@ -114,7 +114,7 @@ each other with Omega handoffs:
 |---|---|---|
 | **1. Scout** | Reads the open `S5852` and `S8786` issues from SonarQube Cloud for each target repository and finds the exact regex literal at the flagged line with the TypeScript compiler API. | Starts from real findings, not guesses. |
 | **2. Prosecutor** | Builds an attack string with `recheck` and times it in a **child process** with a hard timeout, at growing lengths (1,000 to 50,000 characters), and records the growth curve. It also notes whether the regex is reachable from user input. If the regex is not really slow, the case stops here. | Every claim is measured, and an attack can never freeze Backtrack itself. |
-| **3. Fixer desk** | Runs **Tirion** headless in a fresh git worktree with the attack evidence and strict rules: rewrite only that regex, keep it equivalent, make it linear. It retries once with the reason of the first failure. | Tirion does the code change; Backtrack never edits code itself. |
+| **3. Fixer desk** | Runs **Tirion** headless in a fresh git worktree with the attack evidence and strict rules: rewrite only that regex, keep it equivalent, make it linear. It retries once with the reason of the first failure, and it picks Tirion's model from an ordered list, moving to the next model on a quota error or repeated timeouts. | Tirion does the code change; Backtrack never edits code itself. |
 | **4. Witness** | Checks the rewrite without trusting Tirion: the same attack must now take under 10 ms, `recheck` must rate it linear, `refa` must prove (minimized DFAs) that it matches **exactly the same strings**, 20,000 random inputs must agree, and the repository's own tests must pass. The proof runs in a memory-capped child process. If the new regex behaves differently, it lists the exact example strings. When it rejects a rewrite (still slow, different strings, or failing tests), it sends Tirion the exact reason, the attack and the strings that differ, and Tirion tries again, up to 2 more rounds (`REFIX` in the log, every round's evidence kept as `witness-round-N.json`). | A fix that changes behaviour is worse than no fix, and a rejected fix should teach the next attempt. |
 | **5. Gatekeeper** | Opens a pull request with the evidence and waits for SonarQube Cloud's quality gate on it. It merges **only** when the attack is fixed, equivalence is proven, tests pass and the gate passes. Everything else is labelled `needs-human` and left open. | Nothing merges until SonarQube passes it. |
 | **6. Reporter** | Writes `report.json`, the morning report (HTML and Markdown) and the website from the run's journal. | So a human can see in the morning what was fixed, the proof, and what needs them. |
@@ -279,7 +279,7 @@ Hash chaining was added on 25 Dec 2026, after the official run, so the logs of 2
 [`src/run/log.ts`](src/run/log.ts), [`src/run/verify-log.ts`](src/run/verify-log.ts).
 
 ### Tests
-189 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
+233 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
 journal and resume, claim waits, the fixer and its retry, the GitHub and SonarQube clients, the decision rules, and
 the report and website rendering. Run them with:
 
@@ -296,7 +296,21 @@ Measured line coverage on `main` (25 Dec 2026, before the refix loop, Node's bui
 
 ## Quickstart
 
-**Prerequisites**
+**Try it in two minutes, with no keys** (needs only Node.js 22.18+ and git):
+
+```bash
+git clone https://github.com/nishantsingh0101/backtrack.git
+cd backtrack
+npm ci
+npm run demo
+```
+
+The demo makes a throwaway git repository with one dangerous regex, starts a night on it, kills the run in the
+middle of the Witness step, starts it again and checks that the Omega journal resumed it instead of starting over.
+It needs no network, no Tirion and no SonarQube, prints each phase with a timestamp and ends with `DEMO PASSED`
+(exit code 0) or `DEMO FAILED: <reason>` (exit code 1). The report it wrote stays in the temp folder it prints.
+
+**Run it for real: prerequisites**
 - Node.js 22.18 or later, and git
 - GitHub CLI, logged in (`gh auth login`) with push access to your target forks
 - Tirion installed (`tirion --version`) with a working model profile
@@ -335,7 +349,10 @@ node dist/cli.js verify-log --all runs         # check the hash chain of every n
 | `GIT_BIN`, `GH_BIN` | no | Absolute paths to git and gh if they are not found automatically. |
 | `FREEAI_API_KEY`, `FREEAI_BASE_URL`, `OMEGA_MODEL` | no | An OpenAI-compatible endpoint for the agents' short explanations. Without it, Backtrack writes deterministic explanations. |
 
-The model Tirion uses is set in Tirion's own settings (`roles.build`), not in Backtrack.
+Tirion's model: without a `models` list, Tirion uses the model in its own settings (`roles.build`). With a `models`
+list (below), Backtrack passes the model to every Tirion run itself and switches to the next one on a quota error or
+after two timeouts in a row (`MODEL_SWITCH` in the log). A case whose fix failed only because of a quota error is
+tried once more on the next model (`QUOTA_RETRY`). Each case records the models it used.
 
 **Targets** (`backtrack.config.json`)
 
@@ -350,6 +367,8 @@ The model Tirion uses is set in Tirion's own settings (`roles.build`), not in Ba
 | `slowMs` | A regex slower than this on the attack is confirmed as dangerous (default 100). |
 | `fixedMs` | A fix must answer the attack faster than this (default 10). |
 | `fuzzCount` | Random inputs for the differential check (default 20000). |
+| `refixRounds` | How many times a rewrite the Witness rejected goes back to Tirion with the reason (0 to 5, default 2). |
+| `models` | Optional ordered list of `{ "profile", "model" }` for Tirion (Tirion provider profile and model name). The example config lists four free models. |
 
 ---
 
