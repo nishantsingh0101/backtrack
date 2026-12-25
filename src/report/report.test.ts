@@ -716,3 +716,36 @@ test("theme.css contains required palette and font tokens", async () => {
   assert.match(css, /--accent:\s*#3651D4/);
   assert.match(css, /--sans:/);
 });
+
+test("morning card copy reflects merged-vs-failed outcome", async () => {
+  const report = await loadFixture("success");
+  const failedNight: NightReport = structuredClone(report);
+  failedNight.counts = { found: 30, confirmed: 30, merged: 0, needsYou: 0, notReproduced: 0, failed: 30 };
+  failedNight.cases = failedNight.cases.map((c) => ({
+    ...c,
+    decision: "failed",
+    reasons: ["boom"],
+  }));
+  const failedHtml = renderIndexHtml(failedNight, { rootPath: ".", css: "" });
+  assert.doesNotMatch(failedHtml, /Every confirmed case was merged/);
+  assert.match(failedHtml, /30 case\(s\) failed/);
+  assert.match(failedHtml, /Nothing is waiting for a human decision\./);
+  assert.match(failedHtml, /NONE WAITING/);
+
+  const mergedNight: NightReport = structuredClone(report);
+  mergedNight.counts = { found: 2, confirmed: 2, merged: 2, needsYou: 0, notReproduced: 0, failed: 0 };
+  mergedNight.cases = mergedNight.cases.slice(0, 2).map((c) => ({
+    ...c,
+    decision: "merged",
+    reasons: [],
+  }));
+  const mergedHtml = renderIndexHtml(mergedNight, { rootPath: ".", css: "" });
+  assert.match(mergedHtml, /Nothing needs you\. Every confirmed case was merged or closed with proof\./);
+  assert.match(mergedHtml, /CLEAR 0 cases/);
+});
+
+test("theme.css gives .section-header grid-row span for wide about layout", async () => {
+  const themePath = path.join(import.meta.dirname, "theme.css");
+  const css = await fs.readFile(themePath, "utf8");
+  assert.match(css, /\.section-header\s*\{[^}]*grid-row:\s*1\s*\/\s*span\s+30\s*;/s);
+});
