@@ -19,6 +19,16 @@ Built with **Tirion**, runs on **Omega**, gated by **SonarQube Cloud**. WeMakeDe
 | Second run, after the deadline (24 Dec) | [results](#a-second-run-24-dec-2026-after-the-submission-deadline) · [runs/2026-12-24/night.log](runs/2026-12-24/night.log) |
 | A pull request opened by Backtrack | https://github.com/nishantsingh0101/backtrack/pull/2 |
 
+## Judges, start here
+
+| You score | Open this |
+|---|---|
+| Use of Tirion and SonarQube (25) | [How Tirion built Backtrack and fixes at night](#tirion-it-built-backtrack-and-it-is-the-fixer-at-night), the [numbered prompts Tirion built it from](docs/tirion-prompts/) and [their logs](docs/tirion-build/logs/), the [SonarQube gate on `main`](https://sonarcloud.io/project/overview?id=nishantsingh0101_backtrack), and [a proven fix, end to end](#a-proven-fix-end-to-end) |
+| Use of Omega (25) | [Agents, handoffs and the durable journal](#omega-the-agents-the-handoffs-and-the-durable-journal): the crew in [`src/agents/index.ts`](src/agents/index.ts), the journal and resume in [`src/run/journal.ts`](src/run/journal.ts), each Tirion run as a supervised Omega session in [`src/fixer/tirion.ts`](src/fixer/tirion.ts) |
+| How the two work together (20) | [How they work together](#how-they-work-together): SonarQube finds the regex, Omega's crew proves the attack, Tirion rewrites it, the Witness proves the rewrite, and SonarQube's gate decides the merge |
+| Would a real team leave this running? (20) | The [official run log](runs/2026-12-23/night.log) with a real crash and resume, the [pull-the-plug test](#the-pull-the-plug-test), and the Witness that [refused every unproven rewrite](#a-second-run-24-dec-2026-after-the-submission-deadline) |
+| Demo video (10) | https://youtu.be/GhbOKkMqFXs |
+
 ---
 
 ## The problem
@@ -263,6 +273,9 @@ npm test
 ```
 
 No services or keys are needed: SonarQube, GitHub and Tirion are faked in the tests.
+
+Measured line coverage on `main` (25 Dec 2026, Node's built-in coverage, test files excluded): **88.22%** of lines,
+76.87% of branches, 82.78% of functions.
 
 ---
 
