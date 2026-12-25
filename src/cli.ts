@@ -7,8 +7,9 @@ import { doctor } from "./doctor.js";
 import { runNight } from "./run/night.js";
 import { writeSite, writeMorningReport } from "./report/site.js";
 import { resolveBin } from "./util/bin.js";
+import { verifyLogFile } from "./run/verify-log.js";
 
-const COMMANDS = ["run", "drill", "backtest", "report", "site", "doctor"] as const;
+const COMMANDS = ["run", "drill", "backtest", "report", "site", "doctor", "verify-log"] as const;
 export type Command = (typeof COMMANDS)[number];
 
 export type CommandOutcome =
@@ -19,7 +20,8 @@ export type CommandOutcome =
   | { kind: "drill"; exitCode: number }
   | { kind: "report"; exitCode: number }
   | { kind: "site"; exitCode: number }
-  | { kind: "not-yet"; command: Exclude<Command, "doctor" | "run" | "drill" | "report" | "site">; exitCode: number };
+  | { kind: "verify-log"; exitCode: number }
+  | { kind: "not-yet"; command: Exclude<Command, "doctor" | "run" | "drill" | "report" | "site" | "verify-log">; exitCode: number };
 
 export function usage(): string {
   return [
@@ -31,6 +33,7 @@ export function usage(): string {
     "  backtest                                                                        Replay real advisories (not yet implemented)",
     "  report <night>                                                                  Render morning report for a night",
     "  site [--runs dir] [--out dir]                                                   Build static site from runs",
+    "  verify-log [file | --all [runsDir]]   Check the hash chain of events.jsonl",
     "  doctor                                                                          Check local environment",
   ].join("\n");
 }
@@ -55,6 +58,7 @@ export function getCommandOutcome(argv: string[]): CommandOutcome {
   if (command === "drill") return { kind: "drill", exitCode: 0 };
   if (command === "report") return { kind: "report", exitCode: 0 };
   if (command === "site") return { kind: "site", exitCode: 0 };
+  if (command === "verify-log") return { kind: "verify-log", exitCode: 0 };
 
   return { kind: "not-yet", command, exitCode: 0 };
 }
@@ -192,6 +196,85 @@ async function runNodeCli(args: string[], env: NodeJS.ProcessEnv): Promise<{ exi
     child.on("exit", (code) => resolve(code ?? 1));
   });
   return { exitCode, stdout, stderr };
+}
+
+function formatVerifyLine(night: string, result: ReturnType<typeof verifyLogFile>): string {
+  if (result.status === "broken") {
+    return `${night}: BROKEN at line ${result.errorLine}: ${result.errorReason}`;
+  }
+  if (result.chainedLines === 0) {
+    return `${night}: NOT CHAINED: ${result.lines} lines written before hash chaining, first ${result.firstTime}, last ${result.lastTime}`;
+  }
+  if (result.unchainedLines > 0) {
+    return `${night}: OK: ${result.lines} lines, chain intact (${result.chainedLines} chained, ${result.unchainedLines} written before hash chaining), first ${result.firstTime}, last ${result.lastTime}`;
+  }
+  return `${night}: OK: ${result.lines} lines, chain intact, first ${result.firstTime}, last ${result.lastTime}`;
+}
+
+function formatVerifySingle(result: ReturnType<typeof verifyLogFile>): string {
+  if (result.status === "broken") {
+    return `BROKEN at line ${result.errorLine}: ${result.errorReason}`;
+  }
+  if (result.chainedLines === 0) {
+    return `NOT CHAINED: ${result.lines} lines written before hash chaining, first ${result.firstTime}, last ${result.lastTime}`;
+  }
+  if (result.unchainedLines > 0) {
+    return `OK: ${result.lines} lines, chain intact (${result.chainedLines} chained, ${result.unchainedLines} written before hash chaining), first ${result.firstTime}, last ${result.lastTime}`;
+  }
+  return `OK: ${result.lines} lines, chain intact, first ${result.firstTime}, last ${result.lastTime}`;
+}
+
+async function verifyLogCommand(argv: string[]): Promise<number> {
+  const hasAll = argv.includes("--all");
+  if (hasAll) {
+    const runsDirArg = argv.slice(3).find((a) => a !== "--all");
+    const runsDir = runsDirArg ? path.resolve(process.cwd(), runsDirArg) : path.join(process.cwd(), "runs");
+    if (!fs.existsSync(runsDir)) {
+      console.error(`No events.jsonl found under ${runsDir}`);
+      return 1;
+    }
+    const entries = fs.readdirSync(runsDir, { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name)
+      .sort((a, b) => a.localeCompare(b));
+    const nights: string[] = [];
+    for (const name of entries) {
+      const eventsPath = path.join(runsDir, name, "events.jsonl");
+      if (fs.existsSync(eventsPath)) nights.push(name);
+    }
+    if (nights.length === 0) {
+      console.error(`No events.jsonl found under ${runsDir}`);
+      return 1;
+    }
+    let anyBroken = false;
+    for (const night of nights) {
+      const eventsPath = path.join(runsDir, night, "events.jsonl");
+      const result = verifyLogFile(eventsPath);
+      const line = formatVerifyLine(night, result);
+      if (result.status === "broken") {
+        console.error(line);
+        anyBroken = true;
+      } else {
+        console.log(line);
+      }
+    }
+    return anyBroken ? 1 : 0;
+  }
+
+  const file = argv[3];
+  if (!file) {
+    console.error("Usage: backtrack verify-log <events.jsonl> | --all [runsDir]");
+    return 1;
+  }
+  const filePath = path.resolve(process.cwd(), file);
+  const result = verifyLogFile(filePath);
+  const line = formatVerifySingle(result);
+  if (result.status === "broken") {
+    console.error(line);
+    return 1;
+  }
+  console.log(line);
+  return 0;
 }
 
 async function drillCommand(argv: string[]): Promise<number> {
@@ -352,6 +435,9 @@ async function main(argv: string[]): Promise<void> {
       return;
     case "site":
       process.exitCode = await siteCommand(argv);
+      return;
+    case "verify-log":
+      process.exitCode = await verifyLogCommand(argv);
       return;
     case "not-yet":
       console.log(`${outcome.command}: not yet implemented`);
