@@ -200,13 +200,17 @@ ${growthLines || "- (no growth data)"}
 - Rewrite ONLY this regex so it runs in linear time and matches exactly the same strings.
 - Change only that regex literal (same location in the flagged file).
 - Prefer possessive-free JS-compatible patterns.
+- Classic safe rewrites: remove nested or overlapping quantifiers, make adjacent repeats match disjoint character sets, or unroll the loop (\`a+(?:b a+)*\` style).
 - Do not add a semver-major dependency.
 - Keep the public API the same.
 - Do not touch other code.
 - Keep tests passing.
 ${retryBlock}
 ## Tools
-- You may run \`node\` to time the old and new regex on the attack string.
+- Never run the original regex on the attack string or on any input longer than 30 characters: it freezes for minutes. That slowness is the bug you are fixing.
+- Do not time anything. Backtrack's Witness measures the old and new regex after you finish, in a sandbox with a hard timeout.
+- Make the edit first. If you want to check behaviour, compare old and new regex only on short inputs (under 30 characters), for example the strings in the target's tests.
+- Aim to finish in under 5 minutes.
 - You must not run \`npm install\`.
 - You must not use the network.
 - You must not commit.
