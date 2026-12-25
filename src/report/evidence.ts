@@ -340,7 +340,8 @@ export const EVIDENCE_CSS = `
   align-items: center;
   padding: 16px 24px;
   background: var(--panel);
-  border-radius: var(--radius);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
   min-width: 100px;
 }
 
@@ -452,36 +453,37 @@ export const EVIDENCE_CSS = `
 
 .evidence-decision-chip {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 4px 10px;
   border-radius: var(--radius);
   font-size: 12px;
   font-weight: 500;
   font-family: var(--mono);
+  border: 1px solid transparent;
 }
-
 .evidence-decision-merged {
-  background: var(--proven);
-  color: var(--bg);
+  background: var(--proven-bg);
+  color: var(--proven);
+  border-color: rgba(30,158,90,0.2);
 }
-
 .evidence-decision-needs-human {
-  background: var(--changed);
-  color: var(--bg);
+  background: var(--changed-bg);
+  color: var(--changed);
+  border-color: rgba(201,120,31,0.2);
 }
-
 .evidence-decision-failed {
-  background: var(--froze);
-  color: var(--bg);
+  background: var(--froze-bg);
+  color: var(--froze);
+  border-color: rgba(210,70,63,0.2);
 }
-
 .evidence-decision-not-reproduced {
-  background: var(--unproven);
-  color: var(--ink);
+  background: var(--unproven-bg);
+  color: var(--unproven);
+  border-color: rgba(107,114,128,0.2);
 }
-
 .evidence-decision-pending {
-  background: var(--muted);
-  color: var(--bg);
+  background: var(--changed-bg);
+  color: var(--changed);
+  border-color: rgba(201,120,31,0.2);
 }
 
 .evidence-case-table-wrap {

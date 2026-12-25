@@ -598,7 +598,7 @@ test("render shows not fixed yet for a failed worst case", async () => {
   // hero/meta line
   assert.match(indexHtml, /Worst freeze: &gt; 2 s -&gt; not fixed yet\./);
   // dial: no green after arc, needle stays on before angle
-  assert.doesNotMatch(indexHtml, /stroke="#3DD68C"/);
+  assert.doesNotMatch(indexHtml, /stroke="#1E9E5A"/);
 
   assert.match(md, /## The night's worst regex/);
   assert.match(md, /A 50000-character input froze case 3f9a1c2b7d10 for > 2 s, not fixed yet\./);
@@ -708,4 +708,11 @@ test("timeline items are sorted by time and use case decision time", async () =>
   assert.ok(early < late, "expected early decision before late decision in timeline");
   assert.match(html, /00:40[\s\S]*Merged src\/early\.ts:2/); // 19:10Z = 00:40 IST
   assert.match(html, /02:00[\s\S]*Merged src\/late\.ts:1/); // 20:30Z = 02:00 IST
+});
+
+test("theme.css contains required palette and font tokens", async () => {
+  const themePath = path.join(import.meta.dirname, "theme.css");
+  const css = await fs.readFile(themePath, "utf8");
+  assert.match(css, /--accent:\s*#3651D4/);
+  assert.match(css, /--sans:/);
 });
