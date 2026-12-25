@@ -98,6 +98,7 @@ flowchart LR
     F -->|task + evidence| T[[Tirion, headless<br/>in a git worktree]]
     T -->|rewritten regex| W[4 Witness]
     W -->|proven| G[5 Gatekeeper]
+    W -->|rejected: reason and counterexample<br/>up to 2 more rounds| F
     W -->|not proven| R
     G -->|pull request| GH[(GitHub)]
     GH -->|PR analysis| SQ
@@ -114,7 +115,7 @@ each other with Omega handoffs:
 | **1. Scout** | Reads the open `S5852` and `S8786` issues from SonarQube Cloud for each target repository and finds the exact regex literal at the flagged line with the TypeScript compiler API. | Starts from real findings, not guesses. |
 | **2. Prosecutor** | Builds an attack string with `recheck` and times it in a **child process** with a hard timeout, at growing lengths (1,000 to 50,000 characters), and records the growth curve. It also notes whether the regex is reachable from user input. If the regex is not really slow, the case stops here. | Every claim is measured, and an attack can never freeze Backtrack itself. |
 | **3. Fixer desk** | Runs **Tirion** headless in a fresh git worktree with the attack evidence and strict rules: rewrite only that regex, keep it equivalent, make it linear. It retries once with the reason of the first failure. | Tirion does the code change; Backtrack never edits code itself. |
-| **4. Witness** | Checks the rewrite without trusting Tirion: the same attack must now take under 10 ms, `recheck` must rate it linear, `refa` must prove (minimized DFAs) that it matches **exactly the same strings**, 20,000 random inputs must agree, and the repository's own tests must pass. The proof runs in a memory-capped child process. If the new regex behaves differently, it lists the exact example strings. | A fix that changes behaviour is worse than no fix. |
+| **4. Witness** | Checks the rewrite without trusting Tirion: the same attack must now take under 10 ms, `recheck` must rate it linear, `refa` must prove (minimized DFAs) that it matches **exactly the same strings**, 20,000 random inputs must agree, and the repository's own tests must pass. The proof runs in a memory-capped child process. If the new regex behaves differently, it lists the exact example strings. When it rejects a rewrite (still slow, different strings, or failing tests), it sends Tirion the exact reason, the attack and the strings that differ, and Tirion tries again, up to 2 more rounds (`REFIX` in the log, every round's evidence kept as `witness-round-N.json`). | A fix that changes behaviour is worse than no fix, and a rejected fix should teach the next attempt. |
 | **5. Gatekeeper** | Opens a pull request with the evidence and waits for SonarQube Cloud's quality gate on it. It merges **only** when the attack is fixed, equivalence is proven, tests pass and the gate passes. Everything else is labelled `needs-human` and left open. | Nothing merges until SonarQube passes it. |
 | **6. Reporter** | Writes `report.json`, the morning report (HTML and Markdown) and the website from the run's journal. | So a human can see in the morning what was fixed, the proof, and what needs them. |
 
@@ -264,7 +265,7 @@ SonarQube closed the `S5852` issue after this commit.
   (`src/run/journal.test.ts`, `src/run/claim.test.ts`, `src/run/drill.test.ts`).
 
 ### Tests
-157 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
+174 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
 journal and resume, claim waits, the fixer and its retry, the GitHub and SonarQube clients, the decision rules, and
 the report and website rendering. Run them with:
 
@@ -274,7 +275,7 @@ npm test
 
 No services or keys are needed: SonarQube, GitHub and Tirion are faked in the tests.
 
-Measured line coverage on `main` (25 Dec 2026, Node's built-in coverage, test files excluded): **88.22%** of lines,
+Measured line coverage on `main` (25 Dec 2026, before the refix loop, Node's built-in coverage, test files excluded): **88.22%** of lines,
 76.87% of branches, 82.78% of functions.
 
 ---
