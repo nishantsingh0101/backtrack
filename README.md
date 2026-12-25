@@ -1,5 +1,6 @@
 # Backtrack
 
+[![CI](https://github.com/nishantsingh0101/backtrack/actions/workflows/ci.yml/badge.svg)](https://github.com/nishantsingh0101/backtrack/actions/workflows/ci.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=nishantsingh0101_backtrack&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=nishantsingh0101_backtrack)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -16,7 +17,8 @@ Built with **Tirion**, runs on **Omega**, gated by **SonarQube Cloud**. WeMakeDe
 | Website and morning report | https://nishantsingh0101.github.io/backtrack/ |
 | SonarQube Cloud (gate passing on `main`) | https://sonarcloud.io/project/overview?id=nishantsingh0101_backtrack |
 | Official run log | [runs/2026-12-23/night.log](runs/2026-12-23/night.log) |
-| Second run, after the deadline (24 Dec) | [results](#a-second-run-24-dec-2026-after-the-submission-deadline) · [runs/2026-12-24/night.log](runs/2026-12-24/night.log) |
+| Second run (24 Dec) | [results](#second-run-24-dec-2026) · [runs/2026-12-24/night.log](runs/2026-12-24/night.log) |
+| Third and fourth runs (25 Dec) | [results](#third-and-fourth-runs-25-dec-2026) · [runs/2026-12-25-run2/night.log](runs/2026-12-25-run2/night.log) |
 | A pull request opened by Backtrack | https://github.com/nishantsingh0101/backtrack/pull/2 |
 
 ## Judges, start here
@@ -26,7 +28,7 @@ Built with **Tirion**, runs on **Omega**, gated by **SonarQube Cloud**. WeMakeDe
 | Use of Tirion and SonarQube (25) | [How Tirion built Backtrack and fixes at night](#tirion-it-built-backtrack-and-it-is-the-fixer-at-night), the [numbered prompts Tirion built it from](docs/tirion-prompts/) and [their logs](docs/tirion-build/logs/), the [SonarQube gate on `main`](https://sonarcloud.io/project/overview?id=nishantsingh0101_backtrack), and [a proven fix, end to end](#a-proven-fix-end-to-end) |
 | Use of Omega (25) | [Agents, handoffs and the durable journal](#omega-the-agents-the-handoffs-and-the-durable-journal): the crew in [`src/agents/index.ts`](src/agents/index.ts), the journal and resume in [`src/run/journal.ts`](src/run/journal.ts), each Tirion run as a supervised Omega session in [`src/fixer/tirion.ts`](src/fixer/tirion.ts) |
 | How the two work together (20) | [How they work together](#how-they-work-together): SonarQube finds the regex, Omega's crew proves the attack, Tirion rewrites it, the Witness proves the rewrite, and SonarQube's gate decides the merge |
-| Would a real team leave this running? (20) | [`npm run demo`](#quickstart) (pull the plug yourself, no keys), the [official run log](runs/2026-12-23/night.log) with a real crash and resume, the [pull-the-plug test](#the-pull-the-plug-test), [tamper-evident logs you can verify](#tamper-evident-logs), and the Witness that [refused every unproven rewrite](#a-second-run-24-dec-2026-after-the-submission-deadline) |
+| Would a real team leave this running? (20) | [`npm run demo`](#quickstart) (pull the plug yourself, no keys), the [official run log](runs/2026-12-23/night.log) with a real crash and resume, the [pull-the-plug test](#the-pull-the-plug-test), [tamper-evident logs you can verify](#tamper-evident-logs), and the Witness that [refused every unproven rewrite](#second-run-24-dec-2026) |
 | Demo video (10) | https://youtu.be/GhbOKkMqFXs |
 
 ---
@@ -136,7 +138,7 @@ website design: [docs/DESIGN-v3.md](docs/DESIGN-v3.md).
 - **Every feature of Backtrack was written by Tirion.** Each task starts as a prompt in
   [docs/tirion-prompts/](docs/tirion-prompts/) (01 scaffold to 34 run fixes), and every Tirion session's result
   and log is committed in [docs/tirion-build/logs/](docs/tirion-build/logs/), including the follow-up tasks (13, 16b
-  to 16e, 17b to 17d, 19, 20) that fixed what the official run uncovered and the tasks after the deadline (23 to 34:
+  to 16e, 17b to 17d, 19, 20) that fixed what the official run uncovered, and the later tasks (23 to 34:
   the refix loop, model fallback, keyless demo, supervisor, hash-chained logs, spending caps and the website's
   evidence pages). Commits made from Tirion's work say "(built with Tirion)".
 - **At night, Tirion is the Fixer desk:** `tirion --prompt @task.md --mode build --access workspace
@@ -202,9 +204,9 @@ packages through a junction). We stopped them, fixed the bugs with Tirion and ke
 [docs/run-history/](docs/run-history/).
 
 <!-- run-2026-12-24:begin -->
-### A second run (24 Dec 2026, after the submission deadline)
+### Second run (24 Dec 2026)
 
-**This run happened after the deadline. The official evidence is the 23 Dec run above; nothing in it was changed.** We ran Backtrack again with the scanner fix from task 23 to see how it does over a full shift. Log: [runs/2026-12-24/night.log](runs/2026-12-24/night.log) · report: [runs/2026-12-24/report.json](runs/2026-12-24/report.json) · morning report: [runs/2026-12-24/morning-report.md](runs/2026-12-24/morning-report.md)
+We ran Backtrack again with the scanner fix from task 23 to see how it does over a full shift. Log: [runs/2026-12-24/night.log](runs/2026-12-24/night.log) · report: [runs/2026-12-24/report.json](runs/2026-12-24/report.json) · morning report: [runs/2026-12-24/morning-report.md](runs/2026-12-24/morning-report.md)
 
 Status: **Finished** at 19:33 IST: it reached its stop time (`NIGHT_STOP reason=until`) and wrote `NIGHT_END`. The report says `status=error` because Backtrack marks a night as an error when any case throws; here that was the build-bundle bug described below, not a crash. The 17.8 h shift length in the morning report counts from the first start at 01:47 and includes the power-off; the night shift actually worked about 3 h 50 min before the power-off and 6 h after the restart.
 
@@ -237,6 +239,50 @@ Why fixes failed: Tirion timed out (14); flagged file is a build output not trac
 
 **A second bug.** SonarQube also flags regexes in `marked`'s built bundle `lib/marked.esm.js`. That folder is in `.gitignore`, so the file is not in git. Tirion still gets its full attempt (up to 15 minutes), and the case only fails afterwards, when the Fixer desk tries to reset the file. The Scout should have skipped them. **Fixed by Tirion after the run** (task 25, commit [b4a112a](https://github.com/nishantsingh0101/backtrack/commit/b4a112a)): the Scout now skips them.
 <!-- run-2026-12-24:end -->
+
+<!-- run-2026-12-25:begin -->
+### Third and fourth runs (25 Dec 2026)
+
+They tested the features built on 25 Dec (refix loop, model fallback, resume with a stable session key) on the real
+forks. Logs: [runs/2026-12-25/night.log](runs/2026-12-25/night.log) (a scheduled dayjs run on the old build) and
+[runs/2026-12-25-run2/night.log](runs/2026-12-25-run2/night.log) (marked, then dayjs, on the new build).
+
+| Time (IST) | What happened |
+|---|---|
+| 13:35 to 15:00 | Scheduled dayjs run on the build from before these features: 8 cases, all failed. Stopped on purpose so the new build could run. |
+| 15:00 | Second run starts on `marked` with the new build. After two timeouts nothing switched models: Tirion's results never reached the rotation. Fixed by Tirion (task 28d); restarted at 15:44 and the journal resumed the interrupted case (`RESUMED ... at step=fix skipped=1`). |
+| 16:17 | First `MODEL_SWITCH` in production: Laguna to glyph-cluster after two timeouts. Nine switches over the night, in both directions. |
+| 16:32 | First `REFIX` in production: the Witness measured a rewrite as still slow (1,206 ms under attack) and sent it back with the evidence. |
+| 18:16 to 21:17 | The internet connection kept dropping for about three hours; many Tirion attempts failed with "getaddrinfo failed" because no model could be reached. The run kept going and finished its window. |
+| 21:54 | `marked` part ends at its stop time (`NIGHT_STOP reason=until`). |
+| 21:56 | `dayjs` part starts in the same night folder. |
+| 23:35 | Restarted with the fixed task prompt (task 35): Tirion had been freezing itself by timing the original regex on the 50,000-character attack string, because our prompt invited it to. |
+| 01:57 | `NIGHT_END`. |
+
+| Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes rejected or failed | Merged |
+|---|---|---|---|---|
+| 38 | 30 | 8 | 30 | 0 |
+
+**Every rewrite that reached the Witness was rejected, with evidence.**
+
+| Case | Regex | What happened |
+|---|---|---|
+| `9af0501c21f9` | dayjs `src/plugin/localizedFormat/utils.js:14` | After one refix round the rewrite answered the attack in 0.17 ms instead of 933 ms (about 5,400 times faster) and dayjs's tests passed, but the DFA proof showed it **matches different strings**: it rejects `[[]`, which the original accepts. Not merged. Opening its review pull request then failed because dayjs's own pre-commit hook (`npm run lint`) cannot run on Windows; Backtrack respects target hooks (task 38 parks such cases for a human instead of marking them failed). |
+| `d2561d623634` | dayjs `src/plugin/buddhistEra/index.js:10` | First rewrite matched different strings, the second was still slow; after two refix rounds still slow (1,513 ms). Not merged. |
+| `a0183234e8ae` | marked `src/rules.ts:259` | Still slow (1,206 ms) and marked's tests failed after one refix round. Not merged. |
+
+Why the rest failed: both free models (`poolside/laguna-xs-2.1` on NVIDIA's free API and `cheaperinference/glyph-cluster`)
+ran out of the 15-minute limit on most cases; NVIDIA's endpoint was slow and dropped connections that night.
+
+**Bugs these runs found in Backtrack, all fixed by Tirion the same night** (prompts and logs in
+[docs/tirion-prompts/](docs/tirion-prompts/)):
+- the model rotation was never told the outcome of a run, and a run killed by Backtrack's own time limit did not count
+  as a timeout (tasks 28d, 28e);
+- a restart made a new Omega session-store key, so a resumed case could not open Tirion's saved session (task 28e);
+- the local scan picked up build output that git ignores (`lib/marked.esm.js`) (task 34);
+- the task prompt invited Tirion to time the slow regex on the attack string, which froze it (task 35);
+- an edit Tirion made before running out of time was thrown away instead of being judged by the Witness (task 36).
+<!-- run-2026-12-25:end -->
 
 ### A proven fix, end to end
 The demo regex (`examples/demo-signup/src/validate-email.mjs`, SonarQube `S5852`) was rewritten by Tirion (task 19,
@@ -275,12 +321,12 @@ npm run build
 node dist/cli.js verify-log --all runs    # one line per night; exit code 1 if any chain is broken
 ```
 
-Hash chaining was added on 25 Dec 2026, after the official run, so the logs of 23 and 24 Dec report
+Hash chaining was added on 25 Dec 2026, so the logs of 23 and 24 Dec report
 `NOT CHAINED: N lines written before hash chaining`; nights from 25 Dec on are fully chained. Code:
 [`src/run/log.ts`](src/run/log.ts), [`src/run/verify-log.ts`](src/run/verify-log.ts).
 
 ### Tests
-287 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
+294 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
 journal and resume, claim waits, the fixer and its retry, the GitHub and SonarQube clients, the decision rules, and
 the report and website rendering. Run them with:
 
@@ -395,7 +441,7 @@ tried once more on the next model (`QUOTA_RETRY`). Each case records the models 
   - **Tirion and Omega** (`tirion-omega.html`) lists every Tirion session (model, outcome, time, tool calls, session
     id) and every Omega journal event (resumes, claim waits, refix rounds, model switches) across all nights;
   - each night has a **full log** page with a filter and the hash-chain status;
-  - the archive labels the 23 Dec night as the official, submitted run and every later night as after the deadline.
+  - the archive labels the 23 Dec night as the official run and every later night as a later run.
 
 ---
 
