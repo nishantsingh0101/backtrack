@@ -69,7 +69,8 @@ function emptyCounts(): ReportCounts {
 function ensureReport(nightDir: string, night: string, targets: TargetConfig[], startedAt: string): NightReport {
   const reportPath = path.join(nightDir, 'report.json');
   if (fs.existsSync(reportPath)) {
-    return JSON.parse(fs.readFileSync(reportPath, 'utf8')) as NightReport;
+    const report = JSON.parse(fs.readFileSync(reportPath, 'utf8')) as NightReport;
+    return report;
   }
   const report: NightReport = {
     night,
@@ -446,6 +447,15 @@ export async function runNight(opts: {
 
   const report = ensureReport(nightDir, night, config.targets, startedAt);
   report.status = 'in_progress';
+  if (config.maxUsdPerNight !== undefined || config.maxUsdPerCase !== undefined) {
+    report.budget = {
+      ...(config.maxUsdPerNight !== undefined ? { night: config.maxUsdPerNight } : {}),
+      ...(config.maxUsdPerCase !== undefined ? { case: config.maxUsdPerCase } : {}),
+    };
+  }
+  // Keep legacy fields in sync for older readers.
+  if (config.maxUsdPerNight !== undefined) report.maxUsdPerNight = config.maxUsdPerNight;
+  if (config.maxUsdPerCase !== undefined) report.maxUsdPerCase = config.maxUsdPerCase;
   saveReport(nightDir, report);
   writeNightLog(nightDir, `NIGHT_START night=${night} dryRun=${dryRun}`);
   writeEventJsonl(nightDir, { event: 'NIGHT_START', night, dryRun });
@@ -511,6 +521,29 @@ export async function runNight(opts: {
   const shouldStop = (): boolean => !!(deadline && nowFn().getTime() >= deadline.getTime());
   const markDeadlineStop = (): void => {
     if (deadline) writeNightLog(nightDir, `NIGHT_STOP reason=until deadline=${deadline.toISOString()}`);
+  };
+  const nightBudgetExceeded = (): boolean => config.maxUsdPerNight !== undefined && report.costUsd >= config.maxUsdPerNight;
+  const markBudgetStop = (): void => {
+    writeNightLog(nightDir, `NIGHT_STOP reason=budget spent=${report.costUsd.toFixed(2)} cap=${(config.maxUsdPerNight ?? 0).toFixed(2)}`);
+  };
+  const caseBudgetExceeded = (caseEntry: ReportCase): boolean =>
+    config.maxUsdPerCase !== undefined && (caseEntry.costUsd ?? 0) > config.maxUsdPerCase;
+  const markCaseBudget = (caseEntry: ReportCase): void => {
+    const spent = caseEntry.costUsd ?? 0;
+    const cap = config.maxUsdPerCase ?? 0;
+    caseEntry.decision = 'needs-human';
+    caseEntry.reasons = [`budget: case spent $${spent.toFixed(2)} of $${cap.toFixed(2)}`];
+    caseEntry.decidedAt = nowFn().toISOString();
+    upsertCase(report, caseEntry);
+    recomputeCounts(report);
+    writeNightLog(nightDir, `CASE_BUDGET case=${caseEntry.id} spent=${spent.toFixed(2)} cap=${cap.toFixed(2)}`);
+    addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: caseEntry.id, text: `Case budget exceeded: spent $${spent.toFixed(2)} of $${cap.toFixed(2)}` });
+  };
+  const addFixCost = (fixResult: { costUsd?: number } | undefined, caseEntry: ReportCase): void => {
+    const cost = typeof fixResult?.costUsd === 'number' && Number.isFinite(fixResult.costUsd) ? fixResult.costUsd : 0;
+    if (cost <= 0) return;
+    caseEntry.costUsd = (caseEntry.costUsd ?? 0) + cost;
+    report.costUsd = (report.costUsd ?? 0) + cost;
   };
 
   const runOneCase = async (c: Case): Promise<'done' | 'transient' | 'stopped'> => {
@@ -638,9 +671,18 @@ export async function runNight(opts: {
               onModelSwitch,
             }), retryOpts());
             let totalFixAttempts = fixResult.attempts;
+            // Track fix cost after initial fix step
+            addFixCost(fixResult, caseEntry);
             if (fixResult.model) {
               caseEntry.models = caseEntry.models ?? [];
               if (!caseEntry.models.includes(fixResult.model)) caseEntry.models.push(fixResult.model);
+            }
+            // Per-case budget cap: stop this case if it overspent.
+            if (caseBudgetExceeded(caseEntry)) {
+              markCaseBudget(caseEntry);
+              (state as any).budgetExceeded = true;
+              await saveAndRender();
+              return { result: { ...fixResult, budgetExceeded: true } };
             }
             // Single quota retry: if the fixer reported a quota outcome and we have a rotation,
             // the rotation has already switched models; retry once with the new model.
@@ -659,9 +701,17 @@ export async function runNight(opts: {
                 onModelSwitch,
               }), retryOpts());
               totalFixAttempts += fixResult.attempts;
+              // Track quota retry cost
+              addFixCost(fixResult, caseEntry);
               if (fixResult.model) {
                 caseEntry.models = caseEntry.models ?? [];
                 if (!caseEntry.models.includes(fixResult.model)) caseEntry.models.push(fixResult.model);
+              }
+              if (caseBudgetExceeded(caseEntry)) {
+                markCaseBudget(caseEntry);
+                (state as any).budgetExceeded = true;
+                await saveAndRender();
+                return { result: { ...fixResult, budgetExceeded: true } };
               }
             }
             state.fix = fixResult;
@@ -697,6 +747,7 @@ export async function runNight(opts: {
         {
           stepId: 'witness',
           handler: async () => {
+            if ((state as any).budgetExceeded) return { result: { skipped: true, reason: 'case-budget' } };
             if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
             if (state.fix && !state.fix.ok) return { result: { skipped: true, reason: 'fix-not-ok' } };
             writeNightLog(nightDir, `WITNESS_START case=${c.id}`);
@@ -755,9 +806,16 @@ export async function runNight(opts: {
               }), retryOpts());
               copyTirionArtifacts(wt, c.id, caseDirAbs);
               caseEntry.tirionAttempts = (caseEntry.tirionAttempts ?? 0) + (refix.attempts ?? 1);
+              addFixCost(refix, caseEntry);
               if (refix.model) {
                 caseEntry.models = caseEntry.models ?? [];
                 if (!caseEntry.models.includes(refix.model)) caseEntry.models.push(refix.model);
+              }
+              if (caseBudgetExceeded(caseEntry)) {
+                markCaseBudget(caseEntry);
+                await saveAndRender();
+                state.witness = current;
+                return { result: { ...refix, budgetExceeded: true }, terminal: { kind: 'failed', reason: caseEntry.reasons[0] } };
               }
               if (!refix.ok || !refix.newSource) break;
               state.fix = refix;
@@ -778,6 +836,7 @@ export async function runNight(opts: {
         {
           stepId: 'pr',
           handler: async () => {
+            if ((state as any).budgetExceeded) return { result: { skipped: true, reason: 'case-budget' } };
             if (dryRun) return { result: { skipped: true, reason: 'dry-run' } };
             if (isSimulateMode()) return { result: { skipped: true, reason: 'simulate' } };
             if (state.prosecution && !state.prosecution.confirmed) return { result: { skipped: true, reason: 'not-reproduced' } };
@@ -812,6 +871,7 @@ export async function runNight(opts: {
         {
           stepId: 'gate',
           handler: async () => {
+            if ((state as any).budgetExceeded) return { result: { skipped: true, reason: 'case-budget' } };
             if (state.fix && !state.fix.ok) return { result: { skipped: true, reason: 'fix-not-ok' } };
             if (dryRun || isSimulateMode()) {
               state.gate = 'NONE';
@@ -832,6 +892,10 @@ export async function runNight(opts: {
         {
           stepId: 'decide',
           handler: async () => {
+            if ((state as any).budgetExceeded) {
+              // decision already recorded by budget enforcement
+              return { result: { decision: caseEntry.decision, reasons: caseEntry.reasons } };
+            }
             if (state.fix && !state.fix.ok) {
               const decisionResult = { decision: 'failed' as const, reasons: caseEntry.reasons.length > 0 ? caseEntry.reasons : ['Tirion did not produce a fix'] };
               caseEntry.decision = 'failed';
@@ -1019,11 +1083,13 @@ export async function runNight(opts: {
       for (const c of allCases) {
         if (opts.maxCases !== undefined && processed >= opts.maxCases) break;
         if (shouldStop()) { markDeadlineStop(); return 'stopped'; }
+        if (nightBudgetExceeded()) { markBudgetStop(); return 'stopped'; }
         processed++;
         const result = await runOneCase(c);
         if (result === 'stopped') return 'stopped';
         if (result === 'done') doneCases.add(c.id);
         await saveAndRender();
+        if (nightBudgetExceeded()) { markBudgetStop(); return 'stopped'; }
       }
       return 'ok';
     };
@@ -1051,9 +1117,17 @@ export async function runNight(opts: {
             }
           }
           const openPrs = await recheckOpenPrGates();
+          if (nightBudgetExceeded()) {
+            markBudgetStop();
+            recomputeCounts(report);
+            addEvent(report, { at: new Date().toISOString(), kind: 'note', caseId: '', text: `Night budget reached: spent $${report.costUsd.toFixed(2)} of $${(config.maxUsdPerNight ?? 0).toFixed(2)}` });
+            await saveAndRender();
+            break;
+          }
 
           for (const [id, c] of allKnownCases.entries()) {
             if (shouldStop()) break;
+            if (nightBudgetExceeded()) { markBudgetStop(); break; }
             const entry = report.cases.find((x) => x.id === id);
             const isDone = doneCases.has(id) || (entry && (entry.decision === 'merged' || entry.decision === 'not-reproduced'));
             if (isDone) continue;
@@ -1068,6 +1142,7 @@ export async function runNight(opts: {
             const result = await runOneCase(c);
             if (result === 'stopped') break;
             if (result === 'done') doneCases.add(id);
+            if (nightBudgetExceeded()) { markBudgetStop(); break; }
           }
 
           const openPrsAfter = report.cases.filter((e) => e.pr && e.decision === 'needs-human').length;

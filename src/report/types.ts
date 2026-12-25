@@ -90,6 +90,11 @@ export interface ReportEvent {
   text: string;
 }
 
+export interface NightBudget {
+  night?: number;
+  case?: number;
+}
+
 export interface NightReport {
   night: string;
   status: NightStatus;
@@ -105,6 +110,7 @@ export interface NightReport {
   cases: ReportCase[];
   events: ReportEvent[];
   costUsd: number;
+  budget?: NightBudget;
   maxUsdPerNight?: number;
   maxUsdPerCase?: number;
 }

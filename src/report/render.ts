@@ -947,10 +947,15 @@ function renderStatusLine(report: NightReport): string {
   if (report.status === "in_progress") {
     timeNote = `IN PROGRESS since <time datetime="${esc(report.startedAt)}" title="${esc(startedIst)}">${esc(formatIstShort(report.startedAt))}</time> (${esc(started)})`;
   }
+  const budgetNight = report.budget?.night ?? report.maxUsdPerNight;
+  const spentLine = budgetNight !== undefined
+    ? `<span>Spent $${report.costUsd.toFixed(2)} of $${budgetNight.toFixed(2)}</span>`
+    : "";
   return `<div class="status-line">
   <span class="status-badge status-${esc(report.status)}">${esc(statusLabel(report.status))}</span>
   <span>${timeNote}</span>
   <span>Shift length: <span class="num">${esc(String(report.shiftHours))}</span> hours</span>
+  ${spentLine}
 </div>`;
 }
 function renderMetricStrip(report: NightReport): string {
@@ -1977,7 +1982,12 @@ export function renderReportMarkdown(report: NightReport): string {
   lines.push(`- Need you: ${counts.needsYou}`);
   lines.push(`- Not reproduced: ${counts.notReproduced}`);
   lines.push(`- Failed: ${counts.failed}`);
-  lines.push(`- Cost: ${report.costUsd > 0 ? `$${report.costUsd.toFixed(2)}` : "n/a"}`);
+  const budgetNight = report.budget?.night ?? report.maxUsdPerNight;
+  if (budgetNight !== undefined) {
+    lines.push(`- Spent: $${report.costUsd.toFixed(2)} of $${budgetNight.toFixed(2)}`);
+  } else {
+    lines.push(`- Cost: ${report.costUsd > 0 ? `$${report.costUsd.toFixed(2)}` : "n/a"}`);
+  }
   lines.push("");
 
   return lines.join("\n");
