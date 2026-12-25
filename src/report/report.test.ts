@@ -465,9 +465,9 @@ test("renderPipelineStrip marks Reporter done when case has a final decision", (
   assert.match(noneItems[5], /pipeline-status-not-reached/);
 });
 
-test("nightLabel labels official and post-deadline nights", () => {
-  assert.equal(nightLabel("2026-12-23"), "Official run (submitted)");
-  assert.equal(nightLabel("2026-12-24"), "After the submission deadline");
+test("nightLabel labels the official run and later runs", () => {
+  assert.equal(nightLabel("2026-12-23"), "Official run");
+  assert.equal(nightLabel("2026-12-24"), "Later run");
 });
 
 test("writeMorningReport and writeSite produce files", async () => {
@@ -515,7 +515,7 @@ test("writeMorningReport and writeSite produce files", async () => {
   assert.match(indexHtml, /id="agent-tab-5"/);
   assert.match(indexHtml, /@font-face/);
   assert.match(nightHtml, /Regex Autopsy/);
-  assert.match(nightHtml, /Official run \(submitted\)/);
+  assert.match(nightHtml, /Official run/);
   assert.match(caseHtml, /Case file/);
   assert.match(caseHtml, /Agent pipeline/);
   assert.match(caseHtml, /Scout/);
@@ -524,10 +524,10 @@ test("writeMorningReport and writeSite produce files", async () => {
   assert.match(caseHtml, /Witness/);
   assert.match(caseHtml, /Gatekeeper/);
   assert.match(caseHtml, /Reporter/);
-  assert.match(caseHtml, /Official run \(submitted\)/);
+  assert.match(caseHtml, /Official run/);
   assert.match(aboutHtml, /A security night shift for dangerous regexes/);
   assert.match(archiveHtml, /Night reports/);
-  assert.match(archiveHtml, /Official run \(submitted\)/);
+  assert.match(archiveHtml, /Official run/);
 
   // font files copied
   const fontsDir = path.join(outDir, "fonts");
