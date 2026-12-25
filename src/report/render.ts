@@ -676,8 +676,14 @@ function renderShiftPanel(report: NightReport, options: RenderOptions): string {
     ...pendingCases.map((rc) => ({ rc, reason: "In progress" })),
     ...needs.map((rc) => ({ rc, reason: caseDisplayReason(report, rc) })),
   ];
+  const confirmedCount = report.counts.confirmed;
+  const mergedCount = report.counts.merged;
+  const failedCount = report.counts.failed;
+  const allConfirmedMerged = confirmedCount > 0 && mergedCount === confirmedCount;
   const needsHtml = morningItems.length === 0
-    ? `<p class="morning-empty">Nothing needs you. Every confirmed case was merged or closed with proof.</p>`
+    ? (allConfirmedMerged
+      ? `<p class="morning-empty">Nothing needs you. Every confirmed case was merged or closed with proof.</p>`
+      : `<p class="morning-empty">Nothing is waiting for a human decision. ${failedCount} case(s) failed and ${mergedCount} were merged; each one is listed in the report with its reason.</p>`)
     : `<ul class="morning-list">
       ${morningItems.map(({ rc, reason }) => `<li class="morning-item">
         <span class="morning-item-file"><a class="case-link" href="${r}/cases/${encodeURIComponent(rc.id)}.html"><code>${esc(caseFileLabel(rc))}</code></a></span>
@@ -689,7 +695,9 @@ function renderShiftPanel(report: NightReport, options: RenderOptions): string {
     ? `<span class="chip chip-amber">REVIEW ${needs.length} case${needs.length === 1 ? "" : "s"}</span>`
     : pendingCases.length > 0
       ? `<span class="chip chip-amber">IN PROGRESS ${pendingCases.length} case${pendingCases.length === 1 ? "" : "s"}</span>`
-      : `<span class="chip chip-pine">CLEAR 0 cases</span>`;
+      : (allConfirmedMerged
+        ? `<span class="chip chip-pine">CLEAR 0 cases</span>`
+        : `<span class="chip chip-slate">NONE WAITING</span>`);
 
   return `<section class="sheet-section reveal reveal-d2" aria-label="The shift">
   <div class="section-header">
