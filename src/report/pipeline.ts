@@ -204,10 +204,10 @@ ${boxes}
 
 export function nightLabel(night: string): string {
   if (night === "2026-12-23") {
-    return "Official run (submitted)";
+    return "Official run";
   }
   if (night > "2026-12-23") {
-    return "After the submission deadline";
+    return "Later run";
   }
   return "";
 }
