@@ -68,16 +68,6 @@ suite('classifyOutcome', () => {
     assert.strictEqual(classifyOutcome({ ok: true, outcome: 'anything', stdout: '429' }), 'ok');
   });
 
-  test('returns quota for each QUOTA_MARKERS entry in stdout', () => {
-    for (const marker of QUOTA_MARKERS) {
-      assert.strictEqual(
-        classifyOutcome({ ok: false, outcome: 'error', stdout: marker }),
-        'quota',
-        `marker: ${marker}`
-      );
-    }
-  });
-
   test('returns quota for each QUOTA_MARKERS entry in stderr', () => {
     for (const marker of QUOTA_MARKERS) {
       assert.strictEqual(
@@ -98,22 +88,22 @@ suite('classifyOutcome', () => {
     }
   });
 
-  test('case-insensitive quota detection', () => {
-    assert.strictEqual(classifyOutcome({ ok: false, outcome: 'error', stdout: 'RATE LIMIT EXCEEDED' }), 'quota');
+  test('case-insensitive quota detection in stderr', () => {
+    assert.strictEqual(classifyOutcome({ ok: false, outcome: 'error', stderr: 'RATE LIMIT EXCEEDED' }), 'quota');
     assert.strictEqual(
-      classifyOutcome({ ok: false, outcome: 'error', stdout: 'Too Many Requests' }),
+      classifyOutcome({ ok: false, outcome: 'error', stderr: 'Too Many Requests' }),
       'quota'
     );
-    assert.strictEqual(classifyOutcome({ ok: false, outcome: 'error', stdout: 'QUOTA' }), 'quota');
+    assert.strictEqual(classifyOutcome({ ok: false, outcome: 'error', stderr: 'QUOTA' }), 'quota');
   });
 
-  test('returns quota when marker appears in combined output', () => {
+  test('returns quota when marker appears in stderr', () => {
     assert.strictEqual(
-      classifyOutcome({ ok: false, outcome: 'error', stdout: 'Request failed: rate limit hit' }),
+      classifyOutcome({ ok: false, outcome: 'error', stderr: 'Request failed: rate limit hit' }),
       'quota'
     );
     assert.strictEqual(
-      classifyOutcome({ ok: false, outcome: 'error', stdout: 'Error: quota exceeded', stderr: 'details' }),
+      classifyOutcome({ ok: false, outcome: 'error', stderr: '', error: 'Error: quota exceeded' }),
       'quota'
     );
   });
@@ -125,18 +115,48 @@ suite('classifyOutcome', () => {
 
   test('returns other for plain failure', () => {
     assert.strictEqual(
-      classifyOutcome({ ok: false, outcome: 'error', stdout: 'something went wrong' }),
+      classifyOutcome({ ok: false, outcome: 'error', stderr: 'something went wrong' }),
       'other'
     );
     assert.strictEqual(
-      classifyOutcome({ ok: false, outcome: 'error', stdout: '', stderr: '' }),
+      classifyOutcome({ ok: false, outcome: 'error', stderr: '', error: '' }),
       'other'
     );
     assert.strictEqual(classifyOutcome({ ok: false, outcome: 'error' }), 'other');
   });
 
-  test('detects 429 status code as quota', () => {
-    assert.strictEqual(classifyOutcome({ ok: false, outcome: 'error', stdout: 'HTTP 429' }), 'quota');
+  test('detects 429 status code in stderr as quota', () => {
+    assert.strictEqual(classifyOutcome({ ok: false, outcome: 'error', stderr: 'http 429' }), 'quota');
+  });
+
+  test('stdout with 429 token count is other, not quota', () => {
+    // A bare 429 can appear in token counts like "1,429,000 input" - should not match as quota
+    assert.strictEqual(
+      classifyOutcome({ ok: false, outcome: 'error', stdout: 'Rewrote quota.ts, 1,429 input tokens', stderr: '' }),
+      'other'
+    );
+  });
+
+  test('stderr with 429 too many is quota', () => {
+    assert.strictEqual(
+      classifyOutcome({ ok: false, outcome: 'error', stdout: '', stderr: 'provider request failed: 429 too many requests' }),
+      'quota'
+    );
+  });
+
+  test('status 429 in stderr is quota', () => {
+    assert.strictEqual(
+      classifyOutcome({ ok: false, outcome: 'error', stdout: '', stderr: 'status 429: rate limit exceeded' }),
+      'quota'
+    );
+  });
+
+  test('quota word in stdout is other (not in stderr)', () => {
+    // stdout holds model output which may contain 'quota' in text, not actual errors
+    assert.strictEqual(
+      classifyOutcome({ ok: false, outcome: 'error', stdout: 'The file was not modified due to quota limits', stderr: '' }),
+      'other'
+    );
   });
 });
 

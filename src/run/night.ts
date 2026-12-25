@@ -12,6 +12,8 @@ import type { Case } from '../cases/model.js';
 import type { NightReport, ReportCase, ReportEvent, ReportCounts } from '../report/types.js';
 import { withNetworkRetry, isTransientError, isNetworkError, NetworkRetryDeadlineError, type RetryOptions } from './retry.js';
 import { refixReason, maxRefixRounds, buildRetryFacts } from './refix.js';
+import { classifyOutcome, ModelRotation, type ModelEntry, validateModels } from '../fixer/models.js';
+import type { FixInput } from '../fixer/index.js';
 
 type TargetConfig = { repo: string; branch?: string; sonarProjectKey: string; testCmd?: string; localPath?: string };
 
@@ -21,18 +23,22 @@ type Config = {
   slowMs: number;
   fixedMs: number;
   fuzzCount: number;
+  models?: ModelEntry[];
+  refixRounds?: number;
   worktreesRoot?: string;
   watchIntervalMinutes?: number;
 };
 
 export function loadConfig(configPath: string): Config {
-  const raw = JSON.parse(fs.readFileSync(configPath, 'utf8')) as Partial<Config>;
+  const raw = JSON.parse(fs.readFileSync(configPath, 'utf8')) as Partial<Config & { models?: unknown; refixRounds?: unknown }>;
   return {
     targets: raw.targets ?? [],
     attackTimeoutMs: raw.attackTimeoutMs ?? 2000,
     slowMs: raw.slowMs ?? 100,
     fixedMs: raw.fixedMs ?? 10,
     fuzzCount: raw.fuzzCount ?? 20000,
+    models: validateModels(raw.models),
+    refixRounds: typeof raw.refixRounds === 'number' ? raw.refixRounds : undefined,
     worktreesRoot: typeof raw.worktreesRoot === 'string' && raw.worktreesRoot.trim() ? raw.worktreesRoot : undefined,
     watchIntervalMinutes: typeof raw.watchIntervalMinutes === 'number' && Number.isFinite(raw.watchIntervalMinutes) && raw.watchIntervalMinutes > 0
       ? raw.watchIntervalMinutes
@@ -435,6 +441,12 @@ export async function runNight(opts: {
   let processed = 0;
   const retryOptsBase: RetryOptions = { sleep: sleepFn, now: () => nowFn().getTime(), deadline, nightDir };
   const maxTransientRetries = 2;
+  const rotation = config.models ? new ModelRotation(config.models) : undefined;
+  const onModelSwitch = (info: { from: ModelEntry; to: ModelEntry; reason: 'quota' | 'timeouts' }) => {
+    if (!rotation) return;
+    writeNightLog(nightDir, `MODEL_SWITCH from=${rotation.label(info.from)} to=${rotation.label(info.to)} reason=${info.reason}`);
+    writeEventJsonl(nightDir, { event: 'MODEL_SWITCH', from: rotation.label(info.from), to: rotation.label(info.to), reason: info.reason });
+  };
 
   const getTargetGit = async (target: TargetConfig): Promise<GitClient> => {
     const key = resolveTargetLocalPath(target);
@@ -598,7 +610,7 @@ export async function runNight(opts: {
             }
             const wt = ensureCaseWorktree(targetGit, config, target, c.id, nightDir);
             worktreePrepared = true;
-            const fixResult = await withNetworkRetry(() => fixFn({
+            let fixResult = await withNetworkRetry(() => fixFn({
               caseRecord: c,
               worktree: wt,
               attackPreview: (state.prosecution?.attack ?? '').slice(0, 120),
@@ -607,11 +619,40 @@ export async function runNight(opts: {
               memoryHints: [],
               sonarRule: c.sonarRule ?? 'S5852/S8786',
               sonarIssueKey: c.sonarIssueKey ?? '',
+              rotation,
+              onModelSwitch,
             }), retryOpts());
+            let totalFixAttempts = fixResult.attempts;
+            if (fixResult.model) {
+              caseEntry.models = caseEntry.models ?? [];
+              if (!caseEntry.models.includes(fixResult.model)) caseEntry.models.push(fixResult.model);
+            }
+            // Single quota retry: if the fixer reported a quota outcome and we have a rotation,
+            // the rotation has already switched models; retry once with the new model.
+            if (!fixResult.ok && rotation && classifyOutcome({ ok: false, outcome: fixResult.outcome ?? '', error: fixResult.error }) === 'quota') {
+              writeNightLog(nightDir, `QUOTA_RETRY case=${c.id} model=${rotation.label(rotation.current())}`);
+              fixResult = await withNetworkRetry(() => fixFn({
+                caseRecord: c,
+                worktree: wt,
+                attackPreview: (state.prosecution?.attack ?? '').slice(0, 120),
+                attackLength: state.prosecution?.attackLength ?? 0,
+                growth: state.prosecution?.growth ?? [],
+                memoryHints: [],
+                sonarRule: c.sonarRule ?? 'S5852/S8786',
+                sonarIssueKey: c.sonarIssueKey ?? '',
+                rotation,
+                onModelSwitch,
+              }), retryOpts());
+              totalFixAttempts += fixResult.attempts;
+              if (fixResult.model) {
+                caseEntry.models = caseEntry.models ?? [];
+                if (!caseEntry.models.includes(fixResult.model)) caseEntry.models.push(fixResult.model);
+              }
+            }
             state.fix = fixResult;
             copyTirionArtifacts(wt, c.id, caseDirAbs);
             caseEntry.tirionSessionId = fixResult.sessionId ?? '';
-            caseEntry.tirionAttempts = fixResult.attempts;
+            caseEntry.tirionAttempts = totalFixAttempts;
             if (fixResult.ok && fixResult.newSource) caseEntry.after = fixResult.newSource;
             if (!fixResult.ok) {
               // Do not run Witness on an unchanged/half-edited worktree. Reset the
@@ -668,7 +709,7 @@ export async function runNight(opts: {
             const newSource = state.fix?.newSource ?? c.pattern;
             const newFlags = state.fix?.newFlags ?? c.flags;
             const witnessResult = await witnessFn(c, newSource, newFlags, state.prosecution!, { worktree: wt, testCmd: target?.testCmd });
-            const rounds = maxRefixRounds((config as any).refixRounds);
+            const rounds = maxRefixRounds(config.refixRounds);
             let current = witnessResult;
             let round = 0;
             while (round < rounds && !dryRun && !shouldStop()) {
@@ -694,9 +735,15 @@ export async function runNight(opts: {
                 retryFacts,
                 sonarRule: c.sonarRule ?? 'S5852/S8786',
                 sonarIssueKey: c.sonarIssueKey ?? '',
+                rotation,
+                onModelSwitch,
               }), retryOpts());
               copyTirionArtifacts(wt, c.id, caseDirAbs);
               caseEntry.tirionAttempts = (caseEntry.tirionAttempts ?? 0) + (refix.attempts ?? 1);
+              if (refix.model) {
+                caseEntry.models = caseEntry.models ?? [];
+                if (!caseEntry.models.includes(refix.model)) caseEntry.models.push(refix.model);
+              }
               if (!refix.ok || !refix.newSource) break;
               state.fix = refix;
               caseEntry.after = refix.newSource;

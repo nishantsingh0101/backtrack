@@ -3,7 +3,7 @@ export type RunOutcome = 'ok' | 'quota' | 'timeout' | 'other';
 
 export const TIMEOUTS_BEFORE_SWITCH = 2;
 export const QUOTA_COOLDOWN_MS = 60 * 60 * 1000;
-export const QUOTA_MARKERS = ['429', 'quota', 'rate limit', 'rate-limit', 'resource_exhausted', 'too many requests', 'insufficient credits', 'daily limit'] as const;
+export const QUOTA_MARKERS = ['http 429', 'status 429', '429 too many', 'quota', 'rate limit', 'rate-limit', 'resource_exhausted', 'too many requests', 'insufficient credits', 'daily limit'] as const;
 
 export function validateModels(value: unknown): ModelEntry[] | undefined {
   if (value === undefined) {
@@ -34,7 +34,7 @@ export function classifyOutcome(r: { ok: boolean; outcome: string; stdout?: stri
   if (r.ok) {
     return 'ok';
   }
-  const combined = (r.stdout ?? '') + (r.stderr ?? '') + (r.error ?? '');
+  const combined = (r.stderr ?? '') + (r.error ?? '');
   const lowerCombined = combined.toLowerCase();
   for (const marker of QUOTA_MARKERS) {
     if (lowerCombined.includes(marker)) {
