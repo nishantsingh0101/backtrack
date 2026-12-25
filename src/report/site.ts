@@ -201,7 +201,7 @@ export async function writeSite(runsDir: string, outDir: string): Promise<WriteS
     for (const reportCase of report.cases) {
       const journalPath = path.join(runsDir, report.night, "journal", `${reportCase.id}.jsonl`);
       const steps = await readJournalSteps(journalPath);
-      const pipelineHtml = renderPipelineStrip(steps);
+      const pipelineHtml = renderPipelineStrip(steps, { decision: reportCase.decision });
       const caseHtml = renderCasePageHtml(report, reportCase, { rootPath: "..", css, pipelineHtml });
       await writeTextFile(path.join(outDir, "cases", `${reportCase.id}.html`), caseHtml);
       casePages += 1;

@@ -428,6 +428,7 @@ test("renderPipelineStrip marks a failed fix and later steps not reached", () =>
   assert.match(items[4], /<code>pr, gate<\/code>/);
   assert.match(items[4], /pipeline-status-not-reached/);
 
+  // Reporter has no journal step; it is derived from case decision, not the journal map.
   assert.match(items[5], /Reporter/);
   assert.match(items[5], /<code>report<\/code>/);
   assert.match(items[5], /pipeline-status-not-reached/);
@@ -435,6 +436,33 @@ test("renderPipelineStrip marks a failed fix and later steps not reached", () =>
   assert.match(html, /aria-label="Agent pipeline"/);
   assert.match(html, /Status: Failed/);
   assert.doesNotMatch(html, /[\u2014]/);
+});
+
+test("renderPipelineStrip marks Reporter done when case has a final decision", () => {
+  const decided = renderPipelineStrip(new Map([
+    ["prosecute", "done"],
+    ["fix", "done"],
+    ["witness", "done"],
+    ["pr", "skipped"],
+    ["gate", "skipped"],
+  ]), { decision: "needs-human" });
+  const decidedItems = decided.split("<li ").slice(1);
+  assert.match(decidedItems[5], /Reporter/);
+  assert.match(decidedItems[5], /pipeline-status-done/);
+  assert.match(decidedItems[5], />Done</);
+
+  const pending = renderPipelineStrip(new Map([
+    ["prosecute", "done"],
+  ]), { decision: "pending" });
+  const pendingItems = pending.split("<li ").slice(1);
+  assert.match(pendingItems[5], /Reporter/);
+  assert.match(pendingItems[5], /pipeline-status-not-reached/);
+  assert.match(pendingItems[5], />Not reached</);
+
+  // no decision -> not reached
+  const none = renderPipelineStrip(new Map([["prosecute", "done"]]));
+  const noneItems = none.split("<li ").slice(1);
+  assert.match(noneItems[5], /pipeline-status-not-reached/);
 });
 
 test("nightLabel labels official and post-deadline nights", () => {

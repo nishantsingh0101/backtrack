@@ -392,9 +392,11 @@ function hasTestPathSegment(relPath: string): boolean {
   return false;
 }
 
-async function scanLocalRegexes(localPath: string, repo: string): Promise<Case[]> {
+export async function scanLocalRegexes(localPath: string, repo: string): Promise<Case[]> {
   const results: Case[] = [];
   const stack: string[] = [localPath];
+  // Get tracked files from git once per scan.
+  const trackedFiles = getTrackedFiles(localPath);
   while (stack.length > 0) {
     const dir = stack.pop() as string;
     let entries: import('node:fs').Dirent[];
@@ -415,6 +417,8 @@ async function scanLocalRegexes(localPath: string, repo: string): Promise<Case[]
       if (!/\.(?:[cm]?js|[cm]?ts|tsx|jsx)$/.test(ent.name)) continue;
       const rel = path.relative(localPath, full).replace(/\\/g, '/');
       if (hasTestPathSegment(rel)) continue;
+      // Skip files that git does not track.
+      if (trackedFiles !== null && !trackedFiles.has(rel)) continue;
       const text = await readFileSafe(full);
       if (text === null) continue;
       const lines = text.split(/\r?\n/);

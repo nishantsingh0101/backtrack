@@ -137,7 +137,8 @@ export async function runSupervisor(options: SupervisorOptions): Promise<number>
   const cliEntrypoint = options.cliEntrypoint ?? path.resolve(cwd, "dist", "cli.js");
   const runDoctor = options.runDoctor ?? defaultRunDoctor;
   const deadline = untilDeadlineLocal(options.until, clock.now());
-  const night = nightNameLocal(clock.now());
+  const envNight = (options.env?.BACKTRACK_NIGHT ?? process.env.BACKTRACK_NIGHT ?? "").trim();
+  const night = envNight.length > 0 ? envNight : nightNameLocal(clock.now());
   const nightDir = path.join(runsDir, night);
   fs.mkdirSync(nightDir, { recursive: true });
 
