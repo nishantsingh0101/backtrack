@@ -749,3 +749,10 @@ test("theme.css gives .section-header grid-row span for wide about layout", asyn
   const css = await fs.readFile(themePath, "utf8");
   assert.match(css, /\.section-header\s*\{[^}]*grid-row:\s*1\s*\/\s*span\s+30\s*;/s);
 });
+
+test("theme.css uses wrapping grid for pipeline diagram and orders main-col before rail on narrow screens", async () => {
+  const themePath = path.join(import.meta.dirname, "theme.css");
+  const css = await fs.readFile(themePath, "utf8");
+  assert.match(css, /repeat\(auto-fit,\s*minmax\(220px,\s*1fr\)\)/);
+  assert.match(css, /\.report-layout\s*>\s*\.main-col\s*\{[^}]*order:\s*1\s*;/s);
+});
