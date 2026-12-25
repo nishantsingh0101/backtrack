@@ -390,7 +390,7 @@ export function renderTirionOmegaPage(
       var kind = btn.getAttribute('data-filter');
       var val = btn.getAttribute('data-value');
       var on = (kind === 'model' && active.model === val) || (kind === 'outcome' && active.outcome === val);
-      btn.style.outline = on ? '2px solid var(--accent, #6cf)' : '';
+      btn.style.outline = on ? '2px solid var(--accent, #3651D4)' : '';
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var status = document.getElementById('filter-status');
@@ -548,7 +548,7 @@ export function renderLogPage(
     }
     document.querySelectorAll('.log-chip').forEach(function(btn){
       var on = btn.getAttribute('data-chip') === activeChip;
-      btn.style.outline = on ? '2px solid var(--accent, #6cf)' : '';
+      btn.style.outline = on ? '2px solid var(--accent, #3651D4)' : '';
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
@@ -574,7 +574,7 @@ export function renderLogPage(
   <meta name="description" content="Full night log for ${esc(night)}.">
   <style>
 ${options.css}
-.log-line { white-space: pre-wrap; word-break: break-word; padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-family: var(--mono, ui-monospace, monospace); font-size: 12px; line-height: 1.5; }
+.log-line { white-space: pre-wrap; word-break: break-word; padding: 2px 0; border-bottom: 1px solid rgba(28,34,48,0.04); font-family: var(--mono, ui-monospace, monospace); font-size: 12px; line-height: 1.5; }
 .log-controls { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .log-controls input[type="text"] { background: transparent; color: inherit; border: 1px solid var(--hairline, #444); padding: 6px 10px; border-radius: 4px; min-width: 220px; }
   </style>

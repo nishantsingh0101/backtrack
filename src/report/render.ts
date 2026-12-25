@@ -312,7 +312,7 @@ function pageShell(opts: {
   const dotScript = opts.includeDotScript ? `
   <script>
 (function(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.getElementById('dot-field');if(!c||!c.getContext)return;var ctx=c.getContext('2d');var w=0,h=0,dpr=1,dots=[],t=0,raf=0,running=false;var gap=24;function resize(){var rect=c.parentElement.getBoundingClientRect();w=Math.max(1,Math.floor(rect.width));h=Math.max(1,Math.floor(rect.height));dpr=Math.min(2,window.devicePixelRatio||1);c.width=Math.floor(w*dpr);c.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);dots=[];for(var y=gap/2;y<h+gap;y+=gap){for(var x=gap/2;x<w+gap;x+=gap){dots.push(x,y);}}}
-function draw(){if(!running)return;ctx.clearRect(0,0,w,h);t+=0.008;var cx=w*(0.35+0.25*Math.sin(t*0.7));var cy=h*(0.35+0.2*Math.cos(t*0.9));var r=Math.max(w,h)*0.35;ctx.fillStyle='#A3A3AA';for(var i=0;i<dots.length;i+=2){var x=dots[i],y=dots[i+1];var dx=x-cx,dy=y-cy;var dist=Math.sqrt(dx*dx+dy*dy);var n=dist/r;var size=n<1?(0.6+1.8*(1-n)) :0.55;var a=n<1?(0.08+0.55*(1-n)):0.08;ctx.globalAlpha=a;ctx.fillRect(x-size/2,y-size/2,size,size);}ctx.globalAlpha=1;raf=window.setTimeout(function(){raf=window.requestAnimationFrame(draw);},33);}
+function draw(){if(!running)return;ctx.clearRect(0,0,w,h);t+=0.008;var cx=w*(0.35+0.25*Math.sin(t*0.7));var cy=h*(0.35+0.2*Math.cos(t*0.9));var r=Math.max(w,h)*0.35;ctx.fillStyle='#C9C5B8';for(var i=0;i<dots.length;i+=2){var x=dots[i],y=dots[i+1];var dx=x-cx,dy=y-cy;var dist=Math.sqrt(dx*dx+dy*dy);var n=dist/r;var size=n<1?(0.6+1.8*(1-n)) :0.55;var a=n<1?(0.08+0.55*(1-n)):0.08;ctx.globalAlpha=a;ctx.fillRect(x-size/2,y-size/2,size,size);}ctx.globalAlpha=1;raf=window.setTimeout(function(){raf=window.requestAnimationFrame(draw);},33);}
 function start(){if(running)return;running=true;draw();}
 function stop(){running=false;if(raf){window.cancelAnimationFrame(raf);window.clearTimeout(raf);raf=0;}}
 document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start();});
@@ -469,7 +469,7 @@ function renderFreezeDialSvg(report: NightReport): string {
     const r2 = r;
     const p1 = polar(cx, cy, r1, angle);
     const p2 = polar(cx, cy, r2, angle);
-    const color = long ? "#6A6A70" : "#3A3A3E";
+    const color = long ? "#8A8F9C" : "#C9C5B8";
     const sw = long ? 1.5 : 1;
     ticks.push(`<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="${color}" stroke-width="${sw}" />`);
   }
@@ -484,7 +484,7 @@ function renderFreezeDialSvg(report: NightReport): string {
   const labelEls = labels.map((l) => {
     const a = dialAngle(l.ms);
     const p = polar(cx, cy, r - 48, a);
-    return `<text x="${p.x.toFixed(2)}" y="${(p.y + 3).toFixed(2)}" text-anchor="middle" font-size="9" fill="#7E7E86" font-family="Geist Mono, ui-monospace, monospace">${esc(l.text)}</text>`;
+    return `<text x="${p.x.toFixed(2)}" y="${(p.y + 3).toFixed(2)}" text-anchor="middle" font-size="9" fill="#8A8F9C" font-family="Geist Mono, ui-monospace, monospace">${esc(l.text)}</text>`;
   }).join("");
 
   // arcs: before arc from min to before (red), after arc from min to after (green)
@@ -508,18 +508,18 @@ function renderFreezeDialSvg(report: NightReport): string {
       <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#000" flood-opacity="0.4"/>
     </filter>
   </defs>
-  <circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="#111113" stroke="#2A2A2D" stroke-width="1"/>
-  <circle cx="${cx}" cy="${cy}" r="${r - 44}" fill="none" stroke="#232326" stroke-width="1"/>
+  <circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="#FFFFFF" stroke="#E3E0D6" stroke-width="1"/>
+  <circle cx="${cx}" cy="${cy}" r="${r - 44}" fill="none" stroke="#E3E0D6" stroke-width="1"/>
   ${ticks.join("\n  ")}
   ${labelEls}
-  ${beforeArc ? `<path d="${beforeArc}" fill="none" stroke="#E5534B" stroke-width="5" stroke-linecap="round" opacity="0.9"/>` : ""}
-  ${afterArc ? `<path d="${afterArc}" fill="none" stroke="#3DD68C" stroke-width="5" stroke-linecap="round" opacity="0.95"/>` : ""}
+  ${beforeArc ? `<path d="${beforeArc}" fill="none" stroke="#D2463F" stroke-width="5" stroke-linecap="round" opacity="0.9"/>` : ""}
+  ${afterArc ? `<path d="${afterArc}" fill="none" stroke="#1E9E5A" stroke-width="5" stroke-linecap="round" opacity="0.95"/>` : ""}
   <g id="freeze-dial-needle" style="transform-origin:${cx}px ${cy}px; transform: rotate(${needleAngle.toFixed(2)}deg);">
-    <line x1="${cx}" y1="${cy + 14}" x2="${cx}" y2="${cy - (r - 36)}" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round"/>
-    <circle cx="${cx}" cy="${cy}" r="5" fill="#F5F5F5"/>
+    <line x1="${cx}" y1="${cy + 14}" x2="${cx}" y2="${cy - (r - 36)}" stroke="#1C2230" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="5" fill="#1C2230"/>
   </g>
-  <circle cx="${cx}" cy="${cy}" r="2" fill="#0C0C0D"/>
-  <text x="${cx}" y="${cy + 58}" text-anchor="middle" font-size="10" fill="#7E7E86" font-family="Geist Mono, ui-monospace, monospace">BEFORE / AFTER</text>
+  <circle cx="${cx}" cy="${cy}" r="2" fill="#F7F6F2"/>
+  <text x="${cx}" y="${cy + 58}" text-anchor="middle" font-size="10" fill="#8A8F9C" font-family="Geist Mono, ui-monospace, monospace">BEFORE / AFTER</text>
 </svg>`;
 }
 
