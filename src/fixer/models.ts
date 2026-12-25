@@ -41,6 +41,9 @@ export function classifyOutcome(r: { ok: boolean; outcome: string; stdout?: stri
       return 'quota';
     }
   }
+  if (lowerCombined.includes('--timeout elapsed') || lowerCombined.includes('time limit ended') || lowerCombined.includes('cancelled after')) {
+    return 'timeout';
+  }
   if (r.outcome === 'timeout') {
     return 'timeout';
   }

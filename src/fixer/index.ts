@@ -195,8 +195,15 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
   const first = await runAttempt();
 
   // Report model switch if rotation is set
-  if (input.rotation && first.model) {
-    const switchInfo = input.rotation.report(classifyOutcome({ ...first }));
+  if (input.rotation) {
+    const switchInfo = input.rotation.report(
+      classifyOutcome({
+        ok: first.ok,
+        outcome: first.outcome,
+        stderr: lastRecord?.stderr ?? "",
+        error: lastRecord?.error ?? first.error ?? "",
+      }),
+    );
     if (switchInfo.switched && input.onModelSwitch) {
       input.onModelSwitch({ from: switchInfo.from!, to: switchInfo.to!, reason: switchInfo.reason! });
     }
@@ -221,8 +228,15 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
   const second = await runAttempt();
 
   // Report model switch after retry
-  if (input.rotation && second.model) {
-    const switchInfo = input.rotation.report(classifyOutcome({ ...second }));
+  if (input.rotation) {
+    const switchInfo = input.rotation.report(
+      classifyOutcome({
+        ok: second.ok,
+        outcome: second.outcome,
+        stderr: lastRecord?.stderr ?? "",
+        error: lastRecord?.error ?? second.error ?? "",
+      }),
+    );
     if (switchInfo.switched && input.onModelSwitch) {
       input.onModelSwitch({ from: switchInfo.from!, to: switchInfo.to!, reason: switchInfo.reason! });
     }
