@@ -27,10 +27,20 @@ type Config = {
   refixRounds?: number;
   worktreesRoot?: string;
   watchIntervalMinutes?: number;
+  maxUsdPerNight?: number;
+  maxUsdPerCase?: number;
 };
 
+function readPositiveNumber(v: unknown, name: string): number | undefined {
+  if (v === undefined || v === null) return undefined;
+  if (typeof v !== 'number' || !Number.isFinite(v) || v <= 0) {
+    throw new Error(name + ' must be a number > 0');
+  }
+  return v;
+}
+
 export function loadConfig(configPath: string): Config {
-  const raw = JSON.parse(fs.readFileSync(configPath, 'utf8')) as Partial<Config & { models?: unknown; refixRounds?: unknown }>;
+  const raw = JSON.parse(fs.readFileSync(configPath, 'utf8')) as Partial<Config & { models?: unknown; refixRounds?: unknown; maxUsdPerNight?: unknown; maxUsdPerCase?: unknown }>;
   return {
     targets: raw.targets ?? [],
     attackTimeoutMs: raw.attackTimeoutMs ?? 2000,
@@ -43,6 +53,8 @@ export function loadConfig(configPath: string): Config {
     watchIntervalMinutes: typeof raw.watchIntervalMinutes === 'number' && Number.isFinite(raw.watchIntervalMinutes) && raw.watchIntervalMinutes > 0
       ? raw.watchIntervalMinutes
       : 15,
+    maxUsdPerNight: readPositiveNumber(raw.maxUsdPerNight, 'maxUsdPerNight'),
+    maxUsdPerCase: readPositiveNumber(raw.maxUsdPerCase, 'maxUsdPerCase'),
   };
 }
 

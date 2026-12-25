@@ -80,6 +80,7 @@ export interface ReportCase {
   refixRounds?: number;
   decidedAt?: string;
   models?: string[];
+  costUsd?: number;
 }
 
 export interface ReportEvent {
@@ -104,4 +105,6 @@ export interface NightReport {
   cases: ReportCase[];
   events: ReportEvent[];
   costUsd: number;
+  maxUsdPerNight?: number;
+  maxUsdPerCase?: number;
 }

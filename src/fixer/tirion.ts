@@ -25,6 +25,7 @@ export interface FixResultShape {
   changedFiles: string[];
   error?: string;
   model?: string;
+  costUsd?: number;
 }
 
 const TIRION_TIMEOUT_MS = 900_000;
@@ -231,6 +232,9 @@ interface TirionStdoutPayload {
   outcome?: string;
   session_id?: string;
   usage?: unknown;
+  estimated_usd?: unknown;
+  cost_usd?: unknown;
+  costUsd?: unknown;
 }
 
 export function parseTirionStdout(stdout: string): TirionStdoutPayload | null {
@@ -867,6 +871,28 @@ export async function runTirionOnce(input: TirionRunInput): Promise<TirionRunOut
     }
   }
 
+  function asFiniteNumber(v: unknown): number | undefined {
+    if (typeof v === "number" && Number.isFinite(v) && v >= 0) return v;
+    if (typeof v === "string" && v.trim().length > 0) {
+      const n = Number(v);
+      if (Number.isFinite(n) && n >= 0) return n;
+    }
+    return undefined;
+  }
+  function extractCostUsd(payload: TirionStdoutPayload | null): number {
+    if (!payload) return 0;
+    const direct = asFiniteNumber(payload.estimated_usd) ?? asFiniteNumber(payload.cost_usd) ?? asFiniteNumber(payload.costUsd);
+    if (direct !== undefined) return direct;
+    const usage = payload.usage;
+    if (usage && typeof usage === "object") {
+      const u = usage as Record<string, unknown>;
+      const nested = asFiniteNumber(u.estimated_usd) ?? asFiniteNumber(u.cost_usd) ?? asFiniteNumber(u.costUsd) ?? asFiniteNumber(u.usd);
+      if (nested !== undefined) return nested;
+    }
+    return 0;
+  }
+  const costUsd = extractCostUsd(parsed);
+
   const result: FixResultShape = {
     ok,
     ...(newSource !== undefined ? { newSource } : {}),
@@ -878,6 +904,7 @@ export async function runTirionOnce(input: TirionRunInput): Promise<TirionRunOut
     changedFiles,
     ...(finalError ? { error: finalError } : {}),
     ...(modelArg ? { model: `${modelArg.profile}/${modelArg.model}` } : {}),
+    costUsd,
   };
 
   const resultPath = path.join(caseDir, "tirion-result.json");
@@ -892,6 +919,7 @@ export async function runTirionOnce(input: TirionRunInput): Promise<TirionRunOut
     newSource: newSource ?? null,
     newFlags: newFlags ?? null,
     error: finalError ?? null,
+    costUsd,
     stdout: stdout.slice(0, 20_000),
     stderr: stderr.slice(0, 20_000),
     parsed,

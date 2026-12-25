@@ -17,7 +17,8 @@
     "demo": "npm run build && node dist/cli.js demo",
     "verify-log": "node dist/cli.js verify-log --all",
     "night": "npm run build && node dist/cli.js night",
-    "status": "node dist/cli.js status"
+    "status": "node dist/cli.js status",
+    "coverage:lcov": "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --import tsx --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-reporter-destination=stdout --test-coverage-exclude=\"**/*.test.ts\" --test-coverage-exclude=\"**/node_modules/**\" \"src/**/*.test.ts\""
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.9.0",
