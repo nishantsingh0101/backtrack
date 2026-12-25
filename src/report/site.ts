@@ -11,6 +11,14 @@ import {
   renderReportMarkdown,
   type NightIndexEntry,
 } from "./render.js";
+import {
+  collectOmegaEvents,
+  collectSessions,
+  getNightLogVerifyStatus,
+  loadNightLogText,
+  renderLogPage,
+  renderTirionOmegaPage,
+} from "./sessions.js";
 
 async function readTextFile(filePath: string): Promise<string> {
   return fs.readFile(filePath, "utf8");
@@ -194,7 +202,7 @@ export async function writeSite(runsDir: string, outDir: string): Promise<WriteS
   // Nights and case pages
   let casePages = 0;
   for (const report of reports) {
-    const nightHtml = renderNightReportHtml(report, { rootPath: "..", css });
+    const nightHtml = renderNightReportHtml(report, { rootPath: "..", css, logPageHref: `${report.night}-log.html` });
     await writeTextFile(path.join(outDir, "nights", `${report.night}.html`), nightHtml);
 
     for (const reportCase of report.cases) {
@@ -231,6 +239,21 @@ export async function writeSite(runsDir: string, outDir: string): Promise<WriteS
     };
     const indexHtml = renderIndexHtml(placeholder, { rootPath: ".", css, topStrip: true });
     await writeTextFile(path.join(outDir, "index.html"), indexHtml);
+  }
+
+  // Tirion and Omega page (all nights)
+  const sessions = await collectSessions(runsDir);
+  const omega = await collectOmegaEvents(runsDir);
+  const omegaHtml = renderTirionOmegaPage(sessions, omega, { css });
+  await writeTextFile(path.join(outDir, "tirion-omega.html"), omegaHtml);
+
+  // Per-night log viewer pages
+  for (const report of reports) {
+    const nightDir = path.join(runsDir, report.night);
+    const logText = await loadNightLogText(nightDir);
+    const verify = getNightLogVerifyStatus(nightDir);
+    const logHtml = renderLogPage(report.night, logText, { css, verify });
+    await writeTextFile(path.join(outDir, "nights", `${report.night}-log.html`), logHtml);
   }
 
   return { outDir, nights: reports.map((r) => r.night), casePages };

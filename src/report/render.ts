@@ -17,6 +17,10 @@ export interface RenderOptions {
    * Inline CSS text to embed. If omitted a minimal fallback is used.
    */
   css?: string;
+  /**
+   * Optional link to the full night log page, shown on night report pages.
+   */
+  logPageHref?: string;
 }
 
 function esc(value: string): string {
@@ -278,6 +282,7 @@ function navLinks(options: RenderOptions): string {
   return `<nav class="nav" aria-label="Site">
   <a href="${r}/index.html">Latest night</a>
   <a href="${r}/nights/index.html">Archive</a>
+  <a href="${r}/tirion-omega.html">Tirion and Omega</a>
   <a href="${r}/about.html">About</a>
 </nav>`;
 }
@@ -1445,6 +1450,9 @@ function renderReportBody(report: NightReport, options: RenderOptions): string {
   ${top}
 </header>`;
 
+  const logLink = options.logPageHref
+    ? `<p style="margin-top:10px;"><a href="${esc(options.logPageHref)}">Full log</a></p>`
+    : "";
   const intro = `<div class="report-intro sheet-section">
   <p class="kicker">Regex Autopsy</p>
   <h1>${esc(headline(report))}</h1>
@@ -1452,6 +1460,7 @@ function renderReportBody(report: NightReport, options: RenderOptions): string {
   ${personal ? `<p class="deck">${esc(personal)}</p>` : ""}
   ${renderStatusLine(report)}
   ${renderKpiBand(report)}
+  ${logLink}
 </div>`;
 
   const sections: string[] = [];
