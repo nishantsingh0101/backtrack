@@ -202,6 +202,7 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
         outcome: first.outcome,
         stderr: lastRecord?.stderr ?? "",
         error: lastRecord?.error ?? first.error ?? "",
+        exitCode: first.exitCode,
       }),
     );
     if (switchInfo.switched && input.onModelSwitch) {
@@ -235,6 +236,7 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
         outcome: second.outcome,
         stderr: lastRecord?.stderr ?? "",
         error: lastRecord?.error ?? second.error ?? "",
+        exitCode: second.exitCode,
       }),
     );
     if (switchInfo.switched && input.onModelSwitch) {

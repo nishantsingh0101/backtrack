@@ -169,6 +169,51 @@ suite('classifyOutcome', () => {
       'timeout'
     );
   });
+
+  test('interrupted by termination signal in error is classified as timeout', () => {
+    assert.strictEqual(
+      classifyOutcome({
+        ok: false,
+        outcome: 'failed',
+        error: 'process interrupted by termination signal (SIGTERM)',
+      }),
+      'timeout'
+    );
+  });
+
+  test('interrupted by termination signal in stderr is classified as timeout', () => {
+    assert.strictEqual(
+      classifyOutcome({
+        ok: false,
+        outcome: 'failed',
+        stderr: 'interrupted by termination signal (SIGTERM)',
+      }),
+      'timeout'
+    );
+  });
+
+  test('exit code 143 is classified as timeout', () => {
+    assert.strictEqual(
+      classifyOutcome({
+        ok: false,
+        outcome: 'failed',
+        exitCode: 143,
+      }),
+      'timeout'
+    );
+  });
+
+  test('quota wins over timeout when exit code is 143 and stderr has quota marker', () => {
+    assert.strictEqual(
+      classifyOutcome({
+        ok: false,
+        outcome: 'failed',
+        stderr: 'status 429: too many requests',
+        exitCode: 143,
+      }),
+      'quota'
+    );
+  });
 });
 
 suite('ModelRotation', () => {

@@ -60,14 +60,30 @@ export function resolveTirionBin(env: NodeJS.ProcessEnv = process.env): string {
   return "tirion";
 }
 
-function ensureStoreKey(): void {
-  if (process.env.OMEGA_STORE_KEY && process.env.OMEGA_STORE_KEY.trim().length > 0) {
-    return;
+export function ensureStoreKey(cwd: string = process.cwd()): string {
+  const envKey = process.env.OMEGA_STORE_KEY;
+  if (typeof envKey === "string" && envKey.trim().length > 0) {
+    return envKey;
   }
   if (process.env.OMEGA_HOME && process.env.OMEGA_HOME.trim().length > 0) {
-    return;
+    return process.env.OMEGA_STORE_KEY ?? "";
   }
-  process.env.OMEGA_STORE_KEY = crypto.randomBytes(32).toString("base64");
+  const keyDir = path.join(cwd, ".backtrack");
+  const keyFile = path.join(keyDir, "omega-store.key");
+  try {
+    const existing = fs.readFileSync(keyFile, "utf-8").trim();
+    if (existing.length > 0) {
+      process.env.OMEGA_STORE_KEY = existing;
+      return existing;
+    }
+  } catch {
+    // No usable key file yet; create one below.
+  }
+  fs.mkdirSync(keyDir, { recursive: true });
+  const key = crypto.randomBytes(32).toString("base64");
+  fs.writeFileSync(keyFile, key, { encoding: "utf-8", mode: 0o600 });
+  process.env.OMEGA_STORE_KEY = key;
+  return key;
 }
 
 export function pickEnv(env: NodeJS.ProcessEnv): Record<string, string> {
