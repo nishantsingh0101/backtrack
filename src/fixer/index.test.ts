@@ -483,3 +483,188 @@ test("buildTaskMarkdown includes Tools section with required guidance", () => {
   assert.match(md, /must not commit/);
   assert.match(md, /one-line summary/);
 });
+
+test("fixWithTirion salvages a timeout after editing the flagged regex (no second attempt)", async () => {
+  const wt = makeWorktree();
+  const fakeDir = fs.mkdtempSync(path.join(os.tmpdir(), "backtrack-fake-tirion-timeout-edit-"));
+  const prev = process.env.TIRION_BIN;
+  try {
+    const counterPath = path.join(fakeDir, "count.txt");
+    fs.writeFileSync(counterPath, "0", "utf-8");
+    const fake = writeFakeTirion(
+      fakeDir,
+      "fake-tirion-timeout-edit.js",
+      [
+        "const fs = require('fs');",
+        "const path = require('path');",
+        "const args = process.argv.slice(2);",
+        "const cdIdx = args.indexOf('--cd');",
+        "const cwd = cdIdx >= 0 ? args[cdIdx + 1] : process.cwd();",
+        "const counter = process.argv[1].replace(/[^\\\\/]+$/, 'count.txt');",
+        "const n = parseInt(fs.readFileSync(counter, 'utf-8'), 10) || 0;",
+        "fs.writeFileSync(counter, String(n + 1), 'utf-8');",
+        "const target = path.join(cwd, 'src', 'target.ts');",
+        "const content = fs.readFileSync(target, 'utf-8');",
+        "fs.writeFileSync(target, content.replace('/(a+)+$/', '/(a+)$/'), 'utf-8');",
+        "console.log(JSON.stringify({ final_text: 'edited but timed out', outcome: 'timeout', session_id: 'sess_timeout_edit' }));",
+        "console.error('warning: --timeout elapsed; cancelling the run ... cancelled after 15m 01s');",
+        "process.exit(1);",
+      ].join("\n") + "\n",
+    );
+    process.env.TIRION_BIN = fake;
+
+    const result = await fixWithTirion({
+      caseRecord: makeCase(),
+      worktree: wt.dir,
+      attackPreview: "aaa!",
+      attackLength: 10,
+      growth: [],
+      memoryHints: [],
+    });
+
+    assert.equal(result.ok, true);
+    assert.equal(result.outcome, "timeout-with-edit");
+    assert.equal(result.newSource, "(a+)$");
+    assert.equal(result.newFlags, "");
+    assert.equal(result.attempts, 1);
+    assert.deepEqual(result.changedFiles, ["src/target.ts"]);
+    assert.equal(result.error, undefined);
+
+    // No second attempt was made.
+    assert.equal(fs.readFileSync(counterPath, "utf-8"), "1");
+
+    // The edit is preserved in the worktree (not reset).
+    const current = fs.readFileSync(path.join(wt.dir, "src", "target.ts"), "utf-8");
+    assert.match(current, /\/\(a\+\)\$\//);
+  } finally {
+    if (prev === undefined) {
+      delete process.env.TIRION_BIN;
+    } else {
+      process.env.TIRION_BIN = prev;
+    }
+    wt.cleanup();
+    fs.rmSync(fakeDir, { recursive: true, force: true });
+  }
+});
+
+test("fixWithTirion resets and retries on timeout with no change (today's behaviour)", async () => {
+  const wt = makeWorktree();
+  const fakeDir = fs.mkdtempSync(path.join(os.tmpdir(), "backtrack-fake-tirion-timeout-nochange-"));
+  const prev = process.env.TIRION_BIN;
+  try {
+    const counterPath = path.join(fakeDir, "count.txt");
+    fs.writeFileSync(counterPath, "0", "utf-8");
+    const fake = writeFakeTirion(
+      fakeDir,
+      "fake-tirion-timeout-nochange.js",
+      [
+        "const fs = require('fs');",
+        "const path = require('path');",
+        "const args = process.argv.slice(2);",
+        "const cdIdx = args.indexOf('--cd');",
+        "const cwd = cdIdx >= 0 ? args[cdIdx + 1] : process.cwd();",
+        "const counter = process.argv[1].replace(/[^\\\\/]+$/, 'count.txt');",
+        "const n = parseInt(fs.readFileSync(counter, 'utf-8'), 10) || 0;",
+        "fs.writeFileSync(counter, String(n + 1), 'utf-8');",
+        "if (n === 0) {",
+        "  console.log(JSON.stringify({ final_text: 'timed out', outcome: 'timeout', session_id: 'sess_timeout_nc_1' }));",
+        "  console.error('warning: --timeout elapsed; cancelling the run ... cancelled after 15m 01s');",
+        "  process.exit(1);",
+        "}",
+        "const target = path.join(cwd, 'src', 'target.ts');",
+        "const content = fs.readFileSync(target, 'utf-8');",
+        "fs.writeFileSync(target, content.replace('/(a+)+$/', '/(a+)$/'), 'utf-8');",
+        "console.log(JSON.stringify({ final_text: 'fixed on retry', outcome: 'ok', session_id: 'sess_timeout_nc_2' }));",
+        "process.exit(0);",
+      ].join("\n") + "\n",
+    );
+    process.env.TIRION_BIN = fake;
+
+    const result = await fixWithTirion({
+      caseRecord: makeCase(),
+      worktree: wt.dir,
+      attackPreview: "aaa!",
+      attackLength: 10,
+      growth: [],
+      memoryHints: [],
+    });
+
+    assert.equal(result.ok, true);
+    assert.equal(result.attempts, 2);
+    assert.equal(result.newSource, "(a+)$");
+    assert.equal(result.outcome, "ok");
+  } finally {
+    if (prev === undefined) {
+      delete process.env.TIRION_BIN;
+    } else {
+      process.env.TIRION_BIN = prev;
+    }
+    wt.cleanup();
+    fs.rmSync(fakeDir, { recursive: true, force: true });
+  }
+});
+
+test("fixWithTirion does not salvage timeout edit when another file was also changed", async () => {
+  const wt = makeWorktree();
+  const fakeDir = fs.mkdtempSync(path.join(os.tmpdir(), "backtrack-fake-tirion-timeout-other-"));
+  const prev = process.env.TIRION_BIN;
+  try {
+    const counterPath = path.join(fakeDir, "count.txt");
+    fs.writeFileSync(counterPath, "0", "utf-8");
+    const fake = writeFakeTirion(
+      fakeDir,
+      "fake-tirion-timeout-other.js",
+      [
+        "const fs = require('fs');",
+        "const path = require('path');",
+        "const args = process.argv.slice(2);",
+        "const cdIdx = args.indexOf('--cd');",
+        "const cwd = cdIdx >= 0 ? args[cdIdx + 1] : process.cwd();",
+        "const counter = process.argv[1].replace(/[^\\\\/]+$/, 'count.txt');",
+        "const n = parseInt(fs.readFileSync(counter, 'utf-8'), 10) || 0;",
+        "fs.writeFileSync(counter, String(n + 1), 'utf-8');",
+        "if (n === 0) {",
+        "  const target = path.join(cwd, 'src', 'target.ts');",
+        "  const content = fs.readFileSync(target, 'utf-8');",
+        "  fs.writeFileSync(target, content.replace('/(a+)+$/', '/(a+)$/'), 'utf-8');",
+        "  fs.writeFileSync(path.join(cwd, 'src', 'other.ts'), 'export const x = 1;\\n', 'utf-8');",
+        "  console.log(JSON.stringify({ final_text: 'edited but also touched other', outcome: 'timeout', session_id: 'sess_timeout_other_1' }));",
+        "  console.error('--timeout elapsed');",
+        "  process.exit(1);",
+        "}",
+        "// second attempt: no changes, fail cleanly",
+        "console.log(JSON.stringify({ final_text: 'gave up', outcome: 'failed', session_id: 'sess_timeout_other_2' }));",
+        "process.exit(1);",
+      ].join("\n") + "\n",
+    );
+    process.env.TIRION_BIN = fake;
+
+    const result = await fixWithTirion({
+      caseRecord: makeCase(),
+      worktree: wt.dir,
+      attackPreview: "aaa!",
+      attackLength: 10,
+      growth: [],
+      memoryHints: [],
+    });
+
+    // Not accepted as salvage. Disallowed-file changes are not retryable (today's behaviour),
+    // so the result fails without a second attempt and without accepting the edit.
+    assert.equal(result.ok, false);
+    assert.equal(result.attempts, 1);
+    assert.notEqual(result.outcome, "timeout-with-edit");
+    assert.match(String(result.error), /disallowed/i);
+
+    // The edit was not accepted as a candidate fix (outcome is not timeout-with-edit).
+    // Because the change touched a disallowed file, the fixer follows the existing
+    // disallowed-file safety path (no reset/retry).
+  } finally {
+    if (prev === undefined) {
+      delete process.env.TIRION_BIN;
+    } else {
+      process.env.TIRION_BIN = prev;
+    }
+    wt.cleanup();
+    fs.rmSync(fakeDir, { recursive: true, force: true });
+  }
+});
