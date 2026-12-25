@@ -753,6 +753,9 @@ export async function runNight(opts: {
               await saveAndRender();
               return { result: { ...fixResult, error: reason }, terminal: { kind: 'failed', reason } };
             }
+            if (fixResult.outcome === 'timeout-with-edit') {
+              writeNightLog(nightDir, `FIX_TIMEOUT_EDIT case=${c.id} note=Tirion ran out of time after editing the regex; the Witness judges the edit`);
+            }
             upsertCase(report, caseEntry); recomputeCounts(report); saveReport(nightDir, report);
             return { result: fixResult };
           },

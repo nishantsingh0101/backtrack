@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import type { Case } from "../cases/model.js";
-import { runTirionOnce, type TirionRunInput } from "./tirion.js";
+import { runTirionOnce, type TirionRunInput, readRegexFromFile, detectChangedFiles, isAllowedChange } from "./tirion.js";
 import { resolveBin } from "../util/bin.js";
 import { classifyOutcome, type ModelRotation, type ModelEntry, type RunOutcome } from "./models.js";
 
@@ -58,6 +58,59 @@ function isRetryable(result: FixResult): boolean {
     return false;
   }
   return true;
+}
+
+function readFileOrNull(filePath: string): string | null {
+  try {
+    return fs.readFileSync(filePath, "utf-8");
+  } catch {
+    return null;
+  }
+}
+
+function isTimeoutResult(result: FixResult): boolean {
+  if (result.outcome === "timeout") {
+    return true;
+  }
+  const err = result.error ?? "";
+  return err.includes("--timeout elapsed") || err.includes("cancelled after") || err.includes("interrupted by termination signal");
+}
+
+function trySalvageTimeoutEdit(input: FixInput, result: FixResult, originalContent: string | null): FixResult | null {
+  if (!isTimeoutResult(result)) {
+    return null;
+  }
+  // Read back the regex from the (possibly edited) flagged file before any reset.
+  const extracted = readRegexFromFile(
+    input.worktree,
+    input.caseRecord.file,
+    input.caseRecord.line,
+    input.caseRecord.pattern,
+    originalContent,
+  );
+  if (!extracted.newSource) {
+    return null;
+  }
+  if (extracted.newSource === input.caseRecord.pattern && (extracted.newFlags ?? "") === (input.caseRecord.flags ?? "")) {
+    return null;
+  }
+
+  // Accept only when the flagged file is the sole changed file (ignore .backtrack/).
+  const changedFiles = detectChangedFiles(input.worktree, input.caseRecord.file, "");
+  const allowed = isAllowedChange(changedFiles, input.caseRecord.file);
+  if (!allowed.ok) {
+    return null;
+  }
+
+  return {
+    ...result,
+    ok: true,
+    newSource: extracted.newSource,
+    newFlags: extracted.newFlags ?? "",
+    outcome: "timeout-with-edit",
+    changedFiles,
+    error: undefined,
+  };
 }
 
 function makeRetryFacts(previous: FixResult): string {
@@ -165,6 +218,11 @@ async function persistStableResult(
 }
 
 export async function fixWithTirion(input: FixInput): Promise<FixResult> {
+  const flaggedAbs = path.isAbsolute(input.caseRecord.file)
+    ? input.caseRecord.file
+    : path.join(input.worktree, input.caseRecord.file);
+  const originalFlaggedContent = readFileOrNull(flaggedAbs);
+
   let currentInput: TirionRunInput = {
     caseRecord: input.caseRecord,
     worktree: input.worktree,
@@ -211,6 +269,15 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
     }
   }
 
+  if (!first.ok) {
+    const salvaged = trySalvageTimeoutEdit(input, first, originalFlaggedContent);
+    if (salvaged) {
+      const finalResult: FixResult = { ...salvaged, attempts: 1, costUsd: first.costUsd ?? 0 };
+      await persistStableResult(input, finalResult, attempts);
+      return finalResult;
+    }
+  }
+
   if (first.ok || !isRetryable(first) || input.retryFacts) {
     const finalResult: FixResult = { ...first, attempts: 1, costUsd: first.costUsd ?? 0 };
     await persistStableResult(input, finalResult, attempts);
@@ -242,6 +309,22 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
     );
     if (switchInfo.switched && input.onModelSwitch) {
       input.onModelSwitch({ from: switchInfo.from!, to: switchInfo.to!, reason: switchInfo.reason! });
+    }
+  }
+
+  if (!second.ok) {
+    const salvaged = trySalvageTimeoutEdit(input, second, originalFlaggedContent);
+    if (salvaged) {
+      const finalResult: FixResult = {
+        ...salvaged,
+        attempts: 2,
+        costUsd: (first.costUsd ?? 0) + (second.costUsd ?? 0),
+      };
+      if (!finalResult.sessionId && first.sessionId) {
+        finalResult.sessionId = first.sessionId;
+      }
+      await persistStableResult(input, finalResult, attempts);
+      return finalResult;
     }
   }
 
