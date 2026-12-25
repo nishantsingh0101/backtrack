@@ -6,7 +6,7 @@ export const SITE_LINKS = {
   sonar: "https://sonarcloud.io/project/overview?id=nishantsingh0101_backtrack",
   repo: "https://github.com/nishantsingh0101/backtrack",
   officialLog: "https://github.com/nishantsingh0101/backtrack/blob/main/runs/2026-12-23/night.log",
-  prs: "https://github.com/pulls?q=is%3Apr+author%3Anishantsingh0101+%22Backtrack+case%22",
+  prs: "https://github.com/search?q=author%3Anishantsingh0101+is%3Apr+%22Backtrack+case%22&type=pullrequests",
 } as const;
 
 // HTML escape function

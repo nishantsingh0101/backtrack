@@ -24,7 +24,7 @@ test("SITE_LINKS contains all five required links", () => {
   assert.ok(SITE_LINKS.sonar.includes("sonarcloud.io"), "sonar link should be SonarCloud");
   assert.ok(SITE_LINKS.repo.includes("github.com"), "repo link should be GitHub");
   assert.ok(SITE_LINKS.officialLog.includes("night.log"), "officialLog should point to night.log");
-  assert.ok(SITE_LINKS.prs.includes("pulls"), "prs should be GitHub PRs page");
+  assert.ok(SITE_LINKS.prs.includes("search"), "prs should be GitHub search page");
 });
 
 test("renderJudgesBar contains all five links and copy button", () => {
