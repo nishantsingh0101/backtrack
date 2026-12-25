@@ -134,10 +134,11 @@ website design: [docs/DESIGN-v3.md](docs/DESIGN-v3.md).
 
 ### Tirion: it built Backtrack, and it is the fixer at night
 - **Every feature of Backtrack was written by Tirion.** Each task starts as a prompt in
-  [docs/tirion-prompts/](docs/tirion-prompts/) (01 scaffold to 18 isolated proofs), and every Tirion session's result
+  [docs/tirion-prompts/](docs/tirion-prompts/) (01 scaffold to 34 run fixes), and every Tirion session's result
   and log is committed in [docs/tirion-build/logs/](docs/tirion-build/logs/), including the follow-up tasks (13, 16b
-  to 16e, 17b to 17d, 19, 20) that fixed what the official run uncovered. Commits made from Tirion's work say
-  "(built with Tirion)".
+  to 16e, 17b to 17d, 19, 20) that fixed what the official run uncovered and the tasks after the deadline (23 to 34:
+  the refix loop, model fallback, keyless demo, supervisor, hash-chained logs, spending caps and the website's
+  evidence pages). Commits made from Tirion's work say "(built with Tirion)".
 - **At night, Tirion is the Fixer desk:** `tirion --prompt @task.md --mode build --access workspace
   --prompt-permission-mode allow-and-record --format result-json`, one session per case, in its own worktree.
   `allow-and-record` lets Tirion work unattended while every approval is still recorded in its session.
@@ -279,7 +280,7 @@ Hash chaining was added on 25 Dec 2026, after the official run, so the logs of 2
 [`src/run/log.ts`](src/run/log.ts), [`src/run/verify-log.ts`](src/run/verify-log.ts).
 
 ### Tests
-248 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
+287 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
 journal and resume, claim waits, the fixer and its retry, the GitHub and SonarQube clients, the decision rules, and
 the report and website rendering. Run them with:
 
@@ -378,6 +379,7 @@ tried once more on the next model (`QUOTA_RETRY`). Each case records the models 
 | `fuzzCount` | Random inputs for the differential check (default 20000). |
 | `refixRounds` | How many times a rewrite the Witness rejected goes back to Tirion with the reason (0 to 5, default 2). |
 | `models` | Optional ordered list of `{ "profile", "model" }` for Tirion (Tirion provider profile and model name). The example config lists four free models. |
+| `maxUsdPerNight`, `maxUsdPerCase` | Optional spending caps, from the cost Tirion reports for each run. Over the case cap the case is parked for a human (`CASE_BUDGET`); over the night cap no new case starts and the night ends normally (`NIGHT_STOP reason=budget`). The morning report shows spent against the cap. |
 
 ---
 
@@ -387,6 +389,13 @@ tried once more on the next model (`QUOTA_RETRY`). Each case records the models 
   cloud deployment of the runner.
 - **The website and morning report** are static files built from `runs/` with `node dist/cli.js site` and published
   to GitHub Pages from the `gh-pages` branch: https://nishantsingh0101.github.io/backtrack/
+  - every night page starts with a bar of evidence links (demo video, SonarQube gate, official run log, pull requests,
+    source), count tiles, and a case table you can filter by decision or text;
+  - every case page shows the six agents as a strip with each step's status from the Omega journal;
+  - **Tirion and Omega** (`tirion-omega.html`) lists every Tirion session (model, outcome, time, tool calls, session
+    id) and every Omega journal event (resumes, claim waits, refix rounds, model switches) across all nights;
+  - each night has a **full log** page with a filter and the hash-chain status;
+  - the archive labels the 23 Dec night as the official, submitted run and every later night as after the deadline.
 
 ---
 
@@ -415,7 +424,8 @@ docs/                 design, contracts, facts, Tirion prompts and session logs,
 ## AI tools used
 - **Tirion** (Sonar) is the main build tool. It wrote Backtrack's source code from the task prompts in
   [docs/tirion-prompts/](docs/tirion-prompts/); every session's result is in [docs/tirion-build/logs/](docs/tirion-build/logs/).
-  Models used inside Tirion: `cheaperinference/glyph-cluster` (FreeAI) and Google `gemini-2.5-flash`.
+  Models used inside Tirion: `cheaperinference/glyph-cluster` (FreeAI), Google `gemini-2.5-flash`, and from 25 Dec
+  `poolside/laguna-xs-2.1` and `qwen/qwen4-35b-a3b` on NVIDIA's free API.
 - **Claude Code** (Anthropic) helped with research, planning and reviews. It did not write Backtrack's source code.
 
 ## License
