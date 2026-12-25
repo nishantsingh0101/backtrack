@@ -11,6 +11,7 @@ import {
   renderReportMarkdown,
   type NightIndexEntry,
 } from "./render.js";
+import { readJournalSteps, renderPipelineStrip } from "./pipeline.js";
 
 async function readTextFile(filePath: string): Promise<string> {
   return fs.readFile(filePath, "utf8");
@@ -198,7 +199,10 @@ export async function writeSite(runsDir: string, outDir: string): Promise<WriteS
     await writeTextFile(path.join(outDir, "nights", `${report.night}.html`), nightHtml);
 
     for (const reportCase of report.cases) {
-      const caseHtml = renderCasePageHtml(report, reportCase, { rootPath: "..", css });
+      const journalPath = path.join(runsDir, report.night, "journal", `${reportCase.id}.jsonl`);
+      const steps = await readJournalSteps(journalPath);
+      const pipelineHtml = renderPipelineStrip(steps);
+      const caseHtml = renderCasePageHtml(report, reportCase, { rootPath: "..", css, pipelineHtml });
       await writeTextFile(path.join(outDir, "cases", `${reportCase.id}.html`), caseHtml);
       casePages += 1;
     }

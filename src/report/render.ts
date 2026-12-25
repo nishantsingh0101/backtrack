@@ -3,6 +3,7 @@ import { renderFreezeMeter } from "./freeze-meter.js";
 import { renderGrowthCurve } from "./growth-curve.js";
 import { stripTrailingZerosAndDot } from "../util/strings.js";
 import { renderJudgesBar, renderKpiTiles, renderCaseTable, EVIDENCE_CSS } from "./evidence.js";
+import { nightLabel } from "./pipeline.js";
 
 export interface RenderOptions {
   /**
@@ -18,6 +19,10 @@ export interface RenderOptions {
    * Inline CSS text to embed. If omitted a minimal fallback is used.
    */
   css?: string;
+  /**
+   * Pre-rendered pipeline strip HTML for a case page.
+   */
+  pipelineHtml?: string;
 }
 
 function esc(value: string): string {
@@ -1447,10 +1452,12 @@ function renderReportBody(report: NightReport, options: RenderOptions): string {
   ${top}
 </header>`;
 
-  
+  const label = nightLabel(report.night);
+  const nightLabelHtml = label ? ` <span class="night-label">${esc(label)}</span>` : "";
 
   const intro = `<div class="report-intro sheet-section">
   <p class="kicker">Regex Autopsy</p>
+  <p class="report-night-id" style="margin:6px 0 0;color:var(--muted);font-size:13px;"><code>${esc(report.night)}</code>${nightLabelHtml}</p>
   <h1>${esc(headline(report))}</h1>
   <p class="lede">A night shift that finds dangerous regexes, proves the danger with a real attack, rewrites them with Tirion, and merges only what is proven.</p>
   ${personal ? `<p class="deck">${esc(personal)}</p>` : ""}
@@ -1568,8 +1575,10 @@ export function renderNightsIndexHtml(entries: NightIndexEntry[], options: Rende
     : entries
         .map((entry) => {
           const r = root(options);
+          const label = nightLabel(entry.night);
+          const labelHtml = label ? ` <span class="night-label">${esc(label)}</span>` : "";
           return `<tr>
-  <td><a href="${r}/nights/${encodeURIComponent(entry.night)}.html"><code>${esc(entry.night)}</code></a></td>
+  <td><a href="${r}/nights/${encodeURIComponent(entry.night)}.html"><code>${esc(entry.night)}</code></a>${labelHtml}</td>
   <td><span class="tag">${esc(statusLabel(entry.status))}</span></td>
   <td>${esc(entry.headline)}</td>
 </tr>`;
@@ -1615,6 +1624,8 @@ export function renderNightsIndexHtml(entries: NightIndexEntry[], options: Rende
 export function renderCasePageHtml(report: NightReport, reportCase: ReportCase, options: RenderOptions = {}): string {
   const signal = decisionSignal(reportCase.decision);
   const title = `Case ${reportCase.id} - ${caseFileLabel(reportCase)}`;
+  const nightLabelText = nightLabel(report.night);
+  const nightLabelHtml = nightLabelText ? ` <span class="night-label">${esc(nightLabelText)}</span>` : "";
   const growth = reportCase.growth.length > 0
     ? `<div class="sheet-section">
   <div class="section-header">
@@ -1643,8 +1654,9 @@ export function renderCasePageHtml(report: NightReport, reportCase: ReportCase, 
     <p class="back-link"><a href="${root(options)}/nights/${encodeURIComponent(report.night)}.html">Back to night ${esc(report.night)}</a></p>
     <p class="kicker">Case file</p>
     <h1>${esc(caseFileLabel(reportCase))}</h1>
-    <p class="lede">Case <code>${esc(reportCase.id)}</code> from night <code>${esc(report.night)}</code>. <span class="signal ${signal.cls}"><span class="signal-label">${signal.label}</span></span></p>
+    <p class="lede">Case <code>${esc(reportCase.id)}</code> from night <code>${esc(report.night)}</code>${nightLabelHtml}. <span class="signal ${signal.cls}"><span class="signal-label">${signal.label}</span></span></p>
   </div>
+  ${options.pipelineHtml ?? ""}
 
   <div class="sheet-section narrow">
     <div class="section-header">

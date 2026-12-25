@@ -15,6 +15,7 @@ import {
   renderReportMarkdown,
 } from "./render.js";
 import { writeMorningReport, writeSite } from "./site.js";
+import { nightLabel, readJournalSteps, renderPipelineStrip } from "./pipeline.js";
 import type { NightReport } from "./types.js";
 
 async function loadFixture(name: string): Promise<NightReport> {
@@ -372,12 +373,97 @@ test("home page contains Freeze Dial SVG, six tabs, and fonts @font-face", async
   assert.doesNotMatch(html, /[\u{1F300}-\u{1FAFF}]/u);
 });
 
+test("readJournalSteps reads last status per step and ignores unparsable lines", async () => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "backtrack-journal-"));
+  const journalPath = path.join(tmp, "case.jsonl");
+  const lines = [
+    JSON.stringify({ stepId: "prosecute", status: "started" }),
+    JSON.stringify({ stepId: "prosecute", status: "succeeded", result: { confirmed: true } }),
+    "not json",
+    JSON.stringify({ stepId: "fix", status: "started" }),
+    JSON.stringify({ stepId: "fix", status: "failed", result: { ok: false } }),
+    "{broken",
+    JSON.stringify({ stepId: "witness", status: "succeeded", result: { skipped: true, reason: "fix-not-ok" } }),
+  ];
+  await fs.writeFile(journalPath, lines.join("\n"), "utf8");
+
+  const steps = await readJournalSteps(journalPath);
+  assert.equal(steps.get("prosecute"), "done");
+  assert.equal(steps.get("fix"), "failed");
+  assert.equal(steps.get("witness"), "skipped");
+  assert.equal(steps.get("pr"), undefined);
+});
+
+test("renderPipelineStrip marks a failed fix and later steps not reached", () => {
+  const html = renderPipelineStrip(new Map([
+    ["prosecute", "done"],
+    ["fix", "failed"],
+    ["witness", "skipped"],
+    ["pr", "skipped"],
+    ["gate", "skipped"],
+    ["report", "done"],
+  ]));
+
+  const items = html.split("<li ").slice(1);
+  assert.equal(items.length, 6);
+
+  assert.match(items[0], /Scout/);
+  assert.match(items[0], /pipeline-status-done/);
+  assert.match(items[0], />Done</);
+
+  assert.match(items[1], /Prosecutor/);
+  assert.match(items[1], /<code>prosecute<\/code>/);
+  assert.match(items[1], /pipeline-status-done/);
+
+  assert.match(items[2], /Fixer desk/);
+  assert.match(items[2], /<code>fix<\/code>/);
+  assert.match(items[2], /pipeline-status-failed/);
+  assert.match(items[2], />Failed</);
+
+  assert.match(items[3], /Witness/);
+  assert.match(items[3], /pipeline-status-not-reached/);
+  assert.match(items[3], />Not reached</);
+
+  assert.match(items[4], /Gatekeeper/);
+  assert.match(items[4], /<code>pr, gate<\/code>/);
+  assert.match(items[4], /pipeline-status-not-reached/);
+
+  assert.match(items[5], /Reporter/);
+  assert.match(items[5], /<code>report<\/code>/);
+  assert.match(items[5], /pipeline-status-not-reached/);
+
+  assert.match(html, /aria-label="Agent pipeline"/);
+  assert.match(html, /Status: Failed/);
+  assert.doesNotMatch(html, /[\u2014]/);
+});
+
+test("nightLabel labels official and post-deadline nights", () => {
+  assert.equal(nightLabel("2026-12-23"), "Official run (submitted)");
+  assert.equal(nightLabel("2026-12-24"), "After the submission deadline");
+});
+
 test("writeMorningReport and writeSite produce files", async () => {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "backtrack-report-"));
   const nightDir = path.join(tmp, "runs", "2026-12-23");
   await fs.mkdir(nightDir, { recursive: true });
   const report = await loadFixture("success");
   await fs.writeFile(path.join(nightDir, "report.json"), JSON.stringify(report, null, 2));
+
+  // Journal for one case to exercise the pipeline strip wiring in writeSite.
+  const journalDir = path.join(nightDir, "journal");
+  await fs.mkdir(journalDir, { recursive: true });
+  await fs.writeFile(
+    path.join(journalDir, "3f9a1c2b7d10.jsonl"),
+    [
+      JSON.stringify({ stepId: "prosecute", status: "succeeded", result: { confirmed: true } }),
+      JSON.stringify({ stepId: "fix", status: "succeeded", result: { ok: true } }),
+      JSON.stringify({ stepId: "witness", status: "succeeded", result: { ok: true } }),
+      JSON.stringify({ stepId: "pr", status: "succeeded", result: { number: 1 } }),
+      JSON.stringify({ stepId: "gate", status: "succeeded", result: { ok: true } }),
+      JSON.stringify({ stepId: "report", status: "succeeded", result: { ok: true } }),
+    ].join("\n"),
+    "utf8",
+  );
 
   const written = await writeMorningReport(nightDir);
   const html = await fs.readFile(written.htmlPath, "utf8");
@@ -401,9 +487,19 @@ test("writeMorningReport and writeSite produce files", async () => {
   assert.match(indexHtml, /id="agent-tab-5"/);
   assert.match(indexHtml, /@font-face/);
   assert.match(nightHtml, /Regex Autopsy/);
+  assert.match(nightHtml, /Official run \(submitted\)/);
   assert.match(caseHtml, /Case file/);
+  assert.match(caseHtml, /Agent pipeline/);
+  assert.match(caseHtml, /Scout/);
+  assert.match(caseHtml, /Prosecutor/);
+  assert.match(caseHtml, /Fixer desk/);
+  assert.match(caseHtml, /Witness/);
+  assert.match(caseHtml, /Gatekeeper/);
+  assert.match(caseHtml, /Reporter/);
+  assert.match(caseHtml, /Official run \(submitted\)/);
   assert.match(aboutHtml, /A security night shift for dangerous regexes/);
   assert.match(archiveHtml, /Night reports/);
+  assert.match(archiveHtml, /Official run \(submitted\)/);
 
   // font files copied
   const fontsDir = path.join(outDir, "fonts");
