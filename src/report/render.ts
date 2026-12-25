@@ -2,6 +2,7 @@ import type { NightReport, ReportCase, ReportCounts, ReportEvent } from "./types
 import { renderFreezeMeter } from "./freeze-meter.js";
 import { renderGrowthCurve } from "./growth-curve.js";
 import { stripTrailingZerosAndDot } from "../util/strings.js";
+import { renderJudgesBar, renderKpiTiles, renderCaseTable, EVIDENCE_CSS } from "./evidence.js";
 
 export interface RenderOptions {
   /**
@@ -318,6 +319,7 @@ resize();start();})();
   <style>
 ${fonts}
 ${css}
+${EVIDENCE_CSS}
   </style>
 </head>
 <body>
@@ -1440,6 +1442,8 @@ function renderReportBody(report: NightReport, options: RenderOptions): string {
   ${top}
 </header>`;
 
+  
+
   const intro = `<div class="report-intro sheet-section">
   <p class="kicker">Regex Autopsy</p>
   <h1>${esc(headline(report))}</h1>
@@ -1498,11 +1502,13 @@ function renderReportBody(report: NightReport, options: RenderOptions): string {
 
   return `<main id="main">
   ${header}
+  ${renderJudgesBar()}
   <div class="sheet-section" style="padding-top:24px;">
     <div class="report-layout">
       ${renderRail(report)}
       <div class="main-col">
         ${intro.replace('class="report-intro sheet-section"', 'class="report-intro" style="padding-top:0;border-bottom:1px dashed var(--hairline);padding-bottom:24px;margin-bottom:0;"')}
+${renderKpiTiles(report)}${renderCaseTable(report, { casePageHref: (id) => `${r}/cases/${encodeURIComponent(id)}.html` })}
 ${sections.join("\n")}
       </div>
     </div>
@@ -1522,6 +1528,7 @@ export function renderNightReportHtml(report: NightReport, options: RenderOption
 export function renderIndexHtml(report: NightReport, options: RenderOptions = {}): string {
   const body = `<main id="main">
   ${renderSiteMasthead(report, options)}
+  ${renderJudgesBar()}
   ${renderTopStrip()}
   <div class="dot-field-wrap">
     <canvas id="dot-field" class="dot-field" aria-hidden="true"></canvas>

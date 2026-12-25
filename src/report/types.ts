@@ -104,4 +104,5 @@ export interface NightReport {
   cases: ReportCase[];
   events: ReportEvent[];
   costUsd: number;
+  tirionAttempts?: number;
 }
