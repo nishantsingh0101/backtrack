@@ -12,6 +12,8 @@
   "fixedMs": 10,
   "fuzzCount": 20000,
   "refixRounds": 2,
+  "maxUsdPerNight": 20,
+  "maxUsdPerCase": 1,
   "models": [
     { "profile": "nvidia", "model": "poolside/laguna-xs-2.1" },
     { "profile": "nvidia", "model": "nvidia/nemotron-3.5-super-vl-120b-a12b" },

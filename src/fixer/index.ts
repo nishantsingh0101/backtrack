@@ -31,6 +31,7 @@ export interface FixResult {
   changedFiles: string[];
   error?: string;
   model?: string;                   // label of the model used for this result
+  costUsd?: number;
 }
 
 function resetFlaggedFile(worktree: string, flaggedFile: string): void {
@@ -210,7 +211,7 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
   }
 
   if (first.ok || !isRetryable(first) || input.retryFacts) {
-    const finalResult: FixResult = { ...first, attempts: 1 };
+    const finalResult: FixResult = { ...first, attempts: 1, costUsd: first.costUsd ?? 0 };
     await persistStableResult(input, finalResult, attempts);
     return finalResult;
   }
@@ -245,6 +246,7 @@ export async function fixWithTirion(input: FixInput): Promise<FixResult> {
   const finalResult: FixResult = {
     ...second,
     attempts: 2,
+    costUsd: (first.costUsd ?? 0) + (second.costUsd ?? 0),
   };
   if (!finalResult.sessionId && first.sessionId) {
     finalResult.sessionId = first.sessionId;
