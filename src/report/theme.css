@@ -1311,3 +1311,6 @@ details.evidence .evidence-body p { margin: 0 0 6px 0; }
   .t-text { grid-row: 1; grid-column: 3; overflow-wrap: break-word; }
   .t-fact { grid-row: 2; grid-column: 3; text-align: left; white-space: normal; }
 }
+
+.reason-full summary { cursor: pointer; color: var(--accent); }
+.reason-full pre { white-space: pre-wrap; word-break: break-word; font-size: 0.85em; background: var(--panel-2); padding: 12px; border-radius: 6px; }

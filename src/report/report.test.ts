@@ -12,6 +12,7 @@ import {
   renderIndexHtml,
   renderNightReportHtml,
   renderNightsIndexHtml,
+  renderReason,
   renderReportMarkdown,
 } from "./render.js";
 import { writeMorningReport, writeSite } from "./site.js";
@@ -618,6 +619,29 @@ test("render shows n/a worst freeze only when no case was confirmed", async () =
   assert.match(html, /Worst freeze<\/span><span class="num">n\/a<\/span>/);
   assert.match(html, /<span class="kpi-value">n\/a<\/span>/);
   assert.doesNotMatch(html, /The night's worst regex/);
+});
+
+test("renderCasePageHtml shows invisible example characters readably", async () => {
+  const report = await loadFixture("success");
+  const reportCase = structuredClone(report.cases.find((c) => c.id === "3f9a1c2b7d10"));
+  assert.ok(reportCase);
+  reportCase.equivalence = { verdict: "different", examples: ["\u0001x"], reason: "diff" };
+  const html = renderCasePageHtml(report, reportCase, { rootPath: "..", css: "" });
+  assert.match(html, /\\x01x/);
+  assert.doesNotMatch(html, /\u0001/);
+});
+
+test("renderReason truncates long reasons with details", () => {
+  const long = "x".repeat(300);
+  const rendered = renderReason(long);
+  assert.match(rendered, /<details class="reason-full">/);
+  assert.match(rendered, /Full message/);
+  assert.ok(rendered.includes(long));
+
+  const short = "y".repeat(20);
+  const shortRendered = renderReason(short);
+  assert.doesNotMatch(shortRendered, /<details/);
+  assert.equal(shortRendered, "y".repeat(20));
 });
 
 test("render shows in-progress cases as in progress, not parked for review", async () => {
