@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backtrack: Night log 2026-12-23</title>
+  <meta name="description" content="Full night log for 2026-12-23.">
+  <style>
+:root {
+  --bg: #F7F6F2;
+  --panel: #FFFFFF;
+  --panel-2: #F1EFE8;
+  --panel-border: #E3E0D6;
+  --hairline: #E3E0D6;
+  --ink: #1C2230;
+  --muted: #5A6072;
+  --proven: #1E9E5A;
+  --froze: #D2463F;
+  --changed: #C9781F;
+  --unproven: #6B7280;
+  --accent: #3651D4;
+  --accent-ink: #FFFFFF;
+  --proven-bg: #E7F5EC;
+  --froze-bg: #FBEAE8;
+  --changed-bg: #FBF0E2;
+  --unproven-bg: #EEEFF2;
+  --code-bg: #F1EFE8;
+  --shadow: 0 1px 2px rgba(28,34,48,0.06), 0 4px 16px rgba(28,34,48,0.05);
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --serif: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
+  --max-wide: 1680px;
+  --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible,
+input:focus-visible,
+label:focus-visible {
+  outline: 2px solid var(--changed);
+  outline-offset: 2px;
+}
+
+code,
+pre,
+.mono,
+time,
+.regex,
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--code-bg);
+  color: var(--ink);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  z-index: 100;
+}
+.skip-link:focus { left: 8px; top: 8px; }
+
+.page {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 0 24px 64px 24px;
+  position: relative;
+}
+
+/* Sheet frame: dashed vertical side lines */
+.sheet {
+  position: relative;
+  max-width: var(--max-wide);
+  margin: 0 auto;
+}
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--hairline);
+  pointer-events: none;
+  z-index: 2;
+}
+.sheet::before { left: 0; }
+.sheet::after { right: 0; }
+
+.sheet-section {
+  position: relative;
+  padding: 32px 24px;
+  border-bottom: 1px dashed var(--hairline);
+  max-width: var(--max-wide);
+}
+
+.sheet-section.narrow {
+  max-width: var(--max-wide);
+}
+
+@media (min-width: 1100px) {
+  .sheet-section:has(> .section-header) {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 2fr;
+    column-gap: 48px;
+    row-gap: 0;
+    align-items: start;
+  }
+  .sheet-section:has(> .section-header) > .section-header {
+    grid-column: 1;
+    grid-row: 1 / span 30;
+    align-self: start;
+    margin-bottom: 0;
+  }
+  .sheet-section:has(> .section-header) > :not(.section-header) {
+    grid-column: 2;
+  }
+}
+.sheet-section:last-child { border-bottom: 0; }
+
+/* intersection dots at section boundaries on side lines */
+.sheet-section::before,
+.sheet-section::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  width: 5px;
+  height: 5px;
+  background: var(--hairline);
+  border-radius: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.sheet-section::before { left: -2px; }
+.sheet-section::after { right: -2px; }
+.sheet-section:last-child::before,
+.sheet-section:last-child::after { display: none; }
+
+.frame-top {
+  position: relative;
+  border-bottom: 1px dashed var(--hairline);
+}
+.frame-top::before,
+.frame-top::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  background: var(--hairline);
+  z-index: 3;
+  pointer-events: none;
+}
+.frame-top::before { left: -2px; }
+.frame-top::after { right: -2px; }
+
+/* Masthead */
+.masthead {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  max-width: none;
+}
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+.brand a { text-decoration: none; }
+.brand-mark {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--muted);
+  margin-right: 10px;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 4px;
+  height: 4px;
+  background: var(--proven);
+}
+.nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-family: var(--sans);
+  color: var(--muted);
+  align-items: center;
+}
+.nav a { color: var(--muted); text-decoration: none; font-family: var(--sans); }
+.nav a:hover { color: var(--ink); }
+.header-right {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.seg-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding: 10px 14px;
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -1px;
+}
+.seg-btn:hover { color: var(--ink); border-color: var(--muted); z-index: 1; }
+.seg-btn-filled {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.seg-btn-filled:hover { color: var(--accent-ink); background: #2d4475; }
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--proven);
+  display: inline-block;
+  flex: 0 0 auto;
+  animation: pulse 2s ease-in-out infinite;
+}
+.status-dot.amber { background: var(--changed); }
+.status-dot.red { background: var(--froze); }
+
+/* Typography */
+.sheet-section .kicker,
+.kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 16px 0;
+}
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  margin: 0;
+  color: var(--ink);
+}
+h1 {
+  font-size: clamp(34px, 9vw, 72px);
+  line-height: 1.01;
+  letter-spacing: -0.03em;
+  max-width: 100%;
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+h3 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.lede {
+  max-width: 110ch;
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0 0 24px 0;
+}
+.deck {
+  max-width: 110ch;
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0;
+}
+.muted { color: var(--muted); }
+.ink { color: var(--ink); }
+.mono-inline { font-family: var(--mono); }
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 24px 48px 24px;
+  min-height: 420px;
+}
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: start;
+}
+.hero-copy p {
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0 0 24px 0;
+  max-width: 110ch;
+}
+.hero-copy p .ink { color: var(--ink); }
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.btn-primary,
+.btn-secondary {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding: 14px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+.btn-primary:hover { background: #2d4475; color: var(--accent-ink); }
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--panel-border);
+}
+.btn-secondary:hover { border-color: var(--ink); }
+.hero-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 20px;
+}
+.dot-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.dot-field-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center, #C9C5B8 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+/* canvas draws over fallback; when JS is disabled the fallback radial pattern remains visible */
+
+/* Agent tabs (CSS-only radios) */
+.agent-tabs {
+  margin-top: 8px;
+}
+.agent-tabs input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.agent-tab-labels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+}
+.agent-tab-labels label {
+  padding: 16px 14px;
+  border-right: 1px solid var(--panel-border);
+  cursor: pointer;
+  min-width: 0;
+  background: transparent;
+}
+.agent-tab-labels label:last-child { border-right: 0; }
+.agent-tab-labels label:hover { background: #F1EFE8; }
+.tab-num {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+.tab-name {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.agent-panels {
+  border: 1px solid var(--panel-border);
+  border-top: 0;
+  background: var(--panel);
+  padding: 24px;
+}
+.agent-panel { display: none; }
+#agent-tab-0:checked ~ .agent-panels #agent-panel-0,
+#agent-tab-1:checked ~ .agent-panels #agent-panel-1,
+#agent-tab-2:checked ~ .agent-panels #agent-panel-2,
+#agent-tab-3:checked ~ .agent-panels #agent-panel-3,
+#agent-tab-4:checked ~ .agent-panels #agent-panel-4,
+#agent-tab-5:checked ~ .agent-panels #agent-panel-5 { display: block; }
+
+#agent-tab-0:checked ~ .agent-tab-labels label[for="agent-tab-0"],
+#agent-tab-1:checked ~ .agent-tab-labels label[for="agent-tab-1"],
+#agent-tab-2:checked ~ .agent-tab-labels label[for="agent-tab-2"],
+#agent-tab-3:checked ~ .agent-tab-labels label[for="agent-tab-3"],
+#agent-tab-4:checked ~ .agent-tab-labels label[for="agent-tab-4"],
+#agent-tab-5:checked ~ .agent-tab-labels label[for="agent-tab-5"] {
+  background: var(--panel-2);
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+.agent-panel-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
+}
+.agent-panel-desc {
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--muted);
+  margin: 0 0 20px 0;
+  max-width: 100%;
+}
+.agent-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0 0 20px 0;
+  padding: 0;
+  list-style: none;
+}
+.agent-fact-label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.agent-fact-value {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 22px;
+}
+.agent-tool {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px dashed var(--hairline);
+}
+.agent-tool strong { color: var(--ink); font-weight: 500; }
+
+/* Proof marquee */
+.marquee {
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  padding: 14px 0;
+  position: relative;
+}
+.marquee-track {
+  display: flex;
+  gap: 32px;
+  white-space: nowrap;
+  animation: marquee-scroll 60s linear infinite;
+  width: max-content;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item {
+  font-size: 12px;
+  color: var(--muted);
+  display: inline-flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.marquee-item .m-time { color: var(--muted); }
+.marquee-item .m-text { color: var(--ink); }
+.marquee-item .m-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--proven);
+  display: inline-block;
+  align-self: center;
+  flex: 0 0 auto;
+}
+.marquee-item .m-dot.amber { background: var(--changed); }
+.marquee-item .m-dot.red { background: var(--froze); }
+.marquee-static {
+  display: none;
+  padding: 16px 20px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 22px;
+}
+.marquee-static p { margin: 0 0 6px 0; }
+.marquee-static p:last-child { margin-bottom: 0; }
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Problem section */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+}
+.problem-stat {
+  padding-top: 16px;
+  border-top: 1px dashed var(--hairline);
+}
+.problem-number {
+  font-family: var(--serif);
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 12px 0;
+}
+.problem-caption {
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0;
+  max-width: 110ch;
+}
+.problem-caption a { color: var(--muted); }
+.problem-note {
+  margin-top: 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.problem-note a { color: var(--muted); }
+
+/* Terminal / pull the plug */
+.terminal {
+  background: var(--code-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px 24px;
+  font-size: 13px;
+  line-height: 24px;
+  overflow-x: auto;
+}
+.terminal-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--panel-border);
+}
+.terminal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #C9C5B8;
+}
+.terminal-line { margin: 0 0 6px 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal-line:last-child { margin-bottom: 0; }
+.terminal-prompt { color: var(--muted); }
+.terminal-cmd { color: var(--ink); }
+.terminal-resumed { color: var(--proven); }
+.terminal-dim { color: var(--muted); }
+
+/* Footer */
+.site-footer {
+  padding: 28px 24px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.site-footer p { margin: 0; }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--ink); }
+
+/* Buttons/links inside panels */
+.case-link { font-size: 12px; color: var(--muted); }
+
+/* Generic section headings */
+.section-header { margin-bottom: 20px; max-width: 100%; }
+.section-note {
+  max-width: 110ch;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 8px 0 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Keep report/detail styles compatible (used by night/case/about pages) */
+.report-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.rail {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 12px;
+  color: var(--muted);
+}
+.rail-block {
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--hairline);
+}
+.rail-block:first-child { padding-top: 0; }
+.rail-date {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+.rail-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.rail-value { color: var(--ink); font-size: 12px; line-height: 20px; }
+.rail-nav { list-style: none; margin: 0; padding: 0; }
+.rail-nav li { margin: 0; padding: 6px 0; border-bottom: 1px dashed var(--hairline); }
+.rail-nav li:last-child { border-bottom: 0; }
+.rail-nav a { color: var(--muted); text-decoration: none; font-size: 12px; }
+.rail-nav a:hover { color: var(--ink); }
+.rail-numbers { list-style: none; margin: 0; padding: 0; }
+.rail-numbers li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font-size: 12px; }
+.rail-numbers .num { color: var(--ink); }
+.main-col { min-width: 0; }
+.report-intro { padding: 32px 0 8px 0; border-bottom: 1px dashed var(--hairline); margin-bottom: 0; }
+
+.kpi-band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 24px 0 8px 0;
+  border-top: 1px dashed var(--hairline);
+  border-bottom: 1px dashed var(--hairline);
+}
+.kpi { padding: 16px 16px 16px 0; margin-right: 16px; border-right: 1px dashed var(--hairline); border-top: 3px solid var(--accent); }
+.kpi:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.kpi-value {
+  display: block;
+  font-family: var(--serif);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.kpi-delta {
+  display: block;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: -2px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+.kpi-label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* KPI semantic top borders */
+.kpi:nth-child(1) { border-top-color: var(--froze); }
+.kpi:nth-child(2) { border-top-color: var(--proven); }
+.kpi:nth-child(3) { border-top-color: var(--changed); }
+.kpi:nth-child(4) { border-top-color: var(--unproven); }
+.kpi:nth-child(5) { border-top-color: var(--accent); }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #4A4A4F 20%, #4A4A4F 80%, transparent);
+  pointer-events: none;
+}
+.panel-flat {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.panel-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.panel-label .panel-label-right {
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+/* Shift panel layout */
+.shift-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.shift-card {
+  background: var(--panel-2);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.shift-card-title {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 4px 0;
+}
+.shift-card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 16px 0;
+}
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 54px 16px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--hairline);
+  font-size: 12px;
+  line-height: 18px;
+}
+.timeline-item:last-child { border-bottom: 0; }
+.t-time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 5px;
+  background: var(--unproven);
+}
+.t-dot.pine { background: var(--proven); }
+.t-dot.amber { background: var(--changed); }
+.t-dot.red { background: var(--froze); }
+.t-text { color: var(--ink); overflow-wrap: anywhere; }
+.t-fact { color: var(--muted); white-space: nowrap; text-align: right; }
+.card-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--hairline);
+}
+.chip {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--mono);
+}
+.chip-pine { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+.chip-amber { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.chip-red { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.chip-slate { color: var(--unproven); background: var(--unproven-bg); border-color: rgba(107,114,128,0.2); }
+
+/* Dial */
+.dial-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px 8px 8px;
+  min-width: 0;
+}
+.dial-kicker {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 12px 0;
+  text-align: center;
+}
+.dial-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+.dial-readout {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.dial-readout .dial-main {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.dial-readout .dial-before { color: var(--froze); }
+.dial-readout .dial-after { color: var(--proven); }
+
+.dial-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+.dial-legend .dial-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.dial-legend .dial-swatch {
+  width: 12px;
+  height: 4px;
+  border-radius: 2px;
+}
+.dial-legend .dial-swatch-before { background: var(--froze); }
+.dial-legend .dial-swatch-after { background: var(--proven); }
+
+/* Morning list */
+.morning-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+.morning-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--hairline);
+  font-size: 12px;
+  line-height: 18px;
+}
+.morning-item:last-child { border-bottom: 0; }
+.morning-item-file {
+  display: block;
+  color: var(--ink);
+  word-break: break-word;
+}
+.morning-item-reason { color: var(--muted); display: block; margin-top: 2px; }
+.morning-empty { color: var(--muted); font-size: 12px; line-height: 20px; margin: 0; }
+/* Case cards / report details */
+.status-line {
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+.status-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+}
+.status-badge.status-in_progress { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.status-badge.status-error { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.status-badge.status-permission { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.status-badge.status-empty, .status-badge.status-success { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+
+.case-list { list-style: none; margin: 0; padding: 0; }
+.case-row { padding: 16px 0; border-top: 1px dashed var(--hairline); }
+.case-row:first-child { border-top: 0; padding-top: 0; }
+.case-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.case-title { margin: 0; font-size: 15px; font-family: var(--mono); font-weight: 500; }
+.case-title code { font-size: 15px; font-weight: 700; font-family: var(--mono); }
+.case-meta { font-size: 12px; color: var(--muted); margin: 0 0 8px 0; }
+.case-detail { margin: 8px 0 0 0; max-width: 110ch; font-size: 17px; line-height: 1.65; font-family: var(--sans); }
+.case-detail dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 8px; }
+.case-detail dd { margin: 2px 0 0 0; }
+
+.regex-block {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  overflow-x: auto;
+}
+.regex-line {
+  display: block;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.regex-label { display: inline-block; min-width: 72px; color: var(--muted); font-size: 12px; }
+.regex-before { color: var(--ink); }
+.regex-after { color: var(--proven); }
+.regex-changed {
+  text-decoration: underline;
+  text-decoration-color: var(--changed);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.meter-wrap { margin: 16px 0; overflow-x: auto; }
+.meter-caption { font-size: 12px; color: var(--muted); margin: 8px 0 0 0; max-width: 110ch; font-family: var(--sans); }
+svg.freeze-meter, svg.growth-curve { display: block; width: 100%; height: auto; max-width: 100%; }
+
+.log-list { list-style: none; margin: 0; padding: 0; }
+.log-row {
+  display: grid;
+  grid-template-columns: 190px 110px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--hairline);
+  align-items: start;
+}
+.log-row:first-child { border-top: 0; padding-top: 0; }
+.log-time { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.log-body { min-width: 0; font-size: 14px; color: var(--ink); }
+.log-kind-wrap { min-width: 0; }
+.log-kind {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  margin-right: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 2px 6px;
+  display: inline-block;
+}
+.event-kind {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 2px 6px;
+  min-width: 72px;
+  text-align: center;
+  white-space: nowrap;
+}
+.log-row.is-resume .log-body { background: var(--changed-bg); padding: 4px 8px; border-radius: 2px; }
+.log-row.is-resume .event-kind { border-color: var(--changed); color: var(--changed); }
+
+.evidence-links { display: flex; gap: 8px 16px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.empty-state, .error-state, .permission-state { padding: 16px 0; max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+.empty-state p, .error-state p, .permission-state p { margin: 0 0 8px 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.command-block {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 12px 16px;
+  background: var(--code-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin: 8px 0;
+  color: var(--ink);
+}
+
+.numbers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.number-card { padding-top: 10px; border-top: 1px dashed var(--hairline); }
+.number-value { display: block; font-family: var(--serif); font-size: 40px; font-variant-numeric: tabular-nums; line-height: 1.1; margin-bottom: 6px; color: var(--ink); }
+.number-label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.footer { max-width: 1680px; padding: 24px 0 0 0; font-size: 12px; color: var(--muted); }
+.footer p { margin: 0 0 8px 0; max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px dashed var(--hairline); }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+td { color: var(--ink); }
+
+.tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.back-link { font-size: 12px; color: var(--muted); margin: 0 0 16px 0; }
+.prose { max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+.prose p { margin: 0 0 16px 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.prose ul { margin: 0 0 16px 0; padding-left: 20px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.prose li { margin-bottom: 8px; }
+
+/* Signals / verdicts */
+.signal { font-family: var(--mono); font-size: 12px; font-weight: 500; }
+.signal-froze { color: var(--froze); }
+.signal-proven { color: var(--proven); }
+.signal-changed { color: var(--changed); }
+.signal-unproven { color: var(--unproven); }
+.signal-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; }
+
+.case-card { padding: 24px 0; border-top: 1px dashed var(--hairline); }
+.case-card:first-of-type { border-top: 0; padding-top: 0; }
+.case-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.case-file { margin: 0; font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--ink); }
+.case-file .case-repo { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+.verdict { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border: 1px solid transparent; border-radius: 8px; white-space: nowrap; letter-spacing: 0.04em; }
+.verdict.needs-you { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.verdict.proven { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+.verdict.failed { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.verdict.unproven { color: var(--unproven); background: var(--unproven-bg); border-color: rgba(107,114,128,0.2); }
+.case-why { margin: 12px 0; padding: 10px 12px; background: var(--changed-bg); border-left: 3px solid var(--changed); font-size: 14px; color: var(--ink); font-family: var(--sans); border-radius: 0 8px 8px 0; }
+.case-why strong { color: var(--changed); }
+.example-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; padding: 0; list-style: none; }
+.example-chips li { margin: 0; }
+.example-chip { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 4px 8px; border: 1px solid var(--panel-border); border-radius: 8px; background: var(--code-bg); overflow-wrap: anywhere; color: var(--ink); }
+
+details.evidence { margin-top: 16px; }
+details.evidence summary { cursor: pointer; font-size: 12px; color: var(--muted); font-weight: 500; }
+details.evidence .evidence-body { margin-top: 8px; font-size: 12px; color: var(--muted); }
+details.evidence .evidence-body p { margin: 0 0 6px 0; }
+
+.meter-legend { font-size: 12px; color: var(--muted); margin: 0 0 8px 0; }
+
+.fact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; margin: 16px 0; }
+.fact { min-width: 0; }
+.fact-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+.fact-value { display: block; font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+.fact-value code, .fact-value .mono { font-size: 13px; }
+
+/* About page */
+.about-facts { list-style: none; margin: 0; padding: 0; }
+.about-fact { padding: 24px 0; border-top: 1px dashed var(--hairline); }
+.about-fact:first-child { border-top: 0; padding-top: 0; }
+.about-fact-stat { display: block; font-family: var(--serif); font-size: 28px; line-height: 1.25; color: var(--ink); margin-bottom: 10px; max-width: 1100px; }
+.about-fact-source { font-size: 12px; color: var(--muted); }
+.pipeline-diagram { margin: 24px 0; overflow: visible; }
+.pipeline-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; overflow: visible; }
+.pipeline-row .pipeline-arrow { display: none; }
+.pipeline-step { min-width: 0; border: 1px solid var(--panel-border); border-radius: 8px; padding: 14px; background: var(--panel); }
+.pipeline-step-name { display: block; font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.pipeline-step-desc { display: block; font-size: 12px; color: var(--muted); line-height: 1.7; }
+.pipeline-step-mark { display: inline-block; margin-top: 10px; font-size: 11px; font-family: var(--mono); color: var(--changed); border: 1px solid rgba(245,165,36,0.4); border-radius: 2px; padding: 2px 6px; }
+.pipeline-arrow { display: none; align-items: center; justify-content: center; padding: 0 8px; color: var(--muted); font-size: 18px; }
+.top-strip { max-width: none; padding: 10px 0 12px 0; border-bottom: 1px dashed var(--hairline); margin-bottom: 8px; }
+.top-strip p { margin: 0; font-size: 12px; color: var(--muted); max-width: 110ch; font-family: var(--sans); }
+
+/* Motion */
+@keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.reveal { animation: fade-in 500ms ease-out both; }
+.reveal-d1 { animation-delay: 80ms; }
+.reveal-d2 { animation-delay: 160ms; }
+.reveal-d3 { animation-delay: 240ms; }
+.reveal-d4 { animation-delay: 320ms; }
+
+@media (max-width: 1100px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .shift-grid { grid-template-columns: 1fr; }
+  .agent-tab-labels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .agent-tab-labels label { border-bottom: 1px solid var(--panel-border); }
+  .problem-grid { grid-template-columns: 1fr; gap: 20px; }
+  .report-layout { grid-template-columns: 1fr; gap: 0; }
+  .report-layout > .main-col { order: 1; }
+  .report-layout > .rail { order: 2; position: static; border-bottom: 1px dashed var(--hairline); padding-bottom: 16px; margin-bottom: 16px; }
+  .rail-block-meta { display: none; }
+  .kpi-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(2) { border-right: 0; }
+  .kpi:nth-child(1), .kpi:nth-child(2) { border-bottom: 1px dashed var(--hairline); }
+  .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agent-facts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .page { padding: 0 16px 48px 16px; }
+  .sheet-section { padding: 24px 16px; }
+  h1 { font-size: clamp(34px, 9vw, 72px); }
+  h2 { font-size: 34px; }
+  .hero { padding: 36px 16px 32px 16px; min-height: 0; }
+  .agent-tab-labels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .log-row { grid-template-columns: 1fr; gap: 4px; }
+  .log-time { white-space: normal; }
+  .case-card-head { flex-direction: column; align-items: flex-start; }
+  .kpi-value { font-size: 40px; }
+  .site-footer { flex-direction: column; align-items: flex-start; }
+  .masthead-top { flex-direction: column; align-items: flex-start; }
+  .nav { display: none; }
+  .header-right { width: 100%; }
+  .seg-btn { display: none; }
+  .seg-btn.seg-btn-filled { display: inline-flex; flex: 0 0 auto; width: auto; justify-content: center; min-width: 0; white-space: nowrap; }
+}
+
+@media (max-width: 700px) {
+  .timeline-item {
+    grid-template-columns: 48px 12px minmax(0,1fr);
+  }
+  .t-time { grid-row: 1; grid-column: 1; overflow-wrap: break-word; }
+  .t-dot { grid-row: 1; grid-column: 2; }
+  .t-text { grid-row: 1; grid-column: 3; overflow-wrap: break-word; }
+  .t-fact { grid-row: 2; grid-column: 3; text-align: left; white-space: normal; }
+  .log-row {
+    display: grid;
+    grid-template-columns: minmax(56px, 72px) minmax(0, 1fr);
+    gap: 2px 10px;
+    align-items: start;
+  }
+  .log-time {
+    grid-column: 1;
+    grid-row: 1;
+    white-space: nowrap;
+  }
+  .log-body {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .log-body .mono,
+  .log-body code,
+  .log-body .regex {
+    overflow-wrap: anywhere;
+  }
+  .log-kind-wrap {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    margin-top: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+  .reveal, .reveal-d1, .reveal-d2, .reveal-d3, .reveal-d4 { animation: none; opacity: 1; }
+  .status-dot { animation: none; opacity: 1; }
+  .marquee-track { animation: none; }
+  .marquee { display: none; }
+  .marquee-static { display: block; }
+}
+/* Agent pipeline strip (case page) */
+.pipeline-strip { border-bottom: 1px dashed var(--hairline); padding: 20px 0 24px; }
+.pipeline-strip-head { margin-bottom: 14px; }
+.pipeline-strip-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.pipeline-strip-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.pipeline-strip-step { border: 1px solid var(--panel-border); background: var(--panel); padding: 12px 10px; min-width: 0; }
+.pipeline-strip-agent { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.pipeline-strip-stepid { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.pipeline-strip-stepid code { font-size: 11px; }
+.pipeline-strip-status { margin: 10px 0 0; font-size: 12px; line-height: 1.4; display: flex; align-items: flex-start; gap: 6px; }
+.pipeline-strip-status-icon { font-family: var(--mono); flex: 0 0 auto; }
+.pipeline-strip-status-text { font-weight: 600; }
+.pipeline-status-done { border-color: color-mix(in srgb, var(--proven) 45%, var(--panel-border)); }
+.pipeline-status-done .pipeline-strip-status { color: var(--proven); }
+.pipeline-status-failed { border-color: color-mix(in srgb, var(--froze) 55%, var(--panel-border)); background: color-mix(in srgb, var(--froze) 8%, var(--panel)); }
+.pipeline-status-failed .pipeline-strip-status { color: var(--froze); }
+.pipeline-status-skipped { border-color: color-mix(in srgb, var(--changed) 45%, var(--panel-border)); }
+.pipeline-status-skipped .pipeline-strip-status { color: var(--changed); }
+.pipeline-status-not-reached { border-color: var(--panel-border); }
+.pipeline-status-not-reached .pipeline-strip-status { color: var(--unproven); }
+.night-label { display: inline-block; margin-left: 8px; font-size: 11px; font-family: var(--mono); color: var(--muted); border: 1px solid var(--hairline); padding: 2px 6px; vertical-align: middle; font-weight: 400; }
+@media (max-width: 1100px) {
+  .pipeline-strip-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .pipeline-strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .timeline-item {
+    grid-template-columns: 48px 12px minmax(0,1fr);
+  }
+  .t-time { grid-row: 1; grid-column: 1; overflow-wrap: break-word; }
+  .t-dot { grid-row: 1; grid-column: 2; }
+  .t-text { grid-row: 1; grid-column: 3; overflow-wrap: break-word; }
+  .t-fact { grid-row: 2; grid-column: 3; text-align: left; white-space: normal; }
+}
+
+.reason-full summary { cursor: pointer; color: var(--accent); }
+.reason-full pre { white-space: pre-wrap; word-break: break-word; font-size: 0.85em; background: var(--panel-2); padding: 12px; border-radius: 6px; }
+
+.log-line { white-space: pre-wrap; word-break: break-word; padding: 2px 0; border-bottom: 1px solid rgba(28,34,48,0.04); font-family: var(--mono, ui-monospace, monospace); font-size: 12px; line-height: 1.5; }
+.log-controls { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.log-controls input[type="text"] { background: transparent; color: inherit; border: 1px solid var(--hairline, #444); padding: 6px 10px; border-radius: 4px; min-width: 220px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page sheet frame-top">
+<main id="main">
+  <header class="masthead sheet-section" style="padding-top:0;padding-bottom:0;">
+    <div class="masthead-top">
+      <p class="brand"><a href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Backtrack</a></p>
+      <nav class="nav" aria-label="Site">
+        <a href="../../index.html">Latest night</a>
+        <a href="../index.html">Archive</a>
+        <a href="../../tirion-omega.html">Tirion and Omega</a>
+        <a href="../../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <div class="sheet-section">
+    <p class="kicker">Night log</p>
+    <h1>2026-12-23</h1>
+    <p class="lede">Raw <code>night.log</code> for this night. Use the filter to narrow by text or event marker.</p>
+    <p style="color:var(--muted);">Hash-chain status: <span class="mono">ok (0 chained lines, 7 unchained)</span></p>
+    <p style="color:var(--muted);"><a href="2026-12-23.html">Back to night report</a></p>
+  </div>
+  <div class="sheet-section">
+    <div class="log-controls">
+      <label for="log-filter" style="color:var(--muted);">Filter:</label>
+      <input id="log-filter" type="text" placeholder="type to filter lines" aria-label="Filter log lines">
+      <button type="button" class="chip log-chip" data-chip="NIGHT_START">NIGHT_START</button>
+      <button type="button" class="chip log-chip" data-chip="FIX_FAILED">FIX_FAILED</button>
+      <button type="button" class="chip log-chip" data-chip="PR_READY">PR_READY</button>
+      <button type="button" class="chip log-chip" data-chip="RESUMED">RESUMED</button>
+      <button type="button" class="chip log-chip" data-chip="REFIX">REFIX</button>
+      <button type="button" class="chip log-chip" data-chip="MODEL_SWITCH">MODEL_SWITCH</button>
+      <button type="button" class="chip log-chip" data-chip="NIGHT_END">NIGHT_END</button>
+      <button type="button" class="chip" id="log-clear">Clear</button>
+    </div>
+    <p id="log-filter-status" style="color:var(--muted); margin-bottom:12px;">Showing all lines.</p>
+    <div class="log-view" aria-label="Night log lines">
+<div class="log-line" data-line="2026-12-23t11:59:51.157z night_start night=2026-12-23 dryrun=false">2026-12-23T11:59:51.157Z NIGHT_START night=2026-12-23 dryRun=false</div>
+<div class="log-line" data-line="2026-12-23t12:00:54.186z target_ready repo=nishantsingh0101/backtrack path=d:\backtrack-targets\backtrack-self branch=main">2026-12-23T12:00:54.186Z TARGET_READY repo=nishantsingh0101/backtrack path=D:\backtrack-targets\backtrack-self branch=main</div>
+<div class="log-line" data-line="2026-12-23t12:00:59.003z worktree_deps case=a6f781f734b9 linked=node_modules">2026-12-23T12:00:59.003Z WORKTREE_DEPS case=a6f781f734b9 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t12:00:59.003z worktree_ready case=a6f781f734b9 path=d:\backtrack-targets\.worktrees\backtrack\a6f781f734b9">2026-12-23T12:00:59.003Z WORKTREE_READY case=a6f781f734b9 path=D:\backtrack-targets\.worktrees\backtrack\a6f781f734b9</div>
+<div class="log-line" data-line="2026-12-23t12:31:06.498z fix_failed case=a6f781f734b9 attempts=2 reason=tirion did not produce a fix (timeout)">2026-12-23T12:31:06.498Z FIX_FAILED case=a6f781f734b9 attempts=2 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-23t12:31:06.633z worktree_removed case=a6f781f734b9 path=d:\backtrack-targets\.worktrees\backtrack\a6f781f734b9">2026-12-23T12:31:06.633Z WORKTREE_REMOVED case=a6f781f734b9 path=D:\backtrack-targets\.worktrees\backtrack\a6f781f734b9</div>
+<div class="log-line" data-line="2026-12-23t12:31:11.322z worktree_deps case=da24b398d13b linked=node_modules">2026-12-23T12:31:11.322Z WORKTREE_DEPS case=da24b398d13b linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t12:43:55.163z witness_start case=da24b398d13b">2026-12-23T12:43:55.163Z WITNESS_START case=da24b398d13b</div>
+<div class="log-line" data-line="2026-12-23t12:44:19.991z worktree_removed case=da24b398d13b path=d:\backtrack-targets\.worktrees\backtrack\da24b398d13b">2026-12-23T12:44:19.991Z WORKTREE_REMOVED case=da24b398d13b path=D:\backtrack-targets\.worktrees\backtrack\da24b398d13b</div>
+<div class="log-line" data-line="2026-12-23t12:44:31.038z worktree_deps case=3fe91c408996 linked=node_modules">2026-12-23T12:44:31.038Z WORKTREE_DEPS case=3fe91c408996 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t12:44:31.039z worktree_ready case=3fe91c408996 path=d:\backtrack-targets\.worktrees\backtrack\3fe91c408996">2026-12-23T12:44:31.039Z WORKTREE_READY case=3fe91c408996 path=D:\backtrack-targets\.worktrees\backtrack\3fe91c408996</div>
+<div class="log-line" data-line="2026-12-23t13:05:06.851z fix_failed case=3fe91c408996 attempts=2 reason=tirion did not produce a fix (timeout)">2026-12-23T13:05:06.851Z FIX_FAILED case=3fe91c408996 attempts=2 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-23t13:05:06.962z worktree_removed case=3fe91c408996 path=d:\backtrack-targets\.worktrees\backtrack\3fe91c408996">2026-12-23T13:05:06.962Z WORKTREE_REMOVED case=3fe91c408996 path=D:\backtrack-targets\.worktrees\backtrack\3fe91c408996</div>
+<div class="log-line" data-line="2026-12-23t13:05:11.908z worktree_deps case=b3a7b95ccdb6 linked=node_modules">2026-12-23T13:05:11.908Z WORKTREE_DEPS case=b3a7b95ccdb6 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t13:05:11.909z worktree_ready case=b3a7b95ccdb6 path=d:\backtrack-targets\.worktrees\backtrack\b3a7b95ccdb6">2026-12-23T13:05:11.909Z WORKTREE_READY case=b3a7b95ccdb6 path=D:\backtrack-targets\.worktrees\backtrack\b3a7b95ccdb6</div>
+<div class="log-line" data-line="2026-12-23t13:32:23.482z witness_start case=b3a7b95ccdb6">2026-12-23T13:32:23.482Z WITNESS_START case=b3a7b95ccdb6</div>
+<div class="log-line" data-line="2026-12-23t13:32:51.016z worktree_removed case=b3a7b95ccdb6 path=d:\backtrack-targets\.worktrees\backtrack\b3a7b95ccdb6">2026-12-23T13:32:51.016Z WORKTREE_REMOVED case=b3a7b95ccdb6 path=D:\backtrack-targets\.worktrees\backtrack\b3a7b95ccdb6</div>
+<div class="log-line" data-line="2026-12-23t13:32:53.600z worktree_deps case=9c762ab0eee0 linked=node_modules">2026-12-23T13:32:53.600Z WORKTREE_DEPS case=9c762ab0eee0 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t13:32:53.600z worktree_ready case=9c762ab0eee0 path=d:\backtrack-targets\.worktrees\backtrack\9c762ab0eee0">2026-12-23T13:32:53.600Z WORKTREE_READY case=9c762ab0eee0 path=D:\backtrack-targets\.worktrees\backtrack\9c762ab0eee0</div>
+<div class="log-line" data-line="2026-12-23t13:44:26.352z fix_failed case=9c762ab0eee0 attempts=2 reason=tirion did not produce a fix (tirion made no detectable file changes)">2026-12-23T13:44:26.352Z FIX_FAILED case=9c762ab0eee0 attempts=2 reason=Tirion did not produce a fix (Tirion made no detectable file changes)</div>
+<div class="log-line" data-line="2026-12-23t13:44:26.458z worktree_removed case=9c762ab0eee0 path=d:\backtrack-targets\.worktrees\backtrack\9c762ab0eee0">2026-12-23T13:44:26.458Z WORKTREE_REMOVED case=9c762ab0eee0 path=D:\backtrack-targets\.worktrees\backtrack\9c762ab0eee0</div>
+<div class="log-line" data-line="2026-12-23t13:44:28.847z worktree_deps case=eb72f942f31b linked=node_modules">2026-12-23T13:44:28.847Z WORKTREE_DEPS case=eb72f942f31b linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t13:44:28.848z worktree_ready case=eb72f942f31b path=d:\backtrack-targets\.worktrees\backtrack\eb72f942f31b">2026-12-23T13:44:28.848Z WORKTREE_READY case=eb72f942f31b path=D:\backtrack-targets\.worktrees\backtrack\eb72f942f31b</div>
+<div class="log-line" data-line="2026-12-23t13:49:03.113z fix_failed case=eb72f942f31b attempts=2 reason=tirion did not produce a fix (t tirion: incomplete after 2m 43s, 31 tool calls, 5 failed, 3 files, gemini-2.5-flash, 614,597 input and 2,253 output tokens, $0.06, session sess_040e75d997303824 warning: stopped early because the mo)">2026-12-23T13:49:03.113Z FIX_FAILED case=eb72f942f31b attempts=2 reason=Tirion did not produce a fix (t tirion: incomplete after 2m 43s, 31 tool calls, 5 failed, 3 files, gemini-2.5-flash, 614,597 input and 2,253 output tokens, $0.06, session sess_040e75d997303824 warning: stopped early because the mo)</div>
+<div class="log-line" data-line="2026-12-23t13:49:03.218z worktree_removed case=eb72f942f31b path=d:\backtrack-targets\.worktrees\backtrack\eb72f942f31b">2026-12-23T13:49:03.218Z WORKTREE_REMOVED case=eb72f942f31b path=D:\backtrack-targets\.worktrees\backtrack\eb72f942f31b</div>
+<div class="log-line" data-line="2026-12-23t13:49:10.509z worktree_deps case=805369881faa linked=node_modules">2026-12-23T13:49:10.509Z WORKTREE_DEPS case=805369881faa linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t13:49:10.509z worktree_ready case=805369881faa path=d:\backtrack-targets\.worktrees\backtrack\805369881faa">2026-12-23T13:49:10.509Z WORKTREE_READY case=805369881faa path=D:\backtrack-targets\.worktrees\backtrack\805369881faa</div>
+<div class="log-line" data-line="2026-12-23t13:57:48.931z fix_failed case=805369881faa attempts=2 reason=tirion did not produce a fix (n tirion: incomplete after 5m 16s, 33 tool calls, 8 failed, 3 files, gemini-2.5-flash, 818,830 input and 1,757 output tokens, $0.07, session sess_3a9dc740a5bdef55 warning: stopped early because the mo)">2026-12-23T13:57:48.931Z FIX_FAILED case=805369881faa attempts=2 reason=Tirion did not produce a fix (n tirion: incomplete after 5m 16s, 33 tool calls, 8 failed, 3 files, gemini-2.5-flash, 818,830 input and 1,757 output tokens, $0.07, session sess_3a9dc740a5bdef55 warning: stopped early because the mo)</div>
+<div class="log-line" data-line="2026-12-23t13:57:49.048z worktree_removed case=805369881faa path=d:\backtrack-targets\.worktrees\backtrack\805369881faa">2026-12-23T13:57:49.048Z WORKTREE_REMOVED case=805369881faa path=D:\backtrack-targets\.worktrees\backtrack\805369881faa</div>
+<div class="log-line" data-line="2026-12-23t13:57:55.538z worktree_deps case=2b045b49022c linked=node_modules">2026-12-23T13:57:55.538Z WORKTREE_DEPS case=2b045b49022c linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t13:57:55.538z worktree_ready case=2b045b49022c path=d:\backtrack-targets\.worktrees\backtrack\2b045b49022c">2026-12-23T13:57:55.538Z WORKTREE_READY case=2b045b49022c path=D:\backtrack-targets\.worktrees\backtrack\2b045b49022c</div>
+<div class="log-line" data-line="2026-12-23t13:59:14.660z witness_start case=2b045b49022c">2026-12-23T13:59:14.660Z WITNESS_START case=2b045b49022c</div>
+<div class="log-line" data-line="2026-12-23t14:33:58.699z night_start night=2026-12-23 dryrun=false">2026-12-23T14:33:58.699Z NIGHT_START night=2026-12-23 dryRun=false</div>
+<div class="log-line" data-line="2026-12-23t14:35:16.309z target_ready repo=nishantsingh0101/backtrack path=d:\backtrack-targets\backtrack-self branch=main">2026-12-23T14:35:16.309Z TARGET_READY repo=nishantsingh0101/backtrack path=D:\backtrack-targets\backtrack-self branch=main</div>
+<div class="log-line" data-line="2026-12-23t14:35:22.006z worktree_deps case=1d22cd784aeb linked=node_modules">2026-12-23T14:35:22.006Z WORKTREE_DEPS case=1d22cd784aeb linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t14:35:22.006z worktree_ready case=1d22cd784aeb path=d:\backtrack-targets\.worktrees\backtrack\1d22cd784aeb">2026-12-23T14:35:22.006Z WORKTREE_READY case=1d22cd784aeb path=D:\backtrack-targets\.worktrees\backtrack\1d22cd784aeb</div>
+<div class="log-line" data-line="2026-12-23t14:44:43.207z fix_failed case=1d22cd784aeb attempts=2 reason=tirion did not produce a fix (tirion touched disallowed files: src/fixer/tirion.ts, src/run/night.test.ts)">2026-12-23T14:44:43.207Z FIX_FAILED case=1d22cd784aeb attempts=2 reason=Tirion did not produce a fix (Tirion touched disallowed files: src/fixer/tirion.ts, src/run/night.test.ts)</div>
+<div class="log-line" data-line="2026-12-23t14:44:43.410z worktree_removed case=1d22cd784aeb path=d:\backtrack-targets\.worktrees\backtrack\1d22cd784aeb">2026-12-23T14:44:43.410Z WORKTREE_REMOVED case=1d22cd784aeb path=D:\backtrack-targets\.worktrees\backtrack\1d22cd784aeb</div>
+<div class="log-line" data-line="2026-12-23t14:45:01.461z worktree_deps case=7373b9586f05 linked=node_modules">2026-12-23T14:45:01.461Z WORKTREE_DEPS case=7373b9586f05 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t14:45:01.461z worktree_ready case=7373b9586f05 path=d:\backtrack-targets\.worktrees\backtrack\7373b9586f05">2026-12-23T14:45:01.461Z WORKTREE_READY case=7373b9586f05 path=D:\backtrack-targets\.worktrees\backtrack\7373b9586f05</div>
+<div class="log-line" data-line="2026-12-23t14:54:33.454z fix_failed case=7373b9586f05 attempts=2 reason=tirion did not produce a fix (irion: incomplete after 6m 01s, 35 tool calls, 11 failed, 3 files, gemini-2.5-flash, 1,007,876 input and 2,660 output tokens, $0.08, session sess_784bf280dac4442b warning: stopped early because the mo)">2026-12-23T14:54:33.454Z FIX_FAILED case=7373b9586f05 attempts=2 reason=Tirion did not produce a fix (irion: incomplete after 6m 01s, 35 tool calls, 11 failed, 3 files, gemini-2.5-flash, 1,007,876 input and 2,660 output tokens, $0.08, session sess_784bf280dac4442b warning: stopped early because the mo)</div>
+<div class="log-line" data-line="2026-12-23t14:54:33.588z worktree_removed case=7373b9586f05 path=d:\backtrack-targets\.worktrees\backtrack\7373b9586f05">2026-12-23T14:54:33.588Z WORKTREE_REMOVED case=7373b9586f05 path=D:\backtrack-targets\.worktrees\backtrack\7373b9586f05</div>
+<div class="log-line" data-line="2026-12-23t14:54:38.465z worktree_deps case=691ee2b2d8c2 linked=node_modules">2026-12-23T14:54:38.465Z WORKTREE_DEPS case=691ee2b2d8c2 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t14:54:38.465z worktree_ready case=691ee2b2d8c2 path=d:\backtrack-targets\.worktrees\backtrack\691ee2b2d8c2">2026-12-23T14:54:38.465Z WORKTREE_READY case=691ee2b2d8c2 path=D:\backtrack-targets\.worktrees\backtrack\691ee2b2d8c2</div>
+<div class="log-line" data-line="2026-12-23t15:07:34.280z fix_failed case=691ee2b2d8c2 attempts=2 reason=tirion did not produce a fix (iption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 16h52m27.23796813s. · wait for google&#39;s daily reset or ask goog)">2026-12-23T15:07:34.280Z FIX_FAILED case=691ee2b2d8c2 attempts=2 reason=Tirion did not produce a fix (iption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h52m27.23796813s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-23t15:07:34.503z worktree_removed case=691ee2b2d8c2 path=d:\backtrack-targets\.worktrees\backtrack\691ee2b2d8c2">2026-12-23T15:07:34.503Z WORKTREE_REMOVED case=691ee2b2d8c2 path=D:\backtrack-targets\.worktrees\backtrack\691ee2b2d8c2</div>
+<div class="log-line" data-line="2026-12-23t15:07:34.547z resumed case=a6f781f734b9 at step=prosecute skipped=6">2026-12-23T15:07:34.547Z RESUMED case=a6f781f734b9 at step=prosecute skipped=6</div>
+<div class="log-line" data-line="2026-12-23t15:07:34.594z resumed case=da24b398d13b at step=prosecute skipped=6">2026-12-23T15:07:34.594Z RESUMED case=da24b398d13b at step=prosecute skipped=6</div>
+<div class="log-line" data-line="2026-12-23t15:07:40.412z worktree_deps case=073a255b51e7 linked=node_modules">2026-12-23T15:07:40.412Z WORKTREE_DEPS case=073a255b51e7 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t15:07:40.412z worktree_ready case=073a255b51e7 path=d:\backtrack-targets\.worktrees\backtrack\073a255b51e7">2026-12-23T15:07:40.412Z WORKTREE_READY case=073a255b51e7 path=D:\backtrack-targets\.worktrees\backtrack\073a255b51e7</div>
+<div class="log-line" data-line="2026-12-23t15:08:03.580z fix_failed case=073a255b51e7 attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 16h51m57.704783489s. · wait for google&#39;s daily reset or ask goog)">2026-12-23T15:08:03.580Z FIX_FAILED case=073a255b51e7 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m57.704783489s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-23t15:08:03.730z worktree_removed case=073a255b51e7 path=d:\backtrack-targets\.worktrees\backtrack\073a255b51e7">2026-12-23T15:08:03.730Z WORKTREE_REMOVED case=073a255b51e7 path=D:\backtrack-targets\.worktrees\backtrack\073a255b51e7</div>
+<div class="log-line" data-line="2026-12-23t15:08:03.744z resumed case=3fe91c408996 at step=prosecute skipped=6">2026-12-23T15:08:03.744Z RESUMED case=3fe91c408996 at step=prosecute skipped=6</div>
+<div class="log-line" data-line="2026-12-23t15:08:03.756z resumed case=9c762ab0eee0 at step=prosecute skipped=6">2026-12-23T15:08:03.756Z RESUMED case=9c762ab0eee0 at step=prosecute skipped=6</div>
+<div class="log-line" data-line="2026-12-23t15:08:03.768z resumed case=eb72f942f31b at step=prosecute skipped=6">2026-12-23T15:08:03.768Z RESUMED case=eb72f942f31b at step=prosecute skipped=6</div>
+<div class="log-line" data-line="2026-12-23t15:08:11.752z worktree_deps case=31b7b6519038 linked=node_modules">2026-12-23T15:08:11.752Z WORKTREE_DEPS case=31b7b6519038 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t15:08:11.752z worktree_ready case=31b7b6519038 path=d:\backtrack-targets\.worktrees\backtrack\31b7b6519038">2026-12-23T15:08:11.752Z WORKTREE_READY case=31b7b6519038 path=D:\backtrack-targets\.worktrees\backtrack\31b7b6519038</div>
+<div class="log-line" data-line="2026-12-23t15:08:38.719z fix_failed case=31b7b6519038 attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 16h51m37.357453852s. · wait for google&#39;s daily reset or ask goog)">2026-12-23T15:08:38.719Z FIX_FAILED case=31b7b6519038 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m37.357453852s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-23t15:08:38.852z worktree_removed case=31b7b6519038 path=d:\backtrack-targets\.worktrees\backtrack\31b7b6519038">2026-12-23T15:08:38.852Z WORKTREE_REMOVED case=31b7b6519038 path=D:\backtrack-targets\.worktrees\backtrack\31b7b6519038</div>
+<div class="log-line" data-line="2026-12-23t15:08:45.833z worktree_deps case=1455680d2ed1 linked=node_modules">2026-12-23T15:08:45.833Z WORKTREE_DEPS case=1455680d2ed1 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t15:08:45.833z worktree_ready case=1455680d2ed1 path=d:\backtrack-targets\.worktrees\backtrack\1455680d2ed1">2026-12-23T15:08:45.833Z WORKTREE_READY case=1455680d2ed1 path=D:\backtrack-targets\.worktrees\backtrack\1455680d2ed1</div>
+<div class="log-line" data-line="2026-12-23t15:08:56.959z fix_failed case=1455680d2ed1 attempts=2 reason=tirion did not produce a fix (ription: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 16h51m4.36118043s. · wait for google&#39;s daily reset or ask goog)">2026-12-23T15:08:56.959Z FIX_FAILED case=1455680d2ed1 attempts=2 reason=Tirion did not produce a fix (ription: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h51m4.36118043s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-23t15:08:57.131z worktree_removed case=1455680d2ed1 path=d:\backtrack-targets\.worktrees\backtrack\1455680d2ed1">2026-12-23T15:08:57.131Z WORKTREE_REMOVED case=1455680d2ed1 path=D:\backtrack-targets\.worktrees\backtrack\1455680d2ed1</div>
+<div class="log-line" data-line="2026-12-23t15:09:08.003z worktree_deps case=f0d2646eefda linked=node_modules">2026-12-23T15:09:08.003Z WORKTREE_DEPS case=f0d2646eefda linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t15:09:08.003z worktree_ready case=f0d2646eefda path=d:\backtrack-targets\.worktrees\backtrack\f0d2646eefda">2026-12-23T15:09:08.003Z WORKTREE_READY case=f0d2646eefda path=D:\backtrack-targets\.worktrees\backtrack\f0d2646eefda</div>
+<div class="log-line" data-line="2026-12-23t15:09:23.935z fix_failed case=f0d2646eefda attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 16h50m37.687970216s. · wait for google&#39;s daily reset or ask goog)">2026-12-23T15:09:23.935Z FIX_FAILED case=f0d2646eefda attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h50m37.687970216s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-23t15:09:24.096z worktree_removed case=f0d2646eefda path=d:\backtrack-targets\.worktrees\backtrack\f0d2646eefda">2026-12-23T15:09:24.096Z WORKTREE_REMOVED case=f0d2646eefda path=D:\backtrack-targets\.worktrees\backtrack\f0d2646eefda</div>
+<div class="log-line" data-line="2026-12-23t15:09:40.208z worktree_deps case=54b7f82048e4 linked=node_modules">2026-12-23T15:09:40.208Z WORKTREE_DEPS case=54b7f82048e4 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t15:09:40.208z worktree_ready case=54b7f82048e4 path=d:\backtrack-targets\.worktrees\backtrack\54b7f82048e4">2026-12-23T15:09:40.208Z WORKTREE_READY case=54b7f82048e4 path=D:\backtrack-targets\.worktrees\backtrack\54b7f82048e4</div>
+<div class="log-line" data-line="2026-12-23t15:09:49.102z fix_failed case=54b7f82048e4 attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 16h50m12.170727852s. · wait for google&#39;s daily reset or ask goog)">2026-12-23T15:09:49.102Z FIX_FAILED case=54b7f82048e4 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h50m12.170727852s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-23t15:09:49.242z worktree_removed case=54b7f82048e4 path=d:\backtrack-targets\.worktrees\backtrack\54b7f82048e4">2026-12-23T15:09:49.242Z WORKTREE_REMOVED case=54b7f82048e4 path=D:\backtrack-targets\.worktrees\backtrack\54b7f82048e4</div>
+<div class="log-line" data-line="2026-12-23t15:10:00.570z worktree_deps case=c84c87e25af2 linked=node_modules">2026-12-23T15:10:00.570Z WORKTREE_DEPS case=c84c87e25af2 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t15:10:00.570z worktree_ready case=c84c87e25af2 path=d:\backtrack-targets\.worktrees\backtrack\c84c87e25af2">2026-12-23T15:10:00.570Z WORKTREE_READY case=c84c87e25af2 path=D:\backtrack-targets\.worktrees\backtrack\c84c87e25af2</div>
+<div class="log-line" data-line="2026-12-23t15:10:09.986z fix_failed case=c84c87e25af2 attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 16h49m51.348722359s. · wait for google&#39;s daily reset or ask goog)">2026-12-23T15:10:09.986Z FIX_FAILED case=c84c87e25af2 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h49m51.348722359s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-23t15:10:10.103z worktree_removed case=c84c87e25af2 path=d:\backtrack-targets\.worktrees\backtrack\c84c87e25af2">2026-12-23T15:10:10.103Z WORKTREE_REMOVED case=c84c87e25af2 path=D:\backtrack-targets\.worktrees\backtrack\c84c87e25af2</div>
+<div class="log-line" data-line="2026-12-23t15:10:27.507z worktree_deps case=cbac7ab12da6 linked=node_modules">2026-12-23T15:10:27.507Z WORKTREE_DEPS case=cbac7ab12da6 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t15:10:27.507z worktree_ready case=cbac7ab12da6 path=d:\backtrack-targets\.worktrees\backtrack\cbac7ab12da6">2026-12-23T15:10:27.507Z WORKTREE_READY case=cbac7ab12da6 path=D:\backtrack-targets\.worktrees\backtrack\cbac7ab12da6</div>
+<div class="log-line" data-line="2026-12-23t15:14:24.320z witness_start case=cbac7ab12da6">2026-12-23T15:14:24.320Z WITNESS_START case=cbac7ab12da6</div>
+<div class="log-line" data-line="2026-12-23t15:15:32.594z worktree_removed case=cbac7ab12da6 path=d:\backtrack-targets\.worktrees\backtrack\cbac7ab12da6">2026-12-23T15:15:32.594Z WORKTREE_REMOVED case=cbac7ab12da6 path=D:\backtrack-targets\.worktrees\backtrack\cbac7ab12da6</div>
+<div class="log-line" data-line="2026-12-23t15:15:35.475z worktree_deps case=8a4c8b81d282 linked=node_modules">2026-12-23T15:15:35.475Z WORKTREE_DEPS case=8a4c8b81d282 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t15:15:35.475z worktree_ready case=8a4c8b81d282 path=d:\backtrack-targets\.worktrees\backtrack\8a4c8b81d282">2026-12-23T15:15:35.475Z WORKTREE_READY case=8a4c8b81d282 path=D:\backtrack-targets\.worktrees\backtrack\8a4c8b81d282</div>
+<div class="log-line" data-line="2026-12-23t15:28:08.948z fix_failed case=8a4c8b81d282 attempts=2 reason=tirion did not produce a fix (ion: incomplete after 2m 50s, 11 tool calls, 5 failed, 2 files, cheaperinference/glyph-cluster, 187,731 input and 4,168 output tokens, $0.00, session sess_3bfd90a201ecb05e warning: stopped early becau)">2026-12-23T15:28:08.948Z FIX_FAILED case=8a4c8b81d282 attempts=2 reason=Tirion did not produce a fix (ion: incomplete after 2m 50s, 11 tool calls, 5 failed, 2 files, cheaperinference/glyph-cluster, 187,731 input and 4,168 output tokens, $0.00, session sess_3bfd90a201ecb05e warning: stopped early becau)</div>
+<div class="log-line" data-line="2026-12-23t15:28:09.257z worktree_removed case=8a4c8b81d282 path=d:\backtrack-targets\.worktrees\backtrack\8a4c8b81d282">2026-12-23T15:28:09.257Z WORKTREE_REMOVED case=8a4c8b81d282 path=D:\backtrack-targets\.worktrees\backtrack\8a4c8b81d282</div>
+<div class="log-line" data-line="2026-12-23t15:28:20.466z worktree_deps case=5f7771e0d8c2 linked=node_modules">2026-12-23T15:28:20.466Z WORKTREE_DEPS case=5f7771e0d8c2 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t15:28:20.466z worktree_ready case=5f7771e0d8c2 path=d:\backtrack-targets\.worktrees\backtrack\5f7771e0d8c2">2026-12-23T15:28:20.466Z WORKTREE_READY case=5f7771e0d8c2 path=D:\backtrack-targets\.worktrees\backtrack\5f7771e0d8c2</div>
+<div class="log-line" data-line="2026-12-23t15:32:42.810z witness_start case=5f7771e0d8c2">2026-12-23T15:32:42.810Z WITNESS_START case=5f7771e0d8c2</div>
+<div class="log-line" data-line="2026-12-23t15:33:32.983z worktree_removed case=5f7771e0d8c2 path=d:\backtrack-targets\.worktrees\backtrack\5f7771e0d8c2">2026-12-23T15:33:32.983Z WORKTREE_REMOVED case=5f7771e0d8c2 path=D:\backtrack-targets\.worktrees\backtrack\5f7771e0d8c2</div>
+<div class="log-line" data-line="2026-12-23t15:33:36.094z worktree_deps case=14daba85515c linked=node_modules">2026-12-23T15:33:36.094Z WORKTREE_DEPS case=14daba85515c linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t15:33:36.094z worktree_ready case=14daba85515c path=d:\backtrack-targets\.worktrees\backtrack\14daba85515c">2026-12-23T15:33:36.094Z WORKTREE_READY case=14daba85515c path=D:\backtrack-targets\.worktrees\backtrack\14daba85515c</div>
+<div class="log-line" data-line="2026-12-23t15:44:16.543z witness_start case=14daba85515c">2026-12-23T15:44:16.543Z WITNESS_START case=14daba85515c</div>
+<div class="log-line" data-line="2026-12-23t15:45:09.853z pr_ready case=14daba85515c pr=2 url=https://github.com/nishantsingh0101/backtrack/pull/2">2026-12-23T15:45:09.853Z PR_READY case=14daba85515c pr=2 url=https://github.com/nishantsingh0101/backtrack/pull/2</div>
+<div class="log-line" data-line="2026-12-23t15:45:55.506z case_failed case=14daba85515c error=gh pr edit label failed: &#39;needs-human&#39; not found">2026-12-23T15:45:55.506Z CASE_FAILED case=14daba85515c error=gh pr edit label failed: &#39;needs-human&#39; not found</div>
+<div class="log-line" data-line="2026-12-23t15:45:55.690z worktree_removed case=14daba85515c path=d:\backtrack-targets\.worktrees\backtrack\14daba85515c">2026-12-23T15:45:55.690Z WORKTREE_REMOVED case=14daba85515c path=D:\backtrack-targets\.worktrees\backtrack\14daba85515c</div>
+<div class="log-line" data-line="2026-12-23t15:46:06.610z worktree_deps case=9ed2fded94a1 linked=node_modules">2026-12-23T15:46:06.610Z WORKTREE_DEPS case=9ed2fded94a1 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t15:46:06.610z worktree_ready case=9ed2fded94a1 path=d:\backtrack-targets\.worktrees\backtrack\9ed2fded94a1">2026-12-23T15:46:06.610Z WORKTREE_READY case=9ed2fded94a1 path=D:\backtrack-targets\.worktrees\backtrack\9ed2fded94a1</div>
+<div class="log-line" data-line="2026-12-23t16:16:21.145z fix_failed case=9ed2fded94a1 attempts=2 reason=tirion did not produce a fix (tirion did not change the flagged regex)">2026-12-23T16:16:21.145Z FIX_FAILED case=9ed2fded94a1 attempts=2 reason=Tirion did not produce a fix (Tirion did not change the flagged regex)</div>
+<div class="log-line" data-line="2026-12-23t16:16:21.278z worktree_removed case=9ed2fded94a1 path=d:\backtrack-targets\.worktrees\backtrack\9ed2fded94a1">2026-12-23T16:16:21.278Z WORKTREE_REMOVED case=9ed2fded94a1 path=D:\backtrack-targets\.worktrees\backtrack\9ed2fded94a1</div>
+<div class="log-line" data-line="2026-12-23t16:16:31.736z worktree_deps case=a16ddde5bdca linked=node_modules">2026-12-23T16:16:31.736Z WORKTREE_DEPS case=a16ddde5bdca linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t16:16:31.736z worktree_ready case=a16ddde5bdca path=d:\backtrack-targets\.worktrees\backtrack\a16ddde5bdca">2026-12-23T16:16:31.736Z WORKTREE_READY case=a16ddde5bdca path=D:\backtrack-targets\.worktrees\backtrack\a16ddde5bdca</div>
+<div class="log-line" data-line="2026-12-23t16:41:07.558z fix_failed case=a16ddde5bdca attempts=2 reason=tirion did not produce a fix (timeout)">2026-12-23T16:41:07.558Z FIX_FAILED case=a16ddde5bdca attempts=2 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-23t16:41:07.704z worktree_removed case=a16ddde5bdca path=d:\backtrack-targets\.worktrees\backtrack\a16ddde5bdca">2026-12-23T16:41:07.704Z WORKTREE_REMOVED case=a16ddde5bdca path=D:\backtrack-targets\.worktrees\backtrack\a16ddde5bdca</div>
+<div class="log-line" data-line="2026-12-23t16:41:18.128z worktree_deps case=12f0f2b62370 linked=node_modules">2026-12-23T16:41:18.128Z WORKTREE_DEPS case=12f0f2b62370 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t16:41:18.128z worktree_ready case=12f0f2b62370 path=d:\backtrack-targets\.worktrees\backtrack\12f0f2b62370">2026-12-23T16:41:18.128Z WORKTREE_READY case=12f0f2b62370 path=D:\backtrack-targets\.worktrees\backtrack\12f0f2b62370</div>
+<div class="log-line" data-line="2026-12-23t17:00:40.946z fix_failed case=12f0f2b62370 attempts=2 reason=tirion did not produce a fix (luster, 163,095 input and 7,532 output tokens, $0.00, session sess_52ff96de85f715f1 warning: stopped early because the model did not produce a usable result after retrying. completion recovery stopped)">2026-12-23T17:00:40.946Z FIX_FAILED case=12f0f2b62370 attempts=2 reason=Tirion did not produce a fix (luster, 163,095 input and 7,532 output tokens, $0.00, session sess_52ff96de85f715f1 warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped)</div>
+<div class="log-line" data-line="2026-12-23t17:00:41.071z worktree_removed case=12f0f2b62370 path=d:\backtrack-targets\.worktrees\backtrack\12f0f2b62370">2026-12-23T17:00:41.071Z WORKTREE_REMOVED case=12f0f2b62370 path=D:\backtrack-targets\.worktrees\backtrack\12f0f2b62370</div>
+<div class="log-line" data-line="2026-12-23t17:00:52.036z worktree_deps case=1e437ce5a230 linked=node_modules">2026-12-23T17:00:52.036Z WORKTREE_DEPS case=1e437ce5a230 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t17:00:52.036z worktree_ready case=1e437ce5a230 path=d:\backtrack-targets\.worktrees\backtrack\1e437ce5a230">2026-12-23T17:00:52.036Z WORKTREE_READY case=1e437ce5a230 path=D:\backtrack-targets\.worktrees\backtrack\1e437ce5a230</div>
+<div class="log-line" data-line="2026-12-23t17:19:12.610z fix_failed case=1e437ce5a230 attempts=2 reason=tirion did not produce a fix (rinference/glyph-cluster, 216,698 input and 14,801 output tokens, $0.00, session sess_6af997f336d45497 warning: stopped early because the model did not produce a usable result after retrying. completi)">2026-12-23T17:19:12.610Z FIX_FAILED case=1e437ce5a230 attempts=2 reason=Tirion did not produce a fix (rinference/glyph-cluster, 216,698 input and 14,801 output tokens, $0.00, session sess_6af997f336d45497 warning: stopped early because the model did not produce a usable result after retrying. Completi)</div>
+<div class="log-line" data-line="2026-12-23t17:19:12.738z worktree_removed case=1e437ce5a230 path=d:\backtrack-targets\.worktrees\backtrack\1e437ce5a230">2026-12-23T17:19:12.738Z WORKTREE_REMOVED case=1e437ce5a230 path=D:\backtrack-targets\.worktrees\backtrack\1e437ce5a230</div>
+<div class="log-line" data-line="2026-12-23t17:19:17.523z worktree_deps case=655ff338ba73 linked=node_modules">2026-12-23T17:19:17.523Z WORKTREE_DEPS case=655ff338ba73 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t17:19:17.523z worktree_ready case=655ff338ba73 path=d:\backtrack-targets\.worktrees\backtrack\655ff338ba73">2026-12-23T17:19:17.523Z WORKTREE_READY case=655ff338ba73 path=D:\backtrack-targets\.worktrees\backtrack\655ff338ba73</div>
+<div class="log-line" data-line="2026-12-23t17:49:25.038z fix_failed case=655ff338ba73 attempts=2 reason=tirion did not produce a fix (timeout)">2026-12-23T17:49:25.038Z FIX_FAILED case=655ff338ba73 attempts=2 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-23t17:49:25.159z worktree_removed case=655ff338ba73 path=d:\backtrack-targets\.worktrees\backtrack\655ff338ba73">2026-12-23T17:49:25.159Z WORKTREE_REMOVED case=655ff338ba73 path=D:\backtrack-targets\.worktrees\backtrack\655ff338ba73</div>
+<div class="log-line" data-line="2026-12-23t17:49:35.598z worktree_deps case=8ac96c7519e4 linked=node_modules">2026-12-23T17:49:35.598Z WORKTREE_DEPS case=8ac96c7519e4 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t17:49:35.598z worktree_ready case=8ac96c7519e4 path=d:\backtrack-targets\.worktrees\backtrack\8ac96c7519e4">2026-12-23T17:49:35.598Z WORKTREE_READY case=8ac96c7519e4 path=D:\backtrack-targets\.worktrees\backtrack\8ac96c7519e4</div>
+<div class="log-line" data-line="2026-12-23t17:57:18.871z fix_failed case=8ac96c7519e4 attempts=2 reason=tirion did not produce a fix (tirion did not change the flagged regex)">2026-12-23T17:57:18.871Z FIX_FAILED case=8ac96c7519e4 attempts=2 reason=Tirion did not produce a fix (Tirion did not change the flagged regex)</div>
+<div class="log-line" data-line="2026-12-23t17:57:18.999z worktree_removed case=8ac96c7519e4 path=d:\backtrack-targets\.worktrees\backtrack\8ac96c7519e4">2026-12-23T17:57:18.999Z WORKTREE_REMOVED case=8ac96c7519e4 path=D:\backtrack-targets\.worktrees\backtrack\8ac96c7519e4</div>
+<div class="log-line" data-line="2026-12-23t17:57:29.436z worktree_deps case=e9dab8724d47 linked=node_modules">2026-12-23T17:57:29.436Z WORKTREE_DEPS case=e9dab8724d47 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t17:57:29.436z worktree_ready case=e9dab8724d47 path=d:\backtrack-targets\.worktrees\backtrack\e9dab8724d47">2026-12-23T17:57:29.436Z WORKTREE_READY case=e9dab8724d47 path=D:\backtrack-targets\.worktrees\backtrack\e9dab8724d47</div>
+<div class="log-line" data-line="2026-12-23t18:06:38.495z fix_failed case=e9dab8724d47 attempts=2 reason=tirion did not produce a fix (tirion did not change the flagged regex)">2026-12-23T18:06:38.495Z FIX_FAILED case=e9dab8724d47 attempts=2 reason=Tirion did not produce a fix (Tirion did not change the flagged regex)</div>
+<div class="log-line" data-line="2026-12-23t18:06:38.616z worktree_removed case=e9dab8724d47 path=d:\backtrack-targets\.worktrees\backtrack\e9dab8724d47">2026-12-23T18:06:38.616Z WORKTREE_REMOVED case=e9dab8724d47 path=D:\backtrack-targets\.worktrees\backtrack\e9dab8724d47</div>
+<div class="log-line" data-line="2026-12-23t18:06:49.038z worktree_deps case=71c96a782d57 linked=node_modules">2026-12-23T18:06:49.038Z WORKTREE_DEPS case=71c96a782d57 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t18:06:49.039z worktree_ready case=71c96a782d57 path=d:\backtrack-targets\.worktrees\backtrack\71c96a782d57">2026-12-23T18:06:49.039Z WORKTREE_READY case=71c96a782d57 path=D:\backtrack-targets\.worktrees\backtrack\71c96a782d57</div>
+<div class="log-line" data-line="2026-12-23t18:26:31.004z fix_failed case=71c96a782d57 attempts=2 reason=tirion did not produce a fix (plete after 7m 14s, 20 tool calls, 8 incomplete, 1 file, cheaperinference/glyph-cluster, 322,960 input and 12,201 output tokens, $0.00, session sess_64339b88868a0f6f warning: stopped early because the)">2026-12-23T18:26:31.004Z FIX_FAILED case=71c96a782d57 attempts=2 reason=Tirion did not produce a fix (plete after 7m 14s, 20 tool calls, 8 incomplete, 1 file, cheaperinference/glyph-cluster, 322,960 input and 12,201 output tokens, $0.00, session sess_64339b88868a0f6f warning: stopped early because the)</div>
+<div class="log-line" data-line="2026-12-23t18:26:31.123z worktree_removed case=71c96a782d57 path=d:\backtrack-targets\.worktrees\backtrack\71c96a782d57">2026-12-23T18:26:31.123Z WORKTREE_REMOVED case=71c96a782d57 path=D:\backtrack-targets\.worktrees\backtrack\71c96a782d57</div>
+<div class="log-line" data-line="2026-12-23t18:26:31.128z night_stop reason=until deadline=2026-12-23t18:25:00.000z">2026-12-23T18:26:31.128Z NIGHT_STOP reason=until deadline=2026-12-23T18:25:00.000Z</div>
+<div class="log-line" data-line="2026-12-23t18:26:31.132z night_end night=2026-12-23 status=error merged=0">2026-12-23T18:26:31.132Z NIGHT_END night=2026-12-23 status=error merged=0</div>
+    </div>
+  </div>
+  <footer class="footer sheet-section">
+    <p>Source: <code>runs/2026-12-23/night.log</code></p>
+  </footer>
+</main>
+  </div>
+<script>
+(function(){
+  var activeChip = null;
+  var filterInput = document.getElementById('log-filter');
+  function apply(){
+    var q = (filterInput && filterInput.value ? filterInput.value.toLowerCase() : '');
+    var chip = activeChip ? activeChip.toLowerCase() : null;
+    var rows = document.querySelectorAll('.log-line');
+    rows.forEach(function(row){
+      var text = row.getAttribute('data-line') || '';
+      var ok = true;
+      if (chip && text.indexOf(chip) < 0) ok = false;
+      if (q && text.indexOf(q) < 0) ok = false;
+      row.style.display = ok ? '' : 'none';
+    });
+    var status = document.getElementById('log-filter-status');
+    if (status) {
+      var parts = [];
+      if (activeChip) parts.push('chip=' + activeChip);
+      if (q) parts.push('text=' + q);
+      status.textContent = parts.length ? ('Filter: ' + parts.join(', ')) : 'Showing all lines.';
+    }
+    document.querySelectorAll('.log-chip').forEach(function(btn){
+      var on = btn.getAttribute('data-chip') === activeChip;
+      btn.style.outline = on ? '2px solid var(--accent, #3651D4)' : '';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  if (filterInput) filterInput.addEventListener('input', apply);
+  document.querySelectorAll('.log-chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-chip');
+      activeChip = (activeChip === val) ? null : val;
+      apply();
+    });
+  });
+  var clearBtn = document.getElementById('log-clear');
+  if (clearBtn) clearBtn.addEventListener('click', function(){ activeChip = null; if (filterInput) filterInput.value=''; apply(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2808 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backtrack: Regex Autopsy 2026-12-24</title>
+  <meta name="description" content="Night shift stopped: 0 merged with proof before the error, 3 still need you.">
+  <style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("../fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2-variations");}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/geist-mono-latin-wght-normal.woff2") format("woff2-variations");}
+:root {
+  --bg: #F7F6F2;
+  --panel: #FFFFFF;
+  --panel-2: #F1EFE8;
+  --panel-border: #E3E0D6;
+  --hairline: #E3E0D6;
+  --ink: #1C2230;
+  --muted: #5A6072;
+  --proven: #1E9E5A;
+  --froze: #D2463F;
+  --changed: #C9781F;
+  --unproven: #6B7280;
+  --accent: #3651D4;
+  --accent-ink: #FFFFFF;
+  --proven-bg: #E7F5EC;
+  --froze-bg: #FBEAE8;
+  --changed-bg: #FBF0E2;
+  --unproven-bg: #EEEFF2;
+  --code-bg: #F1EFE8;
+  --shadow: 0 1px 2px rgba(28,34,48,0.06), 0 4px 16px rgba(28,34,48,0.05);
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --serif: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
+  --max-wide: 1680px;
+  --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible,
+input:focus-visible,
+label:focus-visible {
+  outline: 2px solid var(--changed);
+  outline-offset: 2px;
+}
+
+code,
+pre,
+.mono,
+time,
+.regex,
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--code-bg);
+  color: var(--ink);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  z-index: 100;
+}
+.skip-link:focus { left: 8px; top: 8px; }
+
+.page {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 0 24px 64px 24px;
+  position: relative;
+}
+
+/* Sheet frame: dashed vertical side lines */
+.sheet {
+  position: relative;
+  max-width: var(--max-wide);
+  margin: 0 auto;
+}
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--hairline);
+  pointer-events: none;
+  z-index: 2;
+}
+.sheet::before { left: 0; }
+.sheet::after { right: 0; }
+
+.sheet-section {
+  position: relative;
+  padding: 32px 24px;
+  border-bottom: 1px dashed var(--hairline);
+  max-width: var(--max-wide);
+}
+
+.sheet-section.narrow {
+  max-width: var(--max-wide);
+}
+
+@media (min-width: 1100px) {
+  .sheet-section:has(> .section-header) {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 2fr;
+    column-gap: 48px;
+    row-gap: 0;
+    align-items: start;
+  }
+  .sheet-section:has(> .section-header) > .section-header {
+    grid-column: 1;
+    grid-row: 1 / span 30;
+    align-self: start;
+    margin-bottom: 0;
+  }
+  .sheet-section:has(> .section-header) > :not(.section-header) {
+    grid-column: 2;
+  }
+}
+.sheet-section:last-child { border-bottom: 0; }
+
+/* intersection dots at section boundaries on side lines */
+.sheet-section::before,
+.sheet-section::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  width: 5px;
+  height: 5px;
+  background: var(--hairline);
+  border-radius: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.sheet-section::before { left: -2px; }
+.sheet-section::after { right: -2px; }
+.sheet-section:last-child::before,
+.sheet-section:last-child::after { display: none; }
+
+.frame-top {
+  position: relative;
+  border-bottom: 1px dashed var(--hairline);
+}
+.frame-top::before,
+.frame-top::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  background: var(--hairline);
+  z-index: 3;
+  pointer-events: none;
+}
+.frame-top::before { left: -2px; }
+.frame-top::after { right: -2px; }
+
+/* Masthead */
+.masthead {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  max-width: none;
+}
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+.brand a { text-decoration: none; }
+.brand-mark {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--muted);
+  margin-right: 10px;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 4px;
+  height: 4px;
+  background: var(--proven);
+}
+.nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-family: var(--sans);
+  color: var(--muted);
+  align-items: center;
+}
+.nav a { color: var(--muted); text-decoration: none; font-family: var(--sans); }
+.nav a:hover { color: var(--ink); }
+.header-right {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.seg-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding: 10px 14px;
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -1px;
+}
+.seg-btn:hover { color: var(--ink); border-color: var(--muted); z-index: 1; }
+.seg-btn-filled {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.seg-btn-filled:hover { color: var(--accent-ink); background: #2d4475; }
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--proven);
+  display: inline-block;
+  flex: 0 0 auto;
+  animation: pulse 2s ease-in-out infinite;
+}
+.status-dot.amber { background: var(--changed); }
+.status-dot.red { background: var(--froze); }
+
+/* Typography */
+.sheet-section .kicker,
+.kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 16px 0;
+}
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  margin: 0;
+  color: var(--ink);
+}
+h1 {
+  font-size: clamp(34px, 9vw, 72px);
+  line-height: 1.01;
+  letter-spacing: -0.03em;
+  max-width: 100%;
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+h3 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.lede {
+  max-width: 110ch;
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0 0 24px 0;
+}
+.deck {
+  max-width: 110ch;
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0;
+}
+.muted { color: var(--muted); }
+.ink { color: var(--ink); }
+.mono-inline { font-family: var(--mono); }
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 24px 48px 24px;
+  min-height: 420px;
+}
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: start;
+}
+.hero-copy p {
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0 0 24px 0;
+  max-width: 110ch;
+}
+.hero-copy p .ink { color: var(--ink); }
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.btn-primary,
+.btn-secondary {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding: 14px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+.btn-primary:hover { background: #2d4475; color: var(--accent-ink); }
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--panel-border);
+}
+.btn-secondary:hover { border-color: var(--ink); }
+.hero-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 20px;
+}
+.dot-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.dot-field-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center, #C9C5B8 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+/* canvas draws over fallback; when JS is disabled the fallback radial pattern remains visible */
+
+/* Agent tabs (CSS-only radios) */
+.agent-tabs {
+  margin-top: 8px;
+}
+.agent-tabs input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.agent-tab-labels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+}
+.agent-tab-labels label {
+  padding: 16px 14px;
+  border-right: 1px solid var(--panel-border);
+  cursor: pointer;
+  min-width: 0;
+  background: transparent;
+}
+.agent-tab-labels label:last-child { border-right: 0; }
+.agent-tab-labels label:hover { background: #F1EFE8; }
+.tab-num {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+.tab-name {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.agent-panels {
+  border: 1px solid var(--panel-border);
+  border-top: 0;
+  background: var(--panel);
+  padding: 24px;
+}
+.agent-panel { display: none; }
+#agent-tab-0:checked ~ .agent-panels #agent-panel-0,
+#agent-tab-1:checked ~ .agent-panels #agent-panel-1,
+#agent-tab-2:checked ~ .agent-panels #agent-panel-2,
+#agent-tab-3:checked ~ .agent-panels #agent-panel-3,
+#agent-tab-4:checked ~ .agent-panels #agent-panel-4,
+#agent-tab-5:checked ~ .agent-panels #agent-panel-5 { display: block; }
+
+#agent-tab-0:checked ~ .agent-tab-labels label[for="agent-tab-0"],
+#agent-tab-1:checked ~ .agent-tab-labels label[for="agent-tab-1"],
+#agent-tab-2:checked ~ .agent-tab-labels label[for="agent-tab-2"],
+#agent-tab-3:checked ~ .agent-tab-labels label[for="agent-tab-3"],
+#agent-tab-4:checked ~ .agent-tab-labels label[for="agent-tab-4"],
+#agent-tab-5:checked ~ .agent-tab-labels label[for="agent-tab-5"] {
+  background: var(--panel-2);
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+.agent-panel-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
+}
+.agent-panel-desc {
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--muted);
+  margin: 0 0 20px 0;
+  max-width: 100%;
+}
+.agent-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0 0 20px 0;
+  padding: 0;
+  list-style: none;
+}
+.agent-fact-label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.agent-fact-value {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 22px;
+}
+.agent-tool {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px dashed var(--hairline);
+}
+.agent-tool strong { color: var(--ink); font-weight: 500; }
+
+/* Proof marquee */
+.marquee {
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  padding: 14px 0;
+  position: relative;
+}
+.marquee-track {
+  display: flex;
+  gap: 32px;
+  white-space: nowrap;
+  animation: marquee-scroll 60s linear infinite;
+  width: max-content;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item {
+  font-size: 12px;
+  color: var(--muted);
+  display: inline-flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.marquee-item .m-time { color: var(--muted); }
+.marquee-item .m-text { color: var(--ink); }
+.marquee-item .m-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--proven);
+  display: inline-block;
+  align-self: center;
+  flex: 0 0 auto;
+}
+.marquee-item .m-dot.amber { background: var(--changed); }
+.marquee-item .m-dot.red { background: var(--froze); }
+.marquee-static {
+  display: none;
+  padding: 16px 20px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 22px;
+}
+.marquee-static p { margin: 0 0 6px 0; }
+.marquee-static p:last-child { margin-bottom: 0; }
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Problem section */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+}
+.problem-stat {
+  padding-top: 16px;
+  border-top: 1px dashed var(--hairline);
+}
+.problem-number {
+  font-family: var(--serif);
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 12px 0;
+}
+.problem-caption {
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0;
+  max-width: 110ch;
+}
+.problem-caption a { color: var(--muted); }
+.problem-note {
+  margin-top: 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.problem-note a { color: var(--muted); }
+
+/* Terminal / pull the plug */
+.terminal {
+  background: var(--code-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px 24px;
+  font-size: 13px;
+  line-height: 24px;
+  overflow-x: auto;
+}
+.terminal-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--panel-border);
+}
+.terminal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #C9C5B8;
+}
+.terminal-line { margin: 0 0 6px 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal-line:last-child { margin-bottom: 0; }
+.terminal-prompt { color: var(--muted); }
+.terminal-cmd { color: var(--ink); }
+.terminal-resumed { color: var(--proven); }
+.terminal-dim { color: var(--muted); }
+
+/* Footer */
+.site-footer {
+  padding: 28px 24px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.site-footer p { margin: 0; }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--ink); }
+
+/* Buttons/links inside panels */
+.case-link { font-size: 12px; color: var(--muted); }
+
+/* Generic section headings */
+.section-header { margin-bottom: 20px; max-width: 100%; }
+.section-note {
+  max-width: 110ch;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 8px 0 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Keep report/detail styles compatible (used by night/case/about pages) */
+.report-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.rail {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 12px;
+  color: var(--muted);
+}
+.rail-block {
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--hairline);
+}
+.rail-block:first-child { padding-top: 0; }
+.rail-date {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+.rail-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.rail-value { color: var(--ink); font-size: 12px; line-height: 20px; }
+.rail-nav { list-style: none; margin: 0; padding: 0; }
+.rail-nav li { margin: 0; padding: 6px 0; border-bottom: 1px dashed var(--hairline); }
+.rail-nav li:last-child { border-bottom: 0; }
+.rail-nav a { color: var(--muted); text-decoration: none; font-size: 12px; }
+.rail-nav a:hover { color: var(--ink); }
+.rail-numbers { list-style: none; margin: 0; padding: 0; }
+.rail-numbers li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font-size: 12px; }
+.rail-numbers .num { color: var(--ink); }
+.main-col { min-width: 0; }
+.report-intro { padding: 32px 0 8px 0; border-bottom: 1px dashed var(--hairline); margin-bottom: 0; }
+
+.kpi-band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 24px 0 8px 0;
+  border-top: 1px dashed var(--hairline);
+  border-bottom: 1px dashed var(--hairline);
+}
+.kpi { padding: 16px 16px 16px 0; margin-right: 16px; border-right: 1px dashed var(--hairline); border-top: 3px solid var(--accent); }
+.kpi:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.kpi-value {
+  display: block;
+  font-family: var(--serif);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.kpi-delta {
+  display: block;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: -2px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+.kpi-label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* KPI semantic top borders */
+.kpi:nth-child(1) { border-top-color: var(--froze); }
+.kpi:nth-child(2) { border-top-color: var(--proven); }
+.kpi:nth-child(3) { border-top-color: var(--changed); }
+.kpi:nth-child(4) { border-top-color: var(--unproven); }
+.kpi:nth-child(5) { border-top-color: var(--accent); }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #4A4A4F 20%, #4A4A4F 80%, transparent);
+  pointer-events: none;
+}
+.panel-flat {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.panel-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.panel-label .panel-label-right {
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+/* Shift panel layout */
+.shift-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.shift-card {
+  background: var(--panel-2);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.shift-card-title {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 4px 0;
+}
+.shift-card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 16px 0;
+}
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 54px 16px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--hairline);
+  font-size: 12px;
+  line-height: 18px;
+}
+.timeline-item:last-child { border-bottom: 0; }
+.t-time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 5px;
+  background: var(--unproven);
+}
+.t-dot.pine { background: var(--proven); }
+.t-dot.amber { background: var(--changed); }
+.t-dot.red { background: var(--froze); }
+.t-text { color: var(--ink); overflow-wrap: anywhere; }
+.t-fact { color: var(--muted); white-space: nowrap; text-align: right; }
+.card-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--hairline);
+}
+.chip {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--mono);
+}
+.chip-pine { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+.chip-amber { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.chip-red { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.chip-slate { color: var(--unproven); background: var(--unproven-bg); border-color: rgba(107,114,128,0.2); }
+
+/* Dial */
+.dial-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px 8px 8px;
+  min-width: 0;
+}
+.dial-kicker {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 12px 0;
+  text-align: center;
+}
+.dial-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+.dial-readout {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.dial-readout .dial-main {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.dial-readout .dial-before { color: var(--froze); }
+.dial-readout .dial-after { color: var(--proven); }
+
+.dial-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+.dial-legend .dial-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.dial-legend .dial-swatch {
+  width: 12px;
+  height: 4px;
+  border-radius: 2px;
+}
+.dial-legend .dial-swatch-before { background: var(--froze); }
+.dial-legend .dial-swatch-after { background: var(--proven); }
+
+/* Morning list */
+.morning-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+.morning-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--hairline);
+  font-size: 12px;
+  line-height: 18px;
+}
+.morning-item:last-child { border-bottom: 0; }
+.morning-item-file {
+  display: block;
+  color: var(--ink);
+  word-break: break-word;
+}
+.morning-item-reason { color: var(--muted); display: block; margin-top: 2px; }
+.morning-empty { color: var(--muted); font-size: 12px; line-height: 20px; margin: 0; }
+/* Case cards / report details */
+.status-line {
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+.status-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+}
+.status-badge.status-in_progress { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.status-badge.status-error { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.status-badge.status-permission { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.status-badge.status-empty, .status-badge.status-success { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+
+.case-list { list-style: none; margin: 0; padding: 0; }
+.case-row { padding: 16px 0; border-top: 1px dashed var(--hairline); }
+.case-row:first-child { border-top: 0; padding-top: 0; }
+.case-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.case-title { margin: 0; font-size: 15px; font-family: var(--mono); font-weight: 500; }
+.case-title code { font-size: 15px; font-weight: 700; font-family: var(--mono); }
+.case-meta { font-size: 12px; color: var(--muted); margin: 0 0 8px 0; }
+.case-detail { margin: 8px 0 0 0; max-width: 110ch; font-size: 17px; line-height: 1.65; font-family: var(--sans); }
+.case-detail dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 8px; }
+.case-detail dd { margin: 2px 0 0 0; }
+
+.regex-block {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  overflow-x: auto;
+}
+.regex-line {
+  display: block;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.regex-label { display: inline-block; min-width: 72px; color: var(--muted); font-size: 12px; }
+.regex-before { color: var(--ink); }
+.regex-after { color: var(--proven); }
+.regex-changed {
+  text-decoration: underline;
+  text-decoration-color: var(--changed);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.meter-wrap { margin: 16px 0; overflow-x: auto; }
+.meter-caption { font-size: 12px; color: var(--muted); margin: 8px 0 0 0; max-width: 110ch; font-family: var(--sans); }
+svg.freeze-meter, svg.growth-curve { display: block; width: 100%; height: auto; max-width: 100%; }
+
+.log-list { list-style: none; margin: 0; padding: 0; }
+.log-row {
+  display: grid;
+  grid-template-columns: 190px 110px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--hairline);
+  align-items: start;
+}
+.log-row:first-child { border-top: 0; padding-top: 0; }
+.log-time { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.log-body { min-width: 0; font-size: 14px; color: var(--ink); }
+.log-kind-wrap { min-width: 0; }
+.log-kind {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  margin-right: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 2px 6px;
+  display: inline-block;
+}
+.event-kind {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 2px 6px;
+  min-width: 72px;
+  text-align: center;
+  white-space: nowrap;
+}
+.log-row.is-resume .log-body { background: var(--changed-bg); padding: 4px 8px; border-radius: 2px; }
+.log-row.is-resume .event-kind { border-color: var(--changed); color: var(--changed); }
+
+.evidence-links { display: flex; gap: 8px 16px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.empty-state, .error-state, .permission-state { padding: 16px 0; max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+.empty-state p, .error-state p, .permission-state p { margin: 0 0 8px 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.command-block {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 12px 16px;
+  background: var(--code-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin: 8px 0;
+  color: var(--ink);
+}
+
+.numbers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.number-card { padding-top: 10px; border-top: 1px dashed var(--hairline); }
+.number-value { display: block; font-family: var(--serif); font-size: 40px; font-variant-numeric: tabular-nums; line-height: 1.1; margin-bottom: 6px; color: var(--ink); }
+.number-label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.footer { max-width: 1680px; padding: 24px 0 0 0; font-size: 12px; color: var(--muted); }
+.footer p { margin: 0 0 8px 0; max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px dashed var(--hairline); }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+td { color: var(--ink); }
+
+.tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.back-link { font-size: 12px; color: var(--muted); margin: 0 0 16px 0; }
+.prose { max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+.prose p { margin: 0 0 16px 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.prose ul { margin: 0 0 16px 0; padding-left: 20px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.prose li { margin-bottom: 8px; }
+
+/* Signals / verdicts */
+.signal { font-family: var(--mono); font-size: 12px; font-weight: 500; }
+.signal-froze { color: var(--froze); }
+.signal-proven { color: var(--proven); }
+.signal-changed { color: var(--changed); }
+.signal-unproven { color: var(--unproven); }
+.signal-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; }
+
+.case-card { padding: 24px 0; border-top: 1px dashed var(--hairline); }
+.case-card:first-of-type { border-top: 0; padding-top: 0; }
+.case-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.case-file { margin: 0; font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--ink); }
+.case-file .case-repo { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+.verdict { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border: 1px solid transparent; border-radius: 8px; white-space: nowrap; letter-spacing: 0.04em; }
+.verdict.needs-you { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.verdict.proven { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+.verdict.failed { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.verdict.unproven { color: var(--unproven); background: var(--unproven-bg); border-color: rgba(107,114,128,0.2); }
+.case-why { margin: 12px 0; padding: 10px 12px; background: var(--changed-bg); border-left: 3px solid var(--changed); font-size: 14px; color: var(--ink); font-family: var(--sans); border-radius: 0 8px 8px 0; }
+.case-why strong { color: var(--changed); }
+.example-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; padding: 0; list-style: none; }
+.example-chips li { margin: 0; }
+.example-chip { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 4px 8px; border: 1px solid var(--panel-border); border-radius: 8px; background: var(--code-bg); overflow-wrap: anywhere; color: var(--ink); }
+
+details.evidence { margin-top: 16px; }
+details.evidence summary { cursor: pointer; font-size: 12px; color: var(--muted); font-weight: 500; }
+details.evidence .evidence-body { margin-top: 8px; font-size: 12px; color: var(--muted); }
+details.evidence .evidence-body p { margin: 0 0 6px 0; }
+
+.meter-legend { font-size: 12px; color: var(--muted); margin: 0 0 8px 0; }
+
+.fact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; margin: 16px 0; }
+.fact { min-width: 0; }
+.fact-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+.fact-value { display: block; font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+.fact-value code, .fact-value .mono { font-size: 13px; }
+
+/* About page */
+.about-facts { list-style: none; margin: 0; padding: 0; }
+.about-fact { padding: 24px 0; border-top: 1px dashed var(--hairline); }
+.about-fact:first-child { border-top: 0; padding-top: 0; }
+.about-fact-stat { display: block; font-family: var(--serif); font-size: 28px; line-height: 1.25; color: var(--ink); margin-bottom: 10px; max-width: 1100px; }
+.about-fact-source { font-size: 12px; color: var(--muted); }
+.pipeline-diagram { margin: 24px 0; overflow: visible; }
+.pipeline-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; overflow: visible; }
+.pipeline-row .pipeline-arrow { display: none; }
+.pipeline-step { min-width: 0; border: 1px solid var(--panel-border); border-radius: 8px; padding: 14px; background: var(--panel); }
+.pipeline-step-name { display: block; font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.pipeline-step-desc { display: block; font-size: 12px; color: var(--muted); line-height: 1.7; }
+.pipeline-step-mark { display: inline-block; margin-top: 10px; font-size: 11px; font-family: var(--mono); color: var(--changed); border: 1px solid rgba(245,165,36,0.4); border-radius: 2px; padding: 2px 6px; }
+.pipeline-arrow { display: none; align-items: center; justify-content: center; padding: 0 8px; color: var(--muted); font-size: 18px; }
+.top-strip { max-width: none; padding: 10px 0 12px 0; border-bottom: 1px dashed var(--hairline); margin-bottom: 8px; }
+.top-strip p { margin: 0; font-size: 12px; color: var(--muted); max-width: 110ch; font-family: var(--sans); }
+
+/* Motion */
+@keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.reveal { animation: fade-in 500ms ease-out both; }
+.reveal-d1 { animation-delay: 80ms; }
+.reveal-d2 { animation-delay: 160ms; }
+.reveal-d3 { animation-delay: 240ms; }
+.reveal-d4 { animation-delay: 320ms; }
+
+@media (max-width: 1100px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .shift-grid { grid-template-columns: 1fr; }
+  .agent-tab-labels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .agent-tab-labels label { border-bottom: 1px solid var(--panel-border); }
+  .problem-grid { grid-template-columns: 1fr; gap: 20px; }
+  .report-layout { grid-template-columns: 1fr; gap: 0; }
+  .report-layout > .main-col { order: 1; }
+  .report-layout > .rail { order: 2; position: static; border-bottom: 1px dashed var(--hairline); padding-bottom: 16px; margin-bottom: 16px; }
+  .rail-block-meta { display: none; }
+  .kpi-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(2) { border-right: 0; }
+  .kpi:nth-child(1), .kpi:nth-child(2) { border-bottom: 1px dashed var(--hairline); }
+  .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agent-facts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .page { padding: 0 16px 48px 16px; }
+  .sheet-section { padding: 24px 16px; }
+  h1 { font-size: clamp(34px, 9vw, 72px); }
+  h2 { font-size: 34px; }
+  .hero { padding: 36px 16px 32px 16px; min-height: 0; }
+  .agent-tab-labels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .log-row { grid-template-columns: 1fr; gap: 4px; }
+  .log-time { white-space: normal; }
+  .case-card-head { flex-direction: column; align-items: flex-start; }
+  .kpi-value { font-size: 40px; }
+  .site-footer { flex-direction: column; align-items: flex-start; }
+  .masthead-top { flex-direction: column; align-items: flex-start; }
+  .nav { display: none; }
+  .header-right { width: 100%; }
+  .seg-btn { display: none; }
+  .seg-btn.seg-btn-filled { display: inline-flex; flex: 0 0 auto; width: auto; justify-content: center; min-width: 0; white-space: nowrap; }
+}
+
+@media (max-width: 700px) {
+  .timeline-item {
+    grid-template-columns: 48px 12px minmax(0,1fr);
+  }
+  .t-time { grid-row: 1; grid-column: 1; overflow-wrap: break-word; }
+  .t-dot { grid-row: 1; grid-column: 2; }
+  .t-text { grid-row: 1; grid-column: 3; overflow-wrap: break-word; }
+  .t-fact { grid-row: 2; grid-column: 3; text-align: left; white-space: normal; }
+  .log-row {
+    display: grid;
+    grid-template-columns: minmax(56px, 72px) minmax(0, 1fr);
+    gap: 2px 10px;
+    align-items: start;
+  }
+  .log-time {
+    grid-column: 1;
+    grid-row: 1;
+    white-space: nowrap;
+  }
+  .log-body {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .log-body .mono,
+  .log-body code,
+  .log-body .regex {
+    overflow-wrap: anywhere;
+  }
+  .log-kind-wrap {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    margin-top: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+  .reveal, .reveal-d1, .reveal-d2, .reveal-d3, .reveal-d4 { animation: none; opacity: 1; }
+  .status-dot { animation: none; opacity: 1; }
+  .marquee-track { animation: none; }
+  .marquee { display: none; }
+  .marquee-static { display: block; }
+}
+/* Agent pipeline strip (case page) */
+.pipeline-strip { border-bottom: 1px dashed var(--hairline); padding: 20px 0 24px; }
+.pipeline-strip-head { margin-bottom: 14px; }
+.pipeline-strip-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.pipeline-strip-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.pipeline-strip-step { border: 1px solid var(--panel-border); background: var(--panel); padding: 12px 10px; min-width: 0; }
+.pipeline-strip-agent { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.pipeline-strip-stepid { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.pipeline-strip-stepid code { font-size: 11px; }
+.pipeline-strip-status { margin: 10px 0 0; font-size: 12px; line-height: 1.4; display: flex; align-items: flex-start; gap: 6px; }
+.pipeline-strip-status-icon { font-family: var(--mono); flex: 0 0 auto; }
+.pipeline-strip-status-text { font-weight: 600; }
+.pipeline-status-done { border-color: color-mix(in srgb, var(--proven) 45%, var(--panel-border)); }
+.pipeline-status-done .pipeline-strip-status { color: var(--proven); }
+.pipeline-status-failed { border-color: color-mix(in srgb, var(--froze) 55%, var(--panel-border)); background: color-mix(in srgb, var(--froze) 8%, var(--panel)); }
+.pipeline-status-failed .pipeline-strip-status { color: var(--froze); }
+.pipeline-status-skipped { border-color: color-mix(in srgb, var(--changed) 45%, var(--panel-border)); }
+.pipeline-status-skipped .pipeline-strip-status { color: var(--changed); }
+.pipeline-status-not-reached { border-color: var(--panel-border); }
+.pipeline-status-not-reached .pipeline-strip-status { color: var(--unproven); }
+.night-label { display: inline-block; margin-left: 8px; font-size: 11px; font-family: var(--mono); color: var(--muted); border: 1px solid var(--hairline); padding: 2px 6px; vertical-align: middle; font-weight: 400; }
+@media (max-width: 1100px) {
+  .pipeline-strip-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .pipeline-strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .timeline-item {
+    grid-template-columns: 48px 12px minmax(0,1fr);
+  }
+  .t-time { grid-row: 1; grid-column: 1; overflow-wrap: break-word; }
+  .t-dot { grid-row: 1; grid-column: 2; }
+  .t-text { grid-row: 1; grid-column: 3; overflow-wrap: break-word; }
+  .t-fact { grid-row: 2; grid-column: 3; text-align: left; white-space: normal; }
+}
+
+.reason-full summary { cursor: pointer; color: var(--accent); }
+.reason-full pre { white-space: pre-wrap; word-break: break-word; font-size: 0.85em; background: var(--panel-2); padding: 12px; border-radius: 6px; }
+
+
+.evidence-judges-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.evidence-judges-bar .evidence-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.evidence-judges-bar .evidence-link:hover {
+  text-decoration: underline;
+}
+
+.evidence-hint {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.evidence-hint code {
+  background: var(--panel-2);
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  font-family: var(--mono);
+}
+
+.evidence-copy-btn {
+  background: none;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+.evidence-copy-btn:hover {
+  background: var(--panel-2);
+}
+
+.evidence-kpi-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.evidence-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--panel);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  min-width: 100px;
+}
+
+.evidence-tile-value {
+  font-size: 32px;
+  font-weight: 600;
+  font-family: var(--mono);
+}
+
+.evidence-tile-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  text-align: center;
+}
+
+.evidence-case-table-wrap {
+  padding: 24px;
+}
+
+.evidence-filter-bar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.evidence-filter-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.evidence-filter-chip {
+  background: var(--panel-2);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 4px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--mono);
+  color: var(--ink);
+}
+
+.evidence-filter-chip:hover {
+  background: var(--panel);
+  border-color: var(--muted);
+}
+
+.evidence-filter-chip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.evidence-filter-chip-active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.evidence-filter-chip-empty {
+  opacity: 0.6;
+}
+
+.evidence-filter-input {
+  flex: 1;
+  min-width: 280px;
+  padding: 8px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 14px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.evidence-empty {
+  color: var(--muted);
+  padding: 16px 0;
+  font-family: var(--mono);
+}
+
+.evidence-filter-input::placeholder {
+  color: var(--muted);
+}
+
+.evidence-case-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.evidence-case-table th,
+.evidence-case-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.evidence-case-table th {
+  background: var(--panel-2);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.evidence-case-table tbody tr:hover {
+  background: var(--panel-2);
+}
+
+.evidence-decision-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--mono);
+  border: 1px solid transparent;
+}
+.evidence-decision-merged {
+  background: var(--proven-bg);
+  color: var(--proven);
+  border-color: rgba(30,158,90,0.2);
+}
+.evidence-decision-needs-human {
+  background: var(--changed-bg);
+  color: var(--changed);
+  border-color: rgba(201,120,31,0.2);
+}
+.evidence-decision-failed {
+  background: var(--froze-bg);
+  color: var(--froze);
+  border-color: rgba(210,70,63,0.2);
+}
+.evidence-decision-not-reproduced {
+  background: var(--unproven-bg);
+  color: var(--unproven);
+  border-color: rgba(107,114,128,0.2);
+}
+.evidence-decision-pending {
+  background: var(--changed-bg);
+  color: var(--changed);
+  border-color: rgba(201,120,31,0.2);
+}
+
+.evidence-case-table-wrap {
+  overflow-x: auto;
+}
+
+@media (max-width: 560px) {
+  .evidence-kpi-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .evidence-tile {
+    min-width: unset;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .evidence-tile-value {
+    font-size: 28px;
+  }
+  
+  .evidence-filter-bar {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .evidence-filter-input {
+    width: 100%;
+    min-width: unset;
+  }
+  
+  .evidence-case-table {
+    font-size: 13px;
+  }
+  
+  .evidence-case-table th,
+  .evidence-case-table td {
+    padding: 8px 12px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page sheet frame-top">
+<main id="main">
+  <header class="masthead sheet-section" style="padding-top:0;padding-bottom:0;">
+  <div class="masthead-top">
+    <p class="brand"><a href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Backtrack</a></p>
+    <nav class="nav" aria-label="Site">
+  <a href="../index.html">Latest night</a>
+  <a href="../nights/index.html">Archive</a>
+  <a href="../tirion-omega.html">Tirion and Omega</a>
+  <a href="../about.html">About</a>
+</nav>
+  </div>
+  
+</header>
+  <div class="evidence-judges-bar">
+  <a href="https://youtu.be/GhbOKkMqFXs" class="evidence-link" target="_blank" rel="noopener">Demo video</a>
+  <a href="https://sonarcloud.io/project/overview?id=nishantsingh0101_backtrack" class="evidence-link" target="_blank" rel="noopener">SonarQube gate</a>
+  <a href="https://github.com/nishantsingh0101/backtrack/blob/main/runs/2026-12-23/night.log" class="evidence-link" target="_blank" rel="noopener">Official run log (23 Dec)</a>
+  <a href="https://github.com/search?q=author%3Anishantsingh0101+is%3Apr+%22Backtrack+case%22&type=pullrequests" class="evidence-link" target="_blank" rel="noopener">Pull requests</a>
+  <a href="https://github.com/nishantsingh0101/backtrack" class="evidence-link" target="_blank" rel="noopener">Source on GitHub</a>
+  <span class="evidence-hint">
+    <code>npm run verify-log</code>
+    <button type="button" class="evidence-copy-btn" onclick="navigator.clipboard.writeText('npm run verify-log')" aria-label="Copy to clipboard">Copy</button>
+  </span>
+</div>
+
+<script>
+(function(){
+  var btn = document.querySelector('.evidence-copy-btn');
+  if(btn){
+    btn.addEventListener('click',function(){
+      navigator.clipboard.writeText('npm run verify-log');
+      var orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(function(){ btn.textContent = orig; }, 1500);
+    });
+  }
+})();
+</script>
+  <div class="sheet-section" style="padding-top:24px;">
+    <div class="report-layout">
+      <aside class="rail" aria-label="Night summary">
+  <div class="rail-block rail-block-meta">
+    <p class="rail-label">Night</p>
+    <p class="rail-date">2026-12-24</p>
+    <p><span class="status-badge status-error">ERROR</span></p>
+  </div>
+  <div class="rail-block rail-block-meta">
+    <p class="rail-label">Shift (IST)</p>
+    <p class="rail-value">2026-12-24 01:47:38 IST</p>
+    <p class="rail-value">to 2026-12-24 19:33:58 IST</p>
+    <p class="rail-value" style="margin-top:8px; color:var(--muted); font-family:var(--mono);">Length: <span class="num">17.8 hours</span></p>
+  </div>
+  <div class="rail-block">
+    <p class="rail-label">Numbers</p>
+    <ul class="rail-numbers">
+      <li><span>Found</span><span class="num">60</span></li>
+      <li><span>Merged</span><span class="num">0</span></li>
+      <li><span>Need you</span><span class="num">3</span></li>
+      <li><span>Worst freeze</span><span class="num">&gt; 2 s -&gt; not fixed yet</span></li>
+    </ul>
+  </div>
+  <div class="rail-block">
+  <span class="rail-label">Targets</span>
+  <ul class="rail-numbers" style="display:block;">
+      <li><code>nishantsingh0101/backtrack</code></li>
+      <li><code>nishantsingh0101/marked</code></li>
+      <li><code>nishantsingh0101/dayjs</code></li>
+  </ul>
+</div>
+  <div class="rail-block">
+    <p class="rail-label">On this page</p>
+    <ul class="rail-nav">
+      <li><a href="#needs-you">Needs you</a></li>
+      <li><a href="#failed">Failed</a></li>
+      <li><a href="#worst-freeze">Worst freeze</a></li>
+      <li><a href="#freeze-meter">Freeze Meter</a></li>
+      <li><a href="#merged">Merged</a></li>
+      <li><a href="#what-went-wrong">What went wrong</a></li>
+      <li><a href="#crash-resume">Crash and resume</a></li>
+      <li><a href="#numbers">Numbers</a></li>
+    </ul>
+  </div>
+</aside>
+      <div class="main-col">
+        <div class="report-intro" style="padding-top:0;border-bottom:1px dashed var(--hairline);padding-bottom:24px;margin-bottom:0;">
+  <p class="kicker">Regex Autopsy</p>
+  <p class="report-night-id" style="margin:6px 0 0;color:var(--muted);font-size:13px;"><code>2026-12-24</code> <span class="night-label">Later run</span></p>
+  <h1>Night shift stopped: 0 merged with proof before the error, 3 still need you.</h1>
+  <p class="lede">A night shift that finds dangerous regexes, proves the danger with a real attack, rewrites them with Tirion, and merges only what is proven.</p>
+  <p class="deck">Tonight&#39;s slowest regex took 2 s to say no.</p>
+  <div class="status-line">
+  <span class="status-badge status-error">ERROR</span>
+  <span>Started <time datetime="2026-12-23T20:17:38.004Z" title="2026-12-24 01:47:38 IST">2026-12-23 20:17:38.004 UTC</time> to <time datetime="2026-12-24T14:03:58.261Z" title="2026-12-24 19:33:58 IST">2026-12-24 14:03:58.261 UTC</time></span>
+  <span>Shift length: <span class="num">17.8</span> hours</span>
+  
+</div>
+  <div class="kpi-band" aria-label="Key numbers">
+  <div class="kpi">
+    <span class="kpi-value">60</span>
+    <span class="kpi-label">Found</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-value">0</span>
+    <span class="kpi-label">Merged with proof</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-value">3</span>
+    <span class="kpi-label">Need you</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-value">&gt; 2 s</span>
+    <span class="kpi-delta">-&gt; not fixed yet</span>
+    <span class="kpi-label">Worst freeze</span>
+  </div>
+</div>
+  <p style="margin-top:10px;"><a href="2026-12-24-log.html">Full log</a></p>
+</div>
+<div class="evidence-kpi-row">
+  <div class="evidence-tile">
+    <div class="evidence-tile-value">60</div>
+    <div class="evidence-tile-label">Found</div>
+  </div>
+  <div class="evidence-tile">
+    <div class="evidence-tile-value">51</div>
+    <div class="evidence-tile-label">Confirmed slow</div>
+  </div>
+  <div class="evidence-tile">
+    <div class="evidence-tile-value">0</div>
+    <div class="evidence-tile-label">Proven and merged</div>
+  </div>
+  <div class="evidence-tile">
+    <div class="evidence-tile-value">0</div>
+    <div class="evidence-tile-label">Pull requests</div>
+  </div>
+  <div class="evidence-tile">
+    <div class="evidence-tile-value">3</div>
+    <div class="evidence-tile-label">Need you</div>
+  </div>
+  <div class="evidence-tile">
+    <div class="evidence-tile-value">48</div>
+    <div class="evidence-tile-label">Failed</div>
+  </div>
+  <div class="evidence-tile">
+    <div class="evidence-tile-value">8</div>
+    <div class="evidence-tile-label">Not reproduced</div>
+  </div>
+  <div class="evidence-tile">
+    <div class="evidence-tile-value">60</div>
+    <div class="evidence-tile-label">Tirion attempts</div>
+  </div>
+  <div class="evidence-tile">
+    <div class="evidence-tile-value">17 h 46 min</div>
+    <div class="evidence-tile-label">Shift</div>
+  </div>
+</div><div class="evidence-case-table-wrap">
+  <div class="evidence-filter-bar">
+    <div class="evidence-filter-chips">
+      <button type="button" class="evidence-filter-chip" data-filter="all" aria-pressed="true">All (60)</button>
+      <button type="button" class="evidence-filter-chip evidence-filter-chip-empty" data-filter="merged" aria-pressed="false">Merged (0)</button>
+      <button type="button" class="evidence-filter-chip" data-filter="needs-human" aria-pressed="false">Needs you (3)</button>
+      <button type="button" class="evidence-filter-chip" data-filter="failed" aria-pressed="false">Failed (48)</button>
+      <button type="button" class="evidence-filter-chip" data-filter="not-reproduced" aria-pressed="false">Not reproduced (8)</button>
+      <button type="button" class="evidence-filter-chip" data-filter="pending" aria-pressed="false">In progress (1)</button>
+    </div>
+    <input type="text" class="evidence-filter-input" placeholder="Filter by file, regex or reason" aria-label="Filter cases" />
+  </div>
+  <table class="evidence-case-table">
+    <thead>
+      <tr>
+        <th>Case</th>
+        <th>File:line</th>
+        <th>Regex</th>
+        <th>Before ms</th>
+        <th>After ms</th>
+        <th>Decision</th>
+        <th>PR</th>
+        <th>Reason</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/db6cc2bb92bc.html">db6cc2bb92bc</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/backtrack</code>:<code>7</code></td>
+  <td data-filter-cell="true"><code>0+$</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (s, 7 failed, 3 files, cheaperinference/glyph-cluster, 505,840 input and 15,981 output tokens, $0.00, session sess_701f64fbf6058a6f warning: stopped early because the model did not produce a usable res)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/0145db6ea576.html">0145db6ea576</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/backtrack</code>:<code>11</code></td>
+  <td data-filter-cell="true"><code>\/+$</code></td>
+  <td data-filter-cell="true"><span class="mono">1.89s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (on: incomplete after 13m 37s, 16 tool calls, 4 failed, 2 files, cheaperinference/glyph-cluster, 288,187 input and 26,583 output tokens, $0.00, session sess_14b6e244113739da warning: stopped early beca)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/46243f1c2753.html">46243f1c2753</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/backtrack</code>:<code>20</code></td>
+  <td data-filter-cell="true"><code>0+$</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/1db259f734c6.html">1db259f734c6</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/backtrack</code>:<code>3</code></td>
+  <td data-filter-cell="true"><code>0+$</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (Tirion did not change the flagged regex)</td>
+</tr>
+<tr data-decision="pending">
+  <td data-filter-cell="true"><a href="../cases/9c762ab0eee0.html">9c762ab0eee0</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/backtrack</code>:<code>53</code></td>
+  <td data-filter-cell="true"><code>&lt;svg[^&gt;]*class=&quot;freeze-meter&quot;</code></td>
+  <td data-filter-cell="true"><span class="mono">1.51s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--muted)">pending</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">-</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/74d2e4ad12fc.html">74d2e4ad12fc</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/backtrack</code>:<code>124</code></td>
+  <td data-filter-cell="true"><code>\/((?:\\.|[^\/\n])+)\/([dgimsuvy]*)</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/caffcc513f7e.html">caffcc513f7e</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/backtrack</code>:<code>404</code></td>
+  <td data-filter-cell="true"><code>(^|[=(:\s,])\/((?:\\.|[^\/\n])+?)\/([dgimsuvy]*)</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/897d6e68817e.html">897d6e68817e</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/backtrack</code>:<code>427</code></td>
+  <td data-filter-cell="true"><code>\bnew\s+RegExp\(\s*([&#39;&quot;`])((?:\\.|(?!\1).)*)\1\s*(?:,\s*(...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/fe58c26a2008.html">fe58c26a2008</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/backtrack</code>:<code>497</code></td>
+  <td data-filter-cell="true"><code>\/((?:\\.|[^\/\n])+?)\/([dgimsuvy]*)</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="needs-human">
+  <td data-filter-cell="true"><a href="../cases/5bc9375bc663.html">5bc9375bc663</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>176</code></td>
+  <td data-filter-cell="true"><code> {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0.004300000000000637ms</span></td>
+  <td data-filter-cell="true"><span class="var(--changed)">needs-human</span></td>
+  <td data-filter-cell="true"><a href="https://github.com/nishantsingh0101/marked/pull/1" target="_blank" rel="noopener">PR #1</a></td>
+  <td data-filter-cell="true">equivalence verdict is unprovable</td>
+</tr>
+<tr data-decision="needs-human">
+  <td data-filter-cell="true"><a href="../cases/bfe7e7e7bd60.html">bfe7e7e7bd60</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>179</code></td>
+  <td data-filter-cell="true"><code> {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,}...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0.007600000000000051ms</span></td>
+  <td data-filter-cell="true"><span class="var(--changed)">needs-human</span></td>
+  <td data-filter-cell="true"><a href="https://github.com/nishantsingh0101/marked/pull/2" target="_blank" rel="noopener">PR #2</a></td>
+  <td data-filter-cell="true">equivalence verdict is unprovable</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/0cfc552c7826.html">0cfc552c7826</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>599</code></td>
+  <td data-filter-cell="true"><code>[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (c99ad8b error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/b5f0d61fdc79.html">b5f0d61fdc79</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>600</code></td>
+  <td data-filter-cell="true"><code>[A-Za-z0-9._+-]+@domain</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (Tirion made no detectable file changes)</td>
+</tr>
+<tr data-decision="not-reproduced">
+  <td data-filter-cell="true"><a href="../cases/29c501c7f04d.html">29c501c7f04d</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>661</code></td>
+  <td data-filter-cell="true"><code>[A-Za-z0-9.+-]+(?=@)|</code></td>
+  <td data-filter-cell="true"><span class="mono">0.3471999999999973ms</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--unproven)">not-reproduced</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">attack not reproduced</td>
+</tr>
+<tr data-decision="not-reproduced">
+  <td data-filter-cell="true"><a href="../cases/aaafddad738d.html">aaafddad738d</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>662</code></td>
+  <td data-filter-cell="true"><code>(?=[a-zA-Z0-9.!#$%&amp;&#39;*+\/=?_`{\|}~-]+@)|</code></td>
+  <td data-filter-cell="true"><span class="mono">0.18029999999999902ms</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--unproven)">not-reproduced</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">attack not reproduced</td>
+</tr>
+<tr data-decision="not-reproduced">
+  <td data-filter-cell="true"><a href="../cases/264a88dcfc4a.html">264a88dcfc4a</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>151</code></td>
+  <td data-filter-cell="true"><code>^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?...</code></td>
+  <td data-filter-cell="true"><span class="mono">0.11139999999999972ms</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--unproven)">not-reproduced</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">attack not reproduced</td>
+</tr>
+<tr data-decision="not-reproduced">
+  <td data-filter-cell="true"><a href="../cases/2583be18ba45.html">2583be18ba45</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>257</code></td>
+  <td data-filter-cell="true"><code> {0,3}&gt; ?(?:(?!blank)(paragraph)|[^\n]*)(?:\n|$)</code></td>
+  <td data-filter-cell="true"><span class="mono">0.15820000000000078ms</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--unproven)">not-reproduced</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">attack not reproduced</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/a0183234e8ae.html">a0183234e8ae</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>259</code></td>
+  <td data-filter-cell="true"><code>[ \t]*(?:\n|$)| {4}</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">attack not fixed</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/d6d97c36d33d.html">d6d97c36d33d</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>260</code></td>
+  <td data-filter-cell="true"><code>[ \t]*(?:\n|$)</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (See https://aistudio.google.com/docs/rate-limits. Please retry in 59.550895342s.; the exhausted quota counts input tokens, with a stated limit of 250000. Every request carries tool schemas, instructio)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/15f3a005cdde.html">15f3a005cdde</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>222</code></td>
+  <td data-filter-cell="true"><code>[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*&quot;[^&quot;\n]*&quot;|[ \t]*=...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">attack not fixed</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/ef7076a8d806.html">ef7076a8d806</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>195</code></td>
+  <td data-filter-cell="true"><code>(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+</code></td>
+  <td data-filter-cell="true"><span class="mono">1.76s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (4d8f837 error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)</td>
+</tr>
+<tr data-decision="not-reproduced">
+  <td data-filter-cell="true"><a href="../cases/bf8eaffc446c.html">bf8eaffc446c</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>503</code></td>
+  <td data-filter-cell="true"><code>(`+)(?:[^`]|[^`][\s\S]*?[^`])\1(?!`)|`+|\\(punct)</code></td>
+  <td data-filter-cell="true"><span class="mono">0.11299999999999955ms</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--unproven)">not-reproduced</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">attack not reproduced</td>
+</tr>
+<tr data-decision="not-reproduced">
+  <td data-filter-cell="true"><a href="../cases/2ab31796612a.html">2ab31796612a</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>583</code></td>
+  <td data-filter-cell="true"><code>(?!\s*\])(?:\\[\s\S]|[^\[\]\\]){1,999}</code></td>
+  <td data-filter-cell="true"><span class="mono">0.04619999999999891ms</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--unproven)">not-reproduced</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">attack not reproduced</td>
+</tr>
+<tr data-decision="not-reproduced">
+  <td data-filter-cell="true"><a href="../cases/73bdee50e072.html">73bdee50e072</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>584</code></td>
+  <td data-filter-cell="true"><code>(?:[^\[\]\\`]*(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[...</code></td>
+  <td data-filter-cell="true"><span class="mono">0.06679999999999708ms</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--unproven)">not-reproduced</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">attack not reproduced</td>
+</tr>
+<tr data-decision="not-reproduced">
+  <td data-filter-cell="true"><a href="../cases/4dadb6ca5b18.html">4dadb6ca5b18</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>529</code></td>
+  <td data-filter-cell="true"><code>(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[...</code></td>
+  <td data-filter-cell="true"><span class="mono">0.06390000000000029ms</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--unproven)">not-reproduced</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">attack not reproduced</td>
+</tr>
+<tr data-decision="needs-human">
+  <td data-filter-cell="true"><a href="../cases/14dc16a6a44d.html">14dc16a6a44d</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>376</code></td>
+  <td data-filter-cell="true"><code>(?&lt;b&gt;`+)[^`]+\k&lt;b&gt;(?!`)</code></td>
+  <td data-filter-cell="true"><span class="mono">1.78s</span></td>
+  <td data-filter-cell="true"><span class="mono">0.20660000000000167ms</span></td>
+  <td data-filter-cell="true"><span class="var(--changed)">needs-human</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">equivalence verdict is unprovable</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/25520299be86.html">25520299be86</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>509</code></td>
+  <td data-filter-cell="true"><code>[a-zA-Z0-9.!#$%&amp;&#39;*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (308bbbe error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/1f5b89f9369f.html">1f5b89f9369f</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>521</code></td>
+  <td data-filter-cell="true"><code>\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*&quot;[^&quot;]*&quot;|\s*=\s*&#39;[^&#39;]*&#39;|\s*...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (: shell, npm run test:specs tirion: incomplete after 9m 10s, 58 tool calls, 7 failed, 3 files, gemini-2.5-flash, 1,521,976 input and 13,620 output tokens, $0.13, session sess_d374a6d5901eb62a warning:)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/161ce95e78d4.html">161ce95e78d4</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>74</code></td>
+  <td data-filter-cell="true"><code>^(\s*)&quot;(.*)&quot;: &quot;(.*)&quot;,?$</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h33m10.876610866s. · wait for Google&#39;s daily reset or ask Goog)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/7c4d445ff396.html">7c4d445ff396</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>72</code></td>
+  <td data-filter-cell="true"><code>^(\s*)&quot;(.*)&quot;: null,?$</code></td>
+  <td data-filter-cell="true"><span class="mono">1.45s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m37.324572822s. · wait for Google&#39;s daily reset or ask Goog)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/c98fbfb85002.html">c98fbfb85002</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>73</code></td>
+  <td data-filter-cell="true"><code>^(\s*)&quot;(.*)&quot;: {$</code></td>
+  <td data-filter-cell="true"><span class="mono">1.03s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m17.158550882s. · wait for Google&#39;s daily reset or ask Goog)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/66d78d2d6acc.html">66d78d2d6acc</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>44</code></td>
+  <td data-filter-cell="true"><code>\d+\.\d+</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (iption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m2.160547137s. · wait for Google&#39;s daily reset or ask Goog)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/e1dedc6ce2a1.html">e1dedc6ce2a1</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>50</code></td>
+  <td data-filter-cell="true"><code>^\d+\.\d+(.*?) \(extension\)[\s\S]*$</code></td>
+  <td data-filter-cell="true"><span class="mono">750.8139ms</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m51.065701353s. · wait for Google&#39;s daily reset or ask Goog)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/6f925db88722.html">6f925db88722</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>201</code></td>
+  <td data-filter-cell="true"><code>(?:&quot;(?:\\[^\n]|\\(?=\n)|[^&quot;\\\n]|\n(?![ \t]*\n))*&quot;|&#39;(?:\\...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m35.679962351s. · wait for Google&#39;s daily reset or ask Goog)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/4a0ea2201dff.html">4a0ea2201dff</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>525</code></td>
+  <td data-filter-cell="true"><code>\[(?:\\[\s\S]|[^\[\]\\])*\]</code></td>
+  <td data-filter-cell="true"><span class="mono">1.36s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m23.273172922s. · wait for Google&#39;s daily reset or ask Goog)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/0d5852a7cd11.html">0d5852a7cd11</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>556</code></td>
+  <td data-filter-cell="true"><code>&lt;(?:\\.|[^\n&lt;&gt;\\])*&gt;|bareHref|(?=\))</code></td>
+  <td data-filter-cell="true"><span class="mono">1.50s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m10.185379752s. · wait for Google&#39;s daily reset or ask Goog)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/50bf3831ba5e.html">50bf3831ba5e</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>558</code></td>
+  <td data-filter-cell="true"><code>&quot;(?:\\[\s\S]|[^&quot;\\])*&quot;|&#39;(?:\\[\s\S]|[^&#39;\\])*&#39;|\((?:\\[\s\...</code></td>
+  <td data-filter-cell="true"><span class="mono">1.45s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h30m57.798612729s. · wait for Google&#39;s daily reset or ask Goog)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/e5c6316fff52.html">e5c6316fff52</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code> {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/0d220772b4f7.html">0d220772b4f7</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code> {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,}...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/d6c50dff2330.html">d6c50dff2330</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code>(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+</code></td>
+  <td data-filter-cell="true"><span class="mono">1.96s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/aeb55df8e9eb.html">aeb55df8e9eb</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code>(?:&quot;(?:\\[^\n]|\\(?=\n)|[^&quot;\\\n]|\n(?![ \t]*\n))*&quot;|&#39;(?:\\...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/a3efa96764a4.html">a3efa96764a4</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code>[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*&quot;[^&quot;\n]*&quot;|[ \t]*=...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/d66a2a617eea.html">d66a2a617eea</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code>[ \t]*(?:\n|$)| {4}</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/72b67d2aabf3.html">72b67d2aabf3</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code>[ \t]*(?:\n|$)</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/a48c29c6b793.html">a48c29c6b793</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>14</code></td>
+  <td data-filter-cell="true"><code>(?&lt;b&gt;`+)[^`]+\k&lt;b&gt;(?!`)</code></td>
+  <td data-filter-cell="true"><span class="mono">1.53s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/0197b9a653b9.html">0197b9a653b9</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>14</code></td>
+  <td data-filter-cell="true"><code>\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*&quot;[^&quot;]*&quot;|\s*=\s*&#39;[^&#39;]*&#39;|\s*...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/d8ce58ec12a5.html">d8ce58ec12a5</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>14</code></td>
+  <td data-filter-cell="true"><code>\[(?:\\[\s\S]|[^\[\]\\])*\]</code></td>
+  <td data-filter-cell="true"><span class="mono">1.63s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/c3aa1ca2af22.html">c3aa1ca2af22</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>14</code></td>
+  <td data-filter-cell="true"><code>&lt;(?:\\.|[^\n&lt;&gt;\\])*&gt;|bareHref|(?=\))</code></td>
+  <td data-filter-cell="true"><span class="mono">1.43s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/5de28d45ef8e.html">5de28d45ef8e</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>14</code></td>
+  <td data-filter-cell="true"><code>&quot;(?:\\[\s\S]|[^&quot;\\])*&quot;|&#39;(?:\\[\s\S]|[^&#39;\\])*&#39;|\((?:\\[\s\...</code></td>
+  <td data-filter-cell="true"><span class="mono">1.27s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/2733e1e0a9a7.html">2733e1e0a9a7</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>14</code></td>
+  <td data-filter-cell="true"><code>[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/8ae7fdf3609c.html">8ae7fdf3609c</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>14</code></td>
+  <td data-filter-cell="true"><code>[A-Za-z0-9._+-]+@domain</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/24aada9b9a89.html">24aada9b9a89</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code> {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/bf07b25c7de5.html">bf07b25c7de5</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code> {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,}...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/aae201280c1b.html">aae201280c1b</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code>(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/fc3e003e0b33.html">fc3e003e0b33</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code>(?:&quot;(?:\\[^\n]|\\(?=\n)|[^&quot;\\\n]|\n(?![ \t]*\n))*&quot;|&#39;(?:\\...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/db02676d307d.html">db02676d307d</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code>[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*&quot;[^&quot;\n]*&quot;|[ \t]*=...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/2652462dcbee.html">2652462dcbee</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code>[ \t]*(?:\n|$)| {4}</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/5aa11d8b857d.html">5aa11d8b857d</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>13</code></td>
+  <td data-filter-cell="true"><code>[ \t]*(?:\n|$)</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/a90f12989651.html">a90f12989651</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>14</code></td>
+  <td data-filter-cell="true"><code>(?&lt;b&gt;`+)[^`]+\k&lt;b&gt;(?!`)</code></td>
+  <td data-filter-cell="true"><span class="mono">1.49s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.umd.js))</td>
+</tr>
+<tr data-decision="failed">
+  <td data-filter-cell="true"><a href="../cases/dea0363c3c27.html">dea0363c3c27</a></td>
+  <td data-filter-cell="true"><code>nishantsingh0101/marked</code>:<code>14</code></td>
+  <td data-filter-cell="true"><code>\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*&quot;[^&quot;]*&quot;|\s*=\s*&#39;[^&#39;]*&#39;|\s*...</code></td>
+  <td data-filter-cell="true"><span class="mono">2.00s</span></td>
+  <td data-filter-cell="true"><span class="mono">0ms</span></td>
+  <td data-filter-cell="true"><span class="var(--froze)">failed</span></td>
+  <td data-filter-cell="true">-</td>
+  <td data-filter-cell="true">Tirion did not produce a fix (timeout)</td>
+</tr>
+    </tbody>
+  </table>
+  <p class="evidence-empty" hidden>No cases match this filter.</p>
+</div>
+
+<script>
+(function(){
+  var chips = document.querySelectorAll('.evidence-filter-chip');
+  var input = document.querySelector('.evidence-filter-input');
+  var table = document.querySelector('.evidence-case-table tbody');
+  var emptyMsg = document.querySelector('.evidence-empty');
+  
+  function filterRows(filter, text) {
+    var rows = table.querySelectorAll('tr');
+    var visibleCount = 0;
+    rows.forEach(function(row){
+      var decision = row.getAttribute('data-decision');
+      var cells = row.querySelectorAll('[data-filter-cell="true"]');
+      var matchesDecision = filter === 'all' || decision === filter;
+      var matchesText = true;
+      if(text){
+        var cellText = '';
+        cells.forEach(function(c){ cellText += ' ' + c.textContent; });
+        matchesText = cellText.toLowerCase().indexOf(text.toLowerCase()) >= 0;
+      }
+      row.style.display = (matchesDecision && matchesText) ? '' : 'none';
+      if (matchesDecision && matchesText) visibleCount++;
+    });
+    emptyMsg.hidden = visibleCount > 0;
+  }
+  
+  chips.forEach(function(chip){
+    chip.setAttribute('aria-pressed', 'false');
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('evidence-filter-chip-active'); c.setAttribute('aria-pressed', 'false'); });
+      this.classList.add('evidence-filter-chip-active');
+      this.setAttribute('aria-pressed', 'true');
+      filterRows(this.getAttribute('data-filter'), input.value);
+    });
+  });
+  
+  input.addEventListener('input', function(){
+    var activeChip = document.querySelector('.evidence-filter-chip-active');
+    var filter = activeChip ? activeChip.getAttribute('data-filter') : 'all';
+    filterRows(filter, this.value);
+  });
+})();
+</script>
+<div class="section sheet-section">
+  <div class="section-header">
+    <p class="kicker">Error</p>
+    <h2>The night stopped early</h2>
+    <p class="section-note">Backtrack records every completed step in a durable journal. Resume continues from the last safe point without repeating work.</p>
+  </div>
+  <div class="error-state">
+    <p><span class="signal signal-froze">STOPPED</span> Agent <code>runner</code>: git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git</p>
+    <p>Last event: <span class="mono">2026-12-24 14:03:58.047 UTC</span> - Tirion did not produce a fix (timeout)</p>
+    <p>Resume with:</p>
+    <pre class="command-block"><code>backtrack run --until 07:00</code></pre>
+  </div>
+</div>
+<div class="section sheet-section" id="needs-you">
+  <div class="section-header">
+    <p class="kicker">Needs you</p>
+    <h2>3 cases parked for a human decision</h2>
+    <p class="section-note">Each case below includes why it was parked, what the rewrite would change, and the evidence links.</p>
+  </div>
+  <div class="case-list">
+    <article class="case-card" id="case-5bc9375bc663">
+  <div class="case-card-head">
+    <div>
+      <p class="case-file"><code>src/rules.ts:176</code><span class="case-repo">nishantsingh0101/marked</span></p>
+    </div>
+    <span class="verdict needs-you">NEEDS YOU</span>
+  </div>
+  <div class="regex-block" aria-label="Regex before and after">
+  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code><span class="regex-changed"> {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})</span></code></span>
+  <span class="regex-line regex-after"><span class="regex-label">After</span> <code><span class="regex-changed">fences</span></code></span>
+</div>
+  <div class="fact-grid" aria-label="Case facts">
+    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
+    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0 ms</span></div>
+    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
+    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
+    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">pass</span></div>
+    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">OK</span></div>
+    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value"><a href="https://github.com/nishantsingh0101/marked/pull/1">PR #1</a></span></div>
+    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_c155a104ce62172e (2 attempts)</span></div>
+    
+  </div>
+  <p class="case-why"><strong>Why it needs you:</strong> equivalence verdict is unprovable</p>
+  <p class="case-meta"><strong>Equivalence note:</strong> regex uses features not safely modelable for equivalence (lookaround, multiline anchors, or inner anchors)</p>
+  <details class="evidence">
+  <summary>Evidence</summary>
+  <div class="evidence-body">
+    <p><a href="../cases/5bc9375bc663.html">Case file</a></p>
+    <p>Pull request: <a href="https://github.com/nishantsingh0101/marked/pull/1">PR #1</a></p>
+    <p>Evidence directory: <code>runs\2026-12-24\cases\5bc9375bc663</code></p>
+    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYq</code></p>
+  </div>
+</details>
+</article>
+    <article class="case-card" id="case-bfe7e7e7bd60">
+  <div class="case-card-head">
+    <div>
+      <p class="case-file"><code>src/rules.ts:179</code><span class="case-repo">nishantsingh0101/marked</span></p>
+    </div>
+    <span class="verdict needs-you">NEEDS YOU</span>
+  </div>
+  <div class="regex-block" aria-label="Regex before and after">
+  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code><span class="regex-changed"> {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)</span></code></span>
+  <span class="regex-line regex-after"><span class="regex-label">After</span> <code><span class="regex-changed">hr</span></code></span>
+</div>
+  <div class="fact-grid" aria-label="Case facts">
+    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">2 s</span></div>
+    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0.01 ms</span></div>
+    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
+    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
+    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">pass</span></div>
+    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">OK</span></div>
+    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value"><a href="https://github.com/nishantsingh0101/marked/pull/2">PR #2</a></span></div>
+    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_3cb55816a7c1c6d1 (1 attempt)</span></div>
+    
+  </div>
+  <p class="case-why"><strong>Why it needs you:</strong> equivalence verdict is unprovable</p>
+  <p class="case-meta"><strong>Equivalence note:</strong> regex uses features not safely modelable for equivalence (lookaround, multiline anchors, or inner anchors)</p>
+  <details class="evidence">
+  <summary>Evidence</summary>
+  <div class="evidence-body">
+    <p><a href="../cases/bfe7e7e7bd60.html">Case file</a></p>
+    <p>Pull request: <a href="https://github.com/nishantsingh0101/marked/pull/2">PR #2</a></p>
+    <p>Evidence directory: <code>runs\2026-12-24\cases\bfe7e7e7bd60</code></p>
+    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYr</code></p>
+  </div>
+</details>
+</article>
+    <article class="case-card" id="case-14dc16a6a44d">
+  <div class="case-card-head">
+    <div>
+      <p class="case-file"><code>src/rules.ts:376</code><span class="case-repo">nishantsingh0101/marked</span></p>
+    </div>
+    <span class="verdict needs-you">NEEDS YOU</span>
+  </div>
+  <div class="regex-block" aria-label="Regex before and after">
+  <span class="regex-line regex-before"><span class="regex-label">Before</span> <code>(?&lt;b&gt;`+)[^`]<span class="regex-changed">+</span>\k&lt;b&gt;(?!`)</code></span>
+  <span class="regex-line regex-after"><span class="regex-label">After</span> <code>(?&lt;b&gt;`+)[^`]<span class="regex-changed">*?</span>\k&lt;b&gt;(?!`)</code></span>
+</div>
+  <div class="fact-grid" aria-label="Case facts">
+    <div class="fact"><span class="fact-label">Freeze before</span><span class="fact-value mono">1.8 s</span></div>
+    <div class="fact"><span class="fact-label">After</span><span class="fact-value mono">0.21 ms</span></div>
+    <div class="fact"><span class="fact-label">Attack length</span><span class="fact-value mono">50000</span></div>
+    <div class="fact"><span class="fact-label">Equivalence</span><span class="fact-value mono">unprovable</span></div>
+    <div class="fact"><span class="fact-label">Tests</span><span class="fact-value mono">pass</span></div>
+    <div class="fact"><span class="fact-label">SonarQube gate</span><span class="fact-value mono">NONE</span></div>
+    <div class="fact"><span class="fact-label">Pull request</span><span class="fact-value">none</span></div>
+    <div class="fact"><span class="fact-label">Tirion session</span><span class="fact-value mono">sess_9132883fb3b6d470 (1 attempt)</span></div>
+    
+  </div>
+  <p class="case-why"><strong>Why it needs you:</strong> equivalence verdict is unprovable; SonarQube quality gate missing</p>
+  <p class="case-meta"><strong>Equivalence note:</strong> backreferences are not supported for equivalence (refa can mis-model them)</p>
+  <details class="evidence">
+  <summary>Evidence</summary>
+  <div class="evidence-body">
+    <p><a href="../cases/14dc16a6a44d.html">Case file</a></p>
+    <p>Pull request: none.</p>
+    <p>Evidence directory: <code>runs\2026-12-24\cases\14dc16a6a44d</code></p>
+    <p>SonarQube issue: <code>AaKc8CHYuq-TZsyQTGYx</code></p>
+  </div>
+</details>
+</article>
+  </div>
+</div>
+<div class="section sheet-section" id="what-went-wrong">
+  <div class="section-header">
+    <p class="kicker">What went wrong</p>
+    <h2>Failures and retries</h2>
+    <p class="section-note">Only failure and retry events are shown here.</p>
+  </div>
+  <ul class="log-list">
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T20:45:59.263Z" title="2026-12-23 20:45:59.263 UTC">2026-12-24 02:15:59 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (s, 7 failed, 3 files, cheaperinference/glyph-cluster, 505,840 input and 15,981 output tokens, $0.00, session sess_701f64fbf6058a6f warning: stopped early because the model did not produce a usable res) <span class="mono">(case db6cc2bb92bc)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T21:13:52.272Z" title="2026-12-23 21:13:52.272 UTC">2026-12-24 02:43:52 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (on: incomplete after 13m 37s, 16 tool calls, 4 failed, 2 files, cheaperinference/glyph-cluster, 288,187 input and 26,583 output tokens, $0.00, session sess_14b6e244113739da warning: stopped early beca) <span class="mono">(case 0145db6ea576)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T21:40:57.976Z" title="2026-12-23 21:40:57.976 UTC">2026-12-24 03:10:57 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case 46243f1c2753)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T22:07:29.427Z" title="2026-12-23 22:07:29.427 UTC">2026-12-24 03:37:29 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (Tirion did not change the flagged regex) <span class="mono">(case 1db259f734c6)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T23:00:06.757Z" title="2026-12-23 23:00:06.757 UTC">2026-12-24 04:30:06 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case 74d2e4ad12fc)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T23:15:41.724Z" title="2026-12-23 23:15:41.724 UTC">2026-12-24 04:45:41 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case caffcc513f7e)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-23T23:31:17.434Z" title="2026-12-23 23:31:17.434 UTC">2026-12-24 05:01:17 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case 897d6e68817e)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T00:02:00.279Z" title="2026-12-24 00:02:00.279 UTC">2026-12-24 05:32:00 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case fe58c26a2008)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T08:22:33.756Z" title="2026-12-24 08:22:33.756 UTC">2026-12-24 13:52:33 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (c99ad8b error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an) <span class="mono">(case 0cfc552c7826)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T08:46:04.135Z" title="2026-12-24 08:46:04.135 UTC">2026-12-24 14:16:04 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (Tirion made no detectable file changes) <span class="mono">(case b5f0d61fdc79)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:01:05.096Z" title="2026-12-24 09:01:05.096 UTC">2026-12-24 14:31:05 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (See https://aistudio.google.com/docs/rate-limits. Please retry in 59.550895342s.; the exhausted quota counts input tokens, with a stated limit of 250000. Every request carries tool schemas, instructio) <span class="mono">(case d6d97c36d33d)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:11:06.791Z" title="2026-12-24 09:11:06.791 UTC">2026-12-24 14:41:06 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (4d8f837 error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an) <span class="mono">(case ef7076a8d806)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:17:02.133Z" title="2026-12-24 09:17:02.133 UTC">2026-12-24 14:47:02 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (308bbbe error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an) <span class="mono">(case 25520299be86)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:26:22.347Z" title="2026-12-24 09:26:22.347 UTC">2026-12-24 14:56:22 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (: shell, npm run test:specs tirion: incomplete after 9m 10s, 58 tool calls, 7 failed, 3 files, gemini-2.5-flash, 1,521,976 input and 13,620 output tokens, $0.13, session sess_d374a6d5901eb62a warning:) <span class="mono">(case 1f5b89f9369f)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:26:51.424Z" title="2026-12-24 09:26:51.424 UTC">2026-12-24 14:56:51 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h33m10.876610866s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 161ce95e78d4)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:27:24.427Z" title="2026-12-24 09:27:24.427 UTC">2026-12-24 14:57:24 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m37.324572822s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 7c4d445ff396)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:27:45.794Z" title="2026-12-24 09:27:45.794 UTC">2026-12-24 14:57:45 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m17.158550882s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case c98fbfb85002)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:27:59.656Z" title="2026-12-24 09:27:59.656 UTC">2026-12-24 14:57:59 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (iption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m2.160547137s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 66d78d2d6acc)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:28:10.678Z" title="2026-12-24 09:28:10.678 UTC">2026-12-24 14:58:10 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m51.065701353s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case e1dedc6ce2a1)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:28:26.455Z" title="2026-12-24 09:28:26.455 UTC">2026-12-24 14:58:26 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m35.679962351s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 6f925db88722)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:28:38.607Z" title="2026-12-24 09:28:38.607 UTC">2026-12-24 14:58:38 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m23.273172922s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 4a0ea2201dff)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:28:51.476Z" title="2026-12-24 09:28:51.476 UTC">2026-12-24 14:58:51 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m10.185379752s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 0d5852a7cd11)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:29:05.459Z" title="2026-12-24 09:29:05.459 UTC">2026-12-24 14:59:05 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h30m57.798612729s. · wait for Google&#39;s daily reset or ask Goog) <span class="mono">(case 50bf3831ba5e)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:29:51.407Z" title="2026-12-24 09:29:51.407 UTC">2026-12-24 14:59:51 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case e5c6316fff52)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:30:08.645Z" title="2026-12-24 09:30:08.645 UTC">2026-12-24 15:00:08 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case 0d220772b4f7)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:30:24.907Z" title="2026-12-24 09:30:24.907 UTC">2026-12-24 15:00:24 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case d6c50dff2330)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:30:36.211Z" title="2026-12-24 09:30:36.211 UTC">2026-12-24 15:00:36 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case aeb55df8e9eb)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:30:48.318Z" title="2026-12-24 09:30:48.318 UTC">2026-12-24 15:00:48 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case a3efa96764a4)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T09:46:00.303Z" title="2026-12-24 09:46:00.303 UTC">2026-12-24 15:16:00 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case d66a2a617eea)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T10:01:11.205Z" title="2026-12-24 10:01:11.205 UTC">2026-12-24 15:31:11 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case 72b67d2aabf3)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T10:16:20.657Z" title="2026-12-24 10:16:20.657 UTC">2026-12-24 15:46:20 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case a48c29c6b793)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T10:31:33.204Z" title="2026-12-24 10:31:33.204 UTC">2026-12-24 16:01:33 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case 0197b9a653b9)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T10:46:42.675Z" title="2026-12-24 10:46:42.675 UTC">2026-12-24 16:16:42 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case d8ce58ec12a5)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T11:01:51.576Z" title="2026-12-24 11:01:51.576 UTC">2026-12-24 16:31:51 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case c3aa1ca2af22)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T11:17:00.878Z" title="2026-12-24 11:17:00.878 UTC">2026-12-24 16:47:00 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case 5de28d45ef8e)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T11:32:22.069Z" title="2026-12-24 11:32:22.069 UTC">2026-12-24 17:02:22 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case 2733e1e0a9a7)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T11:47:32.195Z" title="2026-12-24 11:47:32.195 UTC">2026-12-24 17:17:32 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git <span class="mono">(case 8ae7fdf3609c)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T12:02:49.460Z" title="2026-12-24 12:02:49.460 UTC">2026-12-24 17:32:49 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git <span class="mono">(case 24aada9b9a89)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T12:18:05.965Z" title="2026-12-24 12:18:05.965 UTC">2026-12-24 17:48:05 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case bf07b25c7de5)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T12:33:25.570Z" title="2026-12-24 12:33:25.570 UTC">2026-12-24 18:03:25 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git <span class="mono">(case aae201280c1b)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T12:48:47.666Z" title="2026-12-24 12:48:47.666 UTC">2026-12-24 18:18:47 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git <span class="mono">(case fc3e003e0b33)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T13:04:09.672Z" title="2026-12-24 13:04:09.672 UTC">2026-12-24 18:34:09 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case db02676d307d)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T13:19:30.077Z" title="2026-12-24 13:19:30.077 UTC">2026-12-24 18:49:30 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git <span class="mono">(case 2652462dcbee)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T13:34:41.248Z" title="2026-12-24 13:34:41.248 UTC">2026-12-24 19:04:41 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git <span class="mono">(case 5aa11d8b857d)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T13:48:46.494Z" title="2026-12-24 13:48:46.494 UTC">2026-12-24 19:18:46 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.umd.js)) <span class="mono">(case a90f12989651)</span></div>
+</li>
+    <li class="log-row">
+  <div class="log-time"><time datetime="2026-12-24T14:03:58.047Z" title="2026-12-24 14:03:58.047 UTC">2026-12-24 19:33:58 IST</time></div>
+  <div class="log-kind-wrap"><span class="event-kind">failure</span></div>
+  <div class="log-body">Tirion did not produce a fix (timeout) <span class="mono">(case dea0363c3c27)</span></div>
+</li>
+  </ul>
+</div>
+<div class="section sheet-section" id="crash-resume">
+  <div class="section-header">
+    <p class="kicker">Crash and resume</p>
+    <h2>No crashes, no resumes</h2>
+    <p class="section-note">The night finished without a recorded crash or resume event.</p>
+  </div>
+</div>
+<div class="section sheet-section" id="numbers">
+  <div class="section-header">
+    <p class="kicker">Numbers</p>
+    <h2>The night in numbers</h2>
+  </div>
+  <ul class="numbers-grid">
+    <li class="number-card"><span class="number-value">17.8</span><span class="number-label">Shift length (hours)</span></li>
+    <li class="number-card"><span class="number-value">60</span><span class="number-label">Regexes found</span></li>
+    <li class="number-card"><span class="number-value">51</span><span class="number-label">Confirmed dangerous</span></li>
+    <li class="number-card"><span class="number-value">0</span><span class="number-label">Merged with proof</span></li>
+    <li class="number-card"><span class="number-value">3</span><span class="number-label">Need you</span></li>
+    <li class="number-card"><span class="number-value">8</span><span class="number-label">Not reproduced</span></li>
+    <li class="number-card"><span class="number-value">48</span><span class="number-label">Failed</span></li>
+    <li class="number-card"><span class="number-value">n/a</span><span class="number-label">Model cost (if known)</span></li>
+  </ul>
+</div>
+<footer class="footer sheet-section">
+  <p>Every claim links to evidence written during the run. Decisions are made by deterministic checks, not by a model's opinion.</p>
+  <p>Report data: <span class="mono">runs/2026-12-24/report.json</span></p>
+</footer>
+      </div>
+    </div>
+  </div>
+</main>
+  </div>
+</body>
+</html>

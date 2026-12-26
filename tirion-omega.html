@@ -1,0 +1,3434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backtrack: Tirion and Omega</title>
+  <meta name="description" content="Every Tirion session and every Omega journal event across all nights.">
+  <style>
+:root {
+  --bg: #F7F6F2;
+  --panel: #FFFFFF;
+  --panel-2: #F1EFE8;
+  --panel-border: #E3E0D6;
+  --hairline: #E3E0D6;
+  --ink: #1C2230;
+  --muted: #5A6072;
+  --proven: #1E9E5A;
+  --froze: #D2463F;
+  --changed: #C9781F;
+  --unproven: #6B7280;
+  --accent: #3651D4;
+  --accent-ink: #FFFFFF;
+  --proven-bg: #E7F5EC;
+  --froze-bg: #FBEAE8;
+  --changed-bg: #FBF0E2;
+  --unproven-bg: #EEEFF2;
+  --code-bg: #F1EFE8;
+  --shadow: 0 1px 2px rgba(28,34,48,0.06), 0 4px 16px rgba(28,34,48,0.05);
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --serif: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
+  --max-wide: 1680px;
+  --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible,
+input:focus-visible,
+label:focus-visible {
+  outline: 2px solid var(--changed);
+  outline-offset: 2px;
+}
+
+code,
+pre,
+.mono,
+time,
+.regex,
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--code-bg);
+  color: var(--ink);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  z-index: 100;
+}
+.skip-link:focus { left: 8px; top: 8px; }
+
+.page {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 0 24px 64px 24px;
+  position: relative;
+}
+
+/* Sheet frame: dashed vertical side lines */
+.sheet {
+  position: relative;
+  max-width: var(--max-wide);
+  margin: 0 auto;
+}
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--hairline);
+  pointer-events: none;
+  z-index: 2;
+}
+.sheet::before { left: 0; }
+.sheet::after { right: 0; }
+
+.sheet-section {
+  position: relative;
+  padding: 32px 24px;
+  border-bottom: 1px dashed var(--hairline);
+  max-width: var(--max-wide);
+}
+
+.sheet-section.narrow {
+  max-width: var(--max-wide);
+}
+
+@media (min-width: 1100px) {
+  .sheet-section:has(> .section-header) {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 2fr;
+    column-gap: 48px;
+    row-gap: 0;
+    align-items: start;
+  }
+  .sheet-section:has(> .section-header) > .section-header {
+    grid-column: 1;
+    grid-row: 1 / span 30;
+    align-self: start;
+    margin-bottom: 0;
+  }
+  .sheet-section:has(> .section-header) > :not(.section-header) {
+    grid-column: 2;
+  }
+}
+.sheet-section:last-child { border-bottom: 0; }
+
+/* intersection dots at section boundaries on side lines */
+.sheet-section::before,
+.sheet-section::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  width: 5px;
+  height: 5px;
+  background: var(--hairline);
+  border-radius: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.sheet-section::before { left: -2px; }
+.sheet-section::after { right: -2px; }
+.sheet-section:last-child::before,
+.sheet-section:last-child::after { display: none; }
+
+.frame-top {
+  position: relative;
+  border-bottom: 1px dashed var(--hairline);
+}
+.frame-top::before,
+.frame-top::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  background: var(--hairline);
+  z-index: 3;
+  pointer-events: none;
+}
+.frame-top::before { left: -2px; }
+.frame-top::after { right: -2px; }
+
+/* Masthead */
+.masthead {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  max-width: none;
+}
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+.brand a { text-decoration: none; }
+.brand-mark {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--muted);
+  margin-right: 10px;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 4px;
+  height: 4px;
+  background: var(--proven);
+}
+.nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-family: var(--sans);
+  color: var(--muted);
+  align-items: center;
+}
+.nav a { color: var(--muted); text-decoration: none; font-family: var(--sans); }
+.nav a:hover { color: var(--ink); }
+.header-right {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.seg-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding: 10px 14px;
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -1px;
+}
+.seg-btn:hover { color: var(--ink); border-color: var(--muted); z-index: 1; }
+.seg-btn-filled {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.seg-btn-filled:hover { color: var(--accent-ink); background: #2d4475; }
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--proven);
+  display: inline-block;
+  flex: 0 0 auto;
+  animation: pulse 2s ease-in-out infinite;
+}
+.status-dot.amber { background: var(--changed); }
+.status-dot.red { background: var(--froze); }
+
+/* Typography */
+.sheet-section .kicker,
+.kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 16px 0;
+}
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  margin: 0;
+  color: var(--ink);
+}
+h1 {
+  font-size: clamp(34px, 9vw, 72px);
+  line-height: 1.01;
+  letter-spacing: -0.03em;
+  max-width: 100%;
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+h3 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.lede {
+  max-width: 110ch;
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0 0 24px 0;
+}
+.deck {
+  max-width: 110ch;
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0;
+}
+.muted { color: var(--muted); }
+.ink { color: var(--ink); }
+.mono-inline { font-family: var(--mono); }
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 24px 48px 24px;
+  min-height: 420px;
+}
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: start;
+}
+.hero-copy p {
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0 0 24px 0;
+  max-width: 110ch;
+}
+.hero-copy p .ink { color: var(--ink); }
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.btn-primary,
+.btn-secondary {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding: 14px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+.btn-primary:hover { background: #2d4475; color: var(--accent-ink); }
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--panel-border);
+}
+.btn-secondary:hover { border-color: var(--ink); }
+.hero-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 20px;
+}
+.dot-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.dot-field-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center, #C9C5B8 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+/* canvas draws over fallback; when JS is disabled the fallback radial pattern remains visible */
+
+/* Agent tabs (CSS-only radios) */
+.agent-tabs {
+  margin-top: 8px;
+}
+.agent-tabs input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.agent-tab-labels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+}
+.agent-tab-labels label {
+  padding: 16px 14px;
+  border-right: 1px solid var(--panel-border);
+  cursor: pointer;
+  min-width: 0;
+  background: transparent;
+}
+.agent-tab-labels label:last-child { border-right: 0; }
+.agent-tab-labels label:hover { background: #F1EFE8; }
+.tab-num {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+.tab-name {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.agent-panels {
+  border: 1px solid var(--panel-border);
+  border-top: 0;
+  background: var(--panel);
+  padding: 24px;
+}
+.agent-panel { display: none; }
+#agent-tab-0:checked ~ .agent-panels #agent-panel-0,
+#agent-tab-1:checked ~ .agent-panels #agent-panel-1,
+#agent-tab-2:checked ~ .agent-panels #agent-panel-2,
+#agent-tab-3:checked ~ .agent-panels #agent-panel-3,
+#agent-tab-4:checked ~ .agent-panels #agent-panel-4,
+#agent-tab-5:checked ~ .agent-panels #agent-panel-5 { display: block; }
+
+#agent-tab-0:checked ~ .agent-tab-labels label[for="agent-tab-0"],
+#agent-tab-1:checked ~ .agent-tab-labels label[for="agent-tab-1"],
+#agent-tab-2:checked ~ .agent-tab-labels label[for="agent-tab-2"],
+#agent-tab-3:checked ~ .agent-tab-labels label[for="agent-tab-3"],
+#agent-tab-4:checked ~ .agent-tab-labels label[for="agent-tab-4"],
+#agent-tab-5:checked ~ .agent-tab-labels label[for="agent-tab-5"] {
+  background: var(--panel-2);
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+.agent-panel-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
+}
+.agent-panel-desc {
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--muted);
+  margin: 0 0 20px 0;
+  max-width: 100%;
+}
+.agent-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0 0 20px 0;
+  padding: 0;
+  list-style: none;
+}
+.agent-fact-label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.agent-fact-value {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 22px;
+}
+.agent-tool {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px dashed var(--hairline);
+}
+.agent-tool strong { color: var(--ink); font-weight: 500; }
+
+/* Proof marquee */
+.marquee {
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  padding: 14px 0;
+  position: relative;
+}
+.marquee-track {
+  display: flex;
+  gap: 32px;
+  white-space: nowrap;
+  animation: marquee-scroll 60s linear infinite;
+  width: max-content;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item {
+  font-size: 12px;
+  color: var(--muted);
+  display: inline-flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.marquee-item .m-time { color: var(--muted); }
+.marquee-item .m-text { color: var(--ink); }
+.marquee-item .m-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--proven);
+  display: inline-block;
+  align-self: center;
+  flex: 0 0 auto;
+}
+.marquee-item .m-dot.amber { background: var(--changed); }
+.marquee-item .m-dot.red { background: var(--froze); }
+.marquee-static {
+  display: none;
+  padding: 16px 20px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 22px;
+}
+.marquee-static p { margin: 0 0 6px 0; }
+.marquee-static p:last-child { margin-bottom: 0; }
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Problem section */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+}
+.problem-stat {
+  padding-top: 16px;
+  border-top: 1px dashed var(--hairline);
+}
+.problem-number {
+  font-family: var(--serif);
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 12px 0;
+}
+.problem-caption {
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0;
+  max-width: 110ch;
+}
+.problem-caption a { color: var(--muted); }
+.problem-note {
+  margin-top: 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.problem-note a { color: var(--muted); }
+
+/* Terminal / pull the plug */
+.terminal {
+  background: var(--code-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px 24px;
+  font-size: 13px;
+  line-height: 24px;
+  overflow-x: auto;
+}
+.terminal-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--panel-border);
+}
+.terminal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #C9C5B8;
+}
+.terminal-line { margin: 0 0 6px 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal-line:last-child { margin-bottom: 0; }
+.terminal-prompt { color: var(--muted); }
+.terminal-cmd { color: var(--ink); }
+.terminal-resumed { color: var(--proven); }
+.terminal-dim { color: var(--muted); }
+
+/* Footer */
+.site-footer {
+  padding: 28px 24px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.site-footer p { margin: 0; }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--ink); }
+
+/* Buttons/links inside panels */
+.case-link { font-size: 12px; color: var(--muted); }
+
+/* Generic section headings */
+.section-header { margin-bottom: 20px; max-width: 100%; }
+.section-note {
+  max-width: 110ch;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 8px 0 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Keep report/detail styles compatible (used by night/case/about pages) */
+.report-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.rail {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 12px;
+  color: var(--muted);
+}
+.rail-block {
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--hairline);
+}
+.rail-block:first-child { padding-top: 0; }
+.rail-date {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+.rail-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.rail-value { color: var(--ink); font-size: 12px; line-height: 20px; }
+.rail-nav { list-style: none; margin: 0; padding: 0; }
+.rail-nav li { margin: 0; padding: 6px 0; border-bottom: 1px dashed var(--hairline); }
+.rail-nav li:last-child { border-bottom: 0; }
+.rail-nav a { color: var(--muted); text-decoration: none; font-size: 12px; }
+.rail-nav a:hover { color: var(--ink); }
+.rail-numbers { list-style: none; margin: 0; padding: 0; }
+.rail-numbers li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font-size: 12px; }
+.rail-numbers .num { color: var(--ink); }
+.main-col { min-width: 0; }
+.report-intro { padding: 32px 0 8px 0; border-bottom: 1px dashed var(--hairline); margin-bottom: 0; }
+
+.kpi-band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 24px 0 8px 0;
+  border-top: 1px dashed var(--hairline);
+  border-bottom: 1px dashed var(--hairline);
+}
+.kpi { padding: 16px 16px 16px 0; margin-right: 16px; border-right: 1px dashed var(--hairline); border-top: 3px solid var(--accent); }
+.kpi:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.kpi-value {
+  display: block;
+  font-family: var(--serif);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.kpi-delta {
+  display: block;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: -2px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+.kpi-label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* KPI semantic top borders */
+.kpi:nth-child(1) { border-top-color: var(--froze); }
+.kpi:nth-child(2) { border-top-color: var(--proven); }
+.kpi:nth-child(3) { border-top-color: var(--changed); }
+.kpi:nth-child(4) { border-top-color: var(--unproven); }
+.kpi:nth-child(5) { border-top-color: var(--accent); }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #4A4A4F 20%, #4A4A4F 80%, transparent);
+  pointer-events: none;
+}
+.panel-flat {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.panel-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.panel-label .panel-label-right {
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+/* Shift panel layout */
+.shift-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.shift-card {
+  background: var(--panel-2);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.shift-card-title {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 4px 0;
+}
+.shift-card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 16px 0;
+}
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 54px 16px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--hairline);
+  font-size: 12px;
+  line-height: 18px;
+}
+.timeline-item:last-child { border-bottom: 0; }
+.t-time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 5px;
+  background: var(--unproven);
+}
+.t-dot.pine { background: var(--proven); }
+.t-dot.amber { background: var(--changed); }
+.t-dot.red { background: var(--froze); }
+.t-text { color: var(--ink); overflow-wrap: anywhere; }
+.t-fact { color: var(--muted); white-space: nowrap; text-align: right; }
+.card-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--hairline);
+}
+.chip {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--mono);
+}
+.chip-pine { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+.chip-amber { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.chip-red { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.chip-slate { color: var(--unproven); background: var(--unproven-bg); border-color: rgba(107,114,128,0.2); }
+
+/* Dial */
+.dial-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px 8px 8px;
+  min-width: 0;
+}
+.dial-kicker {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 12px 0;
+  text-align: center;
+}
+.dial-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+.dial-readout {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.dial-readout .dial-main {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.dial-readout .dial-before { color: var(--froze); }
+.dial-readout .dial-after { color: var(--proven); }
+
+.dial-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+.dial-legend .dial-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.dial-legend .dial-swatch {
+  width: 12px;
+  height: 4px;
+  border-radius: 2px;
+}
+.dial-legend .dial-swatch-before { background: var(--froze); }
+.dial-legend .dial-swatch-after { background: var(--proven); }
+
+/* Morning list */
+.morning-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+.morning-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--hairline);
+  font-size: 12px;
+  line-height: 18px;
+}
+.morning-item:last-child { border-bottom: 0; }
+.morning-item-file {
+  display: block;
+  color: var(--ink);
+  word-break: break-word;
+}
+.morning-item-reason { color: var(--muted); display: block; margin-top: 2px; }
+.morning-empty { color: var(--muted); font-size: 12px; line-height: 20px; margin: 0; }
+/* Case cards / report details */
+.status-line {
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+.status-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+}
+.status-badge.status-in_progress { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.status-badge.status-error { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.status-badge.status-permission { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.status-badge.status-empty, .status-badge.status-success { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+
+.case-list { list-style: none; margin: 0; padding: 0; }
+.case-row { padding: 16px 0; border-top: 1px dashed var(--hairline); }
+.case-row:first-child { border-top: 0; padding-top: 0; }
+.case-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.case-title { margin: 0; font-size: 15px; font-family: var(--mono); font-weight: 500; }
+.case-title code { font-size: 15px; font-weight: 700; font-family: var(--mono); }
+.case-meta { font-size: 12px; color: var(--muted); margin: 0 0 8px 0; }
+.case-detail { margin: 8px 0 0 0; max-width: 110ch; font-size: 17px; line-height: 1.65; font-family: var(--sans); }
+.case-detail dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 8px; }
+.case-detail dd { margin: 2px 0 0 0; }
+
+.regex-block {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  overflow-x: auto;
+}
+.regex-line {
+  display: block;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.regex-label { display: inline-block; min-width: 72px; color: var(--muted); font-size: 12px; }
+.regex-before { color: var(--ink); }
+.regex-after { color: var(--proven); }
+.regex-changed {
+  text-decoration: underline;
+  text-decoration-color: var(--changed);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.meter-wrap { margin: 16px 0; overflow-x: auto; }
+.meter-caption { font-size: 12px; color: var(--muted); margin: 8px 0 0 0; max-width: 110ch; font-family: var(--sans); }
+svg.freeze-meter, svg.growth-curve { display: block; width: 100%; height: auto; max-width: 100%; }
+
+.log-list { list-style: none; margin: 0; padding: 0; }
+.log-row {
+  display: grid;
+  grid-template-columns: 190px 110px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--hairline);
+  align-items: start;
+}
+.log-row:first-child { border-top: 0; padding-top: 0; }
+.log-time { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.log-body { min-width: 0; font-size: 14px; color: var(--ink); }
+.log-kind-wrap { min-width: 0; }
+.log-kind {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  margin-right: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 2px 6px;
+  display: inline-block;
+}
+.event-kind {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 2px 6px;
+  min-width: 72px;
+  text-align: center;
+  white-space: nowrap;
+}
+.log-row.is-resume .log-body { background: var(--changed-bg); padding: 4px 8px; border-radius: 2px; }
+.log-row.is-resume .event-kind { border-color: var(--changed); color: var(--changed); }
+
+.evidence-links { display: flex; gap: 8px 16px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.empty-state, .error-state, .permission-state { padding: 16px 0; max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+.empty-state p, .error-state p, .permission-state p { margin: 0 0 8px 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.command-block {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 12px 16px;
+  background: var(--code-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin: 8px 0;
+  color: var(--ink);
+}
+
+.numbers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.number-card { padding-top: 10px; border-top: 1px dashed var(--hairline); }
+.number-value { display: block; font-family: var(--serif); font-size: 40px; font-variant-numeric: tabular-nums; line-height: 1.1; margin-bottom: 6px; color: var(--ink); }
+.number-label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.footer { max-width: 1680px; padding: 24px 0 0 0; font-size: 12px; color: var(--muted); }
+.footer p { margin: 0 0 8px 0; max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px dashed var(--hairline); }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+td { color: var(--ink); }
+
+.tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.back-link { font-size: 12px; color: var(--muted); margin: 0 0 16px 0; }
+.prose { max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+.prose p { margin: 0 0 16px 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.prose ul { margin: 0 0 16px 0; padding-left: 20px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.prose li { margin-bottom: 8px; }
+
+/* Signals / verdicts */
+.signal { font-family: var(--mono); font-size: 12px; font-weight: 500; }
+.signal-froze { color: var(--froze); }
+.signal-proven { color: var(--proven); }
+.signal-changed { color: var(--changed); }
+.signal-unproven { color: var(--unproven); }
+.signal-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; }
+
+.case-card { padding: 24px 0; border-top: 1px dashed var(--hairline); }
+.case-card:first-of-type { border-top: 0; padding-top: 0; }
+.case-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.case-file { margin: 0; font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--ink); }
+.case-file .case-repo { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+.verdict { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border: 1px solid transparent; border-radius: 8px; white-space: nowrap; letter-spacing: 0.04em; }
+.verdict.needs-you { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.verdict.proven { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+.verdict.failed { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.verdict.unproven { color: var(--unproven); background: var(--unproven-bg); border-color: rgba(107,114,128,0.2); }
+.case-why { margin: 12px 0; padding: 10px 12px; background: var(--changed-bg); border-left: 3px solid var(--changed); font-size: 14px; color: var(--ink); font-family: var(--sans); border-radius: 0 8px 8px 0; }
+.case-why strong { color: var(--changed); }
+.example-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; padding: 0; list-style: none; }
+.example-chips li { margin: 0; }
+.example-chip { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 4px 8px; border: 1px solid var(--panel-border); border-radius: 8px; background: var(--code-bg); overflow-wrap: anywhere; color: var(--ink); }
+
+details.evidence { margin-top: 16px; }
+details.evidence summary { cursor: pointer; font-size: 12px; color: var(--muted); font-weight: 500; }
+details.evidence .evidence-body { margin-top: 8px; font-size: 12px; color: var(--muted); }
+details.evidence .evidence-body p { margin: 0 0 6px 0; }
+
+.meter-legend { font-size: 12px; color: var(--muted); margin: 0 0 8px 0; }
+
+.fact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; margin: 16px 0; }
+.fact { min-width: 0; }
+.fact-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+.fact-value { display: block; font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+.fact-value code, .fact-value .mono { font-size: 13px; }
+
+/* About page */
+.about-facts { list-style: none; margin: 0; padding: 0; }
+.about-fact { padding: 24px 0; border-top: 1px dashed var(--hairline); }
+.about-fact:first-child { border-top: 0; padding-top: 0; }
+.about-fact-stat { display: block; font-family: var(--serif); font-size: 28px; line-height: 1.25; color: var(--ink); margin-bottom: 10px; max-width: 1100px; }
+.about-fact-source { font-size: 12px; color: var(--muted); }
+.pipeline-diagram { margin: 24px 0; overflow: visible; }
+.pipeline-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; overflow: visible; }
+.pipeline-row .pipeline-arrow { display: none; }
+.pipeline-step { min-width: 0; border: 1px solid var(--panel-border); border-radius: 8px; padding: 14px; background: var(--panel); }
+.pipeline-step-name { display: block; font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.pipeline-step-desc { display: block; font-size: 12px; color: var(--muted); line-height: 1.7; }
+.pipeline-step-mark { display: inline-block; margin-top: 10px; font-size: 11px; font-family: var(--mono); color: var(--changed); border: 1px solid rgba(245,165,36,0.4); border-radius: 2px; padding: 2px 6px; }
+.pipeline-arrow { display: none; align-items: center; justify-content: center; padding: 0 8px; color: var(--muted); font-size: 18px; }
+.top-strip { max-width: none; padding: 10px 0 12px 0; border-bottom: 1px dashed var(--hairline); margin-bottom: 8px; }
+.top-strip p { margin: 0; font-size: 12px; color: var(--muted); max-width: 110ch; font-family: var(--sans); }
+
+/* Motion */
+@keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.reveal { animation: fade-in 500ms ease-out both; }
+.reveal-d1 { animation-delay: 80ms; }
+.reveal-d2 { animation-delay: 160ms; }
+.reveal-d3 { animation-delay: 240ms; }
+.reveal-d4 { animation-delay: 320ms; }
+
+@media (max-width: 1100px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .shift-grid { grid-template-columns: 1fr; }
+  .agent-tab-labels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .agent-tab-labels label { border-bottom: 1px solid var(--panel-border); }
+  .problem-grid { grid-template-columns: 1fr; gap: 20px; }
+  .report-layout { grid-template-columns: 1fr; gap: 0; }
+  .report-layout > .main-col { order: 1; }
+  .report-layout > .rail { order: 2; position: static; border-bottom: 1px dashed var(--hairline); padding-bottom: 16px; margin-bottom: 16px; }
+  .rail-block-meta { display: none; }
+  .kpi-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(2) { border-right: 0; }
+  .kpi:nth-child(1), .kpi:nth-child(2) { border-bottom: 1px dashed var(--hairline); }
+  .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agent-facts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .page { padding: 0 16px 48px 16px; }
+  .sheet-section { padding: 24px 16px; }
+  h1 { font-size: clamp(34px, 9vw, 72px); }
+  h2 { font-size: 34px; }
+  .hero { padding: 36px 16px 32px 16px; min-height: 0; }
+  .agent-tab-labels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .log-row { grid-template-columns: 1fr; gap: 4px; }
+  .log-time { white-space: normal; }
+  .case-card-head { flex-direction: column; align-items: flex-start; }
+  .kpi-value { font-size: 40px; }
+  .site-footer { flex-direction: column; align-items: flex-start; }
+  .masthead-top { flex-direction: column; align-items: flex-start; }
+  .nav { display: none; }
+  .header-right { width: 100%; }
+  .seg-btn { display: none; }
+  .seg-btn.seg-btn-filled { display: inline-flex; flex: 0 0 auto; width: auto; justify-content: center; min-width: 0; white-space: nowrap; }
+}
+
+@media (max-width: 700px) {
+  .timeline-item {
+    grid-template-columns: 48px 12px minmax(0,1fr);
+  }
+  .t-time { grid-row: 1; grid-column: 1; overflow-wrap: break-word; }
+  .t-dot { grid-row: 1; grid-column: 2; }
+  .t-text { grid-row: 1; grid-column: 3; overflow-wrap: break-word; }
+  .t-fact { grid-row: 2; grid-column: 3; text-align: left; white-space: normal; }
+  .log-row {
+    display: grid;
+    grid-template-columns: minmax(56px, 72px) minmax(0, 1fr);
+    gap: 2px 10px;
+    align-items: start;
+  }
+  .log-time {
+    grid-column: 1;
+    grid-row: 1;
+    white-space: nowrap;
+  }
+  .log-body {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .log-body .mono,
+  .log-body code,
+  .log-body .regex {
+    overflow-wrap: anywhere;
+  }
+  .log-kind-wrap {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    margin-top: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+  .reveal, .reveal-d1, .reveal-d2, .reveal-d3, .reveal-d4 { animation: none; opacity: 1; }
+  .status-dot { animation: none; opacity: 1; }
+  .marquee-track { animation: none; }
+  .marquee { display: none; }
+  .marquee-static { display: block; }
+}
+/* Agent pipeline strip (case page) */
+.pipeline-strip { border-bottom: 1px dashed var(--hairline); padding: 20px 0 24px; }
+.pipeline-strip-head { margin-bottom: 14px; }
+.pipeline-strip-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.pipeline-strip-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.pipeline-strip-step { border: 1px solid var(--panel-border); background: var(--panel); padding: 12px 10px; min-width: 0; }
+.pipeline-strip-agent { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.pipeline-strip-stepid { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.pipeline-strip-stepid code { font-size: 11px; }
+.pipeline-strip-status { margin: 10px 0 0; font-size: 12px; line-height: 1.4; display: flex; align-items: flex-start; gap: 6px; }
+.pipeline-strip-status-icon { font-family: var(--mono); flex: 0 0 auto; }
+.pipeline-strip-status-text { font-weight: 600; }
+.pipeline-status-done { border-color: color-mix(in srgb, var(--proven) 45%, var(--panel-border)); }
+.pipeline-status-done .pipeline-strip-status { color: var(--proven); }
+.pipeline-status-failed { border-color: color-mix(in srgb, var(--froze) 55%, var(--panel-border)); background: color-mix(in srgb, var(--froze) 8%, var(--panel)); }
+.pipeline-status-failed .pipeline-strip-status { color: var(--froze); }
+.pipeline-status-skipped { border-color: color-mix(in srgb, var(--changed) 45%, var(--panel-border)); }
+.pipeline-status-skipped .pipeline-strip-status { color: var(--changed); }
+.pipeline-status-not-reached { border-color: var(--panel-border); }
+.pipeline-status-not-reached .pipeline-strip-status { color: var(--unproven); }
+.night-label { display: inline-block; margin-left: 8px; font-size: 11px; font-family: var(--mono); color: var(--muted); border: 1px solid var(--hairline); padding: 2px 6px; vertical-align: middle; font-weight: 400; }
+@media (max-width: 1100px) {
+  .pipeline-strip-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .pipeline-strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .timeline-item {
+    grid-template-columns: 48px 12px minmax(0,1fr);
+  }
+  .t-time { grid-row: 1; grid-column: 1; overflow-wrap: break-word; }
+  .t-dot { grid-row: 1; grid-column: 2; }
+  .t-text { grid-row: 1; grid-column: 3; overflow-wrap: break-word; }
+  .t-fact { grid-row: 2; grid-column: 3; text-align: left; white-space: normal; }
+}
+
+.reason-full summary { cursor: pointer; color: var(--accent); }
+.reason-full pre { white-space: pre-wrap; word-break: break-word; font-size: 0.85em; background: var(--panel-2); padding: 12px; border-radius: 6px; }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page sheet frame-top">
+<main id="main">
+  <header class="masthead sheet-section" style="padding-top:0;padding-bottom:0;">
+    <div class="masthead-top">
+      <p class="brand"><a href="index.html"><span class="brand-mark" aria-hidden="true"></span>Backtrack</a></p>
+      <nav class="nav" aria-label="Site">
+        <a href="index.html">Latest night</a>
+        <a href="nights/index.html">Archive</a>
+        <a href="tirion-omega.html" aria-current="page">Tirion and Omega</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <div class="sheet-section">
+    <p class="kicker">Operations</p>
+    <h1>Tirion and Omega</h1>
+    <p class="lede">Every Tirion session and every Omega journal event, across all nights. Decisions remain deterministic code; this page is the audit trail.</p>
+    <p style="color:var(--muted);">177 sessions across 4 nights.</p>
+    <p style="color:var(--muted);">Models: <span class="chip" style="margin-right:6px;">model: <strong>-</strong> 105</span> <span class="chip" style="margin-right:6px;">model: <strong>cheaperinference/glyph-cluster</strong> 58</span> <span class="chip" style="margin-right:6px;">model: <strong>poolside/laguna-xs-2.1</strong> 14</span></p>
+    <p style="color:var(--muted);">Outcomes: <span class="chip" style="margin-right:6px;">outcome: <strong>failed</strong> 145</span> <span class="chip" style="margin-right:6px;">outcome: <strong>ok</strong> 32</span></p>
+  </div>
+  <div class="sheet-section">
+    <div class="section-header">
+      <p class="kicker">Tirion sessions</p>
+      <h2>Session log</h2>
+      <p class="section-note">One row per attempt. Click a case to open its evidence page.</p>
+    </div>
+    <div style="margin-bottom:12px;">
+      <span style="color:var(--muted); margin-right:8px;">Filter by model:</span>
+      <button type="button" class="chip filter-chip" data-filter="model" data-value="-">-</button>
+      <button type="button" class="chip filter-chip" data-filter="model" data-value="cheaperinference/glyph-cluster">cheaperinference/glyph-cluster</button>
+      <button type="button" class="chip filter-chip" data-filter="model" data-value="poolside/laguna-xs-2.1">poolside/laguna-xs-2.1</button>
+    </div>
+    <div style="margin-bottom:12px;">
+      <span style="color:var(--muted); margin-right:8px;">Filter by outcome:</span>
+      <button type="button" class="chip filter-chip" data-filter="outcome" data-value="failed">failed</button>
+      <button type="button" class="chip filter-chip" data-filter="outcome" data-value="ok">ok</button>
+      <button type="button" class="chip" id="clear-filters" style="margin-left:8px;">Clear</button>
+    </div>
+    <p id="filter-status" style="color:var(--muted); margin-bottom:12px;">Showing all sessions.</p>
+    <div class="table-wrap">
+      <table aria-label="Tirion sessions">
+        <thead>
+          <tr><th>Night</th><th>Case</th><th>Attempt</th><th>Model</th><th>Outcome</th><th>Duration</th><th>Tool calls</th><th>Session</th></tr>
+        </thead>
+        <tbody id="session-rows">
+          <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/073a255b51e7.html"><code>073a255b51e7</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">13s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_732d121179c0059d</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/073a255b51e7.html"><code>073a255b51e7</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">3s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_deccd12795c7c90c</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/12f0f2b62370.html"><code>12f0f2b62370</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">10</td>
+  <td class="mono">sess_d7d7a10688754e06</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/12f0f2b62370.html"><code>12f0f2b62370</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">4m 14s</td>
+  <td class="mono">9</td>
+  <td class="mono">sess_52ff96de85f715f1</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/1455680d2ed1.html"><code>1455680d2ed1</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_73307fa88e74c264</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/1455680d2ed1.html"><code>1455680d2ed1</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">3s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_eff71bafa98e873b</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/14daba85515c.html"><code>14daba85515c</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">10m 35s</td>
+  <td class="mono">18</td>
+  <td class="mono">sess_22358d6a030f2ff4</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/1d22cd784aeb.html"><code>1d22cd784aeb</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">5m 09s</td>
+  <td class="mono">32</td>
+  <td class="mono">sess_101345551459e4cc</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/1d22cd784aeb.html"><code>1d22cd784aeb</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">4m 05s</td>
+  <td class="mono">16</td>
+  <td class="mono">sess_41d1b7fb534eab1c</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/1e437ce5a230.html"><code>1e437ce5a230</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">9m 43s</td>
+  <td class="mono">9</td>
+  <td class="mono">sess_b18595c0140aba8e</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/1e437ce5a230.html"><code>1e437ce5a230</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 27s</td>
+  <td class="mono">14</td>
+  <td class="mono">sess_6af997f336d45497</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/2b045b49022c.html"><code>2b045b49022c</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">1m 16s</td>
+  <td class="mono">8</td>
+  <td class="mono">sess_f8bdf1ab3ef876ed</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/31b7b6519038.html"><code>31b7b6519038</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">4s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_6587b466f933d9df</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/31b7b6519038.html"><code>31b7b6519038</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">16s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_279b2a279f6e7ce1</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/3fe91c408996.html"><code>3fe91c408996</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">5m 27s</td>
+  <td class="mono">14</td>
+  <td class="mono">sess_d8bc176ffdc92527</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/3fe91c408996.html"><code>3fe91c408996</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">4</td>
+  <td class="mono">sess_285eb749568d88d2</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/54b7f82048e4.html"><code>54b7f82048e4</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_fc5fc08f42739fda</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/54b7f82048e4.html"><code>54b7f82048e4</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_db83159d10427803</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/5f7771e0d8c2.html"><code>5f7771e0d8c2</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">4m 16s</td>
+  <td class="mono">8</td>
+  <td class="mono">sess_443b9c2063e63487</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/655ff338ba73.html"><code>655ff338ba73</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">31</td>
+  <td class="mono">sess_90338537b8db2d97</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/655ff338ba73.html"><code>655ff338ba73</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">17</td>
+  <td class="mono">sess_0f16a68f1b49c427</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/691ee2b2d8c2.html"><code>691ee2b2d8c2</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">0s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_f133f4ec3a175aae</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/691ee2b2d8c2.html"><code>691ee2b2d8c2</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1m 09s</td>
+  <td class="mono">12</td>
+  <td class="mono">sess_f7efb261e6171af4</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/71c96a782d57.html"><code>71c96a782d57</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">12m 23s</td>
+  <td class="mono">32</td>
+  <td class="mono">sess_e5d705cfc29e11e9</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/71c96a782d57.html"><code>71c96a782d57</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">7m 14s</td>
+  <td class="mono">20</td>
+  <td class="mono">sess_64339b88868a0f6f</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/7373b9586f05.html"><code>7373b9586f05</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">3m 18s</td>
+  <td class="mono">10</td>
+  <td class="mono">sess_49cc4b5e4cec0a77</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/7373b9586f05.html"><code>7373b9586f05</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">6m 01s</td>
+  <td class="mono">35</td>
+  <td class="mono">sess_784bf280dac4442b</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/805369881faa.html"><code>805369881faa</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">3m 16s</td>
+  <td class="mono">23</td>
+  <td class="mono">sess_29d6c087168ba501</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/805369881faa.html"><code>805369881faa</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">5m 16s</td>
+  <td class="mono">33</td>
+  <td class="mono">sess_3a9dc740a5bdef55</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/8a4c8b81d282.html"><code>8a4c8b81d282</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">9m 35s</td>
+  <td class="mono">10</td>
+  <td class="mono">sess_f05f86a885e8498a</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/8a4c8b81d282.html"><code>8a4c8b81d282</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2m 50s</td>
+  <td class="mono">11</td>
+  <td class="mono">sess_3bfd90a201ecb05e</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/8ac96c7519e4.html"><code>8ac96c7519e4</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">4m 09s</td>
+  <td class="mono">7</td>
+  <td class="mono">sess_f1198cae5d17830a</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/8ac96c7519e4.html"><code>8ac96c7519e4</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">3m 29s</td>
+  <td class="mono">6</td>
+  <td class="mono">sess_b953aed51efcf892</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/9c762ab0eee0.html"><code>9c762ab0eee0</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1m 16s</td>
+  <td class="mono">12</td>
+  <td class="mono">sess_86fc89ef8a60ebe8</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/9c762ab0eee0.html"><code>9c762ab0eee0</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">10m 11s</td>
+  <td class="mono">35</td>
+  <td class="mono">sess_8f19e28f57d710f1</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/9ed2fded94a1.html"><code>9ed2fded94a1</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">15m 02s</td>
+  <td class="mono">23</td>
+  <td class="mono">sess_736950b980c5a014</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/9ed2fded94a1.html"><code>9ed2fded94a1</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">35</td>
+  <td class="mono">sess_1da25f2b2617f115</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/a16ddde5bdca.html"><code>a16ddde5bdca</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">9m 29s</td>
+  <td class="mono">25</td>
+  <td class="mono">sess_5a6f475e01647ffd</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/a16ddde5bdca.html"><code>a16ddde5bdca</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">16</td>
+  <td class="mono">sess_95ab84a47b2de23c</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/a6f781f734b9.html"><code>a6f781f734b9</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">3</td>
+  <td class="mono">sess_6a67b7a7adc5799b</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/a6f781f734b9.html"><code>a6f781f734b9</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">5</td>
+  <td class="mono">sess_b37a8dddc038fbe9</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/b3a7b95ccdb6.html"><code>b3a7b95ccdb6</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">13</td>
+  <td class="mono">sess_847ce93c5f7774e4</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/b3a7b95ccdb6.html"><code>b3a7b95ccdb6</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">12m 05s</td>
+  <td class="mono">20</td>
+  <td class="mono">sess_ae7072feb06bca58</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/c84c87e25af2.html"><code>c84c87e25af2</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_cf6a21b53e056776</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/c84c87e25af2.html"><code>c84c87e25af2</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_162059c270966567</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/cbac7ab12da6.html"><code>cbac7ab12da6</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">3s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_12d2349e11c0229f</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/cbac7ab12da6.html"><code>cbac7ab12da6</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">3m 33s</td>
+  <td class="mono">9</td>
+  <td class="mono">sess_29e28b79f0055b36</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/da24b398d13b.html"><code>da24b398d13b</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">-</td>
+  <td class="mono">-</td>
+  <td class="mono">-</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/da24b398d13b.html"><code>da24b398d13b</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">12m 40s</td>
+  <td class="mono">33</td>
+  <td class="mono">sess_80f640849c27916a</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/e9dab8724d47.html"><code>e9dab8724d47</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">3m 11s</td>
+  <td class="mono">10</td>
+  <td class="mono">sess_ab59fb32fb9b13a7</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-23</td>
+  <td><a href="cases/e9dab8724d47.html"><code>e9dab8724d47</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">5m 53s</td>
+  <td class="mono">6</td>
+  <td class="mono">sess_53f442e143116366</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/eb72f942f31b.html"><code>eb72f942f31b</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1m 45s</td>
+  <td class="mono">12</td>
+  <td class="mono">sess_0f38d1f09a4d02f9</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/eb72f942f31b.html"><code>eb72f942f31b</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2m 43s</td>
+  <td class="mono">31</td>
+  <td class="mono">sess_040e75d997303824</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/f0d2646eefda.html"><code>f0d2646eefda</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">6s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_4f0d460360052f87</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-23</td>
+  <td><a href="cases/f0d2646eefda.html"><code>f0d2646eefda</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_449817b972a0bc06</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/0145db6ea576.html"><code>0145db6ea576</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">14m 06s</td>
+  <td class="mono">22</td>
+  <td class="mono">sess_55267372e5fdcf55</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/0145db6ea576.html"><code>0145db6ea576</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">13m 37s</td>
+  <td class="mono">16</td>
+  <td class="mono">sess_14b6e244113739da</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/0197b9a653b9.html"><code>0197b9a653b9</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">25</td>
+  <td class="mono">sess_3bf030f29f7d00e4</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-24</td>
+  <td><a href="cases/0cfc552c7826.html"><code>0cfc552c7826</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">8m 51s</td>
+  <td class="mono">88</td>
+  <td class="mono">sess_a8827487c11a0cb8</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/0cfc552c7826.html"><code>0cfc552c7826</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">4m 31s</td>
+  <td class="mono">41</td>
+  <td class="mono">sess_721dbe01dc99ad8b</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/0d5852a7cd11.html"><code>0d5852a7cd11</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_659d498c5a5dd237</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/0d5852a7cd11.html"><code>0d5852a7cd11</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_ecd8e3ef96ce788d</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-24</td>
+  <td><a href="cases/14dc16a6a44d.html"><code>14dc16a6a44d</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">2m 47s</td>
+  <td class="mono">24</td>
+  <td class="mono">sess_9132883fb3b6d470</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/15f3a005cdde.html"><code>15f3a005cdde</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1m 09s</td>
+  <td class="mono">12</td>
+  <td class="mono">sess_3051cc83a5318a5e</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-24</td>
+  <td><a href="cases/15f3a005cdde.html"><code>15f3a005cdde</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">2m 25s</td>
+  <td class="mono">17</td>
+  <td class="mono">sess_a6f36e00ae6205a2</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/161ce95e78d4.html"><code>161ce95e78d4</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">3s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_5fae51b98a5e2772</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/161ce95e78d4.html"><code>161ce95e78d4</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_d581f4215a78bd6d</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/1db259f734c6.html"><code>1db259f734c6</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">11m 22s</td>
+  <td class="mono">29</td>
+  <td class="mono">sess_5af61c059f827556</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-24</td>
+  <td><a href="cases/1db259f734c6.html"><code>1db259f734c6</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">14m 57s</td>
+  <td class="mono">32</td>
+  <td class="mono">sess_4c31f23ef33b932b</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/1f5b89f9369f.html"><code>1f5b89f9369f</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">9m 10s</td>
+  <td class="mono">58</td>
+  <td class="mono">sess_d374a6d5901eb62a</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/25520299be86.html"><code>25520299be86</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1m 32s</td>
+  <td class="mono">13</td>
+  <td class="mono">sess_1588dd5cf12a298e</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/25520299be86.html"><code>25520299be86</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">59s</td>
+  <td class="mono">11</td>
+  <td class="mono">sess_19f9fa5d7308bbbe</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/46243f1c2753.html"><code>46243f1c2753</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">11m 53s</td>
+  <td class="mono">28</td>
+  <td class="mono">sess_5bd202ee5dc2f4e9</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/46243f1c2753.html"><code>46243f1c2753</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">28</td>
+  <td class="mono">sess_eb730de00b23d93b</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/4a0ea2201dff.html"><code>4a0ea2201dff</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_31843d4a6bf913e4</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/4a0ea2201dff.html"><code>4a0ea2201dff</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_39e3685a00abdae2</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/50bf3831ba5e.html"><code>50bf3831ba5e</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_501ca0a675dddde0</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/50bf3831ba5e.html"><code>50bf3831ba5e</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">3s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_319ba6865b55e583</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/5bc9375bc663.html"><code>5bc9375bc663</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">-</td>
+  <td class="mono">-</td>
+  <td class="mono">-</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-24</td>
+  <td><a href="cases/5bc9375bc663.html"><code>5bc9375bc663</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">27s</td>
+  <td class="mono">3</td>
+  <td class="mono">sess_c155a104ce62172e</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/5de28d45ef8e.html"><code>5de28d45ef8e</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">53</td>
+  <td class="mono">sess_7ee069844de32ba9</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/66d78d2d6acc.html"><code>66d78d2d6acc</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_df2b177d14cb725c</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/66d78d2d6acc.html"><code>66d78d2d6acc</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_ba33c817c0a9437d</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/6f925db88722.html"><code>6f925db88722</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_83f47b4399cf4743</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/6f925db88722.html"><code>6f925db88722</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_913576999ea42d22</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/74d2e4ad12fc.html"><code>74d2e4ad12fc</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">41</td>
+  <td class="mono">sess_85b03d9f1a989181</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/74d2e4ad12fc.html"><code>74d2e4ad12fc</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 02s</td>
+  <td class="mono">46</td>
+  <td class="mono">sess_eecc7d4f65b7fe21</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/7c4d445ff396.html"><code>7c4d445ff396</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">22s</td>
+  <td class="mono">5</td>
+  <td class="mono">sess_8195977772908810</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/7c4d445ff396.html"><code>7c4d445ff396</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_e0d7390c56a02f10</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/897d6e68817e.html"><code>897d6e68817e</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">36</td>
+  <td class="mono">sess_6eaa847e3f41854a</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-24</td>
+  <td><a href="cases/a0183234e8ae.html"><code>a0183234e8ae</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">2m 22s</td>
+  <td class="mono">20</td>
+  <td class="mono">sess_a1576c0193d85014</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/a48c29c6b793.html"><code>a48c29c6b793</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">57</td>
+  <td class="mono">sess_79cad5641406ce3a</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-24</td>
+  <td><a href="cases/a90f12989651.html"><code>a90f12989651</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">-</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_1e4496274da40d77</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/b5f0d61fdc79.html"><code>b5f0d61fdc79</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">9</td>
+  <td class="mono">sess_bb847792909b50f1</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-24</td>
+  <td><a href="cases/b5f0d61fdc79.html"><code>b5f0d61fdc79</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">8m 17s</td>
+  <td class="mono">48</td>
+  <td class="mono">sess_3413b86cfc0b4c27</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/bf07b25c7de5.html"><code>bf07b25c7de5</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 00s</td>
+  <td class="mono">38</td>
+  <td class="mono">sess_bb23a21e9aa6249e</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-24</td>
+  <td><a href="cases/bfe7e7e7bd60.html"><code>bfe7e7e7bd60</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">2m 44s</td>
+  <td class="mono">27</td>
+  <td class="mono">sess_3cb55816a7c1c6d1</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/c3aa1ca2af22.html"><code>c3aa1ca2af22</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">28</td>
+  <td class="mono">sess_03525221cd1f5c81</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/c98fbfb85002.html"><code>c98fbfb85002</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">5s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_23299673c2e0d164</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/c98fbfb85002.html"><code>c98fbfb85002</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">7s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_4abc824e9a52c4e0</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/caffcc513f7e.html"><code>caffcc513f7e</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">-</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_f9ee07282948146f</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/d66a2a617eea.html"><code>d66a2a617eea</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">78</td>
+  <td class="mono">sess_c656167636bf145c</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/d6d97c36d33d.html"><code>d6d97c36d33d</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">3m 33s</td>
+  <td class="mono">27</td>
+  <td class="mono">sess_9af130aa472fc29e</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/d6d97c36d33d.html"><code>d6d97c36d33d</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 21s</td>
+  <td class="mono">44</td>
+  <td class="mono">sess_0ccd8fccea6059a6</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/d8ce58ec12a5.html"><code>d8ce58ec12a5</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">19</td>
+  <td class="mono">sess_ab394d5339905592</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/db02676d307d.html"><code>db02676d307d</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">34</td>
+  <td class="mono">sess_1967db0b0c09af6e</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/db6cc2bb92bc.html"><code>db6cc2bb92bc</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">41</td>
+  <td class="mono">sess_f6891004060e0749</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/db6cc2bb92bc.html"><code>db6cc2bb92bc</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">10m 10s</td>
+  <td class="mono">26</td>
+  <td class="mono">sess_701f64fbf6058a6f</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/dea0363c3c27.html"><code>dea0363c3c27</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">38</td>
+  <td class="mono">sess_c1270bb753402cf0</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/e1dedc6ce2a1.html"><code>e1dedc6ce2a1</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_408c8895abd10a52</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/e1dedc6ce2a1.html"><code>e1dedc6ce2a1</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_2913016e099d3177</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/ef7076a8d806.html"><code>ef7076a8d806</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2m 01s</td>
+  <td class="mono">14</td>
+  <td class="mono">sess_6fa6495bd06644f9</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/ef7076a8d806.html"><code>ef7076a8d806</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">3m 47s</td>
+  <td class="mono">27</td>
+  <td class="mono">sess_0db67f7304d8f837</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/fe58c26a2008.html"><code>fe58c26a2008</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">-</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_4af84922072b278d</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-24</td>
+  <td><a href="cases/fe58c26a2008.html"><code>fe58c26a2008</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">-</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_9ca87123d97e865e</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25</td>
+  <td><a href="cases/4fe62fe93480.html"><code>4fe62fe93480</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1m 35s</td>
+  <td class="mono">7</td>
+  <td class="mono">sess_84b14d363bd61230</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25</td>
+  <td><a href="cases/4fe62fe93480.html"><code>4fe62fe93480</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1m 35s</td>
+  <td class="mono">5</td>
+  <td class="mono">sess_8b1a9f2c753c767c</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25</td>
+  <td><a href="cases/839bd12816a4.html"><code>839bd12816a4</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">1m 40s</td>
+  <td class="mono">14</td>
+  <td class="mono">sess_2c071c0fa9396b3e</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25</td>
+  <td><a href="cases/839bd12816a4.html"><code>839bd12816a4</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">3m 45s</td>
+  <td class="mono">31</td>
+  <td class="mono">sess_7471d743054deaf9</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-25</td>
+  <td><a href="cases/9af0501c21f9.html"><code>9af0501c21f9</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">2m 14s</td>
+  <td class="mono">19</td>
+  <td class="mono">sess_8a5e0ed2327d6ea4</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25</td>
+  <td><a href="cases/c32d39ae33a9.html"><code>c32d39ae33a9</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">5m 15s</td>
+  <td class="mono">34</td>
+  <td class="mono">sess_4fbb4cb0223e4fb1</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25</td>
+  <td><a href="cases/c32d39ae33a9.html"><code>c32d39ae33a9</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">5m 39s</td>
+  <td class="mono">46</td>
+  <td class="mono">sess_c4d56a0d0034994c</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25</td>
+  <td><a href="cases/d2561d623634.html"><code>d2561d623634</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">4m 18s</td>
+  <td class="mono">44</td>
+  <td class="mono">sess_61a902c33ebbd446</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-25</td>
+  <td><a href="cases/d2561d623634.html"><code>d2561d623634</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">1m 10s</td>
+  <td class="mono">8</td>
+  <td class="mono">sess_cf23cc0d735027ea</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-25</td>
+  <td><a href="cases/dd9610f5785b.html"><code>dd9610f5785b</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">2m 02s</td>
+  <td class="mono">17</td>
+  <td class="mono">sess_ef0e1ad50ed395a5</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25</td>
+  <td><a href="cases/fbbad1593756.html"><code>fbbad1593756</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">2m 09s</td>
+  <td class="mono">12</td>
+  <td class="mono">sess_c002f9529f97ac21</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25</td>
+  <td><a href="cases/fbbad1593756.html"><code>fbbad1593756</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">7m 58s</td>
+  <td class="mono">14</td>
+  <td class="mono">sess_3251122a1da40a51</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/0cfc552c7826.html"><code>0cfc552c7826</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">-</td>
+  <td class="mono">-</td>
+  <td class="mono">-</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/0cfc552c7826.html"><code>0cfc552c7826</code></a></td>
+  <td>2</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 00s</td>
+  <td class="mono">14</td>
+  <td class="mono">sess_f508c8698dcf2c17</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/0d220772b4f7.html"><code>0d220772b4f7</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">26</td>
+  <td class="mono">sess_c5089002d446614e</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/0d5852a7cd11.html"><code>0d5852a7cd11</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 11s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_6ba02fa2a86a2073</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/0d5852a7cd11.html"><code>0d5852a7cd11</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 07s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_35b967de0460767c</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/14dc16a6a44d.html"><code>14dc16a6a44d</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 05s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_0c689b69b7ab67c8</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/14dc16a6a44d.html"><code>14dc16a6a44d</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 05s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_488ce1746dd8fc74</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/15f3a005cdde.html"><code>15f3a005cdde</code></a></td>
+  <td>1</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">11</td>
+  <td class="mono">sess_43816367217f9639</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/161ce95e78d4.html"><code>161ce95e78d4</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 05s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_0d2d7527f0c0fedf</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/161ce95e78d4.html"><code>161ce95e78d4</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 05s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_8ddf7211f1616788</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/1f5b89f9369f.html"><code>1f5b89f9369f</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 09s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_9ea4531602e719af</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/1f5b89f9369f.html"><code>1f5b89f9369f</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 07s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_23ac114a6a2cb1b0</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/25520299be86.html"><code>25520299be86</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 05s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_9ed80886de22032d</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/25520299be86.html"><code>25520299be86</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 09s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_a4ac82acda4700ab</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/4a0ea2201dff.html"><code>4a0ea2201dff</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 09s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_b4c0c85ef3ad86ea</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/4a0ea2201dff.html"><code>4a0ea2201dff</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 06s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_152151404ad53834</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/4fe62fe93480.html"><code>4fe62fe93480</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">21</td>
+  <td class="mono">sess_aea9940f5abe9835</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/4fe62fe93480.html"><code>4fe62fe93480</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">26</td>
+  <td class="mono">sess_f67c7a97d9615dc6</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/50bf3831ba5e.html"><code>50bf3831ba5e</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 10s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_45840a862aba59a3</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/50bf3831ba5e.html"><code>50bf3831ba5e</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 10s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_dfcbc36ceefc726c</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/5bc9375bc663.html"><code>5bc9375bc663</code></a></td>
+  <td>1</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">28</td>
+  <td class="mono">sess_878ba801e615736e</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/66d78d2d6acc.html"><code>66d78d2d6acc</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 08s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_5ef97ca1f65a5407</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/66d78d2d6acc.html"><code>66d78d2d6acc</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 05s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_1f5f3d376f4e3d93</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/6f925db88722.html"><code>6f925db88722</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 07s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_23d8232abf279f39</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/6f925db88722.html"><code>6f925db88722</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 07s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_3bf6cc81d2e1873c</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/7c4d445ff396.html"><code>7c4d445ff396</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 08s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_1fea8f9f95f8d55e</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/7c4d445ff396.html"><code>7c4d445ff396</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 08s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_1bdd95576c258046</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/839bd12816a4.html"><code>839bd12816a4</code></a></td>
+  <td>1</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">14</td>
+  <td class="mono">sess_66671ea585b4c492</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/839bd12816a4.html"><code>839bd12816a4</code></a></td>
+  <td>2</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">13</td>
+  <td class="mono">sess_35ce4db5db979a20</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/9af0501c21f9.html"><code>9af0501c21f9</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">13m 59s</td>
+  <td class="mono">12</td>
+  <td class="mono">sess_d9f1a362e3e0ff3c</td>
+</tr>
+    <tr data-model="-" data-outcome="ok">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/a0183234e8ae.html"><code>a0183234e8ae</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">-</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_8ace741248512ce5</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/b5f0d61fdc79.html"><code>b5f0d61fdc79</code></a></td>
+  <td>1</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 08s</td>
+  <td class="mono">41</td>
+  <td class="mono">sess_75f89a491d44f32f</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/bfe7e7e7bd60.html"><code>bfe7e7e7bd60</code></a></td>
+  <td>1</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">20</td>
+  <td class="mono">sess_ad553702c542da5e</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/c32d39ae33a9.html"><code>c32d39ae33a9</code></a></td>
+  <td>1</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">8</td>
+  <td class="mono">sess_d7671b98d6d718c9</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/c32d39ae33a9.html"><code>c32d39ae33a9</code></a></td>
+  <td>2</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">9</td>
+  <td class="mono">sess_932dc41049c8ccda</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/c98fbfb85002.html"><code>c98fbfb85002</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 09s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_81b776588153e63d</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/c98fbfb85002.html"><code>c98fbfb85002</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 06s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_9869beb3c11f8d74</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/d2561d623634.html"><code>d2561d623634</code></a></td>
+  <td>1</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">15</td>
+  <td class="mono">sess_6ac1d988b1309430</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/d2561d623634.html"><code>d2561d623634</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">12m 48s</td>
+  <td class="mono">8</td>
+  <td class="mono">sess_beb98fcadb7feee0</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="ok">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/d6c50dff2330.html"><code>d6c50dff2330</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">ok</span></td>
+  <td class="mono">12m 20s</td>
+  <td class="mono">39</td>
+  <td class="mono">sess_8e0460659e0b56a0</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/d6d97c36d33d.html"><code>d6d97c36d33d</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">14m 50s</td>
+  <td class="mono">17</td>
+  <td class="mono">sess_dbb7dc52a3c67f6a</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/d6d97c36d33d.html"><code>d6d97c36d33d</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">25</td>
+  <td class="mono">sess_fa7b7193e6b6c96a</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/dd9610f5785b.html"><code>dd9610f5785b</code></a></td>
+  <td>1</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">15</td>
+  <td class="mono">sess_0dd8e063b6e7f443</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/dd9610f5785b.html"><code>dd9610f5785b</code></a></td>
+  <td>2</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">10</td>
+  <td class="mono">sess_bd1965f2000ceb39</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/e1dedc6ce2a1.html"><code>e1dedc6ce2a1</code></a></td>
+  <td>1</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 07s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_05f0bd92ef9d8a13</td>
+</tr>
+    <tr data-model="-" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/e1dedc6ce2a1.html"><code>e1dedc6ce2a1</code></a></td>
+  <td>2</td>
+  <td class="mono">-</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">8m 08s</td>
+  <td class="mono">-</td>
+  <td class="mono">sess_a526dd5553b7e483</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/ec798deddb96.html"><code>ec798deddb96</code></a></td>
+  <td>1</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">10</td>
+  <td class="mono">sess_316f268da23554c2</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/ec798deddb96.html"><code>ec798deddb96</code></a></td>
+  <td>2</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">9</td>
+  <td class="mono">sess_51eb916ec02863b8</td>
+</tr>
+    <tr data-model="poolside/laguna-xs-2.1" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/ef7076a8d806.html"><code>ef7076a8d806</code></a></td>
+  <td>1</td>
+  <td class="mono">poolside/laguna-xs-2.1</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">15m 01s</td>
+  <td class="mono">15</td>
+  <td class="mono">sess_3ce0b83fe683d010</td>
+</tr>
+    <tr data-model="cheaperinference/glyph-cluster" data-outcome="failed">
+  <td>2026-12-25-run2</td>
+  <td><a href="cases/ef7076a8d806.html"><code>ef7076a8d806</code></a></td>
+  <td>2</td>
+  <td class="mono">cheaperinference/glyph-cluster</td>
+  <td><span class="tag">failed</span></td>
+  <td class="mono">11m 31s</td>
+  <td class="mono">7</td>
+  <td class="mono">sess_3686d553330f4599</td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="section sheet-section">
+  <div class="section-header">
+    <p class="kicker">Omega journal</p>
+    <h2>Night 2026-12-23</h2>
+    <p class="section-note">Resumed: 5, claim-wait: 0, refix: 0, model-switch: 0. <a href="nights/2026-12-23-log.html">Full log</a></p>
+  </div>
+  <div class="table-wrap" style="margin-bottom:18px;">
+    <table aria-label="Steps completed for 2026-12-23">
+      <thead><tr><th>Step</th><th>Completed</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">prosecute</td><td>35</td></tr>
+        <tr><td class="mono">fix</td><td>35</td></tr>
+        <tr><td class="mono">witness</td><td>34</td></tr>
+        <tr><td class="mono">pr</td><td>34</td></tr>
+        <tr><td class="mono">gate</td><td>34</td></tr>
+        <tr><td class="mono">report</td><td>0</td></tr>
+        <tr><td class="mono">decide</td><td>33</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table aria-label="Omega events for 2026-12-23">
+      <thead><tr><th>Time</th><th>Case</th><th>Event</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mono">2026-12-23T15:07:34.549Z</td>
+          <td><a href="cases/a6f781f734b9.html"><code>a6f781f734b9</code></a></td>
+          <td><span class="tag">resumed</span></td>
+          <td class="mono">atStep=prosecute skipped=6</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-23T15:07:34.595Z</td>
+          <td><a href="cases/da24b398d13b.html"><code>da24b398d13b</code></a></td>
+          <td><span class="tag">resumed</span></td>
+          <td class="mono">atStep=prosecute skipped=6</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-23T15:08:03.744Z</td>
+          <td><a href="cases/3fe91c408996.html"><code>3fe91c408996</code></a></td>
+          <td><span class="tag">resumed</span></td>
+          <td class="mono">atStep=prosecute skipped=6</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-23T15:08:03.756Z</td>
+          <td><a href="cases/9c762ab0eee0.html"><code>9c762ab0eee0</code></a></td>
+          <td><span class="tag">resumed</span></td>
+          <td class="mono">atStep=prosecute skipped=6</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-23T15:08:03.770Z</td>
+          <td><a href="cases/eb72f942f31b.html"><code>eb72f942f31b</code></a></td>
+          <td><span class="tag">resumed</span></td>
+          <td class="mono">atStep=prosecute skipped=6</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="section sheet-section">
+  <div class="section-header">
+    <p class="kicker">Omega journal</p>
+    <h2>Night 2026-12-24</h2>
+    <p class="section-note">Resumed: 1, claim-wait: 0, refix: 0, model-switch: 0. <a href="nights/2026-12-24-log.html">Full log</a></p>
+  </div>
+  <div class="table-wrap" style="margin-bottom:18px;">
+    <table aria-label="Steps completed for 2026-12-24">
+      <thead><tr><th>Step</th><th>Completed</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">prosecute</td><td>60</td></tr>
+        <tr><td class="mono">fix</td><td>46</td></tr>
+        <tr><td class="mono">witness</td><td>46</td></tr>
+        <tr><td class="mono">pr</td><td>46</td></tr>
+        <tr><td class="mono">gate</td><td>46</td></tr>
+        <tr><td class="mono">report</td><td>0</td></tr>
+        <tr><td class="mono">decide</td><td>46</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table aria-label="Omega events for 2026-12-24">
+      <thead><tr><th>Time</th><th>Case</th><th>Event</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mono">2026-12-24T08:03:31.800Z</td>
+          <td><a href="cases/5bc9375bc663.html"><code>5bc9375bc663</code></a></td>
+          <td><span class="tag">resumed</span></td>
+          <td class="mono">atStep=fix skipped=1</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="section sheet-section">
+  <div class="section-header">
+    <p class="kicker">Omega journal</p>
+    <h2>Night 2026-12-25</h2>
+    <p class="section-note">Resumed: 0, claim-wait: 0, refix: 0, model-switch: 0. <a href="nights/2026-12-25-log.html">Full log</a></p>
+  </div>
+  <div class="table-wrap" style="margin-bottom:18px;">
+    <table aria-label="Steps completed for 2026-12-25">
+      <thead><tr><th>Step</th><th>Completed</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">prosecute</td><td>8</td></tr>
+        <tr><td class="mono">fix</td><td>7</td></tr>
+        <tr><td class="mono">witness</td><td>7</td></tr>
+        <tr><td class="mono">pr</td><td>7</td></tr>
+        <tr><td class="mono">gate</td><td>7</td></tr>
+        <tr><td class="mono">report</td><td>0</td></tr>
+        <tr><td class="mono">decide</td><td>7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table aria-label="Omega events for 2026-12-25">
+      <thead><tr><th>Time</th><th>Case</th><th>Event</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td colspan="4" style="color:var(--muted);">No resume / claim-wait / refix / model-switch events.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="section sheet-section">
+  <div class="section-header">
+    <p class="kicker">Omega journal</p>
+    <h2>Night 2026-12-25-run2</h2>
+    <p class="section-note">Resumed: 2, claim-wait: 0, refix: 4, model-switch: 9. <a href="nights/2026-12-25-run2-log.html">Full log</a></p>
+  </div>
+  <div class="table-wrap" style="margin-bottom:18px;">
+    <table aria-label="Steps completed for 2026-12-25-run2">
+      <thead><tr><th>Step</th><th>Completed</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">prosecute</td><td>38</td></tr>
+        <tr><td class="mono">fix</td><td>37</td></tr>
+        <tr><td class="mono">witness</td><td>37</td></tr>
+        <tr><td class="mono">pr</td><td>36</td></tr>
+        <tr><td class="mono">gate</td><td>36</td></tr>
+        <tr><td class="mono">report</td><td>0</td></tr>
+        <tr><td class="mono">decide</td><td>36</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table aria-label="Omega events for 2026-12-25-run2">
+      <thead><tr><th>Time</th><th>Case</th><th>Event</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mono">2026-12-25T10:16:45.920Z</td>
+          <td><a href="cases/0cfc552c7826.html"><code>0cfc552c7826</code></a></td>
+          <td><span class="tag">resumed</span></td>
+          <td class="mono">atStep=fix skipped=1</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T10:47:27.620Z</td>
+          <td></td>
+          <td><span class="tag">model-switch</span></td>
+          <td class="mono">reason=timeouts from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T11:02:34.258Z</td>
+          <td><a href="cases/a0183234e8ae.html"><code>a0183234e8ae</code></a></td>
+          <td><span class="tag">refix</span></td>
+          <td class="mono">reason=still-slow round=1</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T11:47:42.677Z</td>
+          <td></td>
+          <td><span class="tag">model-switch</span></td>
+          <td class="mono">reason=timeouts from=freeai/cheaperinference/glyph-cluster to=nvidia/poolside/laguna-xs-2.1</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T12:18:07.232Z</td>
+          <td></td>
+          <td><span class="tag">model-switch</span></td>
+          <td class="mono">reason=timeouts from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T16:56:38.250Z</td>
+          <td></td>
+          <td><span class="tag">model-switch</span></td>
+          <td class="mono">reason=timeouts from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T17:26:49.866Z</td>
+          <td></td>
+          <td><span class="tag">model-switch</span></td>
+          <td class="mono">reason=timeouts from=freeai/cheaperinference/glyph-cluster to=nvidia/poolside/laguna-xs-2.1</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T17:57:06.369Z</td>
+          <td></td>
+          <td><span class="tag">model-switch</span></td>
+          <td class="mono">reason=timeouts from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T18:06:02.372Z</td>
+          <td><a href="cases/839bd12816a4.html"><code>839bd12816a4</code></a></td>
+          <td><span class="tag">resumed</span></td>
+          <td class="mono">atStep=fix skipped=1</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T18:36:09.667Z</td>
+          <td></td>
+          <td><span class="tag">model-switch</span></td>
+          <td class="mono">reason=timeouts from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T18:50:22.235Z</td>
+          <td><a href="cases/9af0501c21f9.html"><code>9af0501c21f9</code></a></td>
+          <td><span class="tag">refix</span></td>
+          <td class="mono">reason=different round=1</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T19:20:33.317Z</td>
+          <td></td>
+          <td><span class="tag">model-switch</span></td>
+          <td class="mono">reason=timeouts from=freeai/cheaperinference/glyph-cluster to=nvidia/poolside/laguna-xs-2.1</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T19:50:44.868Z</td>
+          <td></td>
+          <td><span class="tag">model-switch</span></td>
+          <td class="mono">reason=timeouts from=nvidia/poolside/laguna-xs-2.1 to=freeai/cheaperinference/glyph-cluster</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T20:03:56.538Z</td>
+          <td><a href="cases/d2561d623634.html"><code>d2561d623634</code></a></td>
+          <td><span class="tag">refix</span></td>
+          <td class="mono">reason=different round=1</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-12-25T20:12:02.640Z</td>
+          <td><a href="cases/d2561d623634.html"><code>d2561d623634</code></a></td>
+          <td><span class="tag">refix</span></td>
+          <td class="mono">reason=still-slow round=2</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+  <footer class="footer sheet-section">
+    <p>Session rows come from <code>runs/&lt;night&gt;/cases/&lt;id&gt;/tirion-result.json</code>. Omega events come from <code>events.jsonl</code> and <code>journal/*.jsonl</code>.</p>
+  </footer>
+</main>
+  </div>
+<script>
+(function(){
+  var active = { model: null, outcome: null };
+  function apply(){
+    var rows = document.querySelectorAll('tbody#session-rows tr[data-model]');
+    rows.forEach(function(row){
+      var ok = true;
+      if (active.model && row.getAttribute('data-model') !== active.model) ok = false;
+      if (active.outcome && row.getAttribute('data-outcome') !== active.outcome) ok = false;
+      row.style.display = ok ? '' : 'none';
+    });
+    document.querySelectorAll('.filter-chip').forEach(function(btn){
+      var kind = btn.getAttribute('data-filter');
+      var val = btn.getAttribute('data-value');
+      var on = (kind === 'model' && active.model === val) || (kind === 'outcome' && active.outcome === val);
+      btn.style.outline = on ? '2px solid var(--accent, #3651D4)' : '';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var status = document.getElementById('filter-status');
+    if (status) {
+      var parts = [];
+      if (active.model) parts.push('model=' + active.model);
+      if (active.outcome) parts.push('outcome=' + active.outcome);
+      status.textContent = parts.length ? ('Filters: ' + parts.join(', ')) : 'Showing all sessions.';
+    }
+  }
+  document.querySelectorAll('.filter-chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var kind = btn.getAttribute('data-filter');
+      var val = btn.getAttribute('data-value');
+      if (kind === 'model') active.model = (active.model === val) ? null : val;
+      if (kind === 'outcome') active.outcome = (active.outcome === val) ? null : val;
+      apply();
+    });
+  });
+  var clearBtn = document.getElementById('clear-filters');
+  if (clearBtn) clearBtn.addEventListener('click', function(){ active.model=null; active.outcome=null; apply(); });
+})();
+</script>
+</body>
+</html>

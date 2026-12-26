@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backtrack: Night log 2026-12-24</title>
+  <meta name="description" content="Full night log for 2026-12-24.">
+  <style>
+:root {
+  --bg: #F7F6F2;
+  --panel: #FFFFFF;
+  --panel-2: #F1EFE8;
+  --panel-border: #E3E0D6;
+  --hairline: #E3E0D6;
+  --ink: #1C2230;
+  --muted: #5A6072;
+  --proven: #1E9E5A;
+  --froze: #D2463F;
+  --changed: #C9781F;
+  --unproven: #6B7280;
+  --accent: #3651D4;
+  --accent-ink: #FFFFFF;
+  --proven-bg: #E7F5EC;
+  --froze-bg: #FBEAE8;
+  --changed-bg: #FBF0E2;
+  --unproven-bg: #EEEFF2;
+  --code-bg: #F1EFE8;
+  --shadow: 0 1px 2px rgba(28,34,48,0.06), 0 4px 16px rgba(28,34,48,0.05);
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --serif: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
+  --max-wide: 1680px;
+  --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible,
+input:focus-visible,
+label:focus-visible {
+  outline: 2px solid var(--changed);
+  outline-offset: 2px;
+}
+
+code,
+pre,
+.mono,
+time,
+.regex,
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--code-bg);
+  color: var(--ink);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  z-index: 100;
+}
+.skip-link:focus { left: 8px; top: 8px; }
+
+.page {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 0 24px 64px 24px;
+  position: relative;
+}
+
+/* Sheet frame: dashed vertical side lines */
+.sheet {
+  position: relative;
+  max-width: var(--max-wide);
+  margin: 0 auto;
+}
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--hairline);
+  pointer-events: none;
+  z-index: 2;
+}
+.sheet::before { left: 0; }
+.sheet::after { right: 0; }
+
+.sheet-section {
+  position: relative;
+  padding: 32px 24px;
+  border-bottom: 1px dashed var(--hairline);
+  max-width: var(--max-wide);
+}
+
+.sheet-section.narrow {
+  max-width: var(--max-wide);
+}
+
+@media (min-width: 1100px) {
+  .sheet-section:has(> .section-header) {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 2fr;
+    column-gap: 48px;
+    row-gap: 0;
+    align-items: start;
+  }
+  .sheet-section:has(> .section-header) > .section-header {
+    grid-column: 1;
+    grid-row: 1 / span 30;
+    align-self: start;
+    margin-bottom: 0;
+  }
+  .sheet-section:has(> .section-header) > :not(.section-header) {
+    grid-column: 2;
+  }
+}
+.sheet-section:last-child { border-bottom: 0; }
+
+/* intersection dots at section boundaries on side lines */
+.sheet-section::before,
+.sheet-section::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  width: 5px;
+  height: 5px;
+  background: var(--hairline);
+  border-radius: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.sheet-section::before { left: -2px; }
+.sheet-section::after { right: -2px; }
+.sheet-section:last-child::before,
+.sheet-section:last-child::after { display: none; }
+
+.frame-top {
+  position: relative;
+  border-bottom: 1px dashed var(--hairline);
+}
+.frame-top::before,
+.frame-top::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  background: var(--hairline);
+  z-index: 3;
+  pointer-events: none;
+}
+.frame-top::before { left: -2px; }
+.frame-top::after { right: -2px; }
+
+/* Masthead */
+.masthead {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  max-width: none;
+}
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+.brand a { text-decoration: none; }
+.brand-mark {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--muted);
+  margin-right: 10px;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 4px;
+  height: 4px;
+  background: var(--proven);
+}
+.nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-family: var(--sans);
+  color: var(--muted);
+  align-items: center;
+}
+.nav a { color: var(--muted); text-decoration: none; font-family: var(--sans); }
+.nav a:hover { color: var(--ink); }
+.header-right {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.seg-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding: 10px 14px;
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -1px;
+}
+.seg-btn:hover { color: var(--ink); border-color: var(--muted); z-index: 1; }
+.seg-btn-filled {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.seg-btn-filled:hover { color: var(--accent-ink); background: #2d4475; }
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--proven);
+  display: inline-block;
+  flex: 0 0 auto;
+  animation: pulse 2s ease-in-out infinite;
+}
+.status-dot.amber { background: var(--changed); }
+.status-dot.red { background: var(--froze); }
+
+/* Typography */
+.sheet-section .kicker,
+.kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 16px 0;
+}
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  margin: 0;
+  color: var(--ink);
+}
+h1 {
+  font-size: clamp(34px, 9vw, 72px);
+  line-height: 1.01;
+  letter-spacing: -0.03em;
+  max-width: 100%;
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+h3 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.lede {
+  max-width: 110ch;
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0 0 24px 0;
+}
+.deck {
+  max-width: 110ch;
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0;
+}
+.muted { color: var(--muted); }
+.ink { color: var(--ink); }
+.mono-inline { font-family: var(--mono); }
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 24px 48px 24px;
+  min-height: 420px;
+}
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: start;
+}
+.hero-copy p {
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0 0 24px 0;
+  max-width: 110ch;
+}
+.hero-copy p .ink { color: var(--ink); }
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.btn-primary,
+.btn-secondary {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding: 14px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+.btn-primary:hover { background: #2d4475; color: var(--accent-ink); }
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--panel-border);
+}
+.btn-secondary:hover { border-color: var(--ink); }
+.hero-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 20px;
+}
+.dot-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.dot-field-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center, #C9C5B8 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+/* canvas draws over fallback; when JS is disabled the fallback radial pattern remains visible */
+
+/* Agent tabs (CSS-only radios) */
+.agent-tabs {
+  margin-top: 8px;
+}
+.agent-tabs input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.agent-tab-labels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+}
+.agent-tab-labels label {
+  padding: 16px 14px;
+  border-right: 1px solid var(--panel-border);
+  cursor: pointer;
+  min-width: 0;
+  background: transparent;
+}
+.agent-tab-labels label:last-child { border-right: 0; }
+.agent-tab-labels label:hover { background: #F1EFE8; }
+.tab-num {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+.tab-name {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.agent-panels {
+  border: 1px solid var(--panel-border);
+  border-top: 0;
+  background: var(--panel);
+  padding: 24px;
+}
+.agent-panel { display: none; }
+#agent-tab-0:checked ~ .agent-panels #agent-panel-0,
+#agent-tab-1:checked ~ .agent-panels #agent-panel-1,
+#agent-tab-2:checked ~ .agent-panels #agent-panel-2,
+#agent-tab-3:checked ~ .agent-panels #agent-panel-3,
+#agent-tab-4:checked ~ .agent-panels #agent-panel-4,
+#agent-tab-5:checked ~ .agent-panels #agent-panel-5 { display: block; }
+
+#agent-tab-0:checked ~ .agent-tab-labels label[for="agent-tab-0"],
+#agent-tab-1:checked ~ .agent-tab-labels label[for="agent-tab-1"],
+#agent-tab-2:checked ~ .agent-tab-labels label[for="agent-tab-2"],
+#agent-tab-3:checked ~ .agent-tab-labels label[for="agent-tab-3"],
+#agent-tab-4:checked ~ .agent-tab-labels label[for="agent-tab-4"],
+#agent-tab-5:checked ~ .agent-tab-labels label[for="agent-tab-5"] {
+  background: var(--panel-2);
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+.agent-panel-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
+}
+.agent-panel-desc {
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--muted);
+  margin: 0 0 20px 0;
+  max-width: 100%;
+}
+.agent-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0 0 20px 0;
+  padding: 0;
+  list-style: none;
+}
+.agent-fact-label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.agent-fact-value {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 22px;
+}
+.agent-tool {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px dashed var(--hairline);
+}
+.agent-tool strong { color: var(--ink); font-weight: 500; }
+
+/* Proof marquee */
+.marquee {
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  padding: 14px 0;
+  position: relative;
+}
+.marquee-track {
+  display: flex;
+  gap: 32px;
+  white-space: nowrap;
+  animation: marquee-scroll 60s linear infinite;
+  width: max-content;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item {
+  font-size: 12px;
+  color: var(--muted);
+  display: inline-flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.marquee-item .m-time { color: var(--muted); }
+.marquee-item .m-text { color: var(--ink); }
+.marquee-item .m-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--proven);
+  display: inline-block;
+  align-self: center;
+  flex: 0 0 auto;
+}
+.marquee-item .m-dot.amber { background: var(--changed); }
+.marquee-item .m-dot.red { background: var(--froze); }
+.marquee-static {
+  display: none;
+  padding: 16px 20px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 22px;
+}
+.marquee-static p { margin: 0 0 6px 0; }
+.marquee-static p:last-child { margin-bottom: 0; }
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Problem section */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+}
+.problem-stat {
+  padding-top: 16px;
+  border-top: 1px dashed var(--hairline);
+}
+.problem-number {
+  font-family: var(--serif);
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 12px 0;
+}
+.problem-caption {
+  font-size: 17px;
+  line-height: 1.65;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 0;
+  max-width: 110ch;
+}
+.problem-caption a { color: var(--muted); }
+.problem-note {
+  margin-top: 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.problem-note a { color: var(--muted); }
+
+/* Terminal / pull the plug */
+.terminal {
+  background: var(--code-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px 24px;
+  font-size: 13px;
+  line-height: 24px;
+  overflow-x: auto;
+}
+.terminal-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--panel-border);
+}
+.terminal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #C9C5B8;
+}
+.terminal-line { margin: 0 0 6px 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal-line:last-child { margin-bottom: 0; }
+.terminal-prompt { color: var(--muted); }
+.terminal-cmd { color: var(--ink); }
+.terminal-resumed { color: var(--proven); }
+.terminal-dim { color: var(--muted); }
+
+/* Footer */
+.site-footer {
+  padding: 28px 24px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.site-footer p { margin: 0; }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--ink); }
+
+/* Buttons/links inside panels */
+.case-link { font-size: 12px; color: var(--muted); }
+
+/* Generic section headings */
+.section-header { margin-bottom: 20px; max-width: 100%; }
+.section-note {
+  max-width: 110ch;
+  font-family: var(--sans);
+  color: var(--muted);
+  margin: 8px 0 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Keep report/detail styles compatible (used by night/case/about pages) */
+.report-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.rail {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 12px;
+  color: var(--muted);
+}
+.rail-block {
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--hairline);
+}
+.rail-block:first-child { padding-top: 0; }
+.rail-date {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+.rail-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.rail-value { color: var(--ink); font-size: 12px; line-height: 20px; }
+.rail-nav { list-style: none; margin: 0; padding: 0; }
+.rail-nav li { margin: 0; padding: 6px 0; border-bottom: 1px dashed var(--hairline); }
+.rail-nav li:last-child { border-bottom: 0; }
+.rail-nav a { color: var(--muted); text-decoration: none; font-size: 12px; }
+.rail-nav a:hover { color: var(--ink); }
+.rail-numbers { list-style: none; margin: 0; padding: 0; }
+.rail-numbers li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font-size: 12px; }
+.rail-numbers .num { color: var(--ink); }
+.main-col { min-width: 0; }
+.report-intro { padding: 32px 0 8px 0; border-bottom: 1px dashed var(--hairline); margin-bottom: 0; }
+
+.kpi-band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 24px 0 8px 0;
+  border-top: 1px dashed var(--hairline);
+  border-bottom: 1px dashed var(--hairline);
+}
+.kpi { padding: 16px 16px 16px 0; margin-right: 16px; border-right: 1px dashed var(--hairline); border-top: 3px solid var(--accent); }
+.kpi:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.kpi-value {
+  display: block;
+  font-family: var(--serif);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.kpi-delta {
+  display: block;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: -2px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+.kpi-label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* KPI semantic top borders */
+.kpi:nth-child(1) { border-top-color: var(--froze); }
+.kpi:nth-child(2) { border-top-color: var(--proven); }
+.kpi:nth-child(3) { border-top-color: var(--changed); }
+.kpi:nth-child(4) { border-top-color: var(--unproven); }
+.kpi:nth-child(5) { border-top-color: var(--accent); }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #4A4A4F 20%, #4A4A4F 80%, transparent);
+  pointer-events: none;
+}
+.panel-flat {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.panel-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.panel-label .panel-label-right {
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+/* Shift panel layout */
+.shift-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.shift-card {
+  background: var(--panel-2);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.shift-card-title {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 4px 0;
+}
+.shift-card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 16px 0;
+}
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 54px 16px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--hairline);
+  font-size: 12px;
+  line-height: 18px;
+}
+.timeline-item:last-child { border-bottom: 0; }
+.t-time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 5px;
+  background: var(--unproven);
+}
+.t-dot.pine { background: var(--proven); }
+.t-dot.amber { background: var(--changed); }
+.t-dot.red { background: var(--froze); }
+.t-text { color: var(--ink); overflow-wrap: anywhere; }
+.t-fact { color: var(--muted); white-space: nowrap; text-align: right; }
+.card-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--hairline);
+}
+.chip {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--mono);
+}
+.chip-pine { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+.chip-amber { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.chip-red { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.chip-slate { color: var(--unproven); background: var(--unproven-bg); border-color: rgba(107,114,128,0.2); }
+
+/* Dial */
+.dial-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px 8px 8px;
+  min-width: 0;
+}
+.dial-kicker {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 12px 0;
+  text-align: center;
+}
+.dial-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+.dial-readout {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.dial-readout .dial-main {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.dial-readout .dial-before { color: var(--froze); }
+.dial-readout .dial-after { color: var(--proven); }
+
+.dial-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+.dial-legend .dial-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.dial-legend .dial-swatch {
+  width: 12px;
+  height: 4px;
+  border-radius: 2px;
+}
+.dial-legend .dial-swatch-before { background: var(--froze); }
+.dial-legend .dial-swatch-after { background: var(--proven); }
+
+/* Morning list */
+.morning-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+.morning-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--hairline);
+  font-size: 12px;
+  line-height: 18px;
+}
+.morning-item:last-child { border-bottom: 0; }
+.morning-item-file {
+  display: block;
+  color: var(--ink);
+  word-break: break-word;
+}
+.morning-item-reason { color: var(--muted); display: block; margin-top: 2px; }
+.morning-empty { color: var(--muted); font-size: 12px; line-height: 20px; margin: 0; }
+/* Case cards / report details */
+.status-line {
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+.status-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+}
+.status-badge.status-in_progress { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.status-badge.status-error { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.status-badge.status-permission { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.status-badge.status-empty, .status-badge.status-success { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+
+.case-list { list-style: none; margin: 0; padding: 0; }
+.case-row { padding: 16px 0; border-top: 1px dashed var(--hairline); }
+.case-row:first-child { border-top: 0; padding-top: 0; }
+.case-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.case-title { margin: 0; font-size: 15px; font-family: var(--mono); font-weight: 500; }
+.case-title code { font-size: 15px; font-weight: 700; font-family: var(--mono); }
+.case-meta { font-size: 12px; color: var(--muted); margin: 0 0 8px 0; }
+.case-detail { margin: 8px 0 0 0; max-width: 110ch; font-size: 17px; line-height: 1.65; font-family: var(--sans); }
+.case-detail dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 8px; }
+.case-detail dd { margin: 2px 0 0 0; }
+
+.regex-block {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  overflow-x: auto;
+}
+.regex-line {
+  display: block;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.regex-label { display: inline-block; min-width: 72px; color: var(--muted); font-size: 12px; }
+.regex-before { color: var(--ink); }
+.regex-after { color: var(--proven); }
+.regex-changed {
+  text-decoration: underline;
+  text-decoration-color: var(--changed);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.meter-wrap { margin: 16px 0; overflow-x: auto; }
+.meter-caption { font-size: 12px; color: var(--muted); margin: 8px 0 0 0; max-width: 110ch; font-family: var(--sans); }
+svg.freeze-meter, svg.growth-curve { display: block; width: 100%; height: auto; max-width: 100%; }
+
+.log-list { list-style: none; margin: 0; padding: 0; }
+.log-row {
+  display: grid;
+  grid-template-columns: 190px 110px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--hairline);
+  align-items: start;
+}
+.log-row:first-child { border-top: 0; padding-top: 0; }
+.log-time { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.log-body { min-width: 0; font-size: 14px; color: var(--ink); }
+.log-kind-wrap { min-width: 0; }
+.log-kind {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  margin-right: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 2px 6px;
+  display: inline-block;
+}
+.event-kind {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--unproven);
+  background: var(--unproven-bg);
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 2px 6px;
+  min-width: 72px;
+  text-align: center;
+  white-space: nowrap;
+}
+.log-row.is-resume .log-body { background: var(--changed-bg); padding: 4px 8px; border-radius: 2px; }
+.log-row.is-resume .event-kind { border-color: var(--changed); color: var(--changed); }
+
+.evidence-links { display: flex; gap: 8px 16px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.empty-state, .error-state, .permission-state { padding: 16px 0; max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+.empty-state p, .error-state p, .permission-state p { margin: 0 0 8px 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.command-block {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 12px 16px;
+  background: var(--code-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin: 8px 0;
+  color: var(--ink);
+}
+
+.numbers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.number-card { padding-top: 10px; border-top: 1px dashed var(--hairline); }
+.number-value { display: block; font-family: var(--serif); font-size: 40px; font-variant-numeric: tabular-nums; line-height: 1.1; margin-bottom: 6px; color: var(--ink); }
+.number-label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.footer { max-width: 1680px; padding: 24px 0 0 0; font-size: 12px; color: var(--muted); }
+.footer p { margin: 0 0 8px 0; max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px dashed var(--hairline); }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+td { color: var(--ink); }
+
+.tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.back-link { font-size: 12px; color: var(--muted); margin: 0 0 16px 0; }
+.prose { max-width: 110ch; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+.prose p { margin: 0 0 16px 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.prose ul { margin: 0 0 16px 0; padding-left: 20px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.prose li { margin-bottom: 8px; }
+
+/* Signals / verdicts */
+.signal { font-family: var(--mono); font-size: 12px; font-weight: 500; }
+.signal-froze { color: var(--froze); }
+.signal-proven { color: var(--proven); }
+.signal-changed { color: var(--changed); }
+.signal-unproven { color: var(--unproven); }
+.signal-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; }
+
+.case-card { padding: 24px 0; border-top: 1px dashed var(--hairline); }
+.case-card:first-of-type { border-top: 0; padding-top: 0; }
+.case-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.case-file { margin: 0; font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--ink); }
+.case-file .case-repo { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+.verdict { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border: 1px solid transparent; border-radius: 8px; white-space: nowrap; letter-spacing: 0.04em; }
+.verdict.needs-you { color: var(--changed); background: var(--changed-bg); border-color: rgba(201,120,31,0.2); }
+.verdict.proven { color: var(--proven); background: var(--proven-bg); border-color: rgba(30,158,90,0.2); }
+.verdict.failed { color: var(--froze); background: var(--froze-bg); border-color: rgba(210,70,63,0.2); }
+.verdict.unproven { color: var(--unproven); background: var(--unproven-bg); border-color: rgba(107,114,128,0.2); }
+.case-why { margin: 12px 0; padding: 10px 12px; background: var(--changed-bg); border-left: 3px solid var(--changed); font-size: 14px; color: var(--ink); font-family: var(--sans); border-radius: 0 8px 8px 0; }
+.case-why strong { color: var(--changed); }
+.example-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; padding: 0; list-style: none; }
+.example-chips li { margin: 0; }
+.example-chip { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 4px 8px; border: 1px solid var(--panel-border); border-radius: 8px; background: var(--code-bg); overflow-wrap: anywhere; color: var(--ink); }
+
+details.evidence { margin-top: 16px; }
+details.evidence summary { cursor: pointer; font-size: 12px; color: var(--muted); font-weight: 500; }
+details.evidence .evidence-body { margin-top: 8px; font-size: 12px; color: var(--muted); }
+details.evidence .evidence-body p { margin: 0 0 6px 0; }
+
+.meter-legend { font-size: 12px; color: var(--muted); margin: 0 0 8px 0; }
+
+.fact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; margin: 16px 0; }
+.fact { min-width: 0; }
+.fact-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+.fact-value { display: block; font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+.fact-value code, .fact-value .mono { font-size: 13px; }
+
+/* About page */
+.about-facts { list-style: none; margin: 0; padding: 0; }
+.about-fact { padding: 24px 0; border-top: 1px dashed var(--hairline); }
+.about-fact:first-child { border-top: 0; padding-top: 0; }
+.about-fact-stat { display: block; font-family: var(--serif); font-size: 28px; line-height: 1.25; color: var(--ink); margin-bottom: 10px; max-width: 1100px; }
+.about-fact-source { font-size: 12px; color: var(--muted); }
+.pipeline-diagram { margin: 24px 0; overflow: visible; }
+.pipeline-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; overflow: visible; }
+.pipeline-row .pipeline-arrow { display: none; }
+.pipeline-step { min-width: 0; border: 1px solid var(--panel-border); border-radius: 8px; padding: 14px; background: var(--panel); }
+.pipeline-step-name { display: block; font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.pipeline-step-desc { display: block; font-size: 12px; color: var(--muted); line-height: 1.7; }
+.pipeline-step-mark { display: inline-block; margin-top: 10px; font-size: 11px; font-family: var(--mono); color: var(--changed); border: 1px solid rgba(245,165,36,0.4); border-radius: 2px; padding: 2px 6px; }
+.pipeline-arrow { display: none; align-items: center; justify-content: center; padding: 0 8px; color: var(--muted); font-size: 18px; }
+.top-strip { max-width: none; padding: 10px 0 12px 0; border-bottom: 1px dashed var(--hairline); margin-bottom: 8px; }
+.top-strip p { margin: 0; font-size: 12px; color: var(--muted); max-width: 110ch; font-family: var(--sans); }
+
+/* Motion */
+@keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.reveal { animation: fade-in 500ms ease-out both; }
+.reveal-d1 { animation-delay: 80ms; }
+.reveal-d2 { animation-delay: 160ms; }
+.reveal-d3 { animation-delay: 240ms; }
+.reveal-d4 { animation-delay: 320ms; }
+
+@media (max-width: 1100px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .shift-grid { grid-template-columns: 1fr; }
+  .agent-tab-labels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .agent-tab-labels label { border-bottom: 1px solid var(--panel-border); }
+  .problem-grid { grid-template-columns: 1fr; gap: 20px; }
+  .report-layout { grid-template-columns: 1fr; gap: 0; }
+  .report-layout > .main-col { order: 1; }
+  .report-layout > .rail { order: 2; position: static; border-bottom: 1px dashed var(--hairline); padding-bottom: 16px; margin-bottom: 16px; }
+  .rail-block-meta { display: none; }
+  .kpi-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(2) { border-right: 0; }
+  .kpi:nth-child(1), .kpi:nth-child(2) { border-bottom: 1px dashed var(--hairline); }
+  .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agent-facts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .page { padding: 0 16px 48px 16px; }
+  .sheet-section { padding: 24px 16px; }
+  h1 { font-size: clamp(34px, 9vw, 72px); }
+  h2 { font-size: 34px; }
+  .hero { padding: 36px 16px 32px 16px; min-height: 0; }
+  .agent-tab-labels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .log-row { grid-template-columns: 1fr; gap: 4px; }
+  .log-time { white-space: normal; }
+  .case-card-head { flex-direction: column; align-items: flex-start; }
+  .kpi-value { font-size: 40px; }
+  .site-footer { flex-direction: column; align-items: flex-start; }
+  .masthead-top { flex-direction: column; align-items: flex-start; }
+  .nav { display: none; }
+  .header-right { width: 100%; }
+  .seg-btn { display: none; }
+  .seg-btn.seg-btn-filled { display: inline-flex; flex: 0 0 auto; width: auto; justify-content: center; min-width: 0; white-space: nowrap; }
+}
+
+@media (max-width: 700px) {
+  .timeline-item {
+    grid-template-columns: 48px 12px minmax(0,1fr);
+  }
+  .t-time { grid-row: 1; grid-column: 1; overflow-wrap: break-word; }
+  .t-dot { grid-row: 1; grid-column: 2; }
+  .t-text { grid-row: 1; grid-column: 3; overflow-wrap: break-word; }
+  .t-fact { grid-row: 2; grid-column: 3; text-align: left; white-space: normal; }
+  .log-row {
+    display: grid;
+    grid-template-columns: minmax(56px, 72px) minmax(0, 1fr);
+    gap: 2px 10px;
+    align-items: start;
+  }
+  .log-time {
+    grid-column: 1;
+    grid-row: 1;
+    white-space: nowrap;
+  }
+  .log-body {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .log-body .mono,
+  .log-body code,
+  .log-body .regex {
+    overflow-wrap: anywhere;
+  }
+  .log-kind-wrap {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    margin-top: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+  .reveal, .reveal-d1, .reveal-d2, .reveal-d3, .reveal-d4 { animation: none; opacity: 1; }
+  .status-dot { animation: none; opacity: 1; }
+  .marquee-track { animation: none; }
+  .marquee { display: none; }
+  .marquee-static { display: block; }
+}
+/* Agent pipeline strip (case page) */
+.pipeline-strip { border-bottom: 1px dashed var(--hairline); padding: 20px 0 24px; }
+.pipeline-strip-head { margin-bottom: 14px; }
+.pipeline-strip-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.pipeline-strip-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.pipeline-strip-step { border: 1px solid var(--panel-border); background: var(--panel); padding: 12px 10px; min-width: 0; }
+.pipeline-strip-agent { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.pipeline-strip-stepid { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.pipeline-strip-stepid code { font-size: 11px; }
+.pipeline-strip-status { margin: 10px 0 0; font-size: 12px; line-height: 1.4; display: flex; align-items: flex-start; gap: 6px; }
+.pipeline-strip-status-icon { font-family: var(--mono); flex: 0 0 auto; }
+.pipeline-strip-status-text { font-weight: 600; }
+.pipeline-status-done { border-color: color-mix(in srgb, var(--proven) 45%, var(--panel-border)); }
+.pipeline-status-done .pipeline-strip-status { color: var(--proven); }
+.pipeline-status-failed { border-color: color-mix(in srgb, var(--froze) 55%, var(--panel-border)); background: color-mix(in srgb, var(--froze) 8%, var(--panel)); }
+.pipeline-status-failed .pipeline-strip-status { color: var(--froze); }
+.pipeline-status-skipped { border-color: color-mix(in srgb, var(--changed) 45%, var(--panel-border)); }
+.pipeline-status-skipped .pipeline-strip-status { color: var(--changed); }
+.pipeline-status-not-reached { border-color: var(--panel-border); }
+.pipeline-status-not-reached .pipeline-strip-status { color: var(--unproven); }
+.night-label { display: inline-block; margin-left: 8px; font-size: 11px; font-family: var(--mono); color: var(--muted); border: 1px solid var(--hairline); padding: 2px 6px; vertical-align: middle; font-weight: 400; }
+@media (max-width: 1100px) {
+  .pipeline-strip-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .pipeline-strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .timeline-item {
+    grid-template-columns: 48px 12px minmax(0,1fr);
+  }
+  .t-time { grid-row: 1; grid-column: 1; overflow-wrap: break-word; }
+  .t-dot { grid-row: 1; grid-column: 2; }
+  .t-text { grid-row: 1; grid-column: 3; overflow-wrap: break-word; }
+  .t-fact { grid-row: 2; grid-column: 3; text-align: left; white-space: normal; }
+}
+
+.reason-full summary { cursor: pointer; color: var(--accent); }
+.reason-full pre { white-space: pre-wrap; word-break: break-word; font-size: 0.85em; background: var(--panel-2); padding: 12px; border-radius: 6px; }
+
+.log-line { white-space: pre-wrap; word-break: break-word; padding: 2px 0; border-bottom: 1px solid rgba(28,34,48,0.04); font-family: var(--mono, ui-monospace, monospace); font-size: 12px; line-height: 1.5; }
+.log-controls { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.log-controls input[type="text"] { background: transparent; color: inherit; border: 1px solid var(--hairline, #444); padding: 6px 10px; border-radius: 4px; min-width: 220px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page sheet frame-top">
+<main id="main">
+  <header class="masthead sheet-section" style="padding-top:0;padding-bottom:0;">
+    <div class="masthead-top">
+      <p class="brand"><a href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Backtrack</a></p>
+      <nav class="nav" aria-label="Site">
+        <a href="../../index.html">Latest night</a>
+        <a href="../index.html">Archive</a>
+        <a href="../../tirion-omega.html">Tirion and Omega</a>
+        <a href="../../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <div class="sheet-section">
+    <p class="kicker">Night log</p>
+    <h1>2026-12-24</h1>
+    <p class="lede">Raw <code>night.log</code> for this night. Use the filter to narrow by text or event marker.</p>
+    <p style="color:var(--muted);">Hash-chain status: <span class="mono">ok (0 chained lines, 4 unchained)</span></p>
+    <p style="color:var(--muted);"><a href="2026-12-24.html">Back to night report</a></p>
+  </div>
+  <div class="sheet-section">
+    <div class="log-controls">
+      <label for="log-filter" style="color:var(--muted);">Filter:</label>
+      <input id="log-filter" type="text" placeholder="type to filter lines" aria-label="Filter log lines">
+      <button type="button" class="chip log-chip" data-chip="NIGHT_START">NIGHT_START</button>
+      <button type="button" class="chip log-chip" data-chip="FIX_FAILED">FIX_FAILED</button>
+      <button type="button" class="chip log-chip" data-chip="PR_READY">PR_READY</button>
+      <button type="button" class="chip log-chip" data-chip="RESUMED">RESUMED</button>
+      <button type="button" class="chip log-chip" data-chip="REFIX">REFIX</button>
+      <button type="button" class="chip log-chip" data-chip="MODEL_SWITCH">MODEL_SWITCH</button>
+      <button type="button" class="chip log-chip" data-chip="NIGHT_END">NIGHT_END</button>
+      <button type="button" class="chip" id="log-clear">Clear</button>
+    </div>
+    <p id="log-filter-status" style="color:var(--muted); margin-bottom:12px;">Showing all lines.</p>
+    <div class="log-view" aria-label="Night log lines">
+<div class="log-line" data-line="2026-12-23t20:17:38.008z night_start night=2026-12-24 dryrun=false">2026-12-23T20:17:38.008Z NIGHT_START night=2026-12-24 dryRun=false</div>
+<div class="log-line" data-line="2026-12-23t20:20:24.078z target_ready repo=nishantsingh0101/backtrack path=d:\backtrack-targets\backtrack-self branch=main">2026-12-23T20:20:24.078Z TARGET_READY repo=nishantsingh0101/backtrack path=D:\backtrack-targets\backtrack-self branch=main</div>
+<div class="log-line" data-line="2026-12-23t20:20:36.640z worktree_deps case=db6cc2bb92bc linked=node_modules">2026-12-23T20:20:36.640Z WORKTREE_DEPS case=db6cc2bb92bc linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t20:20:36.641z worktree_ready case=db6cc2bb92bc path=d:\backtrack-targets\.worktrees\backtrack\db6cc2bb92bc">2026-12-23T20:20:36.641Z WORKTREE_READY case=db6cc2bb92bc path=D:\backtrack-targets\.worktrees\backtrack\db6cc2bb92bc</div>
+<div class="log-line" data-line="2026-12-23t20:45:59.262z fix_failed case=db6cc2bb92bc attempts=2 reason=tirion did not produce a fix (s, 7 failed, 3 files, cheaperinference/glyph-cluster, 505,840 input and 15,981 output tokens, $0.00, session sess_701f64fbf6058a6f warning: stopped early because the model did not produce a usable res)">2026-12-23T20:45:59.262Z FIX_FAILED case=db6cc2bb92bc attempts=2 reason=Tirion did not produce a fix (s, 7 failed, 3 files, cheaperinference/glyph-cluster, 505,840 input and 15,981 output tokens, $0.00, session sess_701f64fbf6058a6f warning: stopped early because the model did not produce a usable res)</div>
+<div class="log-line" data-line="2026-12-23t20:45:59.441z worktree_removed case=db6cc2bb92bc path=d:\backtrack-targets\.worktrees\backtrack\db6cc2bb92bc">2026-12-23T20:45:59.441Z WORKTREE_REMOVED case=db6cc2bb92bc path=D:\backtrack-targets\.worktrees\backtrack\db6cc2bb92bc</div>
+<div class="log-line" data-line="2026-12-23t20:46:04.085z worktree_deps case=0145db6ea576 linked=node_modules">2026-12-23T20:46:04.085Z WORKTREE_DEPS case=0145db6ea576 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t20:46:04.085z worktree_ready case=0145db6ea576 path=d:\backtrack-targets\.worktrees\backtrack\0145db6ea576">2026-12-23T20:46:04.085Z WORKTREE_READY case=0145db6ea576 path=D:\backtrack-targets\.worktrees\backtrack\0145db6ea576</div>
+<div class="log-line" data-line="2026-12-23t21:13:52.272z fix_failed case=0145db6ea576 attempts=2 reason=tirion did not produce a fix (on: incomplete after 13m 37s, 16 tool calls, 4 failed, 2 files, cheaperinference/glyph-cluster, 288,187 input and 26,583 output tokens, $0.00, session sess_14b6e244113739da warning: stopped early beca)">2026-12-23T21:13:52.272Z FIX_FAILED case=0145db6ea576 attempts=2 reason=Tirion did not produce a fix (on: incomplete after 13m 37s, 16 tool calls, 4 failed, 2 files, cheaperinference/glyph-cluster, 288,187 input and 26,583 output tokens, $0.00, session sess_14b6e244113739da warning: stopped early beca)</div>
+<div class="log-line" data-line="2026-12-23t21:13:52.443z worktree_removed case=0145db6ea576 path=d:\backtrack-targets\.worktrees\backtrack\0145db6ea576">2026-12-23T21:13:52.443Z WORKTREE_REMOVED case=0145db6ea576 path=D:\backtrack-targets\.worktrees\backtrack\0145db6ea576</div>
+<div class="log-line" data-line="2026-12-23t21:13:57.937z worktree_deps case=46243f1c2753 linked=node_modules">2026-12-23T21:13:57.937Z WORKTREE_DEPS case=46243f1c2753 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t21:13:57.937z worktree_ready case=46243f1c2753 path=d:\backtrack-targets\.worktrees\backtrack\46243f1c2753">2026-12-23T21:13:57.937Z WORKTREE_READY case=46243f1c2753 path=D:\backtrack-targets\.worktrees\backtrack\46243f1c2753</div>
+<div class="log-line" data-line="2026-12-23t21:40:57.976z fix_failed case=46243f1c2753 attempts=2 reason=tirion did not produce a fix (timeout)">2026-12-23T21:40:57.976Z FIX_FAILED case=46243f1c2753 attempts=2 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-23t21:40:58.142z worktree_removed case=46243f1c2753 path=d:\backtrack-targets\.worktrees\backtrack\46243f1c2753">2026-12-23T21:40:58.142Z WORKTREE_REMOVED case=46243f1c2753 path=D:\backtrack-targets\.worktrees\backtrack\46243f1c2753</div>
+<div class="log-line" data-line="2026-12-23t21:41:03.211z worktree_deps case=1db259f734c6 linked=node_modules">2026-12-23T21:41:03.211Z WORKTREE_DEPS case=1db259f734c6 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t21:41:03.211z worktree_ready case=1db259f734c6 path=d:\backtrack-targets\.worktrees\backtrack\1db259f734c6">2026-12-23T21:41:03.211Z WORKTREE_READY case=1db259f734c6 path=D:\backtrack-targets\.worktrees\backtrack\1db259f734c6</div>
+<div class="log-line" data-line="2026-12-23t22:07:29.427z fix_failed case=1db259f734c6 attempts=2 reason=tirion did not produce a fix (tirion did not change the flagged regex)">2026-12-23T22:07:29.427Z FIX_FAILED case=1db259f734c6 attempts=2 reason=Tirion did not produce a fix (Tirion did not change the flagged regex)</div>
+<div class="log-line" data-line="2026-12-23t22:07:29.888z worktree_removed case=1db259f734c6 path=d:\backtrack-targets\.worktrees\backtrack\1db259f734c6">2026-12-23T22:07:29.888Z WORKTREE_REMOVED case=1db259f734c6 path=D:\backtrack-targets\.worktrees\backtrack\1db259f734c6</div>
+<div class="log-line" data-line="2026-12-23t22:07:35.905z worktree_deps case=9c762ab0eee0 linked=node_modules">2026-12-23T22:07:35.905Z WORKTREE_DEPS case=9c762ab0eee0 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t22:07:35.906z worktree_ready case=9c762ab0eee0 path=d:\backtrack-targets\.worktrees\backtrack\9c762ab0eee0">2026-12-23T22:07:35.906Z WORKTREE_READY case=9c762ab0eee0 path=D:\backtrack-targets\.worktrees\backtrack\9c762ab0eee0</div>
+<div class="log-line" data-line="2026-12-23t22:27:25.862z night_start night=2026-12-24 dryrun=false">2026-12-23T22:27:25.862Z NIGHT_START night=2026-12-24 dryRun=false</div>
+<div class="log-line" data-line="2026-12-23t22:29:26.131z target_ready repo=nishantsingh0101/backtrack path=d:\backtrack-targets\backtrack-self branch=main">2026-12-23T22:29:26.131Z TARGET_READY repo=nishantsingh0101/backtrack path=D:\backtrack-targets\backtrack-self branch=main</div>
+<div class="log-line" data-line="2026-12-23t22:29:52.519z worktree_deps case=74d2e4ad12fc linked=node_modules">2026-12-23T22:29:52.519Z WORKTREE_DEPS case=74d2e4ad12fc linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t22:29:52.520z worktree_ready case=74d2e4ad12fc path=d:\backtrack-targets\.worktrees\backtrack\74d2e4ad12fc">2026-12-23T22:29:52.520Z WORKTREE_READY case=74d2e4ad12fc path=D:\backtrack-targets\.worktrees\backtrack\74d2e4ad12fc</div>
+<div class="log-line" data-line="2026-12-23t23:00:06.757z fix_failed case=74d2e4ad12fc attempts=2 reason=tirion did not produce a fix (timeout)">2026-12-23T23:00:06.757Z FIX_FAILED case=74d2e4ad12fc attempts=2 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-23t23:00:07.153z worktree_removed case=74d2e4ad12fc path=d:\backtrack-targets\.worktrees\backtrack\74d2e4ad12fc">2026-12-23T23:00:07.153Z WORKTREE_REMOVED case=74d2e4ad12fc path=D:\backtrack-targets\.worktrees\backtrack\74d2e4ad12fc</div>
+<div class="log-line" data-line="2026-12-23t23:00:33.456z worktree_deps case=caffcc513f7e linked=node_modules">2026-12-23T23:00:33.456Z WORKTREE_DEPS case=caffcc513f7e linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t23:00:33.457z worktree_ready case=caffcc513f7e path=d:\backtrack-targets\.worktrees\backtrack\caffcc513f7e">2026-12-23T23:00:33.457Z WORKTREE_READY case=caffcc513f7e path=D:\backtrack-targets\.worktrees\backtrack\caffcc513f7e</div>
+<div class="log-line" data-line="2026-12-23t23:15:41.724z fix_failed case=caffcc513f7e attempts=1 reason=tirion did not produce a fix (timeout)">2026-12-23T23:15:41.724Z FIX_FAILED case=caffcc513f7e attempts=1 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-23t23:15:42.130z worktree_removed case=caffcc513f7e path=d:\backtrack-targets\.worktrees\backtrack\caffcc513f7e">2026-12-23T23:15:42.130Z WORKTREE_REMOVED case=caffcc513f7e path=D:\backtrack-targets\.worktrees\backtrack\caffcc513f7e</div>
+<div class="log-line" data-line="2026-12-23t23:16:09.544z worktree_deps case=897d6e68817e linked=node_modules">2026-12-23T23:16:09.544Z WORKTREE_DEPS case=897d6e68817e linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t23:16:09.545z worktree_ready case=897d6e68817e path=d:\backtrack-targets\.worktrees\backtrack\897d6e68817e">2026-12-23T23:16:09.545Z WORKTREE_READY case=897d6e68817e path=D:\backtrack-targets\.worktrees\backtrack\897d6e68817e</div>
+<div class="log-line" data-line="2026-12-23t23:31:17.433z fix_failed case=897d6e68817e attempts=1 reason=tirion did not produce a fix (timeout)">2026-12-23T23:31:17.433Z FIX_FAILED case=897d6e68817e attempts=1 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-23t23:31:17.831z worktree_removed case=897d6e68817e path=d:\backtrack-targets\.worktrees\backtrack\897d6e68817e">2026-12-23T23:31:17.831Z WORKTREE_REMOVED case=897d6e68817e path=D:\backtrack-targets\.worktrees\backtrack\897d6e68817e</div>
+<div class="log-line" data-line="2026-12-23t23:31:44.090z worktree_deps case=fe58c26a2008 linked=node_modules">2026-12-23T23:31:44.090Z WORKTREE_DEPS case=fe58c26a2008 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-23t23:31:44.090z worktree_ready case=fe58c26a2008 path=d:\backtrack-targets\.worktrees\backtrack\fe58c26a2008">2026-12-23T23:31:44.090Z WORKTREE_READY case=fe58c26a2008 path=D:\backtrack-targets\.worktrees\backtrack\fe58c26a2008</div>
+<div class="log-line" data-line="2026-12-24t00:02:00.278z fix_failed case=fe58c26a2008 attempts=2 reason=tirion did not produce a fix (timeout)">2026-12-24T00:02:00.278Z FIX_FAILED case=fe58c26a2008 attempts=2 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-24t00:02:00.773z worktree_removed case=fe58c26a2008 path=d:\backtrack-targets\.worktrees\backtrack\fe58c26a2008">2026-12-24T00:02:00.773Z WORKTREE_REMOVED case=fe58c26a2008 path=D:\backtrack-targets\.worktrees\backtrack\fe58c26a2008</div>
+<div class="log-line" data-line="2026-12-24t00:02:03.119z target_ready repo=nishantsingh0101/marked path=d:\backtrack-targets\marked branch=master">2026-12-24T00:02:03.119Z TARGET_READY repo=nishantsingh0101/marked path=D:\backtrack-targets\marked branch=master</div>
+<div class="log-line" data-line="2026-12-24t00:02:20.384z worktree_deps case=5bc9375bc663 linked=node_modules">2026-12-24T00:02:20.384Z WORKTREE_DEPS case=5bc9375bc663 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t00:02:20.385z worktree_ready case=5bc9375bc663 path=d:\backtrack-targets\.worktrees\marked\5bc9375bc663">2026-12-24T00:02:20.385Z WORKTREE_READY case=5bc9375bc663 path=D:\backtrack-targets\.worktrees\marked\5bc9375bc663</div>
+<div class="log-line" data-line="2026-12-24t08:02:32.865z night_start night=2026-12-24 dryrun=false">2026-12-24T08:02:32.865Z NIGHT_START night=2026-12-24 dryRun=false</div>
+<div class="log-line" data-line="2026-12-24t08:03:30.485z target_ready repo=nishantsingh0101/backtrack path=d:\backtrack-targets\backtrack-self branch=main">2026-12-24T08:03:30.485Z TARGET_READY repo=nishantsingh0101/backtrack path=D:\backtrack-targets\backtrack-self branch=main</div>
+<div class="log-line" data-line="2026-12-24t08:03:31.796z target_ready repo=nishantsingh0101/marked path=d:\backtrack-targets\marked branch=master">2026-12-24T08:03:31.796Z TARGET_READY repo=nishantsingh0101/marked path=D:\backtrack-targets\marked branch=master</div>
+<div class="log-line" data-line="2026-12-24t08:03:31.800z resumed case=5bc9375bc663 at step=fix skipped=1">2026-12-24T08:03:31.800Z RESUMED case=5bc9375bc663 at step=fix skipped=1</div>
+<div class="log-line" data-line="2026-12-24t08:04:05.305z witness_start case=5bc9375bc663">2026-12-24T08:04:05.305Z WITNESS_START case=5bc9375bc663</div>
+<div class="log-line" data-line="2026-12-24t08:04:29.171z pr_ready case=5bc9375bc663 pr=1 url=https://github.com/nishantsingh0101/marked/pull/1">2026-12-24T08:04:29.171Z PR_READY case=5bc9375bc663 pr=1 url=https://github.com/nishantsingh0101/marked/pull/1</div>
+<div class="log-line" data-line="2026-12-24t08:05:01.252z parked case=5bc9375bc663 pr=1 reasons=equivalence verdict is unprovable">2026-12-24T08:05:01.252Z PARKED case=5bc9375bc663 pr=1 reasons=equivalence verdict is unprovable</div>
+<div class="log-line" data-line="2026-12-24t08:05:01.442z worktree_removed case=5bc9375bc663 path=d:\backtrack-targets\.worktrees\marked\5bc9375bc663">2026-12-24T08:05:01.442Z WORKTREE_REMOVED case=5bc9375bc663 path=D:\backtrack-targets\.worktrees\marked\5bc9375bc663</div>
+<div class="log-line" data-line="2026-12-24t08:05:13.423z worktree_deps case=bfe7e7e7bd60 linked=node_modules">2026-12-24T08:05:13.423Z WORKTREE_DEPS case=bfe7e7e7bd60 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t08:05:13.423z worktree_ready case=bfe7e7e7bd60 path=d:\backtrack-targets\.worktrees\marked\bfe7e7e7bd60">2026-12-24T08:05:13.423Z WORKTREE_READY case=bfe7e7e7bd60 path=D:\backtrack-targets\.worktrees\marked\bfe7e7e7bd60</div>
+<div class="log-line" data-line="2026-12-24t08:08:01.089z witness_start case=bfe7e7e7bd60">2026-12-24T08:08:01.089Z WITNESS_START case=bfe7e7e7bd60</div>
+<div class="log-line" data-line="2026-12-24t08:08:23.008z pr_ready case=bfe7e7e7bd60 pr=2 url=https://github.com/nishantsingh0101/marked/pull/2">2026-12-24T08:08:23.008Z PR_READY case=bfe7e7e7bd60 pr=2 url=https://github.com/nishantsingh0101/marked/pull/2</div>
+<div class="log-line" data-line="2026-12-24t08:08:58.612z parked case=bfe7e7e7bd60 pr=2 reasons=equivalence verdict is unprovable">2026-12-24T08:08:58.612Z PARKED case=bfe7e7e7bd60 pr=2 reasons=equivalence verdict is unprovable</div>
+<div class="log-line" data-line="2026-12-24t08:08:58.797z worktree_removed case=bfe7e7e7bd60 path=d:\backtrack-targets\.worktrees\marked\bfe7e7e7bd60">2026-12-24T08:08:58.797Z WORKTREE_REMOVED case=bfe7e7e7bd60 path=D:\backtrack-targets\.worktrees\marked\bfe7e7e7bd60</div>
+<div class="log-line" data-line="2026-12-24t08:09:05.594z worktree_deps case=0cfc552c7826 linked=node_modules">2026-12-24T08:09:05.594Z WORKTREE_DEPS case=0cfc552c7826 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t08:09:05.594z worktree_ready case=0cfc552c7826 path=d:\backtrack-targets\.worktrees\marked\0cfc552c7826">2026-12-24T08:09:05.594Z WORKTREE_READY case=0cfc552c7826 path=D:\backtrack-targets\.worktrees\marked\0cfc552c7826</div>
+<div class="log-line" data-line="2026-12-24t08:22:33.756z fix_failed case=0cfc552c7826 attempts=2 reason=tirion did not produce a fix (c99ad8b error: provider request failed: google rejected request (invalid_argument): function call is missing a thought_signature in functioncall parts. this is required for tools to work correctly, an)">2026-12-24T08:22:33.756Z FIX_FAILED case=0cfc552c7826 attempts=2 reason=Tirion did not produce a fix (c99ad8b error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)</div>
+<div class="log-line" data-line="2026-12-24t08:22:33.974z worktree_removed case=0cfc552c7826 path=d:\backtrack-targets\.worktrees\marked\0cfc552c7826">2026-12-24T08:22:33.974Z WORKTREE_REMOVED case=0cfc552c7826 path=D:\backtrack-targets\.worktrees\marked\0cfc552c7826</div>
+<div class="log-line" data-line="2026-12-24t08:22:39.553z worktree_deps case=b5f0d61fdc79 linked=node_modules">2026-12-24T08:22:39.553Z WORKTREE_DEPS case=b5f0d61fdc79 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t08:22:39.553z worktree_ready case=b5f0d61fdc79 path=d:\backtrack-targets\.worktrees\marked\b5f0d61fdc79">2026-12-24T08:22:39.553Z WORKTREE_READY case=b5f0d61fdc79 path=D:\backtrack-targets\.worktrees\marked\b5f0d61fdc79</div>
+<div class="log-line" data-line="2026-12-24t08:46:04.134z fix_failed case=b5f0d61fdc79 attempts=2 reason=tirion did not produce a fix (tirion made no detectable file changes)">2026-12-24T08:46:04.134Z FIX_FAILED case=b5f0d61fdc79 attempts=2 reason=Tirion did not produce a fix (Tirion made no detectable file changes)</div>
+<div class="log-line" data-line="2026-12-24t08:46:04.366z worktree_removed case=b5f0d61fdc79 path=d:\backtrack-targets\.worktrees\marked\b5f0d61fdc79">2026-12-24T08:46:04.366Z WORKTREE_REMOVED case=b5f0d61fdc79 path=D:\backtrack-targets\.worktrees\marked\b5f0d61fdc79</div>
+<div class="log-line" data-line="2026-12-24t08:46:13.811z worktree_deps case=a0183234e8ae linked=node_modules">2026-12-24T08:46:13.811Z WORKTREE_DEPS case=a0183234e8ae linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t08:46:13.811z worktree_ready case=a0183234e8ae path=d:\backtrack-targets\.worktrees\marked\a0183234e8ae">2026-12-24T08:46:13.811Z WORKTREE_READY case=a0183234e8ae path=D:\backtrack-targets\.worktrees\marked\a0183234e8ae</div>
+<div class="log-line" data-line="2026-12-24t08:48:39.645z witness_start case=a0183234e8ae">2026-12-24T08:48:39.645Z WITNESS_START case=a0183234e8ae</div>
+<div class="log-line" data-line="2026-12-24t08:48:57.998z worktree_removed case=a0183234e8ae path=d:\backtrack-targets\.worktrees\marked\a0183234e8ae">2026-12-24T08:48:57.998Z WORKTREE_REMOVED case=a0183234e8ae path=D:\backtrack-targets\.worktrees\marked\a0183234e8ae</div>
+<div class="log-line" data-line="2026-12-24t08:49:04.433z worktree_deps case=d6d97c36d33d linked=node_modules">2026-12-24T08:49:04.433Z WORKTREE_DEPS case=d6d97c36d33d linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t08:49:04.433z worktree_ready case=d6d97c36d33d path=d:\backtrack-targets\.worktrees\marked\d6d97c36d33d">2026-12-24T08:49:04.433Z WORKTREE_READY case=d6d97c36d33d path=D:\backtrack-targets\.worktrees\marked\d6d97c36d33d</div>
+<div class="log-line" data-line="2026-12-24t09:01:05.096z fix_failed case=d6d97c36d33d attempts=2 reason=tirion did not produce a fix (see https://aistudio.google.com/docs/rate-limits. please retry in 59.550895342s.; the exhausted quota counts input tokens, with a stated limit of 250000. every request carries tool schemas, instructio)">2026-12-24T09:01:05.096Z FIX_FAILED case=d6d97c36d33d attempts=2 reason=Tirion did not produce a fix (See https://aistudio.google.com/docs/rate-limits. Please retry in 59.550895342s.; the exhausted quota counts input tokens, with a stated limit of 250000. Every request carries tool schemas, instructio)</div>
+<div class="log-line" data-line="2026-12-24t09:01:05.310z worktree_removed case=d6d97c36d33d path=d:\backtrack-targets\.worktrees\marked\d6d97c36d33d">2026-12-24T09:01:05.310Z WORKTREE_REMOVED case=d6d97c36d33d path=D:\backtrack-targets\.worktrees\marked\d6d97c36d33d</div>
+<div class="log-line" data-line="2026-12-24t09:01:12.612z worktree_deps case=15f3a005cdde linked=node_modules">2026-12-24T09:01:12.612Z WORKTREE_DEPS case=15f3a005cdde linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:01:12.613z worktree_ready case=15f3a005cdde path=d:\backtrack-targets\.worktrees\marked\15f3a005cdde">2026-12-24T09:01:12.613Z WORKTREE_READY case=15f3a005cdde path=D:\backtrack-targets\.worktrees\marked\15f3a005cdde</div>
+<div class="log-line" data-line="2026-12-24t09:04:52.330z witness_start case=15f3a005cdde">2026-12-24T09:04:52.330Z WITNESS_START case=15f3a005cdde</div>
+<div class="log-line" data-line="2026-12-24t09:05:08.152z worktree_removed case=15f3a005cdde path=d:\backtrack-targets\.worktrees\marked\15f3a005cdde">2026-12-24T09:05:08.152Z WORKTREE_REMOVED case=15f3a005cdde path=D:\backtrack-targets\.worktrees\marked\15f3a005cdde</div>
+<div class="log-line" data-line="2026-12-24t09:05:12.861z worktree_deps case=ef7076a8d806 linked=node_modules">2026-12-24T09:05:12.861Z WORKTREE_DEPS case=ef7076a8d806 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:05:12.861z worktree_ready case=ef7076a8d806 path=d:\backtrack-targets\.worktrees\marked\ef7076a8d806">2026-12-24T09:05:12.861Z WORKTREE_READY case=ef7076a8d806 path=D:\backtrack-targets\.worktrees\marked\ef7076a8d806</div>
+<div class="log-line" data-line="2026-12-24t09:11:06.791z fix_failed case=ef7076a8d806 attempts=2 reason=tirion did not produce a fix (4d8f837 error: provider request failed: google rejected request (invalid_argument): function call is missing a thought_signature in functioncall parts. this is required for tools to work correctly, an)">2026-12-24T09:11:06.791Z FIX_FAILED case=ef7076a8d806 attempts=2 reason=Tirion did not produce a fix (4d8f837 error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)</div>
+<div class="log-line" data-line="2026-12-24t09:11:07.003z worktree_removed case=ef7076a8d806 path=d:\backtrack-targets\.worktrees\marked\ef7076a8d806">2026-12-24T09:11:07.003Z WORKTREE_REMOVED case=ef7076a8d806 path=D:\backtrack-targets\.worktrees\marked\ef7076a8d806</div>
+<div class="log-line" data-line="2026-12-24t09:11:14.321z worktree_deps case=14dc16a6a44d linked=node_modules">2026-12-24T09:11:14.321Z WORKTREE_DEPS case=14dc16a6a44d linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:11:14.321z worktree_ready case=14dc16a6a44d path=d:\backtrack-targets\.worktrees\marked\14dc16a6a44d">2026-12-24T09:11:14.321Z WORKTREE_READY case=14dc16a6a44d path=D:\backtrack-targets\.worktrees\marked\14dc16a6a44d</div>
+<div class="log-line" data-line="2026-12-24t09:14:04.956z witness_start case=14dc16a6a44d">2026-12-24T09:14:04.956Z WITNESS_START case=14dc16a6a44d</div>
+<div class="log-line" data-line="2026-12-24t09:14:19.195z worktree_removed case=14dc16a6a44d path=d:\backtrack-targets\.worktrees\marked\14dc16a6a44d">2026-12-24T09:14:19.195Z WORKTREE_REMOVED case=14dc16a6a44d path=D:\backtrack-targets\.worktrees\marked\14dc16a6a44d</div>
+<div class="log-line" data-line="2026-12-24t09:14:25.152z worktree_deps case=25520299be86 linked=node_modules">2026-12-24T09:14:25.152Z WORKTREE_DEPS case=25520299be86 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:14:25.152z worktree_ready case=25520299be86 path=d:\backtrack-targets\.worktrees\marked\25520299be86">2026-12-24T09:14:25.152Z WORKTREE_READY case=25520299be86 path=D:\backtrack-targets\.worktrees\marked\25520299be86</div>
+<div class="log-line" data-line="2026-12-24t09:17:02.133z fix_failed case=25520299be86 attempts=2 reason=tirion did not produce a fix (308bbbe error: provider request failed: google rejected request (invalid_argument): function call is missing a thought_signature in functioncall parts. this is required for tools to work correctly, an)">2026-12-24T09:17:02.133Z FIX_FAILED case=25520299be86 attempts=2 reason=Tirion did not produce a fix (308bbbe error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, an)</div>
+<div class="log-line" data-line="2026-12-24t09:17:02.336z worktree_removed case=25520299be86 path=d:\backtrack-targets\.worktrees\marked\25520299be86">2026-12-24T09:17:02.336Z WORKTREE_REMOVED case=25520299be86 path=D:\backtrack-targets\.worktrees\marked\25520299be86</div>
+<div class="log-line" data-line="2026-12-24t09:17:08.992z worktree_deps case=1f5b89f9369f linked=node_modules">2026-12-24T09:17:08.992Z WORKTREE_DEPS case=1f5b89f9369f linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:17:08.992z worktree_ready case=1f5b89f9369f path=d:\backtrack-targets\.worktrees\marked\1f5b89f9369f">2026-12-24T09:17:08.992Z WORKTREE_READY case=1f5b89f9369f path=D:\backtrack-targets\.worktrees\marked\1f5b89f9369f</div>
+<div class="log-line" data-line="2026-12-24t09:26:22.347z fix_failed case=1f5b89f9369f attempts=1 reason=tirion did not produce a fix (: shell, npm run test:specs tirion: incomplete after 9m 10s, 58 tool calls, 7 failed, 3 files, gemini-2.5-flash, 1,521,976 input and 13,620 output tokens, $0.13, session sess_d374a6d5901eb62a warning:)">2026-12-24T09:26:22.347Z FIX_FAILED case=1f5b89f9369f attempts=1 reason=Tirion did not produce a fix (: shell, npm run test:specs tirion: incomplete after 9m 10s, 58 tool calls, 7 failed, 3 files, gemini-2.5-flash, 1,521,976 input and 13,620 output tokens, $0.13, session sess_d374a6d5901eb62a warning:)</div>
+<div class="log-line" data-line="2026-12-24t09:26:22.549z worktree_removed case=1f5b89f9369f path=d:\backtrack-targets\.worktrees\marked\1f5b89f9369f">2026-12-24T09:26:22.549Z WORKTREE_REMOVED case=1f5b89f9369f path=D:\backtrack-targets\.worktrees\marked\1f5b89f9369f</div>
+<div class="log-line" data-line="2026-12-24t09:26:41.211z worktree_deps case=161ce95e78d4 linked=node_modules">2026-12-24T09:26:41.211Z WORKTREE_DEPS case=161ce95e78d4 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:26:41.211z worktree_ready case=161ce95e78d4 path=d:\backtrack-targets\.worktrees\marked\161ce95e78d4">2026-12-24T09:26:41.211Z WORKTREE_READY case=161ce95e78d4 path=D:\backtrack-targets\.worktrees\marked\161ce95e78d4</div>
+<div class="log-line" data-line="2026-12-24t09:26:51.424z fix_failed case=161ce95e78d4 attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 22h33m10.876610866s. · wait for google&#39;s daily reset or ask goog)">2026-12-24T09:26:51.424Z FIX_FAILED case=161ce95e78d4 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h33m10.876610866s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-24t09:26:51.630z worktree_removed case=161ce95e78d4 path=d:\backtrack-targets\.worktrees\marked\161ce95e78d4">2026-12-24T09:26:51.630Z WORKTREE_REMOVED case=161ce95e78d4 path=D:\backtrack-targets\.worktrees\marked\161ce95e78d4</div>
+<div class="log-line" data-line="2026-12-24t09:26:55.381z worktree_deps case=7c4d445ff396 linked=node_modules">2026-12-24T09:26:55.381Z WORKTREE_DEPS case=7c4d445ff396 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:26:55.381z worktree_ready case=7c4d445ff396 path=d:\backtrack-targets\.worktrees\marked\7c4d445ff396">2026-12-24T09:26:55.381Z WORKTREE_READY case=7c4d445ff396 path=D:\backtrack-targets\.worktrees\marked\7c4d445ff396</div>
+<div class="log-line" data-line="2026-12-24t09:27:24.427z fix_failed case=7c4d445ff396 attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 22h32m37.324572822s. · wait for google&#39;s daily reset or ask goog)">2026-12-24T09:27:24.427Z FIX_FAILED case=7c4d445ff396 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m37.324572822s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-24t09:27:24.638z worktree_removed case=7c4d445ff396 path=d:\backtrack-targets\.worktrees\marked\7c4d445ff396">2026-12-24T09:27:24.638Z WORKTREE_REMOVED case=7c4d445ff396 path=D:\backtrack-targets\.worktrees\marked\7c4d445ff396</div>
+<div class="log-line" data-line="2026-12-24t09:27:27.561z worktree_deps case=c98fbfb85002 linked=node_modules">2026-12-24T09:27:27.561Z WORKTREE_DEPS case=c98fbfb85002 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:27:27.561z worktree_ready case=c98fbfb85002 path=d:\backtrack-targets\.worktrees\marked\c98fbfb85002">2026-12-24T09:27:27.561Z WORKTREE_READY case=c98fbfb85002 path=D:\backtrack-targets\.worktrees\marked\c98fbfb85002</div>
+<div class="log-line" data-line="2026-12-24t09:27:45.794z fix_failed case=c98fbfb85002 attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 22h32m17.158550882s. · wait for google&#39;s daily reset or ask goog)">2026-12-24T09:27:45.794Z FIX_FAILED case=c98fbfb85002 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m17.158550882s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-24t09:27:46.006z worktree_removed case=c98fbfb85002 path=d:\backtrack-targets\.worktrees\marked\c98fbfb85002">2026-12-24T09:27:46.006Z WORKTREE_REMOVED case=c98fbfb85002 path=D:\backtrack-targets\.worktrees\marked\c98fbfb85002</div>
+<div class="log-line" data-line="2026-12-24t09:27:51.176z worktree_deps case=66d78d2d6acc linked=node_modules">2026-12-24T09:27:51.176Z WORKTREE_DEPS case=66d78d2d6acc linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:27:51.176z worktree_ready case=66d78d2d6acc path=d:\backtrack-targets\.worktrees\marked\66d78d2d6acc">2026-12-24T09:27:51.176Z WORKTREE_READY case=66d78d2d6acc path=D:\backtrack-targets\.worktrees\marked\66d78d2d6acc</div>
+<div class="log-line" data-line="2026-12-24t09:27:59.656z fix_failed case=66d78d2d6acc attempts=2 reason=tirion did not produce a fix (iption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 22h32m2.160547137s. · wait for google&#39;s daily reset or ask goog)">2026-12-24T09:27:59.656Z FIX_FAILED case=66d78d2d6acc attempts=2 reason=Tirion did not produce a fix (iption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h32m2.160547137s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-24t09:27:59.877z worktree_removed case=66d78d2d6acc path=d:\backtrack-targets\.worktrees\marked\66d78d2d6acc">2026-12-24T09:27:59.877Z WORKTREE_REMOVED case=66d78d2d6acc path=D:\backtrack-targets\.worktrees\marked\66d78d2d6acc</div>
+<div class="log-line" data-line="2026-12-24t09:28:02.332z worktree_deps case=e1dedc6ce2a1 linked=node_modules">2026-12-24T09:28:02.332Z WORKTREE_DEPS case=e1dedc6ce2a1 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:28:02.332z worktree_ready case=e1dedc6ce2a1 path=d:\backtrack-targets\.worktrees\marked\e1dedc6ce2a1">2026-12-24T09:28:02.332Z WORKTREE_READY case=e1dedc6ce2a1 path=D:\backtrack-targets\.worktrees\marked\e1dedc6ce2a1</div>
+<div class="log-line" data-line="2026-12-24t09:28:10.677z fix_failed case=e1dedc6ce2a1 attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 22h31m51.065701353s. · wait for google&#39;s daily reset or ask goog)">2026-12-24T09:28:10.677Z FIX_FAILED case=e1dedc6ce2a1 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m51.065701353s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-24t09:28:10.896z worktree_removed case=e1dedc6ce2a1 path=d:\backtrack-targets\.worktrees\marked\e1dedc6ce2a1">2026-12-24T09:28:10.896Z WORKTREE_REMOVED case=e1dedc6ce2a1 path=D:\backtrack-targets\.worktrees\marked\e1dedc6ce2a1</div>
+<div class="log-line" data-line="2026-12-24t09:28:16.983z worktree_deps case=6f925db88722 linked=node_modules">2026-12-24T09:28:16.983Z WORKTREE_DEPS case=6f925db88722 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:28:16.983z worktree_ready case=6f925db88722 path=d:\backtrack-targets\.worktrees\marked\6f925db88722">2026-12-24T09:28:16.983Z WORKTREE_READY case=6f925db88722 path=D:\backtrack-targets\.worktrees\marked\6f925db88722</div>
+<div class="log-line" data-line="2026-12-24t09:28:26.455z fix_failed case=6f925db88722 attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 22h31m35.679962351s. · wait for google&#39;s daily reset or ask goog)">2026-12-24T09:28:26.455Z FIX_FAILED case=6f925db88722 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m35.679962351s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-24t09:28:26.673z worktree_removed case=6f925db88722 path=d:\backtrack-targets\.worktrees\marked\6f925db88722">2026-12-24T09:28:26.673Z WORKTREE_REMOVED case=6f925db88722 path=D:\backtrack-targets\.worktrees\marked\6f925db88722</div>
+<div class="log-line" data-line="2026-12-24t09:28:30.277z worktree_deps case=4a0ea2201dff linked=node_modules">2026-12-24T09:28:30.277Z WORKTREE_DEPS case=4a0ea2201dff linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:28:30.277z worktree_ready case=4a0ea2201dff path=d:\backtrack-targets\.worktrees\marked\4a0ea2201dff">2026-12-24T09:28:30.277Z WORKTREE_READY case=4a0ea2201dff path=D:\backtrack-targets\.worktrees\marked\4a0ea2201dff</div>
+<div class="log-line" data-line="2026-12-24t09:28:38.607z fix_failed case=4a0ea2201dff attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 22h31m23.273172922s. · wait for google&#39;s daily reset or ask goog)">2026-12-24T09:28:38.607Z FIX_FAILED case=4a0ea2201dff attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m23.273172922s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-24t09:28:38.818z worktree_removed case=4a0ea2201dff path=d:\backtrack-targets\.worktrees\marked\4a0ea2201dff">2026-12-24T09:28:38.818Z WORKTREE_REMOVED case=4a0ea2201dff path=D:\backtrack-targets\.worktrees\marked\4a0ea2201dff</div>
+<div class="log-line" data-line="2026-12-24t09:28:42.887z worktree_deps case=0d5852a7cd11 linked=node_modules">2026-12-24T09:28:42.887Z WORKTREE_DEPS case=0d5852a7cd11 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:28:42.887z worktree_ready case=0d5852a7cd11 path=d:\backtrack-targets\.worktrees\marked\0d5852a7cd11">2026-12-24T09:28:42.887Z WORKTREE_READY case=0d5852a7cd11 path=D:\backtrack-targets\.worktrees\marked\0d5852a7cd11</div>
+<div class="log-line" data-line="2026-12-24t09:28:51.476z fix_failed case=0d5852a7cd11 attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 22h31m10.185379752s. · wait for google&#39;s daily reset or ask goog)">2026-12-24T09:28:51.476Z FIX_FAILED case=0d5852a7cd11 attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h31m10.185379752s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-24t09:28:51.694z worktree_removed case=0d5852a7cd11 path=d:\backtrack-targets\.worktrees\marked\0d5852a7cd11">2026-12-24T09:28:51.694Z WORKTREE_REMOVED case=0d5852a7cd11 path=D:\backtrack-targets\.worktrees\marked\0d5852a7cd11</div>
+<div class="log-line" data-line="2026-12-24t09:28:55.538z worktree_deps case=50bf3831ba5e linked=node_modules">2026-12-24T09:28:55.538Z WORKTREE_DEPS case=50bf3831ba5e linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:28:55.538z worktree_ready case=50bf3831ba5e path=d:\backtrack-targets\.worktrees\marked\50bf3831ba5e">2026-12-24T09:28:55.538Z WORKTREE_READY case=50bf3831ba5e path=D:\backtrack-targets\.worktrees\marked\50bf3831ba5e</div>
+<div class="log-line" data-line="2026-12-24t09:29:05.459z fix_failed case=50bf3831ba5e attempts=2 reason=tirion did not produce a fix (ption: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits. please retry in 22h30m57.798612729s. · wait for google&#39;s daily reset or ask goog)">2026-12-24T09:29:05.459Z FIX_FAILED case=50bf3831ba5e attempts=2 reason=Tirion did not produce a fix (ption: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 22h30m57.798612729s. · wait for Google&#39;s daily reset or ask Goog)</div>
+<div class="log-line" data-line="2026-12-24t09:29:05.667z worktree_removed case=50bf3831ba5e path=d:\backtrack-targets\.worktrees\marked\50bf3831ba5e">2026-12-24T09:29:05.667Z WORKTREE_REMOVED case=50bf3831ba5e path=D:\backtrack-targets\.worktrees\marked\50bf3831ba5e</div>
+<div class="log-line" data-line="2026-12-24t09:29:17.681z worktree_deps case=e5c6316fff52 linked=node_modules">2026-12-24T09:29:17.681Z WORKTREE_DEPS case=e5c6316fff52 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:29:17.681z worktree_ready case=e5c6316fff52 path=d:\backtrack-targets\.worktrees\marked\e5c6316fff52">2026-12-24T09:29:17.681Z WORKTREE_READY case=e5c6316fff52 path=D:\backtrack-targets\.worktrees\marked\e5c6316fff52</div>
+<div class="log-line" data-line="2026-12-24t09:29:51.413z case_failed case=e5c6316fff52 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git">2026-12-24T09:29:51.413Z CASE_FAILED case=e5c6316fff52 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t09:29:51.586z worktree_removed case=e5c6316fff52 path=d:\backtrack-targets\.worktrees\marked\e5c6316fff52">2026-12-24T09:29:51.586Z WORKTREE_REMOVED case=e5c6316fff52 path=D:\backtrack-targets\.worktrees\marked\e5c6316fff52</div>
+<div class="log-line" data-line="2026-12-24t09:30:04.030z worktree_deps case=0d220772b4f7 linked=node_modules">2026-12-24T09:30:04.030Z WORKTREE_DEPS case=0d220772b4f7 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:30:04.030z worktree_ready case=0d220772b4f7 path=d:\backtrack-targets\.worktrees\marked\0d220772b4f7">2026-12-24T09:30:04.030Z WORKTREE_READY case=0d220772b4f7 path=D:\backtrack-targets\.worktrees\marked\0d220772b4f7</div>
+<div class="log-line" data-line="2026-12-24t09:30:08.649z case_failed case=0d220772b4f7 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git">2026-12-24T09:30:08.649Z CASE_FAILED case=0d220772b4f7 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t09:30:08.819z worktree_removed case=0d220772b4f7 path=d:\backtrack-targets\.worktrees\marked\0d220772b4f7">2026-12-24T09:30:08.819Z WORKTREE_REMOVED case=0d220772b4f7 path=D:\backtrack-targets\.worktrees\marked\0d220772b4f7</div>
+<div class="log-line" data-line="2026-12-24t09:30:14.126z worktree_deps case=d6c50dff2330 linked=node_modules">2026-12-24T09:30:14.126Z WORKTREE_DEPS case=d6c50dff2330 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:30:14.126z worktree_ready case=d6c50dff2330 path=d:\backtrack-targets\.worktrees\marked\d6c50dff2330">2026-12-24T09:30:14.126Z WORKTREE_READY case=d6c50dff2330 path=D:\backtrack-targets\.worktrees\marked\d6c50dff2330</div>
+<div class="log-line" data-line="2026-12-24t09:30:24.913z case_failed case=d6c50dff2330 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git">2026-12-24T09:30:24.913Z CASE_FAILED case=d6c50dff2330 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t09:30:25.114z worktree_removed case=d6c50dff2330 path=d:\backtrack-targets\.worktrees\marked\d6c50dff2330">2026-12-24T09:30:25.114Z WORKTREE_REMOVED case=d6c50dff2330 path=D:\backtrack-targets\.worktrees\marked\d6c50dff2330</div>
+<div class="log-line" data-line="2026-12-24t09:30:31.340z worktree_deps case=aeb55df8e9eb linked=node_modules">2026-12-24T09:30:31.340Z WORKTREE_DEPS case=aeb55df8e9eb linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:30:31.340z worktree_ready case=aeb55df8e9eb path=d:\backtrack-targets\.worktrees\marked\aeb55df8e9eb">2026-12-24T09:30:31.340Z WORKTREE_READY case=aeb55df8e9eb path=D:\backtrack-targets\.worktrees\marked\aeb55df8e9eb</div>
+<div class="log-line" data-line="2026-12-24t09:30:36.220z case_failed case=aeb55df8e9eb error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git">2026-12-24T09:30:36.220Z CASE_FAILED case=aeb55df8e9eb error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t09:30:36.396z worktree_removed case=aeb55df8e9eb path=d:\backtrack-targets\.worktrees\marked\aeb55df8e9eb">2026-12-24T09:30:36.396Z WORKTREE_REMOVED case=aeb55df8e9eb path=D:\backtrack-targets\.worktrees\marked\aeb55df8e9eb</div>
+<div class="log-line" data-line="2026-12-24t09:30:43.779z worktree_deps case=a3efa96764a4 linked=node_modules">2026-12-24T09:30:43.779Z WORKTREE_DEPS case=a3efa96764a4 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:30:43.779z worktree_ready case=a3efa96764a4 path=d:\backtrack-targets\.worktrees\marked\a3efa96764a4">2026-12-24T09:30:43.779Z WORKTREE_READY case=a3efa96764a4 path=D:\backtrack-targets\.worktrees\marked\a3efa96764a4</div>
+<div class="log-line" data-line="2026-12-24t09:30:48.322z case_failed case=a3efa96764a4 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git">2026-12-24T09:30:48.322Z CASE_FAILED case=a3efa96764a4 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t09:30:48.486z worktree_removed case=a3efa96764a4 path=d:\backtrack-targets\.worktrees\marked\a3efa96764a4">2026-12-24T09:30:48.486Z WORKTREE_REMOVED case=a3efa96764a4 path=D:\backtrack-targets\.worktrees\marked\a3efa96764a4</div>
+<div class="log-line" data-line="2026-12-24t09:30:55.626z worktree_deps case=d66a2a617eea linked=node_modules">2026-12-24T09:30:55.626Z WORKTREE_DEPS case=d66a2a617eea linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:30:55.626z worktree_ready case=d66a2a617eea path=d:\backtrack-targets\.worktrees\marked\d66a2a617eea">2026-12-24T09:30:55.626Z WORKTREE_READY case=d66a2a617eea path=D:\backtrack-targets\.worktrees\marked\d66a2a617eea</div>
+<div class="log-line" data-line="2026-12-24t09:46:00.302z fix_failed case=d66a2a617eea attempts=1 reason=tirion did not produce a fix (timeout)">2026-12-24T09:46:00.302Z FIX_FAILED case=d66a2a617eea attempts=1 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-24t09:46:00.515z worktree_removed case=d66a2a617eea path=d:\backtrack-targets\.worktrees\marked\d66a2a617eea">2026-12-24T09:46:00.515Z WORKTREE_REMOVED case=d66a2a617eea path=D:\backtrack-targets\.worktrees\marked\d66a2a617eea</div>
+<div class="log-line" data-line="2026-12-24t09:46:07.166z worktree_deps case=72b67d2aabf3 linked=node_modules">2026-12-24T09:46:07.166Z WORKTREE_DEPS case=72b67d2aabf3 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t09:46:07.166z worktree_ready case=72b67d2aabf3 path=d:\backtrack-targets\.worktrees\marked\72b67d2aabf3">2026-12-24T09:46:07.166Z WORKTREE_READY case=72b67d2aabf3 path=D:\backtrack-targets\.worktrees\marked\72b67d2aabf3</div>
+<div class="log-line" data-line="2026-12-24t10:01:11.209z case_failed case=72b67d2aabf3 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git">2026-12-24T10:01:11.209Z CASE_FAILED case=72b67d2aabf3 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t10:01:11.381z worktree_removed case=72b67d2aabf3 path=d:\backtrack-targets\.worktrees\marked\72b67d2aabf3">2026-12-24T10:01:11.381Z WORKTREE_REMOVED case=72b67d2aabf3 path=D:\backtrack-targets\.worktrees\marked\72b67d2aabf3</div>
+<div class="log-line" data-line="2026-12-24t10:01:16.387z worktree_deps case=a48c29c6b793 linked=node_modules">2026-12-24T10:01:16.387Z WORKTREE_DEPS case=a48c29c6b793 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t10:01:16.387z worktree_ready case=a48c29c6b793 path=d:\backtrack-targets\.worktrees\marked\a48c29c6b793">2026-12-24T10:01:16.387Z WORKTREE_READY case=a48c29c6b793 path=D:\backtrack-targets\.worktrees\marked\a48c29c6b793</div>
+<div class="log-line" data-line="2026-12-24t10:16:20.657z fix_failed case=a48c29c6b793 attempts=1 reason=tirion did not produce a fix (timeout)">2026-12-24T10:16:20.657Z FIX_FAILED case=a48c29c6b793 attempts=1 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-24t10:16:20.871z worktree_removed case=a48c29c6b793 path=d:\backtrack-targets\.worktrees\marked\a48c29c6b793">2026-12-24T10:16:20.871Z WORKTREE_REMOVED case=a48c29c6b793 path=D:\backtrack-targets\.worktrees\marked\a48c29c6b793</div>
+<div class="log-line" data-line="2026-12-24t10:16:28.339z worktree_deps case=0197b9a653b9 linked=node_modules">2026-12-24T10:16:28.339Z WORKTREE_DEPS case=0197b9a653b9 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t10:16:28.340z worktree_ready case=0197b9a653b9 path=d:\backtrack-targets\.worktrees\marked\0197b9a653b9">2026-12-24T10:16:28.340Z WORKTREE_READY case=0197b9a653b9 path=D:\backtrack-targets\.worktrees\marked\0197b9a653b9</div>
+<div class="log-line" data-line="2026-12-24t10:31:33.204z fix_failed case=0197b9a653b9 attempts=1 reason=tirion did not produce a fix (timeout)">2026-12-24T10:31:33.204Z FIX_FAILED case=0197b9a653b9 attempts=1 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-24t10:31:33.432z worktree_removed case=0197b9a653b9 path=d:\backtrack-targets\.worktrees\marked\0197b9a653b9">2026-12-24T10:31:33.432Z WORKTREE_REMOVED case=0197b9a653b9 path=D:\backtrack-targets\.worktrees\marked\0197b9a653b9</div>
+<div class="log-line" data-line="2026-12-24t10:31:37.947z worktree_deps case=d8ce58ec12a5 linked=node_modules">2026-12-24T10:31:37.947Z WORKTREE_DEPS case=d8ce58ec12a5 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t10:31:37.947z worktree_ready case=d8ce58ec12a5 path=d:\backtrack-targets\.worktrees\marked\d8ce58ec12a5">2026-12-24T10:31:37.947Z WORKTREE_READY case=d8ce58ec12a5 path=D:\backtrack-targets\.worktrees\marked\d8ce58ec12a5</div>
+<div class="log-line" data-line="2026-12-24t10:46:42.674z fix_failed case=d8ce58ec12a5 attempts=1 reason=tirion did not produce a fix (timeout)">2026-12-24T10:46:42.674Z FIX_FAILED case=d8ce58ec12a5 attempts=1 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-24t10:46:42.900z worktree_removed case=d8ce58ec12a5 path=d:\backtrack-targets\.worktrees\marked\d8ce58ec12a5">2026-12-24T10:46:42.900Z WORKTREE_REMOVED case=d8ce58ec12a5 path=D:\backtrack-targets\.worktrees\marked\d8ce58ec12a5</div>
+<div class="log-line" data-line="2026-12-24t10:46:47.218z worktree_deps case=c3aa1ca2af22 linked=node_modules">2026-12-24T10:46:47.218Z WORKTREE_DEPS case=c3aa1ca2af22 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t10:46:47.218z worktree_ready case=c3aa1ca2af22 path=d:\backtrack-targets\.worktrees\marked\c3aa1ca2af22">2026-12-24T10:46:47.218Z WORKTREE_READY case=c3aa1ca2af22 path=D:\backtrack-targets\.worktrees\marked\c3aa1ca2af22</div>
+<div class="log-line" data-line="2026-12-24t11:01:51.576z fix_failed case=c3aa1ca2af22 attempts=1 reason=tirion did not produce a fix (timeout)">2026-12-24T11:01:51.576Z FIX_FAILED case=c3aa1ca2af22 attempts=1 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-24t11:01:51.787z worktree_removed case=c3aa1ca2af22 path=d:\backtrack-targets\.worktrees\marked\c3aa1ca2af22">2026-12-24T11:01:51.787Z WORKTREE_REMOVED case=c3aa1ca2af22 path=D:\backtrack-targets\.worktrees\marked\c3aa1ca2af22</div>
+<div class="log-line" data-line="2026-12-24t11:01:55.684z worktree_deps case=5de28d45ef8e linked=node_modules">2026-12-24T11:01:55.684Z WORKTREE_DEPS case=5de28d45ef8e linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t11:01:55.684z worktree_ready case=5de28d45ef8e path=d:\backtrack-targets\.worktrees\marked\5de28d45ef8e">2026-12-24T11:01:55.684Z WORKTREE_READY case=5de28d45ef8e path=D:\backtrack-targets\.worktrees\marked\5de28d45ef8e</div>
+<div class="log-line" data-line="2026-12-24t11:17:00.878z fix_failed case=5de28d45ef8e attempts=1 reason=tirion did not produce a fix (timeout)">2026-12-24T11:17:00.878Z FIX_FAILED case=5de28d45ef8e attempts=1 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-24t11:17:01.420z worktree_removed case=5de28d45ef8e path=d:\backtrack-targets\.worktrees\marked\5de28d45ef8e">2026-12-24T11:17:01.420Z WORKTREE_REMOVED case=5de28d45ef8e path=D:\backtrack-targets\.worktrees\marked\5de28d45ef8e</div>
+<div class="log-line" data-line="2026-12-24t11:17:14.784z worktree_deps case=2733e1e0a9a7 linked=node_modules">2026-12-24T11:17:14.784Z WORKTREE_DEPS case=2733e1e0a9a7 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t11:17:14.784z worktree_ready case=2733e1e0a9a7 path=d:\backtrack-targets\.worktrees\marked\2733e1e0a9a7">2026-12-24T11:17:14.784Z WORKTREE_READY case=2733e1e0a9a7 path=D:\backtrack-targets\.worktrees\marked\2733e1e0a9a7</div>
+<div class="log-line" data-line="2026-12-24t11:32:22.077z case_failed case=2733e1e0a9a7 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git">2026-12-24T11:32:22.077Z CASE_FAILED case=2733e1e0a9a7 error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t11:32:22.245z worktree_removed case=2733e1e0a9a7 path=d:\backtrack-targets\.worktrees\marked\2733e1e0a9a7">2026-12-24T11:32:22.245Z WORKTREE_REMOVED case=2733e1e0a9a7 path=D:\backtrack-targets\.worktrees\marked\2733e1e0a9a7</div>
+<div class="log-line" data-line="2026-12-24t11:32:28.190z worktree_deps case=8ae7fdf3609c linked=node_modules">2026-12-24T11:32:28.190Z WORKTREE_DEPS case=8ae7fdf3609c linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t11:32:28.190z worktree_ready case=8ae7fdf3609c path=d:\backtrack-targets\.worktrees\marked\8ae7fdf3609c">2026-12-24T11:32:28.190Z WORKTREE_READY case=8ae7fdf3609c path=D:\backtrack-targets\.worktrees\marked\8ae7fdf3609c</div>
+<div class="log-line" data-line="2026-12-24t11:47:32.199z case_failed case=8ae7fdf3609c error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git">2026-12-24T11:47:32.199Z CASE_FAILED case=8ae7fdf3609c error=git checkout -- lib/marked.esm.js failed: error: pathspec &#39;lib/marked.esm.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t11:47:32.362z worktree_removed case=8ae7fdf3609c path=d:\backtrack-targets\.worktrees\marked\8ae7fdf3609c">2026-12-24T11:47:32.362Z WORKTREE_REMOVED case=8ae7fdf3609c path=D:\backtrack-targets\.worktrees\marked\8ae7fdf3609c</div>
+<div class="log-line" data-line="2026-12-24t11:47:44.925z worktree_deps case=24aada9b9a89 linked=node_modules">2026-12-24T11:47:44.925Z WORKTREE_DEPS case=24aada9b9a89 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t11:47:44.925z worktree_ready case=24aada9b9a89 path=d:\backtrack-targets\.worktrees\marked\24aada9b9a89">2026-12-24T11:47:44.925Z WORKTREE_READY case=24aada9b9a89 path=D:\backtrack-targets\.worktrees\marked\24aada9b9a89</div>
+<div class="log-line" data-line="2026-12-24t12:02:49.466z case_failed case=24aada9b9a89 error=git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git">2026-12-24T12:02:49.466Z CASE_FAILED case=24aada9b9a89 error=git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t12:02:49.667z worktree_removed case=24aada9b9a89 path=d:\backtrack-targets\.worktrees\marked\24aada9b9a89">2026-12-24T12:02:49.667Z WORKTREE_REMOVED case=24aada9b9a89 path=D:\backtrack-targets\.worktrees\marked\24aada9b9a89</div>
+<div class="log-line" data-line="2026-12-24t12:03:01.805z worktree_deps case=bf07b25c7de5 linked=node_modules">2026-12-24T12:03:01.805Z WORKTREE_DEPS case=bf07b25c7de5 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t12:03:01.805z worktree_ready case=bf07b25c7de5 path=d:\backtrack-targets\.worktrees\marked\bf07b25c7de5">2026-12-24T12:03:01.805Z WORKTREE_READY case=bf07b25c7de5 path=D:\backtrack-targets\.worktrees\marked\bf07b25c7de5</div>
+<div class="log-line" data-line="2026-12-24t12:18:05.965z fix_failed case=bf07b25c7de5 attempts=1 reason=tirion did not produce a fix (timeout)">2026-12-24T12:18:05.965Z FIX_FAILED case=bf07b25c7de5 attempts=1 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-24t12:18:06.448z worktree_removed case=bf07b25c7de5 path=d:\backtrack-targets\.worktrees\marked\bf07b25c7de5">2026-12-24T12:18:06.448Z WORKTREE_REMOVED case=bf07b25c7de5 path=D:\backtrack-targets\.worktrees\marked\bf07b25c7de5</div>
+<div class="log-line" data-line="2026-12-24t12:18:18.207z worktree_deps case=aae201280c1b linked=node_modules">2026-12-24T12:18:18.207Z WORKTREE_DEPS case=aae201280c1b linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t12:18:18.207z worktree_ready case=aae201280c1b path=d:\backtrack-targets\.worktrees\marked\aae201280c1b">2026-12-24T12:18:18.207Z WORKTREE_READY case=aae201280c1b path=D:\backtrack-targets\.worktrees\marked\aae201280c1b</div>
+<div class="log-line" data-line="2026-12-24t12:33:25.590z case_failed case=aae201280c1b error=git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git">2026-12-24T12:33:25.590Z CASE_FAILED case=aae201280c1b error=git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t12:33:26.008z worktree_removed case=aae201280c1b path=d:\backtrack-targets\.worktrees\marked\aae201280c1b">2026-12-24T12:33:26.008Z WORKTREE_REMOVED case=aae201280c1b path=D:\backtrack-targets\.worktrees\marked\aae201280c1b</div>
+<div class="log-line" data-line="2026-12-24t12:33:39.530z worktree_deps case=fc3e003e0b33 linked=node_modules">2026-12-24T12:33:39.530Z WORKTREE_DEPS case=fc3e003e0b33 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t12:33:39.531z worktree_ready case=fc3e003e0b33 path=d:\backtrack-targets\.worktrees\marked\fc3e003e0b33">2026-12-24T12:33:39.531Z WORKTREE_READY case=fc3e003e0b33 path=D:\backtrack-targets\.worktrees\marked\fc3e003e0b33</div>
+<div class="log-line" data-line="2026-12-24t12:48:47.677z case_failed case=fc3e003e0b33 error=git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git">2026-12-24T12:48:47.677Z CASE_FAILED case=fc3e003e0b33 error=git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t12:48:48.067z worktree_removed case=fc3e003e0b33 path=d:\backtrack-targets\.worktrees\marked\fc3e003e0b33">2026-12-24T12:48:48.067Z WORKTREE_REMOVED case=fc3e003e0b33 path=D:\backtrack-targets\.worktrees\marked\fc3e003e0b33</div>
+<div class="log-line" data-line="2026-12-24t12:49:01.573z worktree_deps case=db02676d307d linked=node_modules">2026-12-24T12:49:01.573Z WORKTREE_DEPS case=db02676d307d linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t12:49:01.574z worktree_ready case=db02676d307d path=d:\backtrack-targets\.worktrees\marked\db02676d307d">2026-12-24T12:49:01.574Z WORKTREE_READY case=db02676d307d path=D:\backtrack-targets\.worktrees\marked\db02676d307d</div>
+<div class="log-line" data-line="2026-12-24t13:04:09.672z fix_failed case=db02676d307d attempts=1 reason=tirion did not produce a fix (timeout)">2026-12-24T13:04:09.672Z FIX_FAILED case=db02676d307d attempts=1 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-24t13:04:10.191z worktree_removed case=db02676d307d path=d:\backtrack-targets\.worktrees\marked\db02676d307d">2026-12-24T13:04:10.191Z WORKTREE_REMOVED case=db02676d307d path=D:\backtrack-targets\.worktrees\marked\db02676d307d</div>
+<div class="log-line" data-line="2026-12-24t13:04:23.150z worktree_deps case=2652462dcbee linked=node_modules">2026-12-24T13:04:23.150Z WORKTREE_DEPS case=2652462dcbee linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t13:04:23.150z worktree_ready case=2652462dcbee path=d:\backtrack-targets\.worktrees\marked\2652462dcbee">2026-12-24T13:04:23.150Z WORKTREE_READY case=2652462dcbee path=D:\backtrack-targets\.worktrees\marked\2652462dcbee</div>
+<div class="log-line" data-line="2026-12-24t13:19:30.085z case_failed case=2652462dcbee error=git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git">2026-12-24T13:19:30.085Z CASE_FAILED case=2652462dcbee error=git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t13:19:30.267z worktree_removed case=2652462dcbee path=d:\backtrack-targets\.worktrees\marked\2652462dcbee">2026-12-24T13:19:30.267Z WORKTREE_REMOVED case=2652462dcbee path=D:\backtrack-targets\.worktrees\marked\2652462dcbee</div>
+<div class="log-line" data-line="2026-12-24t13:19:37.031z worktree_deps case=5aa11d8b857d linked=node_modules">2026-12-24T13:19:37.031Z WORKTREE_DEPS case=5aa11d8b857d linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t13:19:37.031z worktree_ready case=5aa11d8b857d path=d:\backtrack-targets\.worktrees\marked\5aa11d8b857d">2026-12-24T13:19:37.031Z WORKTREE_READY case=5aa11d8b857d path=D:\backtrack-targets\.worktrees\marked\5aa11d8b857d</div>
+<div class="log-line" data-line="2026-12-24t13:34:41.254z case_failed case=5aa11d8b857d error=git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git">2026-12-24T13:34:41.254Z CASE_FAILED case=5aa11d8b857d error=git checkout -- lib/marked.umd.js failed: error: pathspec &#39;lib/marked.umd.js&#39; did not match any file(s) known to git</div>
+<div class="log-line" data-line="2026-12-24t13:34:41.431z worktree_removed case=5aa11d8b857d path=d:\backtrack-targets\.worktrees\marked\5aa11d8b857d">2026-12-24T13:34:41.431Z WORKTREE_REMOVED case=5aa11d8b857d path=D:\backtrack-targets\.worktrees\marked\5aa11d8b857d</div>
+<div class="log-line" data-line="2026-12-24t13:34:46.312z worktree_deps case=a90f12989651 linked=node_modules">2026-12-24T13:34:46.312Z WORKTREE_DEPS case=a90f12989651 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t13:34:46.313z worktree_ready case=a90f12989651 path=d:\backtrack-targets\.worktrees\marked\a90f12989651">2026-12-24T13:34:46.313Z WORKTREE_READY case=a90f12989651 path=D:\backtrack-targets\.worktrees\marked\a90f12989651</div>
+<div class="log-line" data-line="2026-12-24t13:48:46.494z fix_failed case=a90f12989651 attempts=1 reason=tirion did not produce a fix (tirion touched disallowed file: src/rules.ts (expected lib/marked.umd.js))">2026-12-24T13:48:46.494Z FIX_FAILED case=a90f12989651 attempts=1 reason=Tirion did not produce a fix (Tirion touched disallowed file: src/rules.ts (expected lib/marked.umd.js))</div>
+<div class="log-line" data-line="2026-12-24t13:48:46.703z worktree_removed case=a90f12989651 path=d:\backtrack-targets\.worktrees\marked\a90f12989651">2026-12-24T13:48:46.703Z WORKTREE_REMOVED case=a90f12989651 path=D:\backtrack-targets\.worktrees\marked\a90f12989651</div>
+<div class="log-line" data-line="2026-12-24t13:48:53.582z worktree_deps case=dea0363c3c27 linked=node_modules">2026-12-24T13:48:53.582Z WORKTREE_DEPS case=dea0363c3c27 linked=node_modules</div>
+<div class="log-line" data-line="2026-12-24t13:48:53.583z worktree_ready case=dea0363c3c27 path=d:\backtrack-targets\.worktrees\marked\dea0363c3c27">2026-12-24T13:48:53.583Z WORKTREE_READY case=dea0363c3c27 path=D:\backtrack-targets\.worktrees\marked\dea0363c3c27</div>
+<div class="log-line" data-line="2026-12-24t14:03:58.047z fix_failed case=dea0363c3c27 attempts=1 reason=tirion did not produce a fix (timeout)">2026-12-24T14:03:58.047Z FIX_FAILED case=dea0363c3c27 attempts=1 reason=Tirion did not produce a fix (timeout)</div>
+<div class="log-line" data-line="2026-12-24t14:03:58.254z worktree_removed case=dea0363c3c27 path=d:\backtrack-targets\.worktrees\marked\dea0363c3c27">2026-12-24T14:03:58.254Z WORKTREE_REMOVED case=dea0363c3c27 path=D:\backtrack-targets\.worktrees\marked\dea0363c3c27</div>
+<div class="log-line" data-line="2026-12-24t14:03:58.260z night_stop reason=until deadline=2026-12-24t14:02:00.000z">2026-12-24T14:03:58.260Z NIGHT_STOP reason=until deadline=2026-12-24T14:02:00.000Z</div>
+<div class="log-line" data-line="2026-12-24t14:03:58.268z night_end night=2026-12-24 status=error merged=0">2026-12-24T14:03:58.268Z NIGHT_END night=2026-12-24 status=error merged=0</div>
+    </div>
+  </div>
+  <footer class="footer sheet-section">
+    <p>Source: <code>runs/2026-12-24/night.log</code></p>
+  </footer>
+</main>
+  </div>
+<script>
+(function(){
+  var activeChip = null;
+  var filterInput = document.getElementById('log-filter');
+  function apply(){
+    var q = (filterInput && filterInput.value ? filterInput.value.toLowerCase() : '');
+    var chip = activeChip ? activeChip.toLowerCase() : null;
+    var rows = document.querySelectorAll('.log-line');
+    rows.forEach(function(row){
+      var text = row.getAttribute('data-line') || '';
+      var ok = true;
+      if (chip && text.indexOf(chip) < 0) ok = false;
+      if (q && text.indexOf(q) < 0) ok = false;
+      row.style.display = ok ? '' : 'none';
+    });
+    var status = document.getElementById('log-filter-status');
+    if (status) {
+      var parts = [];
+      if (activeChip) parts.push('chip=' + activeChip);
+      if (q) parts.push('text=' + q);
+      status.textContent = parts.length ? ('Filter: ' + parts.join(', ')) : 'Showing all lines.';
+    }
+    document.querySelectorAll('.log-chip').forEach(function(btn){
+      var on = btn.getAttribute('data-chip') === activeChip;
+      btn.style.outline = on ? '2px solid var(--accent, #3651D4)' : '';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  if (filterInput) filterInput.addEventListener('input', apply);
+  document.querySelectorAll('.log-chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-chip');
+      activeChip = (activeChip === val) ? null : val;
+      apply();
+    });
+  });
+  var clearBtn = document.getElementById('log-clear');
+  if (clearBtn) clearBtn.addEventListener('click', function(){ activeChip = null; if (filterInput) filterInput.value=''; apply(); });
+})();
+</script>
+</body>
+</html>
