@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert";
 
-import { stripTrailingSlashes, stripTrailingZerosAndDot } from "./strings.js";
+import { showInvisible, stripTrailingSlashes, stripTrailingZerosAndDot } from "./strings.js";
 
 function oldStripTrailingZerosAndDot(s: string): string {
   return s.replace(/0+$/, "").replace(/\.$/, "");
@@ -81,4 +81,13 @@ test("stripTrailingSlashes differential random (5000)", () => {
     const actual = stripTrailingSlashes(s);
     assert.equal(actual, expected, `iter=${i} input=${JSON.stringify(s)}`);
   }
+});
+
+test("showInvisible renders control and invisible characters readably", () => {
+  assert.equal(showInvisible("\u0000[[]"), "\\x00[[]");
+  assert.equal(showInvisible("a\\b"), "a\\\\b");
+  assert.equal(showInvisible("\u200B"), "\\u200B");
+  assert.equal(showInvisible(""), "(empty string)");
+  assert.equal(showInvisible("\t"), "\t");
+  assert.equal(showInvisible("abc"), "abc");
 });

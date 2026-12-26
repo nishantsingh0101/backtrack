@@ -1,7 +1,7 @@
 import type { NightReport, ReportCase, ReportCounts, ReportEvent } from "./types.js";
 import { renderFreezeMeter } from "./freeze-meter.js";
 import { renderGrowthCurve } from "./growth-curve.js";
-import { stripTrailingZerosAndDot } from "../util/strings.js";
+import { stripTrailingZerosAndDot, showInvisible } from "../util/strings.js";
 import { renderJudgesBar, renderKpiTiles, renderCaseTable, EVIDENCE_CSS } from "./evidence.js";
 import { nightLabel } from "./pipeline.js";
 
@@ -49,6 +49,18 @@ function formatIsoUtc(iso: string): string {
     return iso;
   }
   return d.toISOString().replace(".000Z", "Z").replace("T", " ").replace("Z", " UTC");
+}
+
+/**
+ * Renders a decision reason for the case page. Long reasons are truncated with a
+ * disclosure containing the full message.
+ */
+export function renderReason(reason: string): string {
+  if (reason.length <= 160) {
+    return esc(reason);
+  }
+  const short = reason.slice(0, 160).trim();
+  return `${esc(short)}... <details class="reason-full"><summary>Full message</summary><pre>${esc(reason)}</pre></details>`;
 }
 
 function formatIsoIst(iso: string): string {
@@ -1155,7 +1167,7 @@ function renderCaseRow(reportCase: ReportCase, options: RenderOptions): string {
       <span class="fact-label">Example inputs</span>
       <div class="fact-value">
         <ul class="example-chips">
-          ${reportCase.equivalence.examples.map((e) => `<li><span class="example-chip">"${esc(e)}"</span></li>`).join("\n          ")}
+          ${reportCase.equivalence.examples.map((e) => `<li><span class="example-chip">"${esc(showInvisible(e))}"</span></li>`).join("\n          ")}
         </ul>
       </div>
     </div>`
@@ -1658,7 +1670,7 @@ export function renderCasePageHtml(report: NightReport, reportCase: ReportCase, 
     : "";
 
   const examples = reportCase.equivalence.examples.length > 0
-    ? `<p><strong>Example inputs that changed:</strong> ${reportCase.equivalence.examples.map((e) => `<code>${esc(e)}</code>`).join(", ")}</p>`
+    ? `<p><strong>Example inputs that changed:</strong> ${reportCase.equivalence.examples.map((e) => `<code>${esc(showInvisible(e))}</code>`).join(", ")}</p>`
     : "";
 
   const body = `<main id="main">
@@ -1713,7 +1725,7 @@ export function renderCasePageHtml(report: NightReport, reportCase: ReportCase, 
     <p style="color:var(--muted);">Equivalence verdict: <span class="mono">${esc(reportCase.equivalence.verdict)}</span>${reportCase.equivalence.reason ? ` - ${esc(reportCase.equivalence.reason)}` : ""}</p>
     ${examples}
     <p style="color:var(--muted);">Tests: <span class="mono">${esc(reportCase.tests)}</span>. SonarQube quality gate: <span class="mono">${esc(reportCase.gate)}</span>.</p>
-    <p style="color:var(--muted);">Decision: <span class="signal ${signal.cls}">${signal.label}</span>${reportCase.reasons.length > 0 ? ` - ${esc(reportCase.reasons.join("; "))}` : ""}</p>
+    <p style="color:var(--muted);">Decision: <span class="signal ${signal.cls}">${signal.label}</span>${reportCase.reasons.length > 0 ? ` - ${renderReason(reportCase.reasons.join("; "))}` : ""}</p>
   </div>
 
   <div class="sheet-section narrow">
@@ -1913,7 +1925,7 @@ export function renderReportMarkdown(report: NightReport): string {
       lines.push(`- After: \`${c.after || "(no rewrite produced)"}\``);
       lines.push(`- Equivalence: ${c.equivalence.verdict}${c.equivalence.reason ? ` (${c.equivalence.reason})` : ""}`);
       if (c.equivalence.examples.length > 0) {
-        lines.push(`- Examples that changed: ${c.equivalence.examples.map((e) => `\`${e}\``).join(", ")}`);
+        lines.push(`- Examples that changed: ${c.equivalence.examples.map((e) => `\`${showInvisible(e)}\``).join(", ")}`);
       }
       if (c.pr) {
         lines.push(`- PR: ${c.pr.url}`);
