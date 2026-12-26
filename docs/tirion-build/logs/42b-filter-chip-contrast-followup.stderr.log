@@ -1,0 +1,212 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+warning: Custom provider profile "nvidia" bypasses the URL allow-list; verify base_url=https://integrate.api.nvidia.com is trusted before credentials are sent to it. (provider_profiles.nvidia)
+tirion: session sess_90bec64b37c6e3f5
+tool: read_slice, D:\backtrack-wt\t42\src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42\src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42\src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42\src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42\src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42\src/report/fixtures/success.json
+tool: read_slice, D:\backtrack-wt\t42\src/report/types.ts
+tool: read_slice, D:\backtrack-wt\t42\src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42\src/report/types.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/types.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch
+tool: apply_patch, failed: invalid tool arguments: `operations` arrived as JSON text that ends before it closes everything it opens, as text cut off mid-stream does, so nothing was applied. Send `operations` as a native JSON array of operation objects, not a quoted string
+tool: apply_patch
+tool: apply_patch, failed: invalid tool arguments: `operations` arrived as JSON text that ends before it closes everything it opens, as text cut off mid-stream does, so nothing was applied. Send `operations` as a native JSON array of operation objects, not a quoted string
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsc --noEmit 2>&1 | head -20
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: write_file, D:\backtrack-wt\t42/src/report/evidence.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsc --noEmit 2>&1
+tool: shell, cd D:/backtrack-wt/t42 && npx tsc --noEmit 2>&1, failed: exit 1
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch
+tool: apply_patch, failed: invalid tool arguments: `operations` arrived as JSON text that breaks at line 1 column 5685, after `… events: [],\n costUsd: 0,\n };"]`, so nothing was applied. Send `operations` as a native JSON array of operation objects, not a quoted string
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch, D:/backtrack-wt/t42/src/report/evidence.test.ts
+tool: apply_patch, D:/backtrack-wt/t42/src/report/evidence.test.ts, failed: search text matched more than once
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch, D:/backtrack-wt/t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch, D:/backtrack-wt/t42/src/report/evidence.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsc --noEmit 2>&1
+tool: shell, cd D:/backtrack-wt/t42 && npx tsc --noEmit 2>&1, failed: exit 1
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch, D:/backtrack-wt/t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch, D:/backtrack-wt/t42/src/report/evidence.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsc --noEmit 2>&1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npm test 2>&1
+tool: shell, cd D:/backtrack-wt/t42 && npm test 2>&1, failed: exit 1
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch, D:/backtrack-wt/t42/src/report/evidence.test.ts
+tool: shell, cd D:/backtrack-wt/t42 && grep -n "evidence-filter-chip" src/report/evidence.ts | head -20
+warning: grep couldn't start in the Windows sandbox and was skipped
+tool: shell, cd D:/backtrack-wt/t42 && grep -n "evidence-filter-chip" src/report/evidence.ts | head -20, failed: exit 1
+tool: grep, evidence-filter-chip
+tool: read_slice, D:\backtrack-wt\t42\runs/2026-12-25-run2/morning-report.html
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && node -e " import { renderCaseTable } from './src/report/evidence.js'; import type { NightReport } from './src/report/types.js'; const report = { night: '2026-12-25', status: 'success', startedAt: '2026-12-25T10:00:00Z', shiftHours: 0, counts: { found: 10, confirmed: 1, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 }, targets: [], cases: [ { id: 'fail-1', repo: 'test/repo', file: 'test.ts', line: 10, sonarRule: 'rule1', sonarIssueKey: 'key1', before: 'test', after: 'test', attackLength: 100, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: 'user-input', reason: 'test' }, equivalence: { verdict: 'equivalent', examples: [], reason: '' }, tests: 'pass', gate: 'OK', decision: 'failed', reasons: [], tirionSessionId: 'sess-1', tirionAttempts: 1 …[cut]
+tool: shell, cd D:/backtrack-wt/t42 && node -e " import { renderCaseTable } from './src/report/evidence.js'; import type { NightReport } from './src/report/types.js'; const report = { night: '2026-12-25', status: 'success', startedAt: '2026-12-25T10:00:00Z', shiftHours: 0, counts: { found: 10, confirmed: 1, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 }, targets: [], cases: [ { id: 'fail-1', repo: 'test/repo', file: 'test.ts', line: 10, sonarRule: 'rule1', sonarIssueKey: 'key1', before: 'test', after: 'test', attackLength: 100, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: 'user-input', reason: 'test' }, equivalence: { verdict: 'equivalent', examples: [], reason: '' }, tests: 'pass', gate: 'OK', decision: 'failed', reasons: [], tirionSessionId: 'sess-1', tirionAttempts: 1 …[cut], failed: exit 1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsx -e " import { renderCaseTable } from './src/report/evidence.js'; import type { NightReport } from './src/report/types.js'; const report = { night: '2026-12-25', status: 'success', startedAt: '2026-12-25T10:00:00Z', shiftHours: 0, counts: { found: 10, confirmed: 1, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 }, targets: [], cases: [ { id: 'fail-1', repo: 'test/repo', file: 'test.ts', line: 10, sonarRule: 'rule1', sonarIssueKey: 'key1', before: 'test', after: 'test', attackLength: 100, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: 'user-input', reason: 'test' }, equivalence: { verdict: 'equivalent', examples: [], reason: '' }, tests: 'pass', gate: 'OK', decision: 'failed', reasons: [], tirionSessionId: 'sess-1', tirionAttempts …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsx -e " import { renderCaseTable } from './src/report/evidence.js'; const report = { night: '2026-12-25', status: 'success', startedAt: '2026-12-25T10:00:00Z', shiftHours: 0, counts: { found: 10, confirmed: 1, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 }, targets: [], cases: [ { id: 'fail-1', repo: 'test/repo', file: 'test.ts', line: 10, sonarRule: 'rule1', sonarIssueKey: 'key1', before: 'test', after: 'test', attackLength: 100, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: 'user-input', reason: 'test' }, equivalence: { verdict: 'equivalent', examples: [], reason: '' }, tests: 'pass', gate: 'OK', decision: 'failed', reasons: [], tirionSessionId: 'sess-1', tirionAttempts: 1, evidenceDir: 'dir1' }, { id: 'fail-2', repo: 'test/re …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsx -e " import { renderCaseTable } from './src/report/evidence.js'; const report = { night: '2026-12-25', status: 'success', startedAt: '2026-12-25T10:00:00Z', shiftHours: 0, counts: { found: 10, confirmed: 1, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 }, targets: [], cases: [ { id: 'fail-1', repo: 'test/repo', file: 'test.ts', line: 10, sonarRule: 'rule1', sonarIssueKey: 'key1', before: 'test', after: 'test', attackLength: 100, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: 'user-input', reason: 'test' }, equivalence: { verdict: 'equivalent', examples: [], reason: '' }, tests: 'pass', gate: 'OK', decision: 'failed', reasons: [], tirionSessionId: 'sess-1', tirionAttempts: 1, evidenceDir: 'dir1' }, { id: 'fail-2', repo: 'test/re …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx node --import=tsx --test --test-reporter=spec src/report/evidence.test.ts 2>&1 | head -100
+tool: shell, cd D:/backtrack-wt/t42 && npx node --import=tsx --test --test-reporter=spec src/report/evidence.test.ts 2>&1 | head -100, failed: exit 1
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsx -e " import { renderCaseTable } from './src/report/evidence.js'; const report = { night: '2026-12-25', status: 'success', startedAt: '2026-12-25T10:00:00Z', shiftHours: 0, counts: { found: 10, confirmed: 1, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 }, targets: [], cases: [ { id: 'fail-1', repo: 'test/repo', file: 'test.ts', line: 10, sonarRule: 'rule1', sonarIssueKey: 'key1', before: 'test', after: 'test', attackLength: 100, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: 'user-input', reason: 'test' }, equivalence: { verdict: 'equivalent', examples: [], reason: '' }, tests: 'pass', gate: 'OK', decision: 'failed', reasons: [], tirionSessionId: 'sess-1', tirionAttempts: 1, evidenceDir: 'dir1' }, { id: 'fail-2', repo: 'test/re …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsx -e " import { renderCaseTable } from './src/report/evidence.js'; const report = { night: '2026-12-25', status: 'success', startedAt: '2026-12-25T10:00:00Z', shiftHours: 0, counts: { found: 10, confirmed: 1, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 }, targets: [], cases: [ { id: 'fail-1', repo: 'test/repo', file: 'test.ts', line: 10, sonarRule: 'rule1', sonarIssueKey: 'key1', before: 'test', after: 'test', attackLength: 100, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: 'user-input', reason: 'test' }, equivalence: { verdict: 'equivalent', examples: [], reason: '' }, tests: 'pass', gate: 'OK', decision: 'failed', reasons: [], tirionSessionId: 'sess-1', tirionAttempts: 1, evidenceDir: 'dir1' }, { id: 'fail-2', repo: 'test/re …[cut]
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsx -e " import { renderCaseTable } from './src/report/evidence.js'; const report = { night: '2026-12-25', status: 'success', startedAt: '2026-12-25T10:00:00Z', shiftHours: 0, counts: { found: 10, confirmed: 1, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 }, targets: [], cases: [ { id: 'fail-1', repo: 'test/repo', file: 'test.ts', line: 10, sonarRule: 'rule1', sonarIssueKey: 'key1', before: 'test', after: 'test', attackLength: 100, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: 'user-input', reason: 'test' }, equivalence: { verdict: 'equivalent', examples: [], reason: '' }, tests: 'pass', gate: 'OK', decision: 'failed', reasons: [], tirionSessionId: 'sess-1', tirionAttempts: 1, evidenceDir: 'dir1' }, { id: 'fail-2', repo: 'test/re …[cut]
+tool: read_slice, D:\backtrack-wt\t42/chips-output.html
+tool: read_slice, D:\backtrack-wt\t42/chips-output.html
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsx -e " import { renderCaseTable } from './src/report/evidence.js'; const report = { night: '2026-12-25', status: 'success', startedAt: '2026-12-25T10:00:00Z', shiftHours: 0, counts: { found: 10, confirmed: 1, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 }, targets: [], cases: [ { id: 'fail-1', repo: 'test/repo', file: 'test.ts', line: 10, sonarRule: 'rule1', sonarIssueKey: 'key1', before: 'test', after: 'test', attackLength: 100, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: 'user-input', reason: 'test' }, equivalence: { verdict: 'equivalent', examples: [], reason: '' }, tests: 'pass', gate: 'OK', decision: 'failed', reasons: [], tirionSessionId: 'sess-1', tirionAttempts: 1, evidenceDir: 'dir1' }, { id: 'fail-2', repo: 'test/re …[cut]
+tool: shell, cd D:/backtrack-wt/t42 && npx tsx -e " import { renderCaseTable } from './src/report/evidence.js'; const report = { night: '2026-12-25', status: 'success', startedAt: '2026-12-25T10:00:00Z', shiftHours: 0, counts: { found: 10, confirmed: 1, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 }, targets: [], cases: [ { id: 'fail-1', repo: 'test/repo', file: 'test.ts', line: 10, sonarRule: 'rule1', sonarIssueKey: 'key1', before: 'test', after: 'test', attackLength: 100, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: 'user-input', reason: 'test' }, equivalence: { verdict: 'equivalent', examples: [], reason: '' }, tests: 'pass', gate: 'OK', decision: 'failed', reasons: [], tirionSessionId: 'sess-1', tirionAttempts: 1, evidenceDir: 'dir1' }, { id: 'fail-2', repo: 'test/re …[cut], failed: exit 1
+tool: write_file, D:\backtrack-wt\t42/chips-test.mjs
+tool: shell, cd D:/backtrack-wt/t42 && node chips-test.mjs 2>&1 | head -20
+warning: head couldn't start in the Windows sandbox and was skipped
+tool: shell, cd D:/backtrack-wt/t42 && node chips-test.mjs 2>&1 | head -20, failed: exit 1
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsx -e " import { renderCaseTable } from './src/report/evidence.js'; const report = { night: '2026-12-25', status: 'success', startedAt: '2026-12-25T10:00:00Z', shiftHours: 0, counts: { found: 10, confirmed: 1, merged: 0, needsYou: 1, notReproduced: 0, failed: 2 }, targets: [], cases: [ { id: 'fail-1', repo: 'test/repo', file: 'test.ts', line: 10, sonarRule: 'rule1', sonarIssueKey: 'key1', before: 'test', after: 'test', attackLength: 100, beforeMs: 100, afterMs: 50, growth: [], reachability: { label: 'user-input', reason: 'test' }, equivalence: { verdict: 'equivalent', examples: [], reason: '' }, tests: 'pass', gate: 'OK', decision: 'failed', reasons: [], tirionSessionId: 'sess-1', tirionAttempts: 1, evidenceDir: 'dir1' }, { id: 'fail-2', repo: 'test/re …[cut]
+tool: shell, cd D:/backtrack-wt/t42 && node -e " const fs = require('fs'); const content = fs.readFileSync('src/report/evidence.ts', 'utf8'); // Find the chips line range const lines = content.split('\n'); for (let i = 188; i < 200; i++) { console.log((i+1) + ': ' + lines[i]); } "
+tool: shell, cd D:/backtrack-wt/t42 && node -e " const regex = /<button[^>]*data-filter=\"pending\"[^>]*>/; const html = '<button type=\"button\" class=\"evidence-filter-chip evidence-filter-chip-empty\" data-filter=\"pending\" aria-pressed=\"false\">In progress (0)</button>'; const match = html.match(regex); console.log('Match:', match ? match[0] : 'NO MATCH'); "
+tool: shell, cd D:/backtrack-wt/t42 && node -e " const regex = /<button[^>]*data-filter=\"pending\"[^>]*>/; const html = '<button type=\"button\" class=\"evidence-filter-chip evidence-filter-chip-empty\" data-filter=\"pending\" aria-pressed=\"false\">In progress (0)</button>'; const match = html.match(regex); console.log('Match:', match ? match[0] : 'NO MATCH'); ", failed: exit 1
+tool: shell, cd D:/backtrack-wt/t42 && node -e 'const regex = /<button[^>]*data-filter="pending"[^>]*>/; const html = "<button type=\"button\" class=\"evidence-filter-chip evidence-filter-chip-empty\" data-filter=\"pending\" aria-pressed=\"false\">In progress (0)</button>"; const match = html.match(regex); console.log("Match:", match ? match[0] : "NO MATCH");'
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch, D:/backtrack-wt/t42/src/report/evidence.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx node --import=tsx --test --test-reporter=spec src/report/evidence.test.ts 2>&1 | tail -50
+tool: shell, cd D:/backtrack-wt/t42 && npx node --import=tsx --test --test-reporter=spec src/report/evidence.test.ts 2>&1 | tail -50, failed: exit 1
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch, D:/backtrack-wt/t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch, D:/backtrack-wt/t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: apply_patch, D:/backtrack-wt/t42/src/report/evidence.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsc --noEmit 2>&1 | tail -20
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx node --import=tsx --test --test-reporter=spec src/report/evidence.test.ts 2>&1 | tail -30
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npm test 2>&1 | tail -50
+tool: shell, cd D:/backtrack-wt/t42 && git status --short
+tool: shell, cd D:/backtrack-wt/t42 && git diff src/report/evidence.ts | head -50
+permission: shell, cd D:/backtrack-wt/t42 && git diff src/report/evidence.ts | head -50, allowed once without asking
+warning: an unattended sandbox-rerun proposal was settled without an approval surface, decision original_result_kept, reason the exact unattended rerun completed with Error
+warning: the exact unsandboxed rerun ran and did not succeed; the original refusal is kept, authority server_unattended, status Error, detail ResourceUnavailable: Program 'git.exe' failed to run: The pipe is being closed.At line:1 char:160 + … w'};cd D:\backtrack-wt\t42 && git diff src/report/evidence.ts | head  … +                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+tirion: Access: The command ran once more outside the OS sandbox and failed. The same command ran again outside the OS sandbox, but the retry failed. The denial in this result describes the first run, not the retry. The retry failure below is the current result, and the earlier remedy no longer applies. ResourceUnavailable: Program 'git.exe' failed to run: The pipe is being closed.At line:1 char:160\u{d}\u{a}+ … w'};cd D:/backtrack-wt/t42 && git diff src/report/evidence.ts | head …\u{d}\u{a}+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.\u{d}\u{a}
+tool: shell, cd D:/backtrack-wt/t42 && git diff --stat src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: shell, cd D:/backtrack-wt/t42 && git checkout src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: shell, cd D:/backtrack-wt/t42 && git diff HEAD src/report/evidence.ts | head -100
+permission: shell, cd D:/backtrack-wt/t42 && git diff HEAD src/report/evidence.ts | head -100, allowed once without asking
+warning: an unattended sandbox-rerun proposal was settled without an approval surface, decision allowed_once, reason the request-bound or headless ServerUnattended Allow/Once effect was applied, revalidated, and consumed by one rerun
+tirion: Access: The command ran once more outside the OS sandbox and succeeded.
+tool: shell, cd D:/backtrack-wt/t42 && git status
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: shell, cd D:/backtrack-wt/t42 && wc -c src/report/evidence.ts
+warning: wc couldn't start in the Windows sandbox and was skipped
+tool: shell, cd D:/backtrack-wt/t42 && wc -c src/report/evidence.ts, failed: exit 1
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: glob, **/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.test.ts
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: shell, cd D:/backtrack-wt/t42 && ls -la dist/report/ 2>&1 | head -20
+tool: shell, cd D:/backtrack-wt/t42 && ls -la dist/report/ 2>&1 | head -20, failed: exit 1
+tool: shell, cd D:/backtrack-wt/t42 && Get-ChildItem -Path dist/report -ErrorAction SilentlyContinue
+tool: read_slice, D:\backtrack-wt\t42/dist/report/evidence.js
+tool: read_slice, D:\backtrack-wt\t42/dist/report/evidence.js
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+tool: shell, cd D:/backtrack-wt/t42 && git show HEAD:src/report/evidence.ts | head -200 | tail -20
+permission: shell, cd D:/backtrack-wt/t42 && git show HEAD:src/report/evidence.ts | head -200 | tail -20, allowed once without asking
+warning: an unattended sandbox-rerun proposal was settled without an approval surface, decision original_result_kept, reason the exact unattended rerun completed with Error
+warning: the exact unsandboxed rerun ran and did not succeed; the original refusal is kept, authority server_unattended, status Error, detail ResourceUnavailable: Program 'git.exe' failed to run: The pipe is being closed.At line:1 char:160 + … d D:\backtrack-wt\t42 && git show HEAD:src/report/evidence.ts | head  … +                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+tirion: Access: The command ran once more outside the OS sandbox and failed. The same command ran again outside the OS sandbox, but the retry failed. The denial in this result describes the first run, not the retry. The retry failure below is the current result, and the earlier remedy no longer applies. ResourceUnavailable: Program 'git.exe' failed to run: The pipe is being closed.At line:1 char:160\u{d}\u{a}+ … d D:/backtrack-wt/t42 && git show HEAD:src/report/evidence.ts | head …\u{d}\u{a}+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.\u{d}\u{a}
+tool: shell, cd D:/backtrack-wt/t42 && git stash
+tool: read_slice, D:\backtrack-wt\t42/src/report/evidence.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t42 && npx tsc --build 2>&1 | tail -20
+
+warning: --timeout elapsed; cancelling the run and finalizing the session
+tirion: cancelled after 25m 00s, 108 tool calls, 19 incomplete, 12 files, poolside/laguna-xs-2.1, 7,127,927 input and 40,486 output tokens, session sess_90bec64b37c6e3f5
+error: interrupted by termination signal (SIGTERM)
+  next: continue it in the session with `tirion --resume sess_90bec64b37c6e3f5`

@@ -1,0 +1,72 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+tirion: session sess_7aa496e898a72c93
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\tirion.ts
+tool: read_slice, D:\backtrack-wt\t36\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\tirion.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\tirion.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\tirion.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\tirion.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\tirion.ts
+tool: grep, fixWithTirion|FIX_TIMEOUT_EDIT|tirion ran out of time
+tool: grep, const fixResult = await fixFn|FIX_TIMEOUT_EDIT|timeout-with-edit
+tool: grep, timeout-with-edit|timeout after editing|FIX_TIMEOUT_EDIT
+tool: grep, const fixResult|fixFn\(|Tirion complete|FIX_FAILED|FIX_OK
+tool: read_slice, D:\backtrack-wt\t36\src\run\night.ts
+tool: apply_patch, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: apply_patch, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: apply_patch, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: apply_patch, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: apply_patch, D:\backtrack-wt\t36\src\run\night.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.test.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.test.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.test.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.test.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.test.ts, failed: start_line is outside the file
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, denied once: the one-time approval expired before it could be used, so the request was denied; run it again to request permission; the permission was applied
+tool: shell, cd D:\backtrack-wt\t36 && npx tsc --noEmit 2>&1 | head -50
+tool: shell, cd D:\backtrack-wt\t36 && npx tsc --noEmit 2>&1 | head -50, denied: The run's permission mode refused running this command outside the OS sandbox: the exact command reaches the network, which requires an explicit egress posture. The command was not run.
+tool: apply_patch, D:\backtrack-wt\t36\src\fixer\index.test.ts
+tool: shell, Get-Content -Raw package.json | Select-String -Pattern '"(test|build|lint)"' -Context 0,2
+tool: shell, .\node_modules\.bin\tsc.cmd --noEmit
+tool: shell, node --import tsx --test src/fixer/index.test.ts
+tool: shell, node --import tsx --test src/fixer/index.test.ts, failed: exit 1
+tool: apply_patch, D:\backtrack-wt\t36\src\fixer\index.test.ts
+tool: shell, node --import tsx --test src/fixer/index.test.ts
+tool: shell, node --import tsx --test "src/**/*.test.ts"
+tool: shell, node --import tsx --test "src/**/*.test.ts", failed: exit 1
+tool: shell, node --import tsx --test src/fixer/index.test.ts
+tool: shell, node --import tsx --test src/fixer/index.test.ts, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, node --import tsx --test src/fixer/index.test.ts
+tool: shell, npx --package typescript tsc --noEmit 2>&1
+tool: shell, npx --package typescript tsc --noEmit 2>&1, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, denied once: no person could answer this request; network egress needs a posture stated up front - a bare `--allow-network` or `[permissions] unattended_network_consent` for any command, or, for a command that names its host, `--allow-network=<host>`, an `allow = ["Net(<host>)"]` rule or the shell sandbox `egress_allowed_host_patterns` setting; the permission was applied
+tool: shell, npx --package typescript tsc --noEmit 2>&1
+tool: shell, npx --package typescript tsc --noEmit 2>&1, denied: Network access needs your approval; no up-front headless network posture was stated; this command names no host, so only a bare `--allow-network` or `[permissions] unattended_network_consent = "allow"` stated before the run covers it, if this egress is intended; capability=network target=npx --package typescript tsc --noEmit 2>&1 risk=high
+tool: apply_patch, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: apply_patch, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: read_slice, D:\backtrack-wt\t36\src\fixer\index.ts, failed: invalid tool arguments: invalid type: string "None", expected a sequence at `requests`
+tool: shell, Get-Content D:\backtrack-wt\t36\src\fixer\index.ts -TotalCount 5
+tool: shell, Get-Content D:\backtrack-wt\t36\src\fixer\index.ts -TotalCount 10
+tool: shell, Get-Content D:\backtrack-wt\t36\src\fixer\index.ts -TotalCount 10, failed: invalid tool arguments: sandbox_write_paths entries are absolute paths: `dir:<absolute path>` or `file:<absolute path>`; got `None`
+tool: shell, Get-Content D:\backtrack-wt\t36\src\fixer\index.ts | Select-Object -First 12
+tool: apply_patch, D:\backtrack-wt\t36\src\fixer\index.ts
+tool: shell, node --import tsx --test "src/**/*.test.ts" 2>&1 | Select-String -Pattern "fail |failing tests|FAIL|✖" | Select-Object -First 40
+tool: shell, node --import tsx --test "src/**/*.test.ts" 2>&1 | Select-String -Pattern "fail |failing tests|FAIL|✖" | Select-Object -First 40, failed: exit 1
+tool: shell, node --import tsx --test "src/**/*.test.ts"
+tool: shell, node --import tsx --test "src/**/*.test.ts", failed: exit 1
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: incomplete after 20m 38s, 48 tool calls, 10 incomplete, 7 files, cheaperinference/glyph-cluster, 1,714,847 input and 42,275 output tokens, $0.00, session sess_7aa496e898a72c93
+warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: node --import tsx --test "src/**/*.test.ts"` still fails, continue it in the session with `tirion --resume sess_7aa496e898a72c93`

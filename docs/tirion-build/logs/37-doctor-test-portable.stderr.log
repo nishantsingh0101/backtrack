@@ -1,0 +1,72 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+warning: Custom provider profile "nvidia" bypasses the URL allow-list; verify base_url=https://integrate.api.nvidia.com is trusted before credentials are sent to it. (provider_profiles.nvidia)
+tirion: session sess_0d33a237c318e510
+tool: read_slice, D:\backtrack-wt\t37/src/doctor.test.ts
+tool: glob, **/*.test.ts
+tool: grep, ["']C:/|["']C:\\
+tool: grep, ["']C:/|["']C:\\
+tool: shell, grep -rn "C\:/" D:\backtrack-wt\t37 --include="*.ts" 2>/dev/null || echo "no matches"
+tool: shell, grep -rn "C\:/" D:\backtrack-wt\t37 --include="*.ts"
+warning: grep couldn't start in the Windows sandbox and was skipped
+tool: shell, grep -rn "C\:/" D:\backtrack-wt\t37 --include="*.ts", failed: exit -1073741502
+tool: shell, rg -n "C\:/" D:\backtrack-wt\t37 --type ts 2>/dev/null || echo "done"
+tool: shell, find D:\backtrack-wt\t37 -name "*.test.ts" -exec cat {} \;
+tool: shell, find D:\backtrack-wt\t37 -name "*.test.ts" -exec cat {} \;, failed: exit 1
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const files = fs.readdirSync(dir); files.filter(f => f.endsWith('.test.ts')).forEach(f => console.log(f))"
+tool: read_slice, D:\backtrack-wt\t37/src/cli.test.ts
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const files = fs.readdirSync(dir); files.filter(f => f.endsWith('.ts')).forEach(f => console.log(f))"
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const files = fs.readdirSync(dir); files.filter(f => f.endsWith('.ts') || f.endsWith('.js')).forEach(f => console.log(f))"
+tool: read_slice, D:\backtrack-wt\t37/src/doctor.ts
+tool: apply_patch, D:/backtrack-wt/t37/src/doctor.test.ts
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const files = fs.readdirSync(dir + '/run'); files.filter(f => f.endsWith('.ts') || f.endsWith('.js')).forEach(f => console.log(f))"
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const files = fs.readdirSync(dir + '/git'); files.filter(f => f.endsWith('.ts') || f.endsWith('.js')).forEach(f => console.log(f))"
+tool: shell, node -e " const fs = require('fs'); const p = require('path'); const testFiles = [ 'src/doctor.test.ts', 'src/cli.test.ts', 'src/run/budget.test.ts', 'src/run/claim.test.ts', 'src/run/demo.test.ts', 'src/run/drill.test.ts', 'src/run/journal.test.ts', 'src/run/log.test.ts', 'src/run/models-night.test.ts', 'src/run/night.test.ts', 'src/run/refix-night.test.ts', 'src/run/refix.test.ts', 'src/run/retry.test.ts', 'src/run/status.test.ts', 'src/run/supervisor.test.ts', 'src/run/verify-log.test.ts', 'src/git/client.test.ts', 'src/agents/index.test.ts', 'src/cases/model.test.ts', 'src/fixer/index.test.ts', 'src/fixer/models.test.ts', 'src/fixer/tirion.test.ts', 'src/gate/decide.test.ts', 'src/regex/regex.test.ts', 'src/report/evidence.test.ts', 'src/report/report.test.ts', 'src/report/sessi …[cut]
+tool: shell, node -e "const fs = require('fs'); const content = fs.readFileSync('D:/backtrack-wt/t37/src/doctor.test.ts', 'utf8'); console.log(content)"
+tool: read_slice, D:\backtrack-wt\t37/src/util/bin.test.ts
+tool: shell, node -e "const fs = require('fs'); const content = fs.readFileSync('D:/backtrack-wt/t37/src/util/bin.test.ts', 'utf8'); console.log(content)"
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const files = fs.readdirSync(dir + '/run'); files.filter(f => f.endsWith('.ts') || f.endsWith('.js')).forEach(f => console.log(f))"
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const subdirs = fs.readdirSync(dir); subdirs.forEach(sd => { if (fs.statSync(dir + '/' + sd).isDirectory()) { const files = fs.readdirSync(dir + '/' + sd); files.filter(f => f.endsWith('.ts') || f.endsWith('.js')).forEach(f => console.log(sd + '/' + f)); } });"
+tool: shell, node -e "const fs = require('fs'); const content = fs.readFileSync('D:/backtrack-wt/t37/src/run/budget.test.ts', 'utf8'); console.log(content)"
+tool: shell, node -e "const fs = require('fs'); const content = fs.readFileSync('D:/backtrack-wt/t37/src/gate/decide.test.ts', 'utf8'); console.log(content)"
+tool: shell, node -e "const fs = require('fs'); const content = fs.readFileSync('D:/backtrack-wt/t37/src/gate/decide.test.ts', 'utf8'); console.log(content)"
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t37 && npx tsc --noEmit
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t37 && npm test
+tool: shell, cd D:/backtrack-wt/t37 && npm test, failed: exit 1
+tool: shell, cd D:/backtrack-wt/t37 && nodenpm test -- --test-name-pattern "checkTirionBinary" 2>&1 | head -20
+tool: shell, cd D:/backtrack-wt/t37 && nodenpm test -- --test-name-pattern "checkTirionBinary" 2>&1 | head -20, failed: exit 1
+tool: shell, cd D:/backtrack-wt/t37 && node --import tsx --test "src/doctor.test.ts" 2>&1 | head -40
+warning: head couldn't start in the Windows sandbox and was skipped
+tool: shell, cd D:/backtrack-wt/t37 && node --import tsx --test "src/doctor.test.ts" 2>&1 | head -40, failed: exit 1
+tool: shell, cd D:/backtrack-wt/t37 && node --import tsx --test src/doctor.test.ts
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const files = fs.readdirSync(dir); files.filter(f => f.endsWith('.ts') || f.endsWith('.js')).forEach(f => console.log(f))"
+tool: shell, node -e "const fs = require('fs'); const content = fs.readFileSync('D:/backtrack-wt/t37/src/run/drill.test.ts', 'utf8'); const lines = content.split('\n'); lines.forEach((l, i) => { if (l.includes('C:/') || l.includes('C:\\\\')) { console.log('Line ' + (i+1) + ': ' + l.trim()); } });"
+tool: read_slice, D:\backtrack-wt\t37/src/run/drill.test.ts
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const files = fs.readdirSync(dir); files.filter(f => f.endsWith('.ts') || f.endsWith('.js')).forEach(f => console.log(f))"
+tool: read_slice, D:\backtrack-wt\t37/src/doctor.test.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, cd D:/backtrack-wt/t37 && npx tsc --noEmit && echo "TypeScript check passed"
+tool: shell, cd D:/backtrack-wt/t37 && node --import tsx --test src/doctor.test.ts
+tool: shell, cd D:/backtrack-wt/t37 && git status --short
+tool: shell, cd D:/backtrack-wt/t37 && git diff src/doctor.test.ts
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const files = fs.readdirSync(dir); files.filter(f => f.endsWith('.ts') || f.endsWith('.js')).forEach(f => console.log(f))"
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const files = fs.readdirSync(dir); files.filter(f => f.endsWith('.ts') || f.endsWith('.js')).forEach(f => console.log(f))"
+tool: read_slice, D:\backtrack-wt\t37/src/cli.test.ts
+tool: shell, node -e "const fs = require('fs'); const content = fs.readFileSync('D:/backtrack-wt/t37/src/report/report.test.ts', 'utf8'); const lines = content.split('\n'); lines.forEach((l, i) => { if (l.includes('C:/') || l.includes('C:\\\\')) { console.log('Line ' + (i+1) + ': ' + l.trim()); } }); console.log('done');"
+tool: shell, node -e "const fs = require('fs'); const content = fs.readFileSync('D:/backtrack-wt/t37/src/run/status.test.ts', 'utf8'); const lines = content.split('\n'); lines.forEach((l, i) => { if (l.includes('C:/') || l.includes('C:\\\\')) { console.log('Line ' + (i+1) + ': ' + l.trim()); } }); console.log('done');"
+tool: shell, cd D:/backtrack-wt/t37 && node --import tsx --test src/doctor.test.ts src/cli.test.ts src/util/bin.test.ts
+tool: shell, cd D:/backtrack-wt/t37 && git status --short && git diff --stat
+tool: shell, node -e "const fs = require('fs'); const p = require('path'); const dir = 'D:/backtrack-wt/t37/src'; const files = fs.readdirSync(dir); files.filter(f => f.endsWith('.ts') || f.endsWith('.js')).forEach(f => console.log(f))"
+tool: shell, node -e "const fs = require('fs'); const content = fs.readFileSync('D:/backtrack-wt/t37/src/report/evidence.test.ts', 'utf8'); const lines = content.split('\n'); lines.forEach((l, i) => { if (l.includes('C:/') || l.includes('C:\\\\')) { console.log('Line ' + (i+1) + ': ' + l.trim()); } }); console.log('done');"
+
+warning: --timeout elapsed; cancelling the run and finalizing the session
+tirion: cancelled after 50m 01s, 48 tool calls, 7 incomplete, 6 files, poolside/laguna-xs-2.1, 1,542,210 input and 7,890 output tokens, session sess_0d33a237c318e510
+error: interrupted by termination signal (SIGTERM)
+  next: continue it in the session with `tirion --resume sess_0d33a237c318e510`

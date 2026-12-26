@@ -31,6 +31,25 @@ Built with **Tirion**, runs on **Omega**, gated by **SonarQube Cloud**. WeMakeDe
 | Would a real team leave this running? (20) | [`npm run demo`](#quickstart) (pull the plug yourself, no keys), the [official run log](runs/2026-12-23/night.log) with a real crash and resume, the [pull-the-plug test](#the-pull-the-plug-test), [tamper-evident logs you can verify](#tamper-evident-logs), and the Witness that [refused every unproven rewrite](#second-run-24-dec-2026) |
 | Demo video (10) | https://youtu.be/GhbOKkMqFXs |
 
+## What's new
+
+Backtrack keeps improving from what each real night teaches it. Every item below was built by Tirion from a numbered
+prompt in [docs/tirion-prompts/](docs/tirion-prompts/) and tested on the real forks in the
+[25 Dec runs](#third-and-fourth-runs-25-dec-2026).
+
+| Since | What Backtrack does now | Code |
+|---|---|---|
+| 25 Dec | **The Witness teaches Tirion.** A rejected rewrite goes back to Tirion with the exact reason, the attack and the strings that differ, up to 2 more rounds (`REFIX`). In production one rewrite went from 933 ms to 0.17 ms this way, and the proof still caught that it rejects `[[]`. | [`src/run/refix.ts`](src/run/refix.ts) |
+| 25 Dec | **Model fallback.** Tirion's model comes from an ordered list; quota errors and repeated timeouts move to the next model (`MODEL_SWITCH`, 9 times on 25 Dec). | [`src/fixer/models.ts`](src/fixer/models.ts) |
+| 25 Dec | **Leave it running.** `npm run night` checks the setup, keeps the machine awake and restarts the run after a crash; `npm run status` shows the live night. | [`src/run/supervisor.ts`](src/run/supervisor.ts), [`src/run/status.ts`](src/run/status.ts) |
+| 25 Dec | **Tamper-evident logs.** Every event is hash-chained; `npm run verify-log` proves no line was edited or removed. | [`src/run/verify-log.ts`](src/run/verify-log.ts) |
+| 25 Dec | **Spending caps** per night and per case, and the cost of each Tirion run in the report. | [`src/run/night.ts`](src/run/night.ts) |
+| 25 Dec | **Keyless demo.** `npm run demo` runs a whole night with fakes, pulls the plug halfway and proves the resume, no keys needed. | [`src/run/demo.ts`](src/run/demo.ts) |
+| 25 Dec | **CI** on Ubuntu and Windows with a coverage check, plus the demo on every push. | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| 26 Dec | **Salvaged edits.** If Tirion runs out of time after editing, the Witness still judges the edit instead of throwing it away. | [`src/run/night.ts`](src/run/night.ts) |
+| 26 Dec | **Respects target hooks.** When a target repository's pre-commit hook cannot run, the case is parked for a human; Backtrack never uses `--no-verify`. | [`src/run/night.ts`](src/run/night.ts) |
+| 26 Dec | **A clearer website.** Evidence links on every page, count tiles, a case table you can filter, the six agents on every case page, a page of every Tirion session and Omega event, and a light, readable design that puts the report first on phones. | [`src/report/`](src/report/) |
+
 ---
 
 ## The problem
@@ -73,14 +92,20 @@ requests answer in milliseconds:
 
 ![The fixed signup server answering instantly](docs/media/after-fixed.png)
 
-**The website** is generated from the real run data in `runs/` and published on GitHub Pages:
+**The website** is generated from the real run data in `runs/` and published on GitHub Pages. The home page shows
+the latest night, with links to the video, the SonarQube gate, the official run log and every pull request:
 
 ![The Backtrack website](docs/media/website.png)
 
-**Every case gets its own page** with the regex before and after, the measured attack, the growth curve, the
-equivalence verdict, the tests, the gate and the decision:
+**Every case gets its own page** with the six agents' steps, the regex before and after, the measured attack, the
+growth curve, the equivalence verdict, the tests, the gate and the decision. This one is from 25 Dec: after one refix
+round Tirion's rewrite answered the attack in 0.17 ms instead of 933 ms:
 
-![A case page](docs/media/case-page.png)
+![A case page: before and after, the measured attack and the growth curve](docs/media/case-page.png)
+
+...and the Witness still refused it, because the DFA proof found strings the two regexes treat differently:
+
+![The proof section of the same case page](docs/media/case-proof.png)
 
 **Pull requests carry the evidence.** When the Witness has a fix, the Gatekeeper opens a pull request with the attack,
 the timings and the growth curve:
@@ -136,7 +161,7 @@ website design: [docs/DESIGN-v3.md](docs/DESIGN-v3.md).
 
 ### Tirion: it built Backtrack, and it is the fixer at night
 - **Every feature of Backtrack was written by Tirion.** Each task starts as a prompt in
-  [docs/tirion-prompts/](docs/tirion-prompts/) (01 scaffold to 34 run fixes), and every Tirion session's result
+  [docs/tirion-prompts/](docs/tirion-prompts/) (01 scaffold to 46 invisible characters and long reasons), and every Tirion session's result
   and log is committed in [docs/tirion-build/logs/](docs/tirion-build/logs/), including the follow-up tasks (13, 16b
   to 16e, 17b to 17d, 19, 20) that fixed what the official run uncovered, and the later tasks (23 to 34:
   the refix loop, model fallback, keyless demo, supervisor, hash-chained logs, spending caps and the website's
@@ -173,72 +198,16 @@ durable so a crash never repeats work.
 
 ## Evidence: does it work?
 
-### The official run (23 Dec 2026)
-Log: [runs/2026-12-23/night.log](runs/2026-12-23/night.log) · report: [runs/2026-12-23/report.json](runs/2026-12-23/report.json)
-· morning report: [runs/2026-12-23/morning-report.md](runs/2026-12-23/morning-report.md)
+Every night ran on real forks with real SonarQube findings, and every log is published unedited. Newest first:
 
-| Time (IST) | What happened |
-|---|---|
-| 17:29:51 | Official run started (`NIGHT_START`), targets: this repository, our forks of `marked` and `dayjs`. |
-| 19:00 | Tirion's first model (`cheaperinference/glyph-cluster`) timed out on every fix, so we switched Tirion's build role to `gemini-2.5-flash` in Tirion's own settings. No code changed; the run kept going. |
-| 19:30 | **Real crash:** the runner died with `JavaScript heap out of memory` inside the equivalence proof of one long regex ([crash log](docs/run-history/official-run-crash-1930.err.log)). |
-| 20:03:58 | Tirion moved the proof into a memory-capped child process (task 18). The run was started again on the same night and the Omega journal resumed it: finished cases logged `RESUMED ... at step=prosecute skipped=6` and were not redone. |
-| 20:40 | Gemini's free daily quota ran out, so Tirion went back to `glyph-cluster`. |
-| 21:15 | The Gatekeeper opened [pull request #2](https://github.com/nishantsingh0101/backtrack/pull/2) with the attack evidence. |
-| 23:56:31 | `--until 23:55` reached; the run finished its last case and stopped (`NIGHT_END`). 55 headless Tirion fix attempts in total. |
-
-Final results (the run stopped at 23:56:31 IST with `NIGHT_STOP reason=until` and `NIGHT_END`):
-
-| Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes rejected or failed | Pull requests opened | Merged during the night |
+| Night | Found | Confirmed slow | Fixes rejected or failed | Merged | Log |
 |---|---|---|---|---|---|
-| 35 | 29 | 6 | 26 | 1 | 0 |
+| [25 Dec, marked and dayjs](#third-and-fourth-runs-25-dec-2026) | 38 | 30 | 30 | 0 | [night.log](runs/2026-12-25-run2/night.log) |
+| [24 Dec, marked](#second-run-24-dec-2026) | 60 | 51 | 48 | 0 | [night.log](runs/2026-12-24/night.log) |
+| [23 Dec, official run](#the-official-run-23-dec-2026) | 35 | 29 | 26 | 0 | [night.log](runs/2026-12-23/night.log) |
 
-No fix was merged during the night, because the Witness rejected every rewrite that was still slow, could not be
-proven equivalent, or touched other files. That is the point of the Witness: a plausible fix is not merged. The
-night shift worked for about 2 h 00 min before the crash and about 3 h 51 min after the restart, over a span of
-6 h 25 min. No log was edited or trimmed.
-
-Before this run, two earlier attempts found real bugs in our own pipeline (a permission mode that cancelled every
-Tirion fix, missing dependencies, a regex read-back that cut fixes short, and a Windows cleanup that deleted shared
-packages through a junction). We stopped them, fixed the bugs with Tirion and kept their logs in
-[docs/run-history/](docs/run-history/).
-
-<!-- run-2026-12-24:begin -->
-### Second run (24 Dec 2026)
-
-We ran Backtrack again with the scanner fix from task 23 to see how it does over a full shift. Log: [runs/2026-12-24/night.log](runs/2026-12-24/night.log) · report: [runs/2026-12-24/report.json](runs/2026-12-24/report.json) · morning report: [runs/2026-12-24/morning-report.md](runs/2026-12-24/morning-report.md)
-
-Status: **Finished** at 19:33 IST: it reached its stop time (`NIGHT_STOP reason=until`) and wrote `NIGHT_END`. The report says `status=error` because Backtrack marks a night as an error when any case throws; here that was the build-bundle bug described below, not a crash. The 17.8 h shift length in the morning report counts from the first start at 01:47 and includes the power-off; the night shift actually worked about 3 h 50 min before the power-off and 6 h after the restart.
-
-| Time (IST) | What happened |
-|---|---|
-| 01:47 | Run started. Its first cases were regexes inside our own test files, kept on purpose to test the old slow versions. |
-| 03:54 | Tirion changed the Scout to skip test files and comments (task 23, commit [dd7bcbe](https://github.com/nishantsingh0101/backtrack/commit/dd7bcbe)); run restarted at 03:57. |
-| 05:37 | **The laptop powered off** (Windows event 1074, power off). The run had no chance to write `NIGHT_END`. |
-| 13:32 | Same command again. The Omega journal resumed the interrupted case: `RESUMED case=5bc9375bc663 at step=fix skipped=1`. Tirion's model switched to `gemini-2.5-flash` after its free quota reset. |
-| 14:57 | Gemini's free daily request limit ran out; 9 cases failed within two minutes before Tirion was switched back to `glyph-cluster` (our quota watcher looked for the wrong error text). |
-| 19:33 | `NIGHT_END`. |
-
-| Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes failed | Pull requests parked for a human | Merged | Still to do |
-|---|---|---|---|---|---|---|
-| 60 | 51 | 8 | 48 | 3 | 0 | 1 |
-
-Cases per target so far: `backtrack` 9, `marked` 51.
-
-Why fixes failed: Tirion timed out (14); flagged file is a build output not tracked by git (13); Gemini free-tier daily limit reached (10); Tirion stopped without a usable fix (6); Gemini API rejected a tool call (3); Tirion left the regex unchanged (2).
-
-**Fixes that passed the tests, and why none was merged.** Three rewrites passed `marked`'s own tests. All three were held because the Witness could not prove the new regex matches the same strings (each uses a lookahead, a backreference or a `$` inside a group, which the equivalence checker does not model). Looking at them by hand shows the Witness was right to hold every one:
-
-| Case | Regex | What Tirion changed | Verdict |
-|---|---|---|---|
-| [marked #1](https://github.com/nishantsingh0101/marked/pull/1) | `src/rules.ts:176`, code fences | Replaced a lookahead (which also accepts the end of the input) with a match that requires a newline | **Changes behaviour**: a fence on the last line of a document without a trailing newline no longer matches. Correctly not merged. |
-| [marked #2](https://github.com/nishantsingh0101/marked/pull/2) | `src/rules.ts:179`, hr | `[\t ]` became `[ \t]` | **No change at all**: the same character set, so the regex is exactly as slow as before. Correctly not merged. |
-| `14dc16a6a44d` (no pull request; parked before one was opened) | `src/rules.ts:376`, inline code | The middle part (one or more non-backtick characters, `+`) became zero or more, lazily (`*?`) | **Changes behaviour**: an empty code span now matches, for example two backticks followed by a letter. Correctly not merged. |
-
-**A bug this run found in Backtrack itself.** The lines of #1 and #2 hold two regex literals (`.replace(/hr/g, / {0,3}(?:...)/)`). When reading the rewrite back, Backtrack takes the first literal (`/hr/`, `/fences/`), so the "after" timing in these two pull requests (0.004 ms and 0.008 ms) was measured on the wrong regex and is not real. The decision was still right, because the merge rule also needs proven equivalence. **Fixed by Tirion after the run** (task 24, commit [a5fda1c](https://github.com/nishantsingh0101/backtrack/commit/a5fda1c)): the read-back now takes the literal at the same position on the line.
-
-**A second bug.** SonarQube also flags regexes in `marked`'s built bundle `lib/marked.esm.js`. That folder is in `.gitignore`, so the file is not in git. Tirion still gets its full attempt (up to 15 minutes), and the case only fails afterwards, when the Fixer desk tries to reset the file. The Scout should have skipped them. **Fixed by Tirion after the run** (task 25, commit [b4a112a](https://github.com/nishantsingh0101/backtrack/commit/b4a112a)): the Scout now skips them.
-<!-- run-2026-12-24:end -->
+Nothing was merged on any night because no rewrite was both fast and proven to match exactly the same strings. Each
+night found bugs in Backtrack itself, and Tirion fixed them the same day (listed under each night).
 
 <!-- run-2026-12-25:begin -->
 ### Third and fourth runs (25 Dec 2026)
@@ -284,6 +253,73 @@ ran out of the 15-minute limit on most cases; NVIDIA's endpoint was slow and dro
 - an edit Tirion made before running out of time was thrown away instead of being judged by the Witness (task 36).
 <!-- run-2026-12-25:end -->
 
+<!-- run-2026-12-24:begin -->
+### Second run (24 Dec 2026)
+
+We ran Backtrack again with the scanner fix from task 23 to see how it does over a full shift. Log: [runs/2026-12-24/night.log](runs/2026-12-24/night.log) · report: [runs/2026-12-24/report.json](runs/2026-12-24/report.json) · morning report: [runs/2026-12-24/morning-report.md](runs/2026-12-24/morning-report.md)
+
+Status: **Finished** at 19:33 IST: it reached its stop time (`NIGHT_STOP reason=until`) and wrote `NIGHT_END`. The report says `status=error` because Backtrack marks a night as an error when any case throws; here that was the build-bundle bug described below, not a crash. The 17.8 h shift length in the morning report counts from the first start at 01:47 and includes the power-off; the night shift actually worked about 3 h 50 min before the power-off and 6 h after the restart.
+
+| Time (IST) | What happened |
+|---|---|
+| 01:47 | Run started. Its first cases were regexes inside our own test files, kept on purpose to test the old slow versions. |
+| 03:54 | Tirion changed the Scout to skip test files and comments (task 23, commit [dd7bcbe](https://github.com/nishantsingh0101/backtrack/commit/dd7bcbe)); run restarted at 03:57. |
+| 05:37 | **The laptop powered off** (Windows event 1074, power off). The run had no chance to write `NIGHT_END`. |
+| 13:32 | Same command again. The Omega journal resumed the interrupted case: `RESUMED case=5bc9375bc663 at step=fix skipped=1`. Tirion's model switched to `gemini-2.5-flash` after its free quota reset. |
+| 14:57 | Gemini's free daily request limit ran out; 9 cases failed within two minutes before Tirion was switched back to `glyph-cluster` (our quota watcher looked for the wrong error text). |
+| 19:33 | `NIGHT_END`. |
+
+| Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes failed | Pull requests parked for a human | Merged | Still to do |
+|---|---|---|---|---|---|---|
+| 60 | 51 | 8 | 48 | 3 | 0 | 1 |
+
+Cases per target so far: `backtrack` 9, `marked` 51.
+
+Why fixes failed: Tirion timed out (14); flagged file is a build output not tracked by git (13); Gemini free-tier daily limit reached (10); Tirion stopped without a usable fix (6); Gemini API rejected a tool call (3); Tirion left the regex unchanged (2).
+
+**Fixes that passed the tests, and why none was merged.** Three rewrites passed `marked`'s own tests. All three were held because the Witness could not prove the new regex matches the same strings (each uses a lookahead, a backreference or a `$` inside a group, which the equivalence checker does not model). Looking at them by hand shows the Witness was right to hold every one:
+
+| Case | Regex | What Tirion changed | Verdict |
+|---|---|---|---|
+| [marked #1](https://github.com/nishantsingh0101/marked/pull/1) | `src/rules.ts:176`, code fences | Replaced a lookahead (which also accepts the end of the input) with a match that requires a newline | **Changes behaviour**: a fence on the last line of a document without a trailing newline no longer matches. Correctly not merged. |
+| [marked #2](https://github.com/nishantsingh0101/marked/pull/2) | `src/rules.ts:179`, hr | `[\t ]` became `[ \t]` | **No change at all**: the same character set, so the regex is exactly as slow as before. Correctly not merged. |
+| `14dc16a6a44d` (no pull request; parked before one was opened) | `src/rules.ts:376`, inline code | The middle part (one or more non-backtick characters, `+`) became zero or more, lazily (`*?`) | **Changes behaviour**: an empty code span now matches, for example two backticks followed by a letter. Correctly not merged. |
+
+**A bug this run found in Backtrack itself.** The lines of #1 and #2 hold two regex literals (`.replace(/hr/g, / {0,3}(?:...)/)`). When reading the rewrite back, Backtrack takes the first literal (`/hr/`, `/fences/`), so the "after" timing in these two pull requests (0.004 ms and 0.008 ms) was measured on the wrong regex and is not real. The decision was still right, because the merge rule also needs proven equivalence. **Fixed by Tirion after the run** (task 24, commit [a5fda1c](https://github.com/nishantsingh0101/backtrack/commit/a5fda1c)): the read-back now takes the literal at the same position on the line.
+
+**A second bug.** SonarQube also flags regexes in `marked`'s built bundle `lib/marked.esm.js`. That folder is in `.gitignore`, so the file is not in git. Tirion still gets its full attempt (up to 15 minutes), and the case only fails afterwards, when the Fixer desk tries to reset the file. The Scout should have skipped them. **Fixed by Tirion after the run** (task 25, commit [b4a112a](https://github.com/nishantsingh0101/backtrack/commit/b4a112a)): the Scout now skips them.
+<!-- run-2026-12-24:end -->
+
+### The official run (23 Dec 2026)
+Log: [runs/2026-12-23/night.log](runs/2026-12-23/night.log) · report: [runs/2026-12-23/report.json](runs/2026-12-23/report.json)
+· morning report: [runs/2026-12-23/morning-report.md](runs/2026-12-23/morning-report.md)
+
+| Time (IST) | What happened |
+|---|---|
+| 17:29:51 | Official run started (`NIGHT_START`), targets: this repository, our forks of `marked` and `dayjs`. |
+| 19:00 | Tirion's first model (`cheaperinference/glyph-cluster`) timed out on every fix, so we switched Tirion's build role to `gemini-2.5-flash` in Tirion's own settings. No code changed; the run kept going. |
+| 19:30 | **Real crash:** the runner died with `JavaScript heap out of memory` inside the equivalence proof of one long regex ([crash log](docs/run-history/official-run-crash-1930.err.log)). |
+| 20:03:58 | Tirion moved the proof into a memory-capped child process (task 18). The run was started again on the same night and the Omega journal resumed it: finished cases logged `RESUMED ... at step=prosecute skipped=6` and were not redone. |
+| 20:40 | Gemini's free daily quota ran out, so Tirion went back to `glyph-cluster`. |
+| 21:15 | The Gatekeeper opened [pull request #2](https://github.com/nishantsingh0101/backtrack/pull/2) with the attack evidence. |
+| 23:56:31 | `--until 23:55` reached; the run finished its last case and stopped (`NIGHT_END`). 55 headless Tirion fix attempts in total. |
+
+Final results (the run stopped at 23:56:31 IST with `NIGHT_STOP reason=until` and `NIGHT_END`):
+
+| Flagged regexes found | Confirmed slow under attack | Not really slow (left alone) | Fixes rejected or failed | Pull requests opened | Merged during the night |
+|---|---|---|---|---|---|
+| 35 | 29 | 6 | 26 | 1 | 0 |
+
+No fix was merged during the night, because the Witness rejected every rewrite that was still slow, could not be
+proven equivalent, or touched other files. That is the point of the Witness: a plausible fix is not merged. The
+night shift worked for about 2 h 00 min before the crash and about 3 h 51 min after the restart, over a span of
+6 h 25 min. No log was edited or trimmed.
+
+Before this run, two earlier attempts found real bugs in our own pipeline (a permission mode that cancelled every
+Tirion fix, missing dependencies, a regex read-back that cut fixes short, and a Windows cleanup that deleted shared
+packages through a junction). We stopped them, fixed the bugs with Tirion and kept their logs in
+[docs/run-history/](docs/run-history/).
+
 ### A proven fix, end to end
 The demo regex (`examples/demo-signup/src/validate-email.mjs`, SonarQube `S5852`) was rewritten by Tirion (task 19,
 commit [ad64ade](https://github.com/nishantsingh0101/backtrack/commit/ad64ade)) and checked with Backtrack's own
@@ -326,7 +362,7 @@ Hash chaining was added on 25 Dec 2026, so the logs of 23 and 24 Dec report
 [`src/run/log.ts`](src/run/log.ts), [`src/run/verify-log.ts`](src/run/verify-log.ts).
 
 ### Tests
-294 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
+304 automated tests (`node:test`) cover regex parsing, attack timing, equivalence and differential checks, the
 journal and resume, claim waits, the fixer and its retry, the GitHub and SonarQube clients, the decision rules, and
 the report and website rendering. Run them with:
 
@@ -336,8 +372,8 @@ npm test
 
 No services or keys are needed: SonarQube, GitHub and Tirion are faked in the tests.
 
-Measured line coverage on `main` (25 Dec 2026, before the refix loop, Node's built-in coverage, test files excluded): **88.22%** of lines,
-76.87% of branches, 82.78% of functions.
+Measured coverage on `main` (26 Dec 2026, Node's built-in coverage, test files excluded): **90.98%** of lines,
+77.50% of branches, 86.60% of functions. CI fails if line coverage drops below 80%.
 
 ---
 
@@ -466,6 +502,29 @@ docs/                 design, contracts, facts, Tirion prompts and session logs,
 ```
 
 ---
+
+## Decisions and trade-offs
+
+| Decision | Instead of | Cost | Why we accept it |
+|---|---|---|---|
+| Merge only with a **proof** that the new regex matches exactly the same strings (minimized DFAs), plus 20,000 random inputs and the repository's tests | Trusting the tests alone | Rewrites that use lookarounds or backreferences cannot be proven and wait for a human, so far nothing has merged on its own | A fix that silently changes behaviour is worse than a slow regex. On 24 Dec all three rewrites that passed `marked`'s tests turned out to change or not fix behaviour ([table](#second-run-24-dec-2026)). |
+| Time every attack in a **child process with a hard timeout** | Timing in the runner's own process | Slower runs | An attack can never freeze Backtrack itself. |
+| Give Tirion a **fresh git worktree** per case | Editing the main checkout | Disk space and setup time per case | A bad edit or a crash cannot leak into the next case. |
+| Keep the **Omega journal on disk** and resume from it | Starting the night again | A little I/O per step | A crash, a power cut or a restart costs only the step in progress ([official run](#the-official-run-23-dec-2026), [24 Dec](#second-run-24-dec-2026)). |
+| Use **free models with fallback** | One paid model | More timeouts, which caused most failed fixes on 25 Dec | Anyone can run a night without paying; the spending caps keep paid models bounded when used. |
+| **Respect the target's hooks** and never use `--no-verify` | Forcing the commit | Cases whose hooks cannot run on this machine wait for a human | Backtrack must never bypass a team's own checks. |
+
+## Limitations and next steps
+
+- **No fix has been merged on its own yet.** Across three real nights the Witness rejected every rewrite that reached
+  it, with evidence. The checks are working as designed; the bottleneck is fixes that are both fast and provable.
+- **The equivalence proof does not model lookarounds, backreferences or `$` inside a group.** Rewrites that use
+  them are parked for a human. Next step: a bounded exhaustive check for these regexes, so more rewrites can be proven.
+- **JavaScript and TypeScript only.** The Scout finds regex literals with the TypeScript compiler API.
+- **One machine, mostly tested on Windows.** The runner is not deployed to the cloud, and a target whose pre-commit
+  hook assumes a POSIX shell (dayjs) cannot commit there. Next step: a Linux runner in a container.
+- **Free models time out often** on the 15-minute limit per case. Next step: a stronger model first in the fallback
+  list for teams that can pay, inside the spending caps.
 
 ## AI tools used
 - **Tirion** (Sonar) is the main build tool. It wrote Backtrack's source code from the task prompts in

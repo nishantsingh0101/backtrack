@@ -1,0 +1,13 @@
+Keep a real edit when Tirion runs out of time, and let the Witness judge it.
+
+Evidence from a real night: Tirion edited the flagged regex with its first patch, then spent the rest of its 15 minutes running the target's slow test suite; the run was cancelled by the time limit, the attempt counted as failed, and Backtrack reset the file, so the Witness never saw the edit. The Witness (attack timing, linearity, DFA equivalence, differential fuzzing, the target's tests) is the safety net, so a changed regex should be judged, not discarded.
+
+Read src/fixer/index.ts (fixWithTirion, resetFlaggedFile, readAttemptRecord, persistStableResult) and src/fixer/tirion.ts (how a successful attempt reads the new regex back from the file: extractRegexLiteralFromSource / extractRegexLiteralsFromLine, the changed-files guard that rejects edits outside the flagged file).
+
+Change, in src/fixer/index.ts (small helpers allowed in tirion.ts if needed):
+1. After an attempt whose result is not ok and whose outcome is a timeout (outcome 'timeout', or the error text contains "--timeout elapsed", "cancelled after" or "interrupted by termination signal"), BEFORE resetting the flagged file: read the flagged file from the worktree and read back the regex literal at the flagged line using the same read-back logic as a successful attempt.
+2. If a literal is found, it differs from the original pattern or flags, and git shows no changed files other than the flagged file (use the same guard as a successful attempt; ignore files under .backtrack/), then treat it as a candidate fix: return ok: true, newSource/newFlags from the read-back, outcome 'timeout-with-edit', changedFiles [flagged file], and keep the attempt count. Do not run a second attempt in that case.
+3. Otherwise behave exactly as today (reset and retry or fail).
+4. In src/run/night.ts, when a fix result has outcome 'timeout-with-edit', write `FIX_TIMEOUT_EDIT case=<id> note=Tirion ran out of time after editing the regex; the Witness judges the edit` to night.log before the Witness step. Nothing else changes: the Witness and the merge rules stay exactly as they are.
+Tests (src/fixer/index.test.ts or a new file, with a temp git repo worktree and a fake runTirionOnce): (a) timeout after editing the flagged regex -> ok true, outcome 'timeout-with-edit', newSource is the edited literal, no second attempt; (b) timeout with no change -> today's behaviour (reset, retry); (c) timeout after editing another file too -> not accepted.
+Run `npx tsc --noEmit` and `npm test`; both must pass with 0 failures. Do not edit README.md, docs/ or runs/. Do not commit.

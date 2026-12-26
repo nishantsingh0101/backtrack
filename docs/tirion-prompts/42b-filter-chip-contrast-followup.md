@@ -1,0 +1,4 @@
+Fix one wrong test in src/report/evidence.test.ts: "renderCaseTable adds evidence-filter-chip-empty class for zero-count chips". It checks whether the class string appears anywhere in the HTML, but another chip with count 0 (for example "In progress (0)") correctly has the class, so the test fails although the code is right.
+
+Rewrite the test to check each chip on its own: build a small report in the test (no fixture) with cases so that the counts are: failed 2, merged 0, needs-human 1, not-reproduced 0, in progress 0. Render renderCaseTable, find each chip button by its data attribute or its visible label (look at how evidence.ts renders chips), and assert: the Failed and Needs you chips do NOT have evidence-filter-chip-empty; the Merged, Not reproduced and In progress chips DO have it. Do not change src/report/evidence.ts.
+Run `npx tsc --noEmit` and `npm test`; both must pass with 0 failures. Do not commit.

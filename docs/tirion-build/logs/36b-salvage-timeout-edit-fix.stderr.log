@@ -1,0 +1,19 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-fixer.base_model)
+tirion: session sess_eec3f21d59bcd908
+tool: read_slice, src/fixer/index.ts
+tool: grep, trySalvageTimeoutEdit
+tool: read_slice, src/fixer/index.ts
+tool: apply_patch, src/fixer/index.ts
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, allowed once without asking
+tool: shell, npx tsc --noEmit
+warning: no env-coherence card is raised for this variable: no leaf it names can be granted at any scope -- the forwarded value reaches the command with its write holes closed, variable npm_config_cache, path D:\dev-caches\npm-cache, reason the sandbox backend does not enforce a grant of this shape
+warning: Access: The sandbox cannot grant the environment paths for npm_config_cache: D:\dev-caches\npm-cache (the sandbox backend does not enforce a grant of this shape). No access changed. Changing the boundary requires a separate decision for this exact pending command after ordinary command consent; any existing refusal still stands.
+permission: shell, denied once: the one-time approval expired before it could be used, so the request was denied; run it again to request permission; the permission was applied
+tool: shell, npm test
+tool: shell, npm test, denied: The run's permission mode refused running this command outside the OS sandbox: the exact command reaches the network, which requires an explicit egress posture. The command was not run.
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 2m 02s, 6 tool calls, 1 denied, 1 file, cheaperinference/glyph-cluster, 56,096 input and 1,584 output tokens, $0.00, session sess_eec3f21d59bcd908
+error: provider request failed: vLLM 400 Bad Request: The model rejected this request. Check the request fields and try again. (type=request_rejected, code=request_rejected)
+  next: retry it in the session with `tirion --resume sess_eec3f21d59bcd908`
